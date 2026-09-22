@@ -10975,6 +10975,15 @@ function switchPage(page) {
   document.querySelectorAll('.page-tab').forEach(el => el.classList.remove('active'));
   document.getElementById('page-' + page).style.display = 'block';
   document.querySelector('[data-page="' + page + '"]').classList.add('active');
+
+  /* Paksa sembunyikan elemen khusus Characters page kalau bukan di tab Characters */
+  var charOnly = document.querySelectorAll(
+    '.filter-menu, .search-box, .daily-character, .pagination'
+  );
+  charOnly.forEach(function(el) {
+    el.style.display = (page === 'characters') ? '' : 'none';
+  });
+
   window.scrollTo({ top: 0, behavior: 'smooth' });
   initSupportImgs();
 }
