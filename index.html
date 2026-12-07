@@ -12523,7 +12523,7 @@ data-color="#e8b4d8"
       { id: '', file: 'winning live/ゲーム【ウマ娘 プリティーダービー】ライブ動画「うまぴょい伝説」ゲームサイズVer.mp4', thumb: 'winning-thumbs/live-02.jpg', title: 'Umapyoi Legend (うまぴょい伝説)', tag: 'WINNING LIVE', note: 'Signature Victory Anthem' },
       { id: '', file: "winning live/Winning Concert Video In-Game Version_ _Girls' Legend U (Special Grand Concert)_.mp4", thumb: 'winning-thumbs/live-03.jpg', title: "Girls' Legend U", tag: 'GRAND LIVE', note: 'Special Grand Concert Stage' },
       { id: 'tqGLuz6Looc', file: 'winning live/ゲーム【ウマ娘 プリティーダービー】ライブ動画「ユメヲカケル！」ゲームサイズVer.mp4', thumb: 'winning-thumbs/live-04.jpg', title: 'Yume wo Kakeru!', tag: 'WINNING LIVE', note: 'Team Spica • Chasing Dreams' },
-      { id: '', file: 'winning live/ゲーム【ウマ娘 プリティーダービー】オープニングムービー「U.M.A. NEW WORLD!!」.mp4', remoteUrl: 'https://github.com/Kartt30/Beyond-the-Finish-Line/releases/download/media-v1/uma-new-world.mp4', thumb: 'winning-thumbs/live-05.jpg', title: 'U.M.A. NEW WORLD!!', tag: 'OPENING MOVIE', note: 'Full Game Opening Movie' },
+      { id: '', driveId: '1fNTSRc8JsMETbx8G4pd6N_HM-m2zdeLo', file: 'winning live/ゲーム【ウマ娘 プリティーダービー】オープニングムービー「U.M.A. NEW WORLD!!」.mp4', thumb: 'winning-thumbs/live-05.jpg', title: 'U.M.A. NEW WORLD!!', tag: 'OPENING MOVIE', note: 'Full Game Opening Movie' },
       { id: '', file: 'winning live/Winning Concert Video In-Game Version_ _Ms. Victoria_.mp4', thumb: 'winning-thumbs/live-06.jpg', title: 'Ms. Victoria', tag: 'WINNING LIVE', note: 'Grand Championship Stage' },
       { id: '', file: 'winning live/ゲーム【ウマ娘 プリティーダービー】ライブ動画「Legend-Changer」ゲームサイズVer.mp4', thumb: 'winning-thumbs/live-07.jpg', title: 'Legend-Changer', tag: 'WINNING LIVE', note: 'Game Size Live Stage' },
       { id: 'HZceemLf_IY', file: 'winning live/Winning Concert Video In-Game Version_ _Transforming_.mp4', thumb: 'winning-thumbs/live-08.jpg', title: 'Transforming', tag: 'WINNING LIVE', note: 'In-Game Live Concert' },
@@ -12574,7 +12574,8 @@ data-color="#e8b4d8"
       if (posterUrl) localVideoPlayer.poster = posterUrl;
       localVideoPlayer.style.display = 'block';
       localVideoPlayer.src = srcUrl;
-      localVideoPlayer.play().catch(() => {});
+      const playProm = localVideoPlayer.play();
+      if (playProm && typeof playProm.catch === 'function') playProm.catch(() => {});
       if (videoSourceHint) videoSourceHint.textContent = `▶ Local Concert Video (${activeVideoIdx + 1}/${WINNING_LIVE_VIDEOS.length}): ${titleText}`;
     }
 
@@ -12585,6 +12586,24 @@ data-color="#e8b4d8"
         localVideoPlayer.removeAttribute('src');
         localVideoPlayer.style.display = 'none';
       }
+      if (v.driveId) {
+        const drivePreview = `https://drive.google.com/file/d/${v.driveId}/preview`;
+        const driveView = `https://drive.google.com/file/d/${v.driveId}/view`;
+        if (videoFallbackOverlay) videoFallbackOverlay.style.display = 'none';
+        ytPlayerFrame.style.display = 'block';
+        ytPlayerFrame.src = drivePreview;
+        if (videoWatchYtBtn) {
+          videoWatchYtBtn.href = driveView;
+          videoWatchYtBtn.style.display = 'inline-flex';
+        }
+        if (videoBarYtLink) {
+          videoBarYtLink.href = driveView;
+          videoBarYtLink.textContent = 'Open in Google Drive ↗';
+          videoBarYtLink.style.display = 'inline';
+        }
+        if (videoSourceHint) videoSourceHint.textContent = `▶ Streaming HD via Google Drive (${v.title})`;
+        return;
+      }
       const isFileProto = window.location.protocol === 'file:';
       const ytWatchUrl = v.id ? `https://www.youtube.com/watch?v=${v.id}` : '';
       if (videoWatchYtBtn) {
@@ -12593,6 +12612,7 @@ data-color="#e8b4d8"
       }
       if (videoBarYtLink) {
         videoBarYtLink.href = ytWatchUrl || '#';
+        videoBarYtLink.textContent = 'Open on YouTube ↗';
         videoBarYtLink.style.display = v.id ? 'inline' : 'none';
       }
       if (videoFallbackPoster) videoFallbackPoster.src = v.thumb || (v.id ? `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg` : '1.png');
@@ -12603,15 +12623,9 @@ data-color="#e8b4d8"
         if (videoFallbackOverlay) videoFallbackOverlay.style.display = 'flex';
         if (videoFallbackHeading) videoFallbackHeading.textContent = v.title;
         if (videoFallbackNote) {
-          if (v.remoteUrl) {
-            videoFallbackNote.innerHTML = currentLang === 'id'
-              ? `Untuk memutar <strong>${v.title} (Full HD 157 MB)</strong> di web online tanpa lewat YouTube, upload salinan file-nya sebagai <code>uma-new-world.mp4</code> di <a href="https://github.com/Kartt30/Beyond-the-Finish-Line/releases/new?tag=media-v1" target="_blank" style="color:#ff79d0;font-weight:800;">GitHub Release tag media-v1 &nearr;</a>.`
-              : `To stream <strong>${v.title} (Full HD 157 MB)</strong> directly online without YouTube, attach <code>uma-new-world.mp4</code> to <a href="https://github.com/Kartt30/Beyond-the-Finish-Line/releases/new?tag=media-v1" target="_blank" style="color:#ff79d0;font-weight:800;">GitHub Release media-v1 &nearr;</a>.`;
-          } else {
-            videoFallbackNote.innerHTML = currentLang === 'id'
-              ? `File video <code>${v.file}</code> belum ditemukan. Klik tombol di bawah untuk memilih file MP4 manual.`
-              : `Local file <code>${v.file}</code> could not load. Use the button below to load a local .mp4 file.`;
-          }
+          videoFallbackNote.innerHTML = currentLang === 'id'
+            ? `File video <code>${v.file}</code> belum ditemukan. Klik tombol di bawah untuk memilih file MP4 manual.`
+            : `Local file <code>${v.file}</code> could not load. Use the button below to load a local .mp4 file.`;
         }
         if (videoSourceHint) videoSourceHint.textContent = `${v.file}`;
       } else {
@@ -12630,8 +12644,15 @@ data-color="#e8b4d8"
       if (typeof stopCharacterVoice === 'function') stopCharacterVoice();
       if (videoModalTitle) videoModalTitle.textContent = `🎬 ${v.title} — ${v.note}`;
       if (videoBarYtLink) {
-        videoBarYtLink.href = v.id ? `https://www.youtube.com/watch?v=${v.id}` : '#';
-        videoBarYtLink.style.display = v.id ? 'inline' : 'none';
+        if (v.driveId) {
+          videoBarYtLink.href = `https://drive.google.com/file/d/${v.driveId}/view`;
+          videoBarYtLink.textContent = 'Open in Google Drive ↗';
+          videoBarYtLink.style.display = 'inline';
+        } else {
+          videoBarYtLink.href = v.id ? `https://www.youtube.com/watch?v=${v.id}` : '#';
+          videoBarYtLink.textContent = 'Open on YouTube ↗';
+          videoBarYtLink.style.display = v.id ? 'inline' : 'none';
+        }
       }
 
       if (videoModalPills) {
@@ -12652,15 +12673,9 @@ data-color="#e8b4d8"
       if (!forceIframe && localVideoPlayer && v.file) {
         const encodedSrc = encodeLocalPath(v.file);
         localVideoPlayer.onerror = () => {
-          if (v.remoteUrl && localVideoPlayer.dataset.triedRemote !== '1') {
-            localVideoPlayer.dataset.triedRemote = '1';
-            playLocalBlobOrUrl(v.remoteUrl, `${v.title} (GitHub HD Stream)`, v.thumb);
-            return;
-          }
           localVideoPlayer.onerror = null;
           showYoutubeOrFallback(v, false);
         };
-        localVideoPlayer.dataset.triedRemote = '0';
         localVideoPlayer.onended = () => {
           openVideoModal(activeVideoIdx + 1);
         };
