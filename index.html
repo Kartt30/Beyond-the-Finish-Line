@@ -601,14 +601,21 @@
     .uma-mid-right { display: flex; flex-direction: column; gap: 20px; }
     .top-about-card {
       background: #fff; border: 3px solid var(--uma-green); border-radius: 18px;
-      padding: 18px 20px 28px; box-shadow: 0 10px 28px rgba(105, 200, 50, 0.12);
+      padding: 18px 20px 22px; box-shadow: 0 10px 28px rgba(105, 200, 50, 0.12);
       cursor: pointer; transition: all 0.22s; position: relative; overflow: hidden;
+      display: flex; align-items: center; justify-content: space-between; gap: 14px;
     }
     .top-about-card:hover { transform: translateY(-4px); box-shadow: 0 14px 34px rgba(105, 200, 50, 0.22); }
-    .top-about-card p { margin: 0; font-size: 13.5px; line-height: 1.6; color: var(--uma-muted); }
+    .top-about-card__body { flex: 1; min-width: 0; }
+    .top-about-card p { margin: 0 0 10px; font-size: 13.5px; line-height: 1.6; color: var(--uma-muted); }
+    .top-about-card__thumb {
+      width: 96px; height: 112px; border-radius: 12px; object-fit: cover;
+      object-position: 50% 18%; border: 2.5px solid var(--uma-green); flex-shrink: 0;
+      background: #eef8e8;
+    }
     .top-card-arrow {
-      position: absolute; right: 16px; bottom: 12px; font-family: var(--font-display);
-      font-style: italic; font-weight: 900; font-size: 15px; color: var(--uma-green);
+      display: inline-block; font-family: var(--font-display);
+      font-style: italic; font-weight: 900; font-size: 14px; color: var(--uma-green);
     }
 
     .top-contents-card {
@@ -616,27 +623,43 @@
       padding: 18px 20px; box-shadow: 0 10px 28px rgba(42, 93, 250, 0.12);
       flex: 1; display: flex; flex-direction: column;
     }
-    .contents-slices { display: flex; gap: 8px; height: 146px; margin-top: 4px; flex: 1; }
+    .contents-slices { display: flex; gap: 10px; height: 188px; margin-top: 4px; flex: 1; }
     .contents-slice {
-      flex: 1; border-radius: 10px; position: relative; overflow: hidden; cursor: pointer;
+      flex: 1; border-radius: 12px; position: relative; overflow: hidden; cursor: pointer;
       display: flex; flex-direction: column; justify-content: flex-end; padding: 12px 10px;
       color: #fff; background: var(--slice-bg, var(--uma-blue));
-      transition: flex 0.3s cubic-bezier(0.22, 1, 0.36, 1), transform 0.2s;
-      border: none; text-align: left;
+      border: 2px solid rgba(255,255,255,0.55);
+      box-shadow: 0 6px 16px rgba(17, 42, 120, 0.15);
+      transition: flex 0.32s cubic-bezier(0.22, 1, 0.36, 1), transform 0.2s;
+      text-align: left;
+    }
+    .contents-slice__img {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; object-position: 50% 20%;
+      transition: transform 0.35s ease; z-index: 0;
+    }
+    .contents-slice::after {
+      content: ''; position: absolute; inset: 0; z-index: 1;
+      background: linear-gradient(to top, var(--slice-tint, rgba(16, 20, 44, 0.9)) 12%, rgba(16, 20, 44, 0.18) 58%, transparent 100%);
+      pointer-events: none;
     }
     .contents-slice::before {
-      content: ''; position: absolute; top: -20%; right: -25%; width: 90px; height: 140%;
-      background: rgba(255,255,255,0.12); transform: rotate(18deg); pointer-events: none;
+      content: ''; position: absolute; top: -20%; right: -25%; width: 80px; height: 140%;
+      background: rgba(255,255,255,0.16); transform: rotate(18deg); pointer-events: none; z-index: 2;
     }
-    .contents-slice:hover { flex: 1.55; transform: translateY(-2px); }
-    .contents-slice span { font-size: 20px; margin-bottom: 4px; }
+    .contents-slice > *:not(.contents-slice__img) { position: relative; z-index: 3; }
+    .contents-slice:hover { flex: 1.75; transform: translateY(-3px); }
+    .contents-slice:hover .contents-slice__img { transform: scale(1.07); }
+    .contents-slice span { font-size: 18px; margin-bottom: 3px; text-shadow: 0 2px 6px rgba(0,0,0,0.45); }
     .contents-slice strong {
       font-family: var(--font-display); font-style: italic; font-weight: 900;
       font-size: 13px; letter-spacing: 0.05em; text-transform: uppercase; line-height: 1.1;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.6);
     }
-    .contents-slice small { font-size: 10px; opacity: 0.85; margin-top: 2px; }
+    .contents-slice small { font-size: 10px; opacity: 0.92; margin-top: 2px; text-shadow: 0 1px 4px rgba(0,0,0,0.6); }
     @media (max-width: 560px) {
       .contents-slices { display: grid; grid-template-columns: 1fr 1fr; height: auto; }
+      .contents-slice { min-height: 155px; }
     }
 
     /* ── PICKUP BENTO ── */
@@ -1239,7 +1262,671 @@
     .uma-footer__links button:hover { color: var(--uma-yellow); }
     .uma-footer__disclaimer { font-size: 12px; color: rgba(255,255,255,0.52); max-width: 720px; line-height: 1.6; margin: 0; }
     .uma-footer__copy { font-size: 13px; color: rgba(255,255,255,0.75); margin: 0; }
+
+    /* ── VISUAL CHANGE SWITCHER IN CHARACTER MODAL ── */
+    .visual-change-bar {
+      position: relative; z-index: 4; margin-top: 10px;
+      display: none; align-items: center; gap: 8px;
+      background: rgba(12, 18, 44, 0.72); backdrop-filter: blur(6px);
+      padding: 6px 10px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.25);
+    }
+    .visual-change-bar.show { display: inline-flex; }
+    .visual-change-label {
+      font-family: var(--font-display); font-style: italic; font-weight: 900;
+      font-size: 9.5px; letter-spacing: 0.1em; color: var(--uma-yellow);
+      text-transform: uppercase; padding-right: 4px;
+    }
+    .vc-thumb-btn {
+      display: inline-flex; align-items: center; gap: 5px; border: 2px solid transparent;
+      background: rgba(255,255,255,0.14); color: #fff; border-radius: 999px;
+      padding: 3px 10px 3px 4px; font-family: var(--font-display); font-weight: 800;
+      font-size: 10.5px; cursor: pointer; transition: all 0.2s;
+    }
+    .vc-thumb-btn img {
+      width: 22px; height: 22px; border-radius: 50%; object-fit: cover;
+      object-position: 50% 20%; position: static; filter: none; max-height: none;
+    }
+    .vc-thumb-btn.active {
+      background: #ffffff; color: var(--uma-blue-deep); border-color: var(--uma-yellow);
+    }
+    .character-modal-left { flex-direction: column; }
+
+    /* ── STAT FILTER MODAL & BUTTON ── */
+    .stat-filter-btn {
+      padding: 12px 15px; border-radius: 12px; border: 2px solid #dce4f7;
+      background: #ffffff; color: var(--uma-blue-deep);
+      font-family: var(--font-display); font-weight: 900; font-size: 13px;
+      cursor: pointer; transition: all 0.2s; white-space: nowrap;
+    }
+    .stat-filter-btn:hover, .stat-filter-btn.has-active {
+      border-color: var(--uma-blue); background: #eef3ff; color: var(--uma-blue);
+    }
+    .stat-filter-dialog {
+      display: none; position: fixed; inset: 0; z-index: 99999; padding: 20px;
+      background: rgba(12, 22, 58, 0.72); backdrop-filter: blur(8px);
+      align-items: center; justify-content: center;
+    }
+    .stat-filter-dialog.open { display: flex; }
+    .stat-filter-card {
+      width: 100%; max-width: 500px; background: #fff; border-radius: 20px;
+      border: 3px solid var(--uma-blue); box-shadow: 0 24px 60px rgba(8, 16, 46, 0.45);
+      overflow: hidden; animation: popup 0.24s ease;
+    }
+    .stat-filter-head {
+      background: var(--uma-blue); color: #fff; padding: 14px 20px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .stat-filter-head h3 {
+      margin: 0; font-family: var(--font-display); font-style: italic;
+      font-weight: 900; font-size: 17px; letter-spacing: 0.06em; text-transform: uppercase;
+    }
+    .stat-filter-body { padding: 20px; display: flex; flex-direction: column; gap: 14px; }
+    .stat-filter-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      flex-wrap: wrap;
+    }
+    .stat-filter-row strong {
+      font-family: var(--font-display); font-style: italic; font-weight: 900;
+      font-size: 12px; letter-spacing: 0.08em; color: var(--uma-blue-deep); min-width: 78px;
+    }
+    .stat-rank-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+    .stat-rank-pill {
+      border: 1.5px solid #dce4f7; background: #f5f8ff; color: var(--uma-text);
+      padding: 5px 11px; border-radius: 8px; font-family: var(--font-display);
+      font-weight: 800; font-size: 12px; cursor: pointer; transition: all 0.15s;
+    }
+    .stat-rank-pill.active {
+      background: var(--uma-blue); border-color: var(--uma-blue); color: #fff;
+    }
+    .stat-filter-foot {
+      padding: 14px 20px; background: #f6f8fe; border-top: 1px solid #e4eaf8;
+      display: flex; justify-content: flex-end; gap: 10px;
+    }
+
+    /* ── PEDIGREE CHARACTER CHIPS ── */
+    .pedigree-related-wrap {
+      margin-top: 14px; padding-top: 12px; border-top: 1px solid #edf1fc;
+      display: none; flex-direction: column; gap: 8px;
+    }
+    .pedigree-related-wrap.show { display: flex; }
+    .pedigree-related-title {
+      font-family: var(--font-display); font-style: italic; font-weight: 900;
+      font-size: 11px; letter-spacing: 0.1em; color: var(--uma-muted); text-transform: uppercase;
+    }
+    .pedigree-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pedigree-char-chip {
+      display: inline-flex; align-items: center; gap: 7px; padding: 4px 12px 4px 4px;
+      border-radius: 999px; background: #f4f7ff; border: 2px solid var(--chip-color, var(--uma-blue));
+      color: var(--uma-blue-deep); font-family: var(--font-display); font-weight: 900;
+      font-size: 11.5px; cursor: pointer; transition: all 0.2s;
+    }
+    .pedigree-char-chip:hover {
+      background: var(--chip-color, var(--uma-blue)); color: #fff; transform: translateY(-2px);
+    }
+    .pedigree-char-chip img {
+      width: 26px; height: 26px; border-radius: 50%; object-fit: cover; object-position: 50% 20%;
+    }
+
+    /* ── ABOUT / WORLD PAGE ── */
+    .about-hero-stage {
+      background: linear-gradient(135deg, #122668 0%, #2a5dfa 60%, #48a03f 100%);
+      border-radius: 20px; padding: 34px 30px; color: #fff; position: relative; overflow: hidden;
+      box-shadow: 0 16px 40px rgba(17, 42, 120, 0.2); margin-bottom: 24px;
+    }
+    .about-hero-stage h3 {
+      font-family: var(--font-display); font-style: italic; font-weight: 900;
+      font-size: clamp(1.5rem, 3vw, 2.3rem); margin: 0 0 10px; letter-spacing: 0.04em;
+    }
+    .about-hero-stage p { margin: 0; max-width: 700px; line-height: 1.7; opacity: 0.92; font-size: 15px; }
+    .about-chapters-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px;
+    }
+    @media (max-width: 780px) { .about-chapters-grid { grid-template-columns: 1fr; } }
+    .about-chapter-card {
+      background: #fff; border: 2px solid #e4eaf8; border-top: 5px solid var(--uma-green);
+      border-radius: 16px; padding: 22px; box-shadow: 0 8px 22px rgba(17, 42, 120, 0.07);
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .about-chapter-num {
+      display: inline-block; align-self: flex-start; background: var(--uma-green); color: #fff;
+      font-family: var(--font-display); font-style: italic; font-weight: 900;
+      font-size: 11px; padding: 3px 10px; border-radius: 4px; letter-spacing: 0.1em;
+    }
+    .about-chapter-card h4 {
+      margin: 0; font-family: var(--font-display); font-weight: 900; font-size: 18px; color: #1a2238;
+    }
+    .about-chapter-card p { margin: 0; font-size: 14px; line-height: 1.65; color: var(--uma-muted); }
+
+    /* ── SOUND ROOM PAGE ── */
+    .sound-bgm-grid {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-bottom: 30px;
+    }
+    @media (max-width: 820px) { .sound-bgm-grid { grid-template-columns: 1fr; } }
+    .sound-bgm-card {
+      background: #fff; border: 2.5px solid var(--uma-blue); border-radius: 14px; padding: 16px 18px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      box-shadow: 0 8px 20px rgba(42, 93, 250, 0.08);
+    }
+    .sound-bgm-card.playing { background: linear-gradient(135deg, #eef3ff, #fff0f9); border-color: var(--uma-pink); }
+    .sound-voice-grid {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px;
+    }
+    @media (max-width: 1100px) { .sound-voice-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (max-width: 720px)  { .sound-voice-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .sound-voice-card {
+      background: #fff; border: 2px solid #e4eaf8; border-radius: 14px; padding: 12px;
+      display: flex; align-items: center; gap: 10px; box-shadow: 0 6px 16px rgba(17, 42, 120, 0.06);
+      transition: all 0.2s;
+    }
+    .sound-voice-card:hover { border-color: var(--uma-purple); transform: translateY(-2px); }
+    .sound-voice-card img {
+      width: 52px; height: 52px; border-radius: 10px; object-fit: cover;
+      object-position: 50% 20%; flex-shrink: 0; border: 2px solid var(--uma-purple);
+    }
+    .sound-voice-meta { min-width: 0; flex: 1; }
+    .sound-voice-meta h4 {
+      margin: 0 0 4px; font-family: var(--font-display); font-weight: 900; font-size: 12.5px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .sound-voice-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+
+    /* ── COMPARE RUNNERS PAGE ── */
+    .compare-controls {
+      background: #fff; border: 2px solid var(--uma-border); border-radius: 16px;
+      padding: 18px 20px; margin-bottom: 22px; box-shadow: 0 8px 24px rgba(17, 42, 120, 0.07);
+      display: grid; grid-template-columns: 1fr auto 1fr; gap: 14px; align-items: end;
+    }
+    @media (max-width: 780px) { .compare-controls { grid-template-columns: 1fr; } }
+    .compare-select-group { display: flex; flex-direction: column; gap: 6px; }
+    .compare-select-group label {
+      font-family: var(--font-display); font-style: italic; font-weight: 900;
+      font-size: 12px; letter-spacing: 0.08em; color: var(--uma-blue-deep);
+    }
+    .compare-select-group select {
+      width: 100%; padding: 11px 14px; border-radius: 10px; border: 2px solid #dce4f7;
+      background: #f8faff; font-family: var(--font-body); font-size: 14px; font-weight: 700;
+    }
+    .compare-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 22px;
+    }
+    @media (max-width: 780px) { .compare-grid { grid-template-columns: 1fr; } }
+    .compare-card {
+      background: #fff; border: 3px solid var(--cmp-color, var(--uma-blue)); border-radius: 18px;
+      overflow: hidden; box-shadow: 0 10px 28px rgba(17, 42, 120, 0.09);
+      display: flex; flex-direction: column;
+    }
+    .compare-card-head {
+      display: flex; gap: 14px; padding: 16px; align-items: center;
+      background: linear-gradient(135deg, #f7f9ff, #eef2ff);
+      border-bottom: 2px solid #e6ecfb;
+    }
+    .compare-card-head img {
+      width: 88px; height: 88px; border-radius: 12px; object-fit: cover;
+      object-position: 50% 20%; border: 2.5px solid var(--cmp-color, var(--uma-blue));
+    }
+    .compare-card-body { padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+    .compare-bars-card {
+      background: #fff; border: 2px solid #e4eaf8; border-radius: 18px; padding: 22px;
+      box-shadow: 0 10px 28px rgba(17, 42, 120, 0.07);
+    }
+    .cmp-stat-row {
+      display: grid; grid-template-columns: 96px 1fr 110px 1fr; align-items: center; gap: 12px;
+      padding: 10px 0; border-bottom: 1px solid #f0f4fc;
+    }
+    @media (max-width: 640px) {
+      .cmp-stat-row { grid-template-columns: 1fr; gap: 6px; }
+    }
+    .cmp-bar-left { display: flex; justify-content: flex-end; }
+    .cmp-win-tag {
+      font-family: var(--font-display); font-style: italic; font-weight: 900; font-size: 11px;
+      padding: 3px 8px; border-radius: 999px; background: #eef3ff; color: var(--uma-blue-deep);
+      text-align: center;
+    }
+    .cmp-win-tag.a { background: #e2f6e5; color: #166b27; }
+    .cmp-win-tag.b { background: #ffe8f4; color: #b5186c; }
+
+    /* Compact sticky nav for 9 tabs */
+    .page-tab { font-size: 12px; padding: 7px 10px; gap: 5px; }
+
+    /* Compact sticky nav scroll safety for all tabs */
+    .site-header__nav { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+    .site-header__nav::-webkit-scrollbar { display: none; }
+    .page-tab { font-size: 11.5px; padding: 6px 9px; gap: 4px; flex-shrink: 0; }
+    .hdr-icon-btn {
+      border: 1.5px solid #dce4f7; background: #fff; color: var(--uma-blue-deep);
+      border-radius: 999px; padding: 6px 10px; font-family: var(--font-display);
+      font-weight: 900; font-size: 11.5px; cursor: pointer; transition: all 0.2s; white-space: nowrap;
+    }
+    .hdr-icon-btn:hover { border-color: var(--uma-blue); background: #eef3ff; }
+
+    /* Birthday Chip on Today's Birthday Cards */
+    .card-bday-chip {
+      position: absolute; bottom: 10px; left: 10px; z-index: 4;
+      background: linear-gradient(135deg, #ff79d0, #ff9600); color: #fff;
+      font-family: var(--font-display); font-weight: 900; font-size: 9.5px;
+      letter-spacing: 0.06em; padding: 4px 8px; border-radius: 999px;
+      box-shadow: 0 3px 10px rgba(255, 113, 47, 0.45); pointer-events: none;
+    }
+
+    /* WINNING LIVE & PV THEATER */
+    .winning-live-section { margin: 28px 0 12px; }
+    .video-grid {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px;
+    }
+    @media (max-width: 1120px) { .video-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (max-width: 780px)  { .video-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 480px)  { .video-grid { grid-template-columns: 1fr; } }
+    .video-card {
+      background: #fff; border: 2px solid #e4eaf8; border-radius: 14px; overflow: hidden;
+      cursor: pointer; transition: all 0.24s ease; box-shadow: 0 6px 18px rgba(17, 42, 120, 0.07);
+      display: flex; flex-direction: column;
+    }
+    .video-card:hover { transform: translateY(-4px); border-color: var(--uma-pink); box-shadow: 0 14px 28px rgba(255, 121, 208, 0.2); }
+    .video-card__thumb { position: relative; aspect-ratio: 16/9; background: #101830; overflow: hidden; }
+    .video-card__thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.35s ease; }
+    .video-card:hover .video-card__thumb img { transform: scale(1.06); }
+    .video-play-circle {
+      position: absolute; inset: 0; margin: auto; width: 48px; height: 48px; border-radius: 50%;
+      background: rgba(255, 79, 139, 0.92); color: #fff; display: flex; align-items: center;
+      justify-content: center; font-size: 18px; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+      border: 2.5px solid #fff; transition: transform 0.2s;
+    }
+    .video-card:hover .video-play-circle { transform: scale(1.1); background: var(--uma-blue); }
+    .video-card__tag {
+      position: absolute; top: 8px; left: 8px; padding: 3px 8px; border-radius: 4px;
+      background: rgba(15, 24, 54, 0.85); color: var(--uma-yellow); font-family: var(--font-display);
+      font-weight: 900; font-size: 9.5px; letter-spacing: 0.08em;
+    }
+    .video-card__body { padding: 11px 13px; display: flex; flex-direction: column; gap: 3px; }
+    .video-card__body h4 { margin: 0; font-family: var(--font-display); font-weight: 900; font-size: 13.5px; color: #1a2238; line-height: 1.3; }
+    .video-card__body small { font-size: 11.5px; color: var(--uma-muted); font-weight: 600; }
+
+    /* VIDEO MODAL */
+    .video-modal-dialog {
+      display: none; position: fixed; inset: 0; z-index: 100001; padding: 20px;
+      background: rgba(8, 13, 34, 0.86); backdrop-filter: blur(10px);
+      align-items: center; justify-content: center;
+    }
+    .video-modal-dialog.open { display: flex; }
+    .video-modal-card {
+      width: 100%; max-width: 900px; background: #121a36; border: 3px solid var(--uma-pink);
+      border-radius: 20px; overflow: hidden; box-shadow: 0 28px 70px rgba(0,0,0,0.65); color: #fff;
+      animation: popup 0.25s ease;
+    }
+    .video-modal-head {
+      padding: 13px 18px; background: linear-gradient(90deg, #1b2a66, #321b5e);
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .video-modal-head h3 {
+      margin: 0; font-family: var(--font-display); font-style: italic; font-weight: 900;
+      font-size: 16px; letter-spacing: 0.04em;
+    }
+    .video-embed-wrap { position: relative; aspect-ratio: 16/9; width: 100%; background: #000; }
+    .video-embed-wrap iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .video-modal-pills {
+      padding: 12px 16px; display: flex; gap: 8px; overflow-x: auto; background: #0e142a;
+    }
+    .video-pill-btn {
+      flex-shrink: 0; border: 1.5px solid rgba(255,255,255,0.22); background: rgba(255,255,255,0.08);
+      color: #fff; padding: 6px 12px; border-radius: 999px; font-family: var(--font-display);
+      font-weight: 800; font-size: 11.5px; cursor: pointer; transition: all 0.2s;
+    }
+    .video-pill-btn.active { background: var(--uma-pink); border-color: #fff; }
+
+    /* BIRTHDAY CALENDAR MODAL */
+    .bday-card {
+      width: 100%; max-width: 820px; max-height: 88vh; background: #fff; border-radius: 22px;
+      border: 3px solid var(--uma-pink); box-shadow: 0 24px 64px rgba(10,18,50,0.45);
+      display: flex; flex-direction: column; overflow: hidden; animation: popup 0.25s ease;
+    }
+    .bday-head {
+      background: linear-gradient(135deg, var(--uma-pink), #d83b9d); color: #fff; padding: 15px 20px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .bday-head h3 { margin: 0; font-family: var(--font-display); font-style: italic; font-weight: 900; font-size: 18px; }
+    .bday-months {
+      padding: 12px 18px; display: flex; flex-wrap: wrap; gap: 6px; background: #fff6fc;
+      border-bottom: 1.5px solid #f7d9ed;
+    }
+    .bday-month-btn {
+      border: 1.5px solid #f0c2df; background: #fff; color: #7a275c; padding: 5px 11px;
+      border-radius: 999px; font-family: var(--font-display); font-weight: 800; font-size: 11.5px;
+      cursor: pointer; transition: all 0.15s;
+    }
+    .bday-month-btn.active { background: var(--uma-pink); color: #fff; border-color: var(--uma-pink); }
+    .bday-body { padding: 16px 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; }
+    .bday-spotlight-banner {
+      background: linear-gradient(135deg, #fff5dc, #ffeaf7); border: 2px solid #ffc833;
+      border-radius: 14px; padding: 12px 16px; display: flex; align-items: center;
+      justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 13.5px; font-weight: 700;
+    }
+    .bday-grid {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px;
+    }
+    @media (max-width: 680px) { .bday-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 440px) { .bday-grid { grid-template-columns: 1fr; } }
+    .bday-item {
+      display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-radius: 12px;
+      border: 2px solid #edf1fc; background: #f9fbff; cursor: pointer; transition: all 0.18s;
+    }
+    .bday-item:hover { border-color: var(--uma-pink); transform: translateY(-2px); background: #fff; }
+    .bday-item.today { border-color: #ff9600; background: linear-gradient(135deg, #fff8e6, #fff0f9); }
+    .bday-item img {
+      width: 44px; height: 44px; border-radius: 10px; object-fit: cover; object-position: 50% 20%; flex-shrink: 0;
+    }
+    .bday-item h4 { margin: 0; font-family: var(--font-display); font-weight: 900; font-size: 12.5px; }
+    .bday-item small { font-size: 11px; color: var(--uma-muted); font-weight: 700; }
+
+    /* DREAM TEAM LINEUP BUILDER */
+    .team-toolbar {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+      background: #fff; border: 2px solid var(--uma-border); border-radius: 16px; padding: 16px 20px;
+      margin-bottom: 20px; box-shadow: 0 8px 24px rgba(17, 42, 120, 0.06);
+    }
+    .team-grid {
+      display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; margin-bottom: 22px;
+    }
+    @media (max-width: 1100px) { .team-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (max-width: 680px)  { .team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 440px)  { .team-grid { grid-template-columns: 1fr; } }
+    .team-slot-card {
+      background: #fff; border: 3px solid var(--slot-color, var(--uma-blue)); border-radius: 16px;
+      overflow: hidden; display: flex; flex-direction: column;
+      box-shadow: 0 10px 26px rgba(17, 42, 120, 0.08);
+    }
+    .team-slot-head {
+      background: var(--slot-color, var(--uma-blue)); color: #fff; padding: 9px 12px;
+      display: flex; align-items: center; justify-content: space-between;
+      font-family: var(--font-display); font-style: italic; font-weight: 900; font-size: 12px;
+    }
+    .team-slot-media {
+      height: 195px; position: relative; background: #eef3ff; overflow: hidden; cursor: pointer;
+    }
+    .team-slot-media img {
+      width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%;
+    }
+    .team-slot-body { padding: 12px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .team-slot-body select {
+      width: 100%; padding: 8px 9px; border-radius: 8px; border: 1.5px solid #d7e0f7;
+      background: #f7f9ff; font-family: var(--font-body); font-size: 12.5px; font-weight: 700;
+    }
+    .team-slot-stats { font-size: 11px; color: var(--uma-muted); font-weight: 700; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px; }
+    .team-summary-card {
+      background: #fff; border: 2px solid #e4eaf8; border-radius: 18px; padding: 20px;
+      box-shadow: 0 10px 28px rgba(17, 42, 120, 0.07);
+    }
+
+    /* UMA QUIZ PAGE */
+    .quiz-shell {
+      max-width: 780px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px;
+    }
+    .quiz-hud {
+      background: #fff; border: 2px solid var(--uma-border); border-radius: 16px; padding: 14px 18px;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    }
+    .quiz-modes { display: flex; gap: 8px; flex-wrap: wrap; }
+    .quiz-mode-btn {
+      border: 2px solid #dce4f7; background: #f6f9ff; color: var(--uma-blue-deep);
+      padding: 7px 14px; border-radius: 999px; font-family: var(--font-display); font-weight: 900;
+      font-size: 12px; cursor: pointer; transition: all 0.2s;
+    }
+    .quiz-mode-btn.active { background: var(--uma-amber); border-color: var(--uma-amber); color: #fff; }
+    .quiz-score-pills { display: flex; gap: 10px; font-family: var(--font-display); font-weight: 900; font-size: 13px; }
+    .quiz-score-pills span { background: #eef3ff; color: var(--uma-blue-deep); padding: 6px 12px; border-radius: 999px; }
+    .quiz-card {
+      background: #fff; border: 3px solid var(--uma-amber); border-radius: 20px; padding: 26px 24px;
+      box-shadow: 0 16px 40px rgba(17, 42, 120, 0.1); text-align: center;
+      display: flex; flex-direction: column; align-items: center; gap: 16px;
+    }
+    .quiz-img-stage {
+      width: 210px; height: 240px; border-radius: 16px; background: linear-gradient(135deg, #eef3ff, #ffe8f5);
+      display: flex; align-items: center; justify-content: center; overflow: hidden; border: 2px solid #e2e8fa;
+    }
+    .quiz-img-stage img {
+      width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; transition: filter 0.35s ease;
+    }
+    .quiz-img-stage img.silhouette { filter: brightness(0) contrast(1.25); }
+    .quiz-options-grid {
+      width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px;
+    }
+    @media (max-width: 560px) { .quiz-options-grid { grid-template-columns: 1fr; } }
+    .quiz-option-btn {
+      padding: 13px 16px; border-radius: 12px; border: 2px solid #dce4f7; background: #f8faff;
+      font-family: var(--font-display); font-weight: 900; font-size: 13.5px; color: var(--uma-blue-deep);
+      cursor: pointer; transition: all 0.18s;
+    }
+    .quiz-option-btn:hover:not(:disabled) { border-color: var(--uma-blue); background: #eef3ff; transform: translateY(-2px); }
+    .quiz-option-btn.correct { background: #dff7e5; border-color: #2eb84a; color: #116122; }
+    .quiz-option-btn.wrong { background: #ffe4eb; border-color: #e63963; color: #9c1637; }
+
+    /* CREATOR / TRAINER LICENSE CARD (ABOUT ME) */
+    .trainer-license-card {
+      margin-top: 28px; background: #fff; border: 3px solid var(--uma-blue);
+      border-radius: 22px; overflow: hidden; box-shadow: 0 16px 42px rgba(17, 42, 120, 0.12);
+    }
+    .trainer-license-top {
+      background: linear-gradient(110deg, #112a78 0%, #2a5dfa 65%, #69c832 100%);
+      color: #fff; padding: 14px 24px; display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 10px;
+    }
+    .trainer-license-top strong {
+      font-family: var(--font-display); font-style: italic; font-weight: 900; letter-spacing: 0.1em; font-size: 14px;
+    }
+    .trainer-license-body {
+      padding: 24px; display: grid; grid-template-columns: 170px 1fr; gap: 24px; align-items: start;
+    }
+    @media (max-width: 720px) { .trainer-license-body { grid-template-columns: 1fr; } }
+    .trainer-avatar-box {
+      border-radius: 18px; background: linear-gradient(145deg, #eef3ff, #e4f8ea);
+      border: 3px solid var(--uma-green); padding: 18px 12px; text-align: center;
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+    }
+    .trainer-avatar-badge {
+      width: 82px; height: 82px; border-radius: 50%; background: var(--uma-blue); color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-display); font-style: italic; font-weight: 900; font-size: 34px;
+      border: 3px solid #fff; box-shadow: 0 8px 20px rgba(42,93,250,0.3);
+    }
+    .trainer-stack-pills { display: flex; flex-wrap: wrap; gap: 7px; margin: 12px 0; }
+    .trainer-stack-pill {
+      background: #eef3ff; color: var(--uma-blue-deep); border: 1.5px solid #d5e1ff;
+      padding: 4px 11px; border-radius: 999px; font-family: var(--font-display); font-weight: 800; font-size: 11.5px;
+    }
+    .trainer-links-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+
+    /* NIGHT TURF (DARK MODE) */
+    body.dark-mode {
+      --uma-bg: #0b1122;
+      --uma-card: #141e38;
+      --uma-text: #eaf0ff;
+      --uma-muted: #a3b2d6;
+      --uma-blue-deep: #dbe6ff;
+      --uma-border: rgba(110, 148, 255, 0.24);
+      background-color: #0b1122;
+      color: #eaf0ff;
+    }
+    body.dark-mode .site-header { background: rgba(13, 20, 42, 0.96); }
+    body.dark-mode .site-header__title { color: #f0f5ff; }
+    body.dark-mode .page-tab, body.dark-mode .hdr-icon-btn { color: #dbe6ff; background: #192548; border-color: #2c3e73; }
+    body.dark-mode .page-tab.active { color: #fff; background: var(--uma-blue); }
+    body.dark-mode .mobile-bar { background: rgba(13, 20, 42, 0.96); color: #fff; }
+    body.dark-mode .top-news-box,
+    body.dark-mode .top-about-card,
+    body.dark-mode .top-contents-card,
+    body.dark-mode .banner-slide,
+    body.dark-mode .bento-tile,
+    body.dark-mode .search-filter-panel,
+    body.dark-mode .card,
+    body.dark-mode .card .content,
+    body.dark-mode .support-card,
+    body.dark-mode .support-card .support-info,
+    body.dark-mode .about-chapter-card,
+    body.dark-mode .trainer-license-card,
+    body.dark-mode .sound-bgm-card,
+    body.dark-mode .sound-voice-card,
+    body.dark-mode .compare-controls,
+    body.dark-mode .compare-card,
+    body.dark-mode .compare-bars-card,
+    body.dark-mode .team-toolbar,
+    body.dark-mode .team-slot-card,
+    body.dark-mode .team-summary-card,
+    body.dark-mode .quiz-hud,
+    body.dark-mode .quiz-card,
+    body.dark-mode .video-card,
+    body.dark-mode .bday-card,
+    body.dark-mode .stat-filter-card,
+    body.dark-mode .character-modal-right,
+    body.dark-mode .pedigree-modal .character-modal-right {
+      background: #141e38 !important;
+      color: #eaf0ff !important;
+      border-color: rgba(110, 148, 255, 0.25);
+    }
+    body.dark-mode .news-card-item,
+    body.dark-mode .bday-item,
+    body.dark-mode .compare-card-head,
+    body.dark-mode .stat-filter-foot,
+    body.dark-mode .bday-months,
+    body.dark-mode .trainer-avatar-box {
+      background: #1b2849 !important;
+      border-color: rgba(110, 148, 255, 0.22);
+      color: #eaf0ff;
+    }
+    body.dark-mode .search-box input,
+    body.dark-mode .sort-select,
+    body.dark-mode .subpage-search,
+    body.dark-mode .compare-select-group select,
+    body.dark-mode .team-slot-body select,
+    body.dark-mode .stat-filter-btn,
+    body.dark-mode .filter-btn:not(.active),
+    body.dark-mode .stat-rank-pill:not(.active),
+    body.dark-mode .quiz-mode-btn:not(.active),
+    body.dark-mode .quiz-option-btn:not(.correct):not(.wrong),
+    body.dark-mode .bday-month-btn:not(.active) {
+      background: #1a2647;
+      color: #eaf0ff;
+      border-color: #2f4378;
+    }
+    body.dark-mode .uma-section-title h2,
+    body.dark-mode .about-chapter-card h4,
+    body.dark-mode .video-card__body h4,
+    body.dark-mode .card .content h3,
+    body.dark-mode .support-info h3 { color: #f2f6ff; }
+    body.dark-mode .trainer-stack-pill { background: #1e2d54; color: #dbe6ff; border-color: #354e8a; }
+    body.dark-mode .bday-spotlight-banner { background: #262040; color: #ffe7a3; }
+    body.dark-mode .pagination a { background: #192548; color: #eaf0ff; border-color: #2c3e73; }
+
+    /* ── MOBILE OPTIMIZATION SUITE ── */
+    .site-wrapper { overflow-x: clip; }
+    button, a, select, input { touch-action: manipulation; }
+    .modal-top-meta { flex-wrap: wrap; }
+    .mobile-bar__actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .mobile-quick-pill {
+      border: 1.5px solid rgba(255,255,255,0.45); background: rgba(255,255,255,0.14);
+      color: #fff; border-radius: 999px; padding: 5px 9px;
+      font-family: var(--font-display); font-weight: 900; font-size: 11px;
+      cursor: pointer; white-space: nowrap;
+    }
+
+    @media (max-width: 780px) {
+      .character-modal, .pedigree-modal { padding: 10px; }
+      .character-modal-content {
+        flex-direction: column; max-height: 92vh; overflow-y: auto;
+        -webkit-overflow-scrolling: touch; border-radius: 18px;
+      }
+      .character-modal-left {
+        width: 100%; min-height: 220px; flex-shrink: 0; padding: 16px 16px 14px 30px;
+      }
+      .character-modal-left img { max-height: 195px; }
+      .character-modal-right { width: 100%; padding: 18px 16px 22px; overflow-y: visible; }
+      .character-modal-right h2 { font-size: 22px; line-height: 1.15; }
+      .character-close { top: 10px; right: 10px; z-index: 20; }
+      .modal-vertical-quote { left: 8px; top: 14px; bottom: 14px; font-size: 9.5px; }
+      .visual-change-bar { flex-wrap: wrap; justify-content: center; border-radius: 14px; padding: 6px 8px; }
+      .modal-bottom-actions { flex-wrap: wrap; gap: 10px; }
+      .modal-detail-btn { width: 100%; text-align: center; }
+
+      .video-modal-dialog, .stat-filter-dialog { padding: 10px; }
+      .video-modal-head { padding: 10px 14px; }
+      .video-modal-head h3 { font-size: 13.5px; }
+      .video-modal-pills { padding: 10px 12px; gap: 6px; }
+      .bday-head { padding: 12px 15px; }
+      .bday-head h3 { font-size: 15.5px; }
+      .bday-body { padding: 12px 14px; }
+    }
+
+    @media (max-width: 640px) {
+      .index-width { padding: 20px 12px 16px; }
+      .roster-section { padding: 12px 12px 24px; }
+      .subpage-wrap { padding: 18px 12px 28px; }
+
+      .kv-wrapper { min-height: auto; padding-bottom: 18px; }
+      .kv-wrapper::after { height: 34px; width: 75%; bottom: -14px; }
+      .kv-stage { padding: 22px 14px 30px; gap: 20px; }
+      .GEDE { font-size: clamp(2rem, 10vw, 2.75rem); }
+      .kv-sub-title { font-size: 13px; }
+      .BESAR { font-size: 13px; line-height: 1.55; }
+      .kv-actions { gap: 8px; }
+      .btn-uma-deco { padding: 10px 16px; font-size: 12.5px; }
+      .kv-spotlight { max-width: 100%; width: 100%; }
+      .kv-spotlight__body { padding: 12px; gap: 12px; }
+      .kv-spotlight__body img { width: 66px; height: 78px; }
+      .kv-scroll { display: none; }
+
+      .uma-section-title { padding: 6px 16px 6px 12px; margin-bottom: 12px; max-width: 100%; }
+      .uma-section-title h2 { font-size: 15px; letter-spacing: 0.05em; }
+      .uma-section-title .sec-count { font-size: 10px; padding: 2px 7px; }
+
+      .top-news-box, .top-about-card, .top-contents-card { padding: 14px; border-radius: 14px; }
+      .top-about-card__thumb { width: 76px; height: 90px; }
+      .banner-slide { height: 138px; }
+      .bento-tile.featured { grid-row: span 1; min-height: 190px; }
+
+      .search-filter-panel { padding: 12px; border-radius: 14px; margin-bottom: 16px; }
+      .search-controls-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+      .search-box { grid-column: 1 / -1; min-width: 0; }
+      .search-box input { font-size: 14px; padding: 10px 38px; }
+      .sort-select, .stat-filter-btn, .search-controls-row .random-btn {
+        width: 100%; padding: 10px 10px; font-size: 12px; text-align: center;
+      }
+      .filter-pills-row { flex-direction: column; align-items: stretch; gap: 8px; }
+      .filter-pills {
+        flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch;
+        scrollbar-width: none; padding-bottom: 2px; gap: 6px;
+      }
+      .filter-pills::-webkit-scrollbar { display: none; }
+      .filter-btn { flex-shrink: 0; padding: 6px 12px; font-size: 11.5px; }
+      .roster-status { text-align: right; font-size: 11.5px; }
+
+      .container { gap: 10px; }
+      .card .content { padding: 10px 10px 12px; }
+      .card .content h3 { font-size: 13px; }
+      .card .content p { font-size: 11.5px; }
+      .card-media-wrap { height: 164px; }
+
+      .mobile-drawer { padding: 16px 18px 24px; }
+      .mobile-drawer__links { gap: 6px; margin: 14px 0; }
+      .mobile-drawer__link { padding: 10px 14px; font-size: 14.5px; border-radius: 10px; }
+
+      .team-toolbar { padding: 12px 14px; }
+      .team-slot-media { height: 170px; }
+      .quiz-card { padding: 18px 14px; }
+      .quiz-img-stage { width: 175px; height: 205px; }
+      .trainer-license-body { padding: 16px; gap: 16px; }
+      .trainer-license-top { padding: 12px 16px; }
+      .uma-footer__inner { padding: 28px 14px 86px; }
+    }
+
+    @media (max-width: 400px) {
+      .mobile-bar { padding: 0 10px; }
+      .mobile-bar__brand img { height: 30px; }
+      .mobile-bar__brand span { font-size: 11px; max-width: 118px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .mobile-quick-pill { padding: 4px 7px; font-size: 10px; }
+      .mobile-menu-btn { padding: 5px 10px; font-size: 11px; }
+      .container { gap: 8px; }
+      .card-media-wrap { height: 148px; }
+    }
   </style>
+
 </head>
 <body>
 
@@ -1270,6 +1957,10 @@
           <svg class="tab-shoe" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a8 8 0 0 0-8 8c0 4.5 2.5 8.5 5 10.5l1.5-2C8.7 17 7 13.8 7 10a5 5 0 0 1 10 0c0 3.8-1.7 7-3.5 8.5l1.5 2c2.5-2 5-6 5-10.5a8 8 0 0 0-8-8Z"/></svg>
           Characters
         </button>
+        <button class="page-tab" data-page="about" onclick="switchPage('about')">
+          <svg class="tab-shoe" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a8 8 0 0 0-8 8c0 4.5 2.5 8.5 5 10.5l1.5-2C8.7 17 7 13.8 7 10a5 5 0 0 1 10 0c0 3.8-1.7 7-3.5 8.5l1.5 2c2.5-2 5-6 5-10.5a8 8 0 0 0-8-8Z"/></svg>
+          About
+        </button>
         <button class="page-tab" data-page="support" onclick="switchPage('support')">
           <svg class="tab-shoe" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a8 8 0 0 0-8 8c0 4.5 2.5 8.5 5 10.5l1.5-2C8.7 17 7 13.8 7 10a5 5 0 0 1 10 0c0 3.8-1.7 7-3.5 8.5l1.5 2c2.5-2 5-6 5-10.5a8 8 0 0 0-8-8Z"/></svg>
           Support
@@ -1290,10 +1981,29 @@
           <svg class="tab-shoe" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a8 8 0 0 0-8 8c0 4.5 2.5 8.5 5 10.5l1.5-2C8.7 17 7 13.8 7 10a5 5 0 0 1 10 0c0 3.8-1.7 7-3.5 8.5l1.5 2c2.5-2 5-6 5-10.5a8 8 0 0 0-8-8Z"/></svg>
           Star Blossom
         </button>
+        <button class="page-tab" data-page="soundroom" onclick="switchPage('soundroom')">
+          <svg class="tab-shoe" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a8 8 0 0 0-8 8c0 4.5 2.5 8.5 5 10.5l1.5-2C8.7 17 7 13.8 7 10a5 5 0 0 1 10 0c0 3.8-1.7 7-3.5 8.5l1.5 2c2.5-2 5-6 5-10.5a8 8 0 0 0-8-8Z"/></svg>
+          Sound &amp; Live
+        </button>
+        <button class="page-tab" data-page="compare" onclick="switchPage('compare')">
+          <svg class="tab-shoe" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a8 8 0 0 0-8 8c0 4.5 2.5 8.5 5 10.5l1.5-2C8.7 17 7 13.8 7 10a5 5 0 0 1 10 0c0 3.8-1.7 7-3.5 8.5l1.5 2c2.5-2 5-6 5-10.5a8 8 0 0 0-8-8Z"/></svg>
+          Compare
+        </button>
+        <button class="page-tab" data-page="team" onclick="switchPage('team')">
+          <svg class="tab-shoe" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a8 8 0 0 0-8 8c0 4.5 2.5 8.5 5 10.5l1.5-2C8.7 17 7 13.8 7 10a5 5 0 0 1 10 0c0 3.8-1.7 7-3.5 8.5l1.5 2c2.5-2 5-6 5-10.5a8 8 0 0 0-8-8Z"/></svg>
+          Dream Team
+        </button>
+        <button class="page-tab" data-page="quiz" onclick="switchPage('quiz')">
+          <svg class="tab-shoe" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a8 8 0 0 0-8 8c0 4.5 2.5 8.5 5 10.5l1.5-2C8.7 17 7 13.8 7 10a5 5 0 0 1 10 0c0 3.8-1.7 7-3.5 8.5l1.5 2c2.5-2 5-6 5-10.5a8 8 0 0 0-8-8Z"/></svg>
+          Uma Quiz
+        </button>
       </nav>
 
       <div class="site-header__actions">
-        <button class="hdr-pill fav-pill" onclick="jumpToFavorites()">★ Favorites (<span class="fav-count-label">0</span>)</button>
+        <button class="hdr-icon-btn" onclick="openBirthdayCalendar()" title="Birthday Calendar">🎂</button>
+        <button class="hdr-icon-btn dark-mode-toggle" onclick="toggleDarkMode()" title="Night Turf Mode">🌙</button>
+        <button class="hdr-icon-btn lang-toggle-btn" onclick="toggleLanguage()" title="Switch Language">EN</button>
+        <button class="hdr-pill fav-pill" onclick="jumpToFavorites()">★ (<span class="fav-count-label">0</span>)</button>
         <button class="hdr-pill" onclick="toggleBgMusic()"><span class="music-status-label">🎵 Play OST</span></button>
       </div>
     </header>
@@ -1304,10 +2014,14 @@
         <img src="1.png" alt="Logo" />
         <span>Beyond the Finish Line</span>
       </div>
-      <button class="mobile-menu-btn" id="mobileMenuOpen" aria-label="Open menu">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a8 8 0 0 0-8 8c0 4.5 2.5 8.5 5 10.5l1.5-2C8.7 17 7 13.8 7 10a5 5 0 0 1 10 0c0 3.8-1.7 7-3.5 8.5l1.5 2c2.5-2 5-6 5-10.5a8 8 0 0 0-8-8Z"/></svg>
-        MENU
-      </button>
+      <div class="mobile-bar__actions">
+        <button type="button" class="mobile-quick-pill dark-mode-toggle" onclick="toggleDarkMode()" aria-label="Toggle Night Mode">🌙 Night</button>
+        <button type="button" class="mobile-quick-pill lang-toggle-btn" onclick="toggleLanguage()" aria-label="Switch Language">🌐 EN</button>
+        <button class="mobile-menu-btn" id="mobileMenuOpen" aria-label="Open menu">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a8 8 0 0 0-8 8c0 4.5 2.5 8.5 5 10.5l1.5-2C8.7 17 7 13.8 7 10a5 5 0 0 1 10 0c0 3.8-1.7 7-3.5 8.5l1.5 2c2.5-2 5-6 5-10.5a8 8 0 0 0-8-8Z"/></svg>
+          MENU
+        </button>
+      </div>
     </div>
 
     <div class="mobile-drawer" id="mobileDrawer">
@@ -1317,13 +2031,23 @@
       </div>
       <div class="mobile-drawer__links">
         <button class="mobile-drawer__link active" data-page="characters" onclick="switchPage('characters'); closeMobileMenu()">Characters <span>147 &raquo;</span></button>
+        <button class="mobile-drawer__link" data-page="about" onclick="switchPage('about'); closeMobileMenu()">About / World <span>4 &raquo;</span></button>
         <button class="mobile-drawer__link" data-page="support" onclick="switchPage('support'); closeMobileMenu()">Support <span>31 &raquo;</span></button>
         <button class="mobile-drawer__link" data-page="anime" onclick="switchPage('anime'); closeMobileMenu()">Anime <span>15 &raquo;</span></button>
         <button class="mobile-drawer__link" data-page="cingray" onclick="switchPage('cingray'); closeMobileMenu()">Cinderella Gray <span>58 &raquo;</span></button>
         <button class="mobile-drawer__link" data-page="pedigree" onclick="switchPage('pedigree'); closeMobileMenu()">Pedigree <span>16 &raquo;</span></button>
         <button class="mobile-drawer__link" data-page="starblossom" onclick="switchPage('starblossom'); closeMobileMenu()">Star Blossom <span>16 &raquo;</span></button>
+        <button class="mobile-drawer__link" data-page="soundroom" onclick="switchPage('soundroom'); closeMobileMenu()">Sound &amp; Live <span>28+ &raquo;</span></button>
+        <button class="mobile-drawer__link" data-page="compare" onclick="switchPage('compare'); closeMobileMenu()">Compare Runners <span>VS &raquo;</span></button>
+        <button class="mobile-drawer__link" data-page="team" onclick="switchPage('team'); closeMobileMenu()">Dream Team <span>5 &raquo;</span></button>
+        <button class="mobile-drawer__link" data-page="quiz" onclick="switchPage('quiz'); closeMobileMenu()">Uma Quiz <span>PLAY &raquo;</span></button>
       </div>
       <div class="mobile-drawer__actions">
+        <button class="hdr-pill" style="grid-column:1 / -1;justify-content:center;padding:10px;" onclick="openBirthdayCalendar(); closeMobileMenu()">🎂 Birthday Calendar</button>
+        <div style="grid-column:1 / -1;display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <button class="hdr-pill dark-mode-toggle" style="justify-content:center;padding:10px;" onclick="toggleDarkMode()">🌙 Night</button>
+          <button class="hdr-pill lang-toggle-btn" style="justify-content:center;padding:10px;" onclick="toggleLanguage()">🌐 EN</button>
+        </div>
         <button class="hdr-pill fav-pill" style="justify-content:center;padding:12px;" onclick="jumpToFavorites(); closeMobileMenu()">★ Favorites (<span class="fav-count-label">0</span>)</button>
         <button class="hdr-pill" style="justify-content:center;padding:12px;" onclick="toggleBgMusic()"><span class="music-status-label">🎵 Play OST</span></button>
       </div>
@@ -1350,13 +2074,26 @@
           </div>
           <ul class="uma-navi">
             <li><button class="active" data-page="characters" onclick="switchPage('characters')"><svg class="teitetsu" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a8 8 0 0 0-8 8c0 4.5 2.5 8.5 5 10.5l1.5-2C8.7 17 7 13.8 7 10a5 5 0 0 1 10 0c0 3.8-1.7 7-3.5 8.5l1.5 2c2.5-2 5-6 5-10.5a8 8 0 0 0-8-8Z"/></svg>Characters</button></li>
+            <li><button data-page="about" onclick="switchPage('about')"><svg class="teitetsu" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a8 8 0 0 0-8 8c0 4.5 2.5 8.5 5 10.5l1.5-2C8.7 17 7 13.8 7 10a5 5 0 0 1 10 0c0 3.8-1.7 7-3.5 8.5l1.5 2c2.5-2 5-6 5-10.5a8 8 0 0 0-8-8Z"/></svg>About / World</button></li>
             <li><button data-page="support" onclick="switchPage('support')"><svg class="teitetsu" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a8 8 0 0 0-8 8c0 4.5 2.5 8.5 5 10.5l1.5-2C8.7 17 7 13.8 7 10a5 5 0 0 1 10 0c0 3.8-1.7 7-3.5 8.5l1.5 2c2.5-2 5-6 5-10.5a8 8 0 0 0-8-8Z"/></svg>Support</button></li>
             <li><button data-page="anime" onclick="switchPage('anime')"><svg class="teitetsu" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a8 8 0 0 0-8 8c0 4.5 2.5 8.5 5 10.5l1.5-2C8.7 17 7 13.8 7 10a5 5 0 0 1 10 0c0 3.8-1.7 7-3.5 8.5l1.5 2c2.5-2 5-6 5-10.5a8 8 0 0 0-8-8Z"/></svg>Anime</button></li>
             <li><button data-page="cingray" onclick="switchPage('cingray')"><svg class="teitetsu" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a8 8 0 0 0-8 8c0 4.5 2.5 8.5 5 10.5l1.5-2C8.7 17 7 13.8 7 10a5 5 0 0 1 10 0c0 3.8-1.7 7-3.5 8.5l1.5 2c2.5-2 5-6 5-10.5a8 8 0 0 0-8-8Z"/></svg>Cin. Gray</button></li>
             <li><button data-page="pedigree" onclick="switchPage('pedigree')"><svg class="teitetsu" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a8 8 0 0 0-8 8c0 4.5 2.5 8.5 5 10.5l1.5-2C8.7 17 7 13.8 7 10a5 5 0 0 1 10 0c0 3.8-1.7 7-3.5 8.5l1.5 2c2.5-2 5-6 5-10.5a8 8 0 0 0-8-8Z"/></svg>Pedigree</button></li>
             <li><button data-page="starblossom" onclick="switchPage('starblossom')"><svg class="teitetsu" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a8 8 0 0 0-8 8c0 4.5 2.5 8.5 5 10.5l1.5-2C8.7 17 7 13.8 7 10a5 5 0 0 1 10 0c0 3.8-1.7 7-3.5 8.5l1.5 2c2.5-2 5-6 5-10.5a8 8 0 0 0-8-8Z"/></svg>Star Blossom</button></li>
+            <li><button data-page="soundroom" onclick="switchPage('soundroom')"><svg class="teitetsu" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a8 8 0 0 0-8 8c0 4.5 2.5 8.5 5 10.5l1.5-2C8.7 17 7 13.8 7 10a5 5 0 0 1 10 0c0 3.8-1.7 7-3.5 8.5l1.5 2c2.5-2 5-6 5-10.5a8 8 0 0 0-8-8Z"/></svg>Sound &amp; Live</button></li>
+            <li><button data-page="compare" onclick="switchPage('compare')"><svg class="teitetsu" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a8 8 0 0 0-8 8c0 4.5 2.5 8.5 5 10.5l1.5-2C8.7 17 7 13.8 7 10a5 5 0 0 1 10 0c0 3.8-1.7 7-3.5 8.5l1.5 2c2.5-2 5-6 5-10.5a8 8 0 0 0-8-8Z"/></svg>Compare</button></li>
+            <li><button data-page="team" onclick="switchPage('team')"><svg class="teitetsu" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a8 8 0 0 0-8 8c0 4.5 2.5 8.5 5 10.5l1.5-2C8.7 17 7 13.8 7 10a5 5 0 0 1 10 0c0 3.8-1.7 7-3.5 8.5l1.5 2c2.5-2 5-6 5-10.5a8 8 0 0 0-8-8Z"/></svg>Dream Team</button></li>
+            <li><button data-page="quiz" onclick="switchPage('quiz')"><svg class="teitetsu" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a8 8 0 0 0-8 8c0 4.5 2.5 8.5 5 10.5l1.5-2C8.7 17 7 13.8 7 10a5 5 0 0 1 10 0c0 3.8-1.7 7-3.5 8.5l1.5 2c2.5-2 5-6 5-10.5a8 8 0 0 0-8-8Z"/></svg>Uma Quiz</button></li>
           </ul>
           <div class="kv-sidebar__cta">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+              <button class="sidebar-dark-btn dark-mode-toggle" style="padding:7px 8px;justify-content:center;" onclick="toggleDarkMode()">🌙 Night</button>
+              <button class="sidebar-dark-btn lang-toggle-btn" style="padding:7px 8px;justify-content:center;" onclick="toggleLanguage()">🌐 EN</button>
+            </div>
+            <button class="sidebar-dark-btn" onclick="openBirthdayCalendar()">
+              <span>🎂 Birthdays</span>
+              <span>📅</span>
+            </button>
             <button class="sidebar-dark-btn" onclick="jumpToFavorites()">
               <span>★ Favorites</span>
               <span class="badge-num fav-count-label">0</span>
@@ -1433,12 +2170,15 @@
 
           <div class="uma-mid-right">
             <div class="top-about-card" onclick="switchPage('support')">
-              <div class="uma-section-title" style="--sec-color: var(--uma-green);">
-                <h2>Support &amp; Staff</h2>
-                <span class="sec-count">31</span>
+              <div class="top-about-card__body">
+                <div class="uma-section-title" style="--sec-color: var(--uma-green);">
+                  <h2>Support &amp; Staff</h2>
+                  <span class="sec-count">31</span>
+                </div>
+                <p>Meet Tracen Academy's directors, trainers, commentators, and the ancient Three Goddesses who stand behind every race victory.</p>
+                <span class="top-card-arrow">EXPLORE &raquo;</span>
               </div>
-              <p>Meet Tracen Academy's directors, trainers, commentators, and the ancient Three Goddesses who stand behind every race victory.</p>
-              <span class="top-card-arrow">EXPLORE &raquo;</span>
+              <img class="top-about-card__thumb" loading="lazy" src="https://images.microcms-assets.io/assets/973fc097984b400db8729642ddff5938/3a778cbeb7f342d489c98f7d978a68a3/hayakawatazuna_01.png" alt="Support Characters" onerror="this.style.display='none'" />
             </div>
 
             <div class="top-contents-card">
@@ -1446,22 +2186,26 @@
                 <h2>Contents &amp; Archives</h2>
               </div>
               <div class="contents-slices">
-                <button class="contents-slice" style="--slice-bg: linear-gradient(155deg,#ff79d0,#d6369b);" onclick="switchPage('anime')">
+                <button class="contents-slice" style="--slice-bg: linear-gradient(155deg,#ff79d0,#d6369b); --slice-tint: rgba(214, 54, 155, 0.92);" onclick="switchPage('anime')">
+                  <img class="contents-slice__img" loading="lazy" src="https://i.pinimg.com/736x/5f/1c/d4/5f1cd4862de3250ce65b1753b47a9eb5.jpg" alt="Anime" onerror="this.style.display='none'" />
                   <span>🎬</span>
                   <strong>Anime</strong>
                   <small>15 Characters</small>
                 </button>
-                <button class="contents-slice" style="--slice-bg: linear-gradient(155deg,#ff9600,#d95a00);" onclick="switchPage('cingray')">
+                <button class="contents-slice" style="--slice-bg: linear-gradient(155deg,#ff9600,#d95a00); --slice-tint: rgba(217, 90, 0, 0.92);" onclick="switchPage('cingray')">
+                  <img class="contents-slice__img" loading="lazy" src="https://i.pinimg.com/736x/1b/21/65/1b2165100ae622a7530dfbca384e9df6.jpg" alt="Cinderella Gray" onerror="this.style.display='none'" />
                   <span>📖</span>
                   <strong>Cin. Gray</strong>
                   <small>58 Characters</small>
                 </button>
-                <button class="contents-slice" style="--slice-bg: linear-gradient(155deg,#e6a800,#b37700);" onclick="switchPage('pedigree')">
+                <button class="contents-slice" style="--slice-bg: linear-gradient(155deg,#e6a800,#b37700); --slice-tint: rgba(168, 110, 0, 0.92);" onclick="switchPage('pedigree')">
+                  <img class="contents-slice__img" loading="lazy" src="https://i.pinimg.com/736x/e5/4c/81/e54c81b975cd4244d8e7e9fb7845f64b.jpg" alt="Pedigree" onerror="this.style.display='none'" />
                   <span>🧬</span>
                   <strong>Pedigree</strong>
                   <small>16 Lineages</small>
                 </button>
-                <button class="contents-slice" style="--slice-bg: linear-gradient(155deg,#ff4f8b,#c21f5b);" onclick="switchPage('starblossom')">
+                <button class="contents-slice" style="--slice-bg: linear-gradient(155deg,#ff4f8b,#c21f5b); --slice-tint: rgba(194, 31, 91, 0.92);" onclick="switchPage('starblossom')">
+                  <img class="contents-slice__img" loading="lazy" src="https://i.pinimg.com/736x/c8/13/e6/c813e6a9d11a9d9fac4da1c48e6934dc.jpg" alt="Star Blossom" onerror="this.style.display='none'" />
                   <span>🌸</span>
                   <strong>Star Blossom</strong>
                   <small>16 Characters</small>
@@ -1483,6 +2227,17 @@
             </div>
           </div>
           <div class="bento-grid" id="pickupBentoGrid"></div>
+        </section>
+
+        <section class="winning-live-section">
+          <div class="bento-header-row">
+            <div class="uma-section-title" style="--sec-color: var(--uma-pink); margin-bottom: 0;">
+              <h2 data-i18n="winningLiveTitle">Winning Live &amp; Official PVs</h2>
+              <span class="sec-count">YOUTUBE</span>
+            </div>
+            <button class="btn-uma-deco" style="padding:8px 16px;font-size:12px;" onclick="switchPage('soundroom')">Sound &amp; Live &raquo;</button>
+          </div>
+          <div class="video-grid" id="homeVideoGrid"></div>
         </section>
       </div>
 
@@ -1509,6 +2264,8 @@
               <option value="power-desc">Power (Highest)</option>
               <option value="wit-desc">Wit (Highest)</option>
             </select>
+            <button class="stat-filter-btn" id="openStatFilterBtn">⚙ Stat Filter</button>
+            <button class="stat-filter-btn" id="openBirthdayBtn" onclick="openBirthdayCalendar()">🎂 Birthdays</button>
             <button class="random-btn" onclick="openRandomCharacter()">🎲 Random Pick</button>
           </div>
 
@@ -1543,7 +2300,7 @@ data-date="13 April"
 
 data-quote="Brilliance and madness often run together"
 
-data-img="https://cdn.dribbble.com/userupload/44358277/file/6418a84a160b0d3c86f87d665966c152.png"
+data-img="https://umamusu.wiki/w/images/3/39/Agnes_Tachyon_%28Main%29.png"
 
 data-desc="A genius researcher with an unpredictable mind and unmatched speed."
 
@@ -1586,7 +2343,7 @@ data-color="#4da6ff"
 
 data-quote="Pain fades, but the struggle shapes you"
 
-data-img="https://i.pinimg.com/736x/58/9b/a1/589ba14665b14d37af179f438a9abc2f.jpg"
+data-img="https://umamusu.wiki/w/images/2/20/Cheval_Grand_%28Main%29.png"
 
 data-desc="A runner who keeps moving forward despite every hardship."
 
@@ -1668,7 +2425,7 @@ data-date="5 March"
 
 data-quote="Oguri Cap proved that hard work can surpass talent"
 
-data-img="https://i.pinimg.com/736x/1b/21/65/1b2165100ae622a7530dfbca384e9df6.jpg"
+data-img="https://umamusu.wiki/w/images/1/1f/Oguri_Cap_%28Main%29.png"
 
 data-desc="A legendary racer whose determination and endless effort inspired everyone."
 
@@ -1750,7 +2507,7 @@ data-date="24 February"
 
 data-quote="Behind every step lies a dream worth chasing"
 
-data-img="https://pbs.twimg.com/media/Gu4kxZpWwAALu4d.jpg"
+data-img="https://umamusu.wiki/w/images/a/a7/Dream_Journey_%28Stage%29.png"
 
 data-desc="A determined racer who continues forward no matter how difficult the path becomes."
 
@@ -1791,7 +2548,7 @@ data-date="20 April"
 
 data-quote="No matter how many times she falls, she always rises again"
 
-data-img="https://i.pinimg.com/736x/74/90/51/749051d6f3b30e1873bb60da12d2ec13.jpg"
+data-img="https://umamusu.wiki/w/images/7/7f/Tokai_Teio_%28Main%29.png"
 
 data-desc="A bright and energetic runner famous for her spirit to never give up."
 
@@ -1833,7 +2590,7 @@ data-date="1 May"
 
 data-quote="She runs toward a horizon only she can see"
 
-data-img="https://i.pinimg.com/736x/60/b6/95/60b6959e8bf5abdca347afb980ec4fde.jpg"
+data-img="https://umamusu.wiki/w/images/b/be/Silence_Suzuka_%28Main%29.png"
 
 data-desc="A graceful runner chasing speed itself, leaving everyone behind in silence."
 
@@ -1875,7 +2632,7 @@ data-date="6 March"
 
 data-quote="Unpredictable, unstoppable, unforgettable"
 
-data-img="https://i.pinimg.com/736x/37/9c/bc/379cbc718fed159dd476f268d01b03d0.jpg"
+data-img="https://umamusu.wiki/w/images/8/8e/Gold_Ship_%28Main%29.png"
 
 data-desc="A chaotic and legendary runner whose wild personality hides incredible talent."
 
@@ -1957,7 +2714,7 @@ data-date="5 March"
 
 data-quote="Quiet steps, strong heart—Rice Shower never stops"
 
-data-img="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSiowfEtLtfPnVw9URN4r0Aak_u0n0oacF6ug&s"
+data-img="https://umamusu.wiki/w/images/2/26/Rice_Shower_%28Main%29.png"
 
 data-desc="A shy but determined racer carrying both loneliness and kindness."
 
@@ -2037,7 +2794,7 @@ data-date="10 March"
 
 data-quote="Never stopping, even when the path gets tough"
 
-data-img="https://i.pinimg.com/736x/29/53/c1/2953c1fdf845b7bf16d796a3ebbb09de.jpg"
+data-img="https://umamusu.wiki/w/images/f/fd/Kitasan_Black_%28Main%29.png"
 
 data-desc="A hardworking runner whose bright spirit inspires everyone around her."
 
@@ -2078,7 +2835,7 @@ data-date="30 January"
 
 data-quote="Small steps, big dreams, never giving up"
 
-data-img="https://i.pinimg.com/736x/25/de/fb/25defb4d3a59cdfb09286597e8dfed29.jpg"
+data-img="https://umamusu.wiki/w/images/d/dc/Satono_Diamond_%28Main%29.png"
 
 data-desc="A graceful and gentle racer striving to overcome destiny itself."
 
@@ -2119,7 +2876,7 @@ data-date="24 March"
 
 data-quote="Running through pain, still reaching for something beyond."
 
-data-img="https://i.pinimg.com/736x/a3/28/83/a328837afccf3945f34f9928f0f19eb7.jpg"
+data-img="https://umamusu.wiki/w/images/4/44/Stay_Gold_%28Main%29.png"
 
 data-desc="A lone soul who keeps chasing dreams despite hardship and uncertainty."
 
@@ -2201,7 +2958,7 @@ data-date="15 May"
 
 data-quote="Unpredictable speed, driven by pure passion"
 
-data-img="https://i.pinimg.com/736x/2b/dd/5a/2bdd5aef8aeaea7a425ad27ca9365ddf.jpg"
+data-img="https://umamusu.wiki/w/images/3/33/Agnes_Digital_%28Main%29.png"
 
 data-desc="A cheerful and energetic racer obsessed with challenges and excitement."
 
@@ -2242,7 +2999,7 @@ data-date="7 May"
 
 data-quote="Every race is a chance to prove more"
 
-data-img="https://i.pinimg.com/736x/cc/ae/39/ccae3951a4c47c54db43c1c1f116c4b1.jpg"
+data-img="https://umamusu.wiki/w/images/6/6d/Jungle_Pocket_%28Main%29.png"
 
 data-desc="A fierce competitor bursting with energy, confidence, and wild determination."
 
@@ -2283,7 +3040,7 @@ data-date="4 April"
 
 data-quote="A steady heart that never loses sight of the goal"
 
-data-img="https://i.pinimg.com/736x/ee/82/59/ee8259190036d7a04370e41f4f6b742d.jpg"
+data-img="https://umamusu.wiki/w/images/2/2e/Narita_Top_Road_%28Main%29.png"
 
 data-desc="A sincere and hardworking runner who believes persistence leads to victory."
 
@@ -2324,7 +3081,7 @@ data-date="12 March"
 
 data-quote="Focus so deep, nothing else exists on the track"
 
-data-img="https://i.pinimg.com/736x/f3/40/ba/f340baee9be5db4211e3267b81dbc839.jpg"
+data-img="https://umamusu.wiki/w/images/e/ec/Admire_Vega_%28Main%29.png"
 
 data-desc="A quiet and intense runner carrying both loneliness and incredible talent."
 
@@ -2366,7 +3123,7 @@ data-date="10 March"
 
 data-quote="Gentle steps carrying a strong will to keep going"
 
-data-img="https://i.pinimg.com/736x/1b/91/e6/1b91e675ef8bb2175d9bfca499095e5d.jpg"
+data-img="https://umamusu.wiki/w/images/5/58/Almond_Eye_%28Main%29.png"
 
 data-desc="A graceful champion whose calm elegance hides overwhelming strength."
 
@@ -2450,7 +3207,7 @@ data-date="4 April"
 
 data-quote="Racing with fire, confidence, and pure energy"
 
-data-img="https://i.pinimg.com/736x/0c/02/62/0c0262665fdcb540b4e7dad6f9e3e324.jpg"
+data-img="https://umamusu.wiki/w/images/1/13/Vodka_%28Main%29.png"
 
 data-desc="A fearless racer whose rebellious spirit pushes her beyond every limit."
 
@@ -2489,7 +3246,7 @@ data-date="13 May"
 
 data-quote="Every race is a chance to prove perfection"
 
-data-img="https://i.pinimg.com/736x/d6/86/7a/d6867ab71bef2f0f5756196dcded916e.jpg"
+data-img="https://umamusu.wiki/w/images/6/63/Daiwa_Scarlet_%28Main%29.png"
 
 data-desc="A proud perfectionist who races with confidence, elegance, and fiery determination."
 
@@ -2530,7 +3287,7 @@ data-date="26 April"
 
 data-quote="Running for joy, not just for victory"
 
-data-img="https://i.pinimg.com/736x/6b/88/26/6b8826559aec8d42ca32f6e8161935a1.jpg"
+data-img="https://umamusu.wiki/w/images/c/cd/Seiun_Sky_%28Main%29.png"
 
 data-desc="A relaxed strategist whose playful attitude hides incredible racing instincts."
 
@@ -2572,7 +3329,7 @@ data-date="7 April"
 
 data-quote="Small and calm, but full of determination"
 
-data-img="https://i.pinimg.com/736x/89/fa/66/89fa6624d09a9c2c57db154dfba8fb5e.jpg"
+data-img="https://umamusu.wiki/w/images/9/98/Nishino_Flower_%28Main%29.png"
 
 data-desc="A gentle and adorable racer with a surprisingly strong heart."
 
@@ -2613,7 +3370,7 @@ data-date="2 May"
 
 data-quote="Simple dreams, but strong will to achieve them"
 
-data-img="https://i.pinimg.com/736x/5f/1c/d4/5f1cd4862de3250ce65b1753b47a9eb5.jpg"
+data-img="https://umamusu.wiki/w/images/f/f6/Special_Week_%28Main%29.png"
 
 data-desc="A cheerful and sincere runner chasing dreams with all her heart."
 
@@ -2698,7 +3455,7 @@ data-date="3 April"
 
 data-quote="Every graceful step hides years of discipline and pride"
 
-data-img="https://i.pinimg.com/736x/16/06/e5/1606e5af468b24456bf697872c73161b.jpg"
+data-img="https://umamusu.wiki/w/images/d/dc/Mejiro_McQueen_%28Main%29.png"
 
 data-desc="An elegant noble runner whose dignity and perseverance define her legacy."
 
@@ -2739,7 +3496,7 @@ data-date="25 March"
 
 data-quote="She may stumble, but her heart never stops running"
 
-data-img="https://i.pinimg.com/736x/30/0f/b9/300fb9e3265ed3220d0d597f8a16078a.jpg"
+data-img="https://umamusu.wiki/w/images/e/e0/Meisho_Doto_%28Main%29.png"
 
 data-desc="A shy but hardworking runner who keeps moving forward despite fear and doubt."
 
@@ -2781,7 +3538,7 @@ data-date="27 February"
 
 data-quote="Even without victory, she kept running with a smile"
 
-data-img="https://i.pinimg.com/736x/bd/44/42/bd4442a704a6c59aa13fc81671a6b1b1.jpg"
+data-img="https://umamusu.wiki/w/images/2/25/Haru_Urara_%28Main%29.png"
 
 data-desc="A symbol of positivity and endless determination loved by everyone."
 
@@ -2823,7 +3580,7 @@ data-date="4 April"
 
 data-quote="A quiet supporter can become the strength behind greatness"
 
-data-img="https://i.pinimg.com/736x/ea/04/bc/ea04bc8c3317df86a15900a957b0a26e.jpg"
+data-img="https://umamusu.wiki/w/images/6/65/Berno_Light_%28Main-Tracen%29.png"
 
 data-desc="A soft-hearted and supportive girl whose kindness quietly inspires others."
 
@@ -2864,7 +3621,7 @@ data-date="23 May"
 
 data-quote="Even the smallest spark can become a blazing storm"
 
-data-img="https://i.pinimg.com/736x/fb/02/d4/fb02d49f8c7f0986d2ba30d4cdc981ab.jpg"
+data-img="https://umamusu.wiki/w/images/0/02/Tamamo_Cross_%28Main%29.png"
 
 data-desc="A fierce and energetic runner known for her explosive speed and unstoppable fighting spirit."
 
@@ -2911,7 +3668,7 @@ data-date="7 May"
 
 data-quote="Patience and effort will always reach the finish line"
 
-data-img="https://i.pinimg.com/736x/cf/6f/21/cf6f21023462bb54ff830e3b4c8e84b0.jpg"
+data-img="https://umamusu.wiki/w/images/2/2a/Matikanetannhauser_%28Main%29.png"
 
 data-desc="A sincere and hardworking runner whose calm personality hides deep determination."
 
@@ -3052,7 +3809,7 @@ data-date="28 April"
 
 data-quote="A queen never lowers her pride, even in defeat"
 
-data-img="https://i.pinimg.com/736x/0a/84/61/0a84610bc7d606cfb21b93c6d83a610b.jpg"
+data-img="https://umamusu.wiki/w/images/c/c0/King_Halo_%28Main%29.png"
 
 data-desc="A proud and elegant racer who constantly strives to prove her greatness."
 
@@ -3099,7 +3856,7 @@ data-date="27 May"
 
 data-quote="Kindness can become the strongest support of all"
 
-data-img="https://i.pinimg.com/736x/4f/88/70/4f8870df3e5518ce6f150a41172b63d5.jpg"
+data-img="https://umamusu.wiki/w/images/e/e9/Super_Creek_%28Main%29.png"
 
 data-desc="A warm and caring runner whose gentle personality comforts everyone around her."
 
@@ -3146,7 +3903,7 @@ data-date="19 April"
 
 data-quote="Burn brighter than anyone else on the track"
 
-data-img="https://i.pinimg.com/736x/2d/11/93/2d1193103b2bd89b29069046c0fdc559.jpg"
+data-img="https://umamusu.wiki/w/images/1/19/Dantsu_Flame_%28Main%29.png"
 
 data-desc="A fiery competitor overflowing with confidence, speed, and explosive racing spirit."
 
@@ -3193,7 +3950,7 @@ data-date="7 April"
 
 data-quote="Freedom on the track is worth more than victory itself"
 
-data-img="https://i.pinimg.com/736x/2a/b8/12/2ab8129d833e93e829fd2a29e38f13ea.jpg"
+data-img="https://umamusu.wiki/w/images/9/9d/Mr._C.B._%28Main%29.png"
 
 data-desc="A cool and free-spirited runner who races with unmatched elegance and instinct."
 
@@ -3240,7 +3997,7 @@ data-date="21 March"
 
 data-quote="Enjoy the wind, enjoy the race, and keep smiling"
 
-data-img="https://i.pinimg.com/736x/10/47/13/10471320c1a080c146199e4972923b04.jpg"
+data-img="https://umamusu.wiki/w/images/6/69/Mejiro_Palmer_%28Main%29.png"
 
 data-desc="A cheerful and energetic runner who loves freedom, speed, and exciting races."
 
@@ -3287,7 +4044,7 @@ data-date="10 February"
 
 data-quote="The brightest smile shines even during the toughest race"
 
-data-img="https://i.pinimg.com/736x/9b/f2/b9/9bf2b923266344942fbf89284b53dcd5.jpg"
+data-img="https://umamusu.wiki/w/images/3/3b/Daitaku_Helios_%28Main%29.png"
 
 data-desc="A fashionable and energetic gyaru runner who lights up every race with her positivity."
 
@@ -3334,7 +4091,7 @@ data-date="15 April"
 
 data-quote="Perfection is built from discipline and elegance"
 
-data-img="https://i.pinimg.com/736x/b1/17/da/b117dadaa2504f3f1df904b8771858e7.jpg"
+data-img="https://umamusu.wiki/w/images/a/ae/Daiichi_Ruby_%28Main%29.png"
 
 data-desc="A refined and elegant racer whose calm beauty hides incredible competitive strength."
 
@@ -3381,7 +4138,7 @@ data-date="12 March"
 
 data-quote="True strength is forged through endless discipline"
 
-data-img="https://i.pinimg.com/736x/28/84/dd/2884dd88e416c4dfac0ff122320d4389.jpg"
+data-img="https://umamusu.wiki/w/images/e/ee/Yaeno_Muteki_%28Main%29.png"
 
 data-desc="A serious and disciplined martial artist whose powerful spirit dominates the track."
 
@@ -3431,7 +4188,7 @@ data-date="25 April"
 
 data-quote="I will keep running forward without hesitation"
 
-data-img="https://i.pinimg.com/736x/7a/91/ca/7a91caeca7275045eabbb957af9093db.jpg"
+data-img="https://umamusu.wiki/w/images/5/55/Mihono_Bourbon_%28Main%29.png"
 
 data-desc="A quiet cyber-style runner with overwhelming speed and machine-like precision."
 
@@ -3485,7 +4242,7 @@ data-date="21 March"
 
 data-quote="Victory always comes from pure determination"
 
-data-img="https://i.pinimg.com/736x/e5/b5/b5/e5b5b5559c5474876de4e1163a91b5cb.jpg"
+data-img="https://umamusu.wiki/w/images/6/66/Winning_Ticket_%28Main%29.png"
 
 data-desc="An energetic and emotional racer with explosive power and endless fighting spirit."
 
@@ -3539,7 +4296,7 @@ data-date="27 February"
 
 data-quote="Big body, bigger heart!"
 
-data-img="https://i.pinimg.com/736x/3d/af/81/3daf81de3a637ac1fdf345e881372617.jpg"
+data-img="https://umamusu.wiki/w/images/f/f5/Hishi_Akebono_%28Main%29.png"
 
 data-desc="A giant cheerful racer with incredible stamina and overwhelming physical strength."
 
@@ -3593,7 +4350,7 @@ data-date="13 April"
 
 data-quote="Turbo engine full throttle!"
 
-data-img="https://i.pinimg.com/736x/0e/97/81/0e9781d70c10478bea5c02876c8bf118.jpg"
+data-img="https://umamusu.wiki/w/images/9/9d/Twin_Turbo_%28Proto%29.png"
 
 data-desc="A noisy and reckless racer famous for explosive starts and chaotic energy."
 
@@ -3647,7 +4404,7 @@ data-date="10 March"
 
 data-quote="Analysis and preparation lead to perfect victory"
 
-data-img="https://i.pinimg.com/736x/22/86/e5/2286e5008a81275414c8a5a8b4242548.jpg"
+data-img="https://umamusu.wiki/w/images/f/f9/Biwa_Hayahide_%28Main%29.png"
 
 data-desc="A highly intelligent strategist with balanced racing ability and calm composure."
 
@@ -3755,7 +4512,7 @@ data-date="21 January"
 
 data-quote="Power speaks louder than words"
 
-data-img="https://i.pinimg.com/736x/a4/bc/27/a4bc27a7173b129ac5fe7bf975cc8c3c.jpg"
+data-img="https://umamusu.wiki/w/images/5/51/Symboli_Kris_S_%28Main%29.png"
 
 data-desc="A silent and intimidating powerhouse with overwhelming stamina and unmatched racing pressure."
 
@@ -3809,7 +4566,7 @@ data-date="19 February"
 
 data-quote="Style and confidence always win"
 
-data-img="https://i.pinimg.com/736x/cb/80/80/cb8080631c337313553021181c288bdd.jpg"
+data-img="https://umamusu.wiki/w/images/4/4b/Tosen_Jordan_%28Main%29.png"
 
 data-desc="A fashionable gyaru racer with flashy charisma and surprising racing talent."
 
@@ -3863,7 +4620,7 @@ data-date="6 May"
 
 data-quote="I only trust myself on the track"
 
-data-img="https://i.pinimg.com/736x/4a/8a/c6/4a8ac61cce77705d892fb7ddde568238.jpg"
+data-img="https://umamusu.wiki/w/images/8/87/Mejiro_Dober_%28Main%29.png"
 
 data-desc="A shy but talented racer who hides incredible competitive spirit behind her cold appearance."
 
@@ -3971,7 +4728,7 @@ data-date="19 April"
 
 data-quote="Relaxation is the secret to victory"
 
-data-img="https://i.pinimg.com/736x/a0/c8/ca/a0c8ca2b6f11ba8c8628f7cc627974d7.jpg"
+data-img="https://umamusu.wiki/w/images/a/af/Mejiro_Bright_%28Main%29.png"
 
 data-desc="A sleepy and carefree racer with incredible endurance and calm strategic racing."
 
@@ -4025,7 +4782,7 @@ data-date="21 March"
 
 data-quote="Grace and effort create true beauty"
 
-data-img="https://i.pinimg.com/736x/0f/ac/6d/0fac6d0ce987c6058c75c3aa65e96df0.jpg"
+data-img="https://umamusu.wiki/w/images/4/42/Mejiro_Ardan_%28Main%29.png"
 
 data-desc="A refined and elegant racer who overcomes physical weakness with determination and intelligence."
 
@@ -4079,7 +4836,7 @@ data-date="19 February"
 
 data-quote="Effort and sincerity will bloom into victory"
 
-data-img="https://i.pinimg.com/736x/99/fb/0f/99fb0fad50927f5c1dded8c3c64dbb71.jpg"
+data-img="https://umamusu.wiki/w/images/2/2e/Sakura_Chiyono_O_%28Main%29.png"
 
 data-desc="A hardworking and cheerful racer who never gives up on achieving her dreams."
 
@@ -4133,7 +4890,7 @@ data-date="14 April"
 
 data-quote="BAKUSHIN BAKUSHIN BAKUSHIN!"
 
-data-img="https://i.pinimg.com/736x/4f/67/69/4f6769860284c4e56893f7cab159e311.jpg"
+data-img="https://umamusu.wiki/w/images/9/96/Sakura_Bakushin_O_%28Main%29.png"
 
 data-desc="An ultra-energetic sprinter obsessed with explosive speed and unstoppable momentum."
 
@@ -4187,7 +4944,7 @@ data-date="19 May"
 
 data-quote="Speed is the ultimate freedom"
 
-data-img="https://i.pinimg.com/736x/c8/a9/76/c8a976a3946c3a6b1d66708a393f0e6e.jpg"
+data-img="https://umamusu.wiki/w/images/6/67/Maruzensky_%28Main%29.png"
 
 data-desc="A legendary beauty with unmatched elegance and incredible natural racing talent."
 
@@ -4348,7 +5105,7 @@ data-date="9 March"
 
 data-quote="Precision creates perfect racing"
 
-data-img="https://i.pinimg.com/736x/d9/9c/1c/d99c1ce13644a11f5ea5e3cba25ce8e1.jpg"
+data-img="https://umamusu.wiki/w/images/a/a4/Rhein_Kraft_%28Main%29.png"
 
 data-desc="A cool and tactical racer known for precise movement and intelligent pacing."
 
@@ -4456,7 +5213,7 @@ data-date="7 May"
 
 data-quote="The spirit of Edo never loses!"
 
-data-img="https://i.pinimg.com/736x/81/05/cd/8105cdc4682efda431abd841adef9332.jpg"
+data-img="https://umamusu.wiki/w/images/3/3c/Inari_One_%28Main%29.png"
 
 data-desc="A fiery Edo-style racer overflowing with fighting spirit and raw power."
 
@@ -5046,7 +5803,7 @@ data-date="9 May"
 
 data-quote="Magic will guide me to victory!"
 
-data-img="https://i.pinimg.com/736x/3d/ff/44/3dff44541b09e1cedb9cec1c55d724c0.jpg"
+data-img="https://umamusu.wiki/w/images/a/a6/Sweep_Tosho_%28Main%29.png"
 
 data-desc="A mischievous little witch obsessed with magic and determined to become the strongest."
 
@@ -7934,7 +8691,7 @@ data-date="4 April"
 
 data-quote="A quiet bloom carries the strongest roots."
 
-data-img="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS8KbWdWPBI43HmsM9l7J5icc_QupoBnZhmLR169ho1LJHYr74eSWKDswnD&s=10"
+data-img="https://umamusu.wiki/w/images/a/a1/Phalaenopsis_%28Main%29.png"
 
 data-desc="A graceful and composed racer whose calm elegance conceals the resilience that would one day be passed down to a legendary bloodline."
 
@@ -9002,100 +9759,307 @@ data-color="#e8b4d8"
         </div>
         <div class="support-grid">
           <!-- AMAGI HAPPINESS -->
-        <div class="support-card" data-fullbody="">
-          <div class="support-no-img"><span>A</span><small>Art Unavailable</small></div>
+        <div class="support-card" data-fullbody="https://umamusu.wiki/w/images/8/8f/Amagi_Happiness_%28Main%29.png">
+          <img loading="lazy" src="https://umamusu.wiki/w/images/8/8f/Amagi_Happiness_%28Main%29.png" alt="AMAGI HAPPINESS" />
           <div class="support-info"><h3>AMAGI HAPPINESS</h3><span class="support-role npc">NPC</span><p>A joyful and determined horse girl from Star Blossom. Based on the real horse Sakura Super Oh, she spreads happiness wherever she races with boundless enthusiasm.</p><a href="https://umamusu.wiki/Amagi_Happiness" target="_blank" class="support-btn">WIKI</a></div>
         </div>
 
         <!-- CELESTIAL POLE -->
-        <div class="support-card" data-fullbody="">
-          <div class="support-no-img"><span>C</span><small>Art Unavailable</small></div>
+        <div class="support-card" data-fullbody="https://umamusu.wiki/w/images/d/d2/Celestial_Pole_%28Main%29.png">
+          <img loading="lazy" src="https://umamusu.wiki/w/images/d/d2/Celestial_Pole_%28Main%29.png" alt="CELESTIAL POLE" />
           <div class="support-info"><h3>CELESTIAL POLE</h3><span class="support-role npc">NPC</span><p>A horse girl from Star Blossom with an ethereal presence that commands attention. She races as if guided by the stars, a key rival in the manga's competition arc.</p><a href="https://umamusu.wiki/Celestial_Pole" target="_blank" class="support-btn">WIKI</a></div>
         </div>
 
         <!-- DANCE LIMERICK -->
-        <div class="support-card" data-fullbody="">
-          <div class="support-no-img"><span>D</span><small>Art Unavailable</small></div>
+        <div class="support-card" data-fullbody="https://umamusu.wiki/w/images/f/f7/Dance_Limerick_%28Main%29.png">
+          <img loading="lazy" src="https://umamusu.wiki/w/images/f/f7/Dance_Limerick_%28Main%29.png" alt="DANCE LIMERICK" />
           <div class="support-info"><h3>DANCE LIMERICK</h3><span class="support-role npc">NPC</span><p>A normally aloof horse girl from Star Blossom who races in legendary dead heats under Team Regulus. Her reserved nature hides a fiercely competitive spirit.</p><a href="https://umamusu.wiki/Dance_Limerick" target="_blank" class="support-btn">WIKI</a></div>
         </div>
 
         <!-- DEAR CHARLOTTE -->
-        <div class="support-card" data-fullbody="">
-          <div class="support-no-img"><span>D</span><small>Art Unavailable</small></div>
+        <div class="support-card" data-fullbody="https://umamusu.wiki/w/images/5/5e/Dear_Charlotte_%28Main%29.png">
+          <img loading="lazy" src="https://umamusu.wiki/w/images/5/5e/Dear_Charlotte_%28Main%29.png" alt="DEAR CHARLOTTE" />
           <div class="support-info"><h3>DEAR CHARLOTTE</h3><span class="support-role npc">NPC</span><p>A charming and affectionate horse girl from Star Blossom whose warm personality makes her beloved by fans and teammates throughout the manga's unfolding story.</p><a href="https://umamusu.wiki/Dear_Charlotte" target="_blank" class="support-btn">WIKI</a></div>
         </div>
 
         <!-- GENUINE -->
-        <div class="support-card" data-fullbody="">
-          <div class="support-no-img"><span>G</span><small>Art Unavailable</small></div>
+        <div class="support-card" data-fullbody="https://umamusu.wiki/w/images/2/21/Genuine_%28Main%29.png">
+          <img loading="lazy" src="https://umamusu.wiki/w/images/2/21/Genuine_%28Main%29.png" alt="GENUINE" />
           <div class="support-info"><h3>GENUINE</h3><span class="support-role npc">NPC</span><p>Based on the real racehorse Genuine, she is a horse girl from Star Blossom who races with authentic passion and honest effort, earning respect from all who compete against her.</p><a href="https://umamusu.wiki/Genuine" target="_blank" class="support-btn">WIKI</a></div>
         </div>
 
         <!-- GOROU AKEISHI -->
-        <div class="support-card" data-fullbody="">
-          <div class="support-no-img"><span>G</span><small>Art Unavailable</small></div>
+        <div class="support-card" data-fullbody="https://umamusu.wiki/w/images/6/6c/Gorou_Akeishi_%28Main%29.png">
+          <img loading="lazy" src="https://umamusu.wiki/w/images/6/6c/Gorou_Akeishi_%28Main%29.png" alt="GOROU AKEISHI" />
           <div class="support-info"><h3>GOROU AKEISHI</h3><span class="support-role staff">STAFF</span><p>A human trainer from Star Blossom who plays a pivotal role in developing horse girls. His coaching philosophy shapes the competitive dynamics at the heart of the manga.</p><a href="https://umamusu.wiki/Gorou_Akeishi" target="_blank" class="support-btn">WIKI</a></div>
         </div>
 
         <!-- IRIS CIDER -->
-        <div class="support-card" data-fullbody="">
-          <div class="support-no-img"><span>I</span><small>Art Unavailable</small></div>
+        <div class="support-card" data-fullbody="https://umamusu.wiki/w/images/4/48/Iris_Cider_%28Main%29.png">
+          <img loading="lazy" src="https://umamusu.wiki/w/images/4/48/Iris_Cider_%28Main%29.png" alt="IRIS CIDER" />
           <div class="support-info"><h3>IRIS CIDER</h3><span class="support-role npc">NPC</span><p>Based on the real horse Ines Sauder, she is a horse girl from Star Blossom who races with refreshing spirit and a competitive edge that keeps rivals on their toes.</p><a href="https://umamusu.wiki/Iris_Cider" target="_blank" class="support-btn">WIKI</a></div>
         </div>
 
         <!-- ISHIGAMI ISAO -->
-        <div class="support-card" data-fullbody="">
-          <div class="support-no-img"><span>I</span><small>Art Unavailable</small></div>
+        <div class="support-card" data-fullbody="https://umamusu.wiki/w/images/f/f2/Ishigami_Isao_Main.png">
+          <img loading="lazy" src="https://umamusu.wiki/w/images/f/f2/Ishigami_Isao_Main.png" alt="ISHIGAMI ISAO" />
           <div class="support-info"><h3>ISHIGAMI ISAO</h3><span class="support-role staff">STAFF</span><p>A human character from Star Blossom who contributes to the training and support structure surrounding the horse girls. His steady guidance proves vital throughout the story.</p><a href="https://umamusu.wiki/Ishigami_Isao" target="_blank" class="support-btn">WIKI</a></div>
         </div>
 
         <!-- MATSUKAZE RYU O -->
-        <div class="support-card" data-fullbody="">
-          <div class="support-no-img"><span>M</span><small>Art Unavailable</small></div>
+        <div class="support-card" data-fullbody="https://umamusu.wiki/w/images/2/25/Matsukaze_Ryu_O_%28Main%29.png">
+          <img loading="lazy" src="https://umamusu.wiki/w/images/2/25/Matsukaze_Ryu_O_%28Main%29.png" alt="MATSUKAZE RYU O" />
           <div class="support-info"><h3>MATSUKAZE RYU O</h3><span class="support-role npc">NPC</span><p>A horse girl from Star Blossom who carries the spirit of the wind, racing with swift and free-flowing energy that makes her one of the manga's most dynamic competitors.</p><a href="https://umamusu.wiki/Matsukaze_Ryu_O" target="_blank" class="support-btn">WIKI</a></div>
         </div>
 
         <!-- MONSIEUR SUCRE -->
-        <div class="support-card" data-fullbody="">
-          <div class="support-no-img"><span>M</span><small>Art Unavailable</small></div>
+        <div class="support-card" data-fullbody="https://umamusu.wiki/w/images/b/b0/Monsieur_Sucre_Racing_Outfit.png">
+          <img loading="lazy" src="https://umamusu.wiki/w/images/b/b0/Monsieur_Sucre_Racing_Outfit.png" alt="MONSIEUR SUCRE" />
           <div class="support-info"><h3>MONSIEUR SUCRE</h3><span class="support-role npc">NPC</span><p>A sweet-tempered horse girl from Star Blossom with a French flair. Her delightful name reflects a personality as charming and irresistible as the finest confection.</p><a href="https://umamusu.wiki/Monsieur_Sucre" target="_blank" class="support-btn">WIKI</a></div>
         </div>
 
         <!-- SNOW IN HAZARD -->
-        <div class="support-card" data-fullbody="">
-          <div class="support-no-img"><span>S</span><small>Art Unavailable</small></div>
+        <div class="support-card" data-fullbody="https://umamusu.wiki/w/images/e/e4/Snow_in_Hazard_%28Main%29.png">
+          <img loading="lazy" src="https://umamusu.wiki/w/images/e/e4/Snow_in_Hazard_%28Main%29.png" alt="SNOW IN HAZARD" />
           <div class="support-info"><h3>SNOW IN HAZARD</h3><span class="support-role npc">NPC</span><p>A horse girl from Star Blossom who thrives even in dangerous conditions. Her cool composure under pressure makes her a formidable and unpredictable force on the track.</p><a href="https://umamusu.wiki/Snow_in_Hazard" target="_blank" class="support-btn">WIKI</a></div>
         </div>
 
         <!-- SUGAR NATION -->
-        <div class="support-card" data-fullbody="">
-          <div class="support-no-img"><span>S</span><small>Art Unavailable</small></div>
+        <div class="support-card" data-fullbody="https://umamusu.wiki/w/images/3/3b/Sugar_Nation_Starting_Future.png">
+          <img loading="lazy" src="https://umamusu.wiki/w/images/3/3b/Sugar_Nation_Starting_Future.png" alt="SUGAR NATION" />
           <div class="support-info"><h3>SUGAR NATION</h3><span class="support-role npc">NPC</span><p>A sweet and passionate horse girl from Star Blossom who races with pride for her team and nation, bringing energy and sweetness to every competition she enters.</p><a href="https://umamusu.wiki/Sugar_Nation" target="_blank" class="support-btn">WIKI</a></div>
         </div>
 
         <!-- SUGAR SAFETY -->
-        <div class="support-card" data-fullbody="">
-          <div class="support-no-img"><span>S</span><small>Art Unavailable</small></div>
+        <div class="support-card" data-fullbody="https://umamusu.wiki/w/images/d/dd/Sugar_Safety_%28Main%29.png">
+          <img loading="lazy" src="https://umamusu.wiki/w/images/d/dd/Sugar_Safety_%28Main%29.png" alt="SUGAR SAFETY" />
           <div class="support-info"><h3>SUGAR SAFETY</h3><span class="support-role npc">NPC</span><p>A careful and considerate horse girl from Star Blossom who balances sweet determination with steady pacing, always racing with both passion and precision.</p><a href="https://umamusu.wiki/Sugar_Safety" target="_blank" class="support-btn">WIKI</a></div>
         </div>
 
         <!-- SUNDANCE BLAZE -->
-        <div class="support-card" data-fullbody="">
-          <div class="support-no-img"><span>S</span><small>Art Unavailable</small></div>
+        <div class="support-card" data-fullbody="https://umamusu.wiki/w/images/4/48/Sundance_Blaze.png">
+          <img loading="lazy" src="https://umamusu.wiki/w/images/4/48/Sundance_Blaze.png" alt="SUNDANCE BLAZE" />
           <div class="support-info"><h3>SUNDANCE BLAZE</h3><span class="support-role npc">NPC</span><p>A blazing and radiant horse girl from Star Blossom who dances across the track like sunlight on water, dazzling everyone with her electrifying racing style.</p><a href="https://umamusu.wiki/Sundance_Blaze" target="_blank" class="support-btn">WIKI</a></div>
         </div>
 
         <!-- TSUBAKI AKEISHI -->
-        <div class="support-card" data-fullbody="">
-          <div class="support-no-img"><span>T</span><small>Art Unavailable</small></div>
+        <div class="support-card" data-fullbody="https://umamusu.wiki/w/images/1/1b/Tsubaki_Akeishi_%28Main%29.png">
+          <img loading="lazy" src="https://umamusu.wiki/w/images/1/1b/Tsubaki_Akeishi_%28Main%29.png" alt="TSUBAKI AKEISHI" />
           <div class="support-info"><h3>TSUBAKI AKEISHI</h3><span class="support-role npc">NPC</span><p>A horse girl from Star Blossom who embodies the beauty of a camellia blossom — elegant, resilient, and striking in her racing performances throughout the manga.</p><a href="https://umamusu.wiki/Tsubaki_Akeishi" target="_blank" class="support-btn">WIKI</a></div>
         </div>
 
         <!-- YOSHINO PREVAIL -->
-        <div class="support-card" data-fullbody="">
-          <div class="support-no-img"><span>Y</span><small>Art Unavailable</small></div>
+        <div class="support-card" data-fullbody="https://umamusu.wiki/w/images/f/f7/Yoshino_Prevail_%28Main%29.png">
+          <img loading="lazy" src="https://umamusu.wiki/w/images/f/f7/Yoshino_Prevail_%28Main%29.png" alt="YOSHINO PREVAIL" />
           <div class="support-info"><h3>YOSHINO PREVAIL</h3><span class="support-role npc">NPC</span><p>A determined horse girl from Star Blossom who prevails against all odds. Her name is a promise — and on the track, she always finds a way to fulfil it.</p><a href="https://umamusu.wiki/Yoshino_Prevail" target="_blank" class="support-btn">WIKI</a></div>
         </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ABOUT / WORLD PAGE -->
+    <div id="page-about" class="page-section" style="display:none; --sec-color: var(--uma-green);">
+      <div class="subpage-wrap">
+        <div class="bread-crumb"><a onclick="switchPage('characters')">Top</a> &rsaquo; <span>About / World</span></div>
+        <div class="uma-section-title" style="--sec-color: var(--uma-green);">
+          <h2>About &amp; World</h2>
+          <span class="sec-count">UMAMUSUME</span>
+        </div>
+
+        <div class="about-hero-stage">
+          <h3>Beyond the Finish Line — The World of Uma Musume</h3>
+          <p>
+            Inheriting the names and souls of legendary racehorses from another world, the <strong>Uma Musume</strong> (Horse Girls) train tirelessly at Tracen Academy with one shared dream: conquering the <strong>Twinkle Series</strong> and shining on the Winning Live stage.
+          </p>
+          <div class="kv-actions" style="margin-top:20px;">
+            <button class="btn-uma-deco primary" onclick="switchPage('characters')">Explore 147 Runners &raquo;</button>
+            <button class="btn-uma-deco ghost" onclick="switchPage('pedigree')">Explore Bloodlines &raquo;</button>
+          </div>
+        </div>
+
+        <div class="about-chapters-grid">
+          <div class="about-chapter-card">
+            <span class="about-chapter-num">CHAPTER 01</span>
+            <h4>Tracen Academy</h4>
+            <p>Japan's premier training institution where Uma Musume from across the country study, train on turf and dirt tracks, and form lifelong rivalries and friendships under dedicated Trainers.</p>
+            <button class="support-btn" onclick="switchPage('support')">Meet Academy Staff &raquo;</button>
+          </div>
+          <div class="about-chapter-card">
+            <span class="about-chapter-num">CHAPTER 02</span>
+            <h4>The Twinkle Series</h4>
+            <p>The national racing league spanning Sprint, Mile, Medium, Long, and Dirt divisions — culminating in iconic G1 stages like the Japanese Derby, Tenno Sho, and Arima Kinen.</p>
+            <button class="support-btn" onclick="switchPage('compare')">Compare Runners &raquo;</button>
+          </div>
+          <div class="about-chapter-card">
+            <span class="about-chapter-num">CHAPTER 03</span>
+            <h4>The Winning Live</h4>
+            <p>A celebration unique to Uma Musume: after crossing the finish line in top form, the victorious runners take center stage in dazzling idol concerts for cheering crowds.</p>
+            <button class="support-btn" onclick="switchPage('soundroom')">Open Sound Room &raquo;</button>
+          </div>
+          <div class="about-chapter-card">
+            <span class="about-chapter-num">CHAPTER 04</span>
+            <h4>Three Goddesses &amp; Legacy</h4>
+            <p>Guided by the ancient Three Goddesses — Byerley Turk, Darley Arabian, and Godolphin Barb — each runner carries the pride, grit, and bloodline of real-world racing history.</p>
+            <button class="support-btn" onclick="switchPage('pedigree')">View Pedigree Bonds &raquo;</button>
+          </div>
+        </div>
+
+        <!-- CREATOR / TRAINER PORTFOLIO CARD (ABOUT ME) -->
+        <section class="trainer-license-card" id="creatorProfileCard">
+          <div class="trainer-license-top">
+            <strong>🪪 TRAINER LICENSE // ABOUT ME &amp; PORTFOLIO</strong>
+            <span style="font-size:11.5px;font-weight:800;opacity:0.9;">30 / 09 / 2008 &bull; TANGERANG</span>
+          </div>
+          <div class="trainer-license-body">
+            <div class="trainer-avatar-box">
+              <img src="faqih-avatar.jpg" alt="Muhamad Faqih A.F" style="width:94px;height:94px;border-radius:50%;object-fit:cover;object-position:50% 25%;border:3px solid var(--uma-blue);box-shadow:0 8px 20px rgba(42,93,250,0.28);" onerror="this.style.display='none'" />
+              <strong style="font-family:var(--font-display);font-weight:900;font-size:15.5px;">Muhamad Faqih A.F</strong>
+              <span class="support-role staff">FAQIH &bull; Kartt_30</span>
+              <small style="font-size:11px;color:var(--uma-muted);font-weight:700;">🎂 30 September 2008</small>
+              <small style="font-size:11px;color:var(--uma-muted);font-weight:700;">📍 Tangerang, Indonesia</small>
+            </div>
+            <div>
+              <h3 style="margin:0 0 6px;font-family:var(--font-display);font-style:italic;font-weight:900;font-size:21px;color:var(--uma-blue-deep);" data-i18n="creatorHeading">About Me &mdash; Aspiring Software Engineer</h3>
+              <p style="margin:0 0 12px;font-family:var(--font-display);font-style:italic;font-weight:800;font-size:14.5px;color:var(--uma-blue);">
+                &ldquo;Every line of code brings me closer to my dream.&rdquo;
+              </p>
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-bottom:12px;">
+                <div style="padding:10px 12px;border-radius:12px;background:rgba(42,93,250,0.06);border:1.5px solid var(--uma-border);">
+                  <div style="font-size:10.5px;font-weight:900;color:var(--uma-blue);letter-spacing:0.08em;margin-bottom:3px;" data-i18n="creatorGoalLbl">🎯 GOAL / VISION</div>
+                  <div style="font-size:13px;line-height:1.55;color:var(--uma-muted);" data-i18n="creatorBio">Becoming a Software Engineer capable of developing impactful technology and building solutions that benefit many people.</div>
+                </div>
+                <div style="padding:10px 12px;border-radius:12px;background:rgba(105,200,50,0.08);border:1.5px solid rgba(105,200,50,0.28);">
+                  <div style="font-size:10.5px;font-weight:900;color:var(--uma-green);letter-spacing:0.08em;margin-bottom:3px;" data-i18n="creatorEduLbl">🎓 EDUCATION</div>
+                  <div style="font-size:13px;line-height:1.55;color:var(--uma-muted);font-weight:600;">
+                    &bull; SMPIT An-Nawawi Al-Bantani<br/>
+                    &bull; SMAI AL-JABBAR
+                  </div>
+                </div>
+              </div>
+              <p style="margin:0 0 10px;font-size:13px;line-height:1.6;color:var(--uma-muted);" data-i18n="creatorPersona">
+                <strong>Personality:</strong> Slightly shy yet approachable, prefers staying relaxed and conserving energy while striving to think and act maturely.
+              </p>
+              <div class="trainer-stack-pills">
+                <span class="trainer-stack-pill">HTML5 &amp; Semantic UI</span>
+                <span class="trainer-stack-pill">CSS3 Bento &amp; Night Mode</span>
+                <span class="trainer-stack-pill">Vanilla JavaScript ES6</span>
+                <span class="trainer-stack-pill">Web Audio &amp; Interactive Filter</span>
+                <span class="trainer-stack-pill">Beyond the Finish Line Creator</span>
+              </div>
+              <div class="trainer-links-row">
+                <a href="#compare" onclick="switchPage('compare')" class="support-btn" style="background:var(--uma-blue);color:#fff;">Explore VS Mode &raquo;</a>
+                <a href="#team" onclick="switchPage('team')" class="support-btn">Open Dream Team &raquo;</a>
+                <a href="#quiz" onclick="switchPage('quiz')" class="support-btn">Try Uma Quiz &raquo;</a>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- SOUND ROOM PAGE -->
+    <div id="page-soundroom" class="page-section" style="display:none; --sec-color: var(--uma-purple);">
+      <div class="subpage-wrap">
+        <div class="bread-crumb"><a onclick="switchPage('characters')">Top</a> &rsaquo; <span>Sound Room</span></div>
+        <div class="uma-section-title" style="--sec-color: var(--uma-purple);">
+          <h2>Sound Room &amp; Jukebox</h2>
+          <span class="sec-count" id="soundRoomTotalCount">28</span>
+        </div>
+        <div class="support-header">
+          <p>Listen to the site's background OST tracks and all locally available Uma Musume character voice lines in one place.</p>
+          <input type="text" class="subpage-search" id="soundRoomSearch" placeholder="Search voice character..." />
+        </div>
+
+        <h3 style="font-family:var(--font-display);font-style:italic;font-weight:900;color:var(--uma-blue-deep);margin:0 0 12px;">🎵 BGM SOUNDTRACKS</h3>
+        <div class="sound-bgm-grid" id="soundBgmGrid"></div>
+
+        <h3 style="font-family:var(--font-display);font-style:italic;font-weight:900;color:var(--uma-blue-deep);margin:8px 0 12px;">🔊 CHARACTER VOICE SAMPLES</h3>
+        <div class="sound-voice-grid" id="soundVoiceGrid"></div>
+
+        <h3 style="font-family:var(--font-display);font-style:italic;font-weight:900;color:var(--uma-pink);margin:32px 0 12px;display:flex;align-items:center;gap:10px;">
+          <span>🎬 OFFICIAL WINNING LIVE &amp; PV THEATER</span>
+          <span class="sec-count" style="background:var(--uma-pink);">24</span>
+        </h3>
+        <div class="video-grid" id="soundRoomVideoGrid"></div>
+      </div>
+    </div>
+
+    <!-- COMPARE RUNNERS PAGE -->
+    <div id="page-compare" class="page-section" style="display:none; --sec-color: var(--uma-orange);">
+      <div class="subpage-wrap">
+        <div class="bread-crumb"><a onclick="switchPage('characters')">Top</a> &rsaquo; <span>Compare Runners</span></div>
+        <div class="uma-section-title" style="--sec-color: var(--uma-orange);">
+          <h2>Compare 2 Runners</h2>
+          <span class="sec-count">VS MODE</span>
+        </div>
+
+        <div class="compare-controls">
+          <div class="compare-select-group">
+            <label for="compareSelectA">RUNNER A (LEFT)</label>
+            <select id="compareSelectA"></select>
+          </div>
+          <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+            <button class="stat-filter-btn" id="compareSwapBtn" title="Swap Runners">&rlarr; Swap</button>
+            <button class="random-btn" id="compareRandomBtn">🎲 Random VS</button>
+          </div>
+          <div class="compare-select-group">
+            <label for="compareSelectB">RUNNER B (RIGHT)</label>
+            <select id="compareSelectB"></select>
+          </div>
+        </div>
+
+        <div class="compare-grid" id="compareCardsGrid"></div>
+        <div class="compare-bars-card" id="compareBarsCard"></div>
+      </div>
+    </div>
+
+    <!-- DREAM TEAM LINEUP PAGE -->
+    <div id="page-team" class="page-section" style="display:none; --sec-color: var(--uma-blue);">
+      <div class="subpage-wrap">
+        <div class="bread-crumb"><a onclick="switchPage('characters')">Top</a> &rsaquo; <span>Dream Team</span></div>
+        <div class="uma-section-title" style="--sec-color: var(--uma-blue);">
+          <h2 data-i18n="dreamTeamTitle">Dream Team Builder</h2>
+          <span class="sec-count">5 SLOTS</span>
+        </div>
+
+        <div class="team-toolbar">
+          <p style="margin:0;font-size:13.5px;color:var(--uma-muted);font-weight:600;" data-i18n="dreamTeamDesc">Assemble a balanced 5-runner Twinkle Series lineup across Sprint, Mile, Medium, Long, and Dirt.</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="stat-filter-btn" id="teamAutoBestBtn">⚡ Auto Best Team</button>
+            <button type="button" class="stat-filter-btn" id="teamRandomBtn">🎲 Random Team</button>
+            <button type="button" class="random-btn" id="teamShareBtn">🔗 Share Team</button>
+          </div>
+        </div>
+
+        <div class="team-grid" id="dreamTeamGrid"></div>
+        <div class="team-summary-card" id="dreamTeamSummary"></div>
+      </div>
+    </div>
+
+    <!-- UMA QUIZ PAGE -->
+    <div id="page-quiz" class="page-section" style="display:none; --sec-color: var(--uma-amber);">
+      <div class="subpage-wrap">
+        <div class="bread-crumb"><a onclick="switchPage('characters')">Top</a> &rsaquo; <span>Uma Quiz</span></div>
+        <div class="uma-section-title" style="--sec-color: var(--uma-amber);">
+          <h2 data-i18n="umaQuizTitle">Uma Quiz Challenge</h2>
+          <span class="sec-count">MINIGAME</span>
+        </div>
+
+        <div class="quiz-shell">
+          <div class="quiz-hud">
+            <div class="quiz-modes">
+              <button type="button" class="quiz-mode-btn active" data-qmode="silhouette">🕶 Silhouette</button>
+              <button type="button" class="quiz-mode-btn" data-qmode="quote">💬 Quote</button>
+              <button type="button" class="quiz-mode-btn" data-qmode="voice">🔊 Voice</button>
+            </div>
+            <div class="quiz-score-pills">
+              <span>Score: <strong id="quizScore">0</strong></span>
+              <span>Streak: <strong id="quizStreak">0</strong></span>
+              <span>Best: <strong id="quizBest">0</strong></span>
+            </div>
+          </div>
+
+          <div class="quiz-card" id="quizStage"></div>
         </div>
       </div>
     </div>
@@ -9105,11 +10069,17 @@ data-color="#e8b4d8"
       <div class="uma-footer__inner">
         <div class="uma-footer__links">
           <button onclick="switchPage('characters')">Characters</button>
+          <button onclick="switchPage('about')">About &amp; Creator</button>
           <button onclick="switchPage('support')">Support</button>
           <button onclick="switchPage('anime')">Anime</button>
           <button onclick="switchPage('cingray')">Cinderella Gray</button>
           <button onclick="switchPage('pedigree')">Pedigree</button>
           <button onclick="switchPage('starblossom')">Star Blossom</button>
+          <button onclick="switchPage('soundroom')">Sound &amp; Live</button>
+          <button onclick="switchPage('compare')">Compare</button>
+          <button onclick="switchPage('team')">Dream Team</button>
+          <button onclick="switchPage('quiz')">Uma Quiz</button>
+          <button onclick="openBirthdayCalendar()">Birthdays</button>
         </div>
         <p class="uma-footer__disclaimer">
           Uma Musume Pretty Derby is a trademark of Cygames, Inc. This is an unofficial fan-made site for entertainment purposes only. All character artwork belongs to their respective owners.
@@ -9155,12 +10125,24 @@ data-color="#e8b4d8"
         <div class="modal-horseshoe-bg"></div>
         <div class="modal-vertical-quote" id="modalVerticalQuote"></div>
         <img id="modalCharacterImg" src="" alt="" />
+        <div class="visual-change-bar" id="visualChangeBar">
+          <span class="visual-change-label">VISUAL CHANGE</span>
+          <button type="button" class="vc-thumb-btn active" id="vcBtnMain">
+            <img id="vcThumbMain" src="" alt="" /><span>Main Art</span>
+          </button>
+          <button type="button" class="vc-thumb-btn" id="vcBtnAlt">
+            <img id="vcThumbAlt" src="" alt="" /><span>Card Art</span>
+          </button>
+        </div>
       </div>
 
       <div class="character-modal-right">
         <div class="modal-top-meta">
           <span class="modal-cat-pill" id="modalCategoryPill">MILE</span>
           <button class="modal-fav-btn" id="modalFavBtn">☆ Favorite</button>
+          <button class="modal-fav-btn" id="modalCopyLinkBtn" title="Copy shareable character link">🔗 Share</button>
+          <button class="modal-fav-btn" id="modalCompareBtn" title="Compare this runner with another">⚖ Compare</button>
+          <button class="modal-fav-btn" id="modalTeamBtn" title="Assign this runner to your Dream Team">🏆 + Team</button>
         </div>
 
         <h2 id="modalCharacterName"></h2>
@@ -9235,11 +10217,126 @@ data-color="#e8b4d8"
           <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a8 8 0 0 0-8 8c0 4.5 2.5 8.5 5 10.5l1.5-2C8.7 17 7 13.8 7 10a5 5 0 0 1 10 0c0 3.8-1.7 7-3.5 8.5l1.5 2c2.5-2 5-6 5-10.5a8 8 0 0 0-8-8Z"/></svg>
         </div>
         <p class="desc" id="pedigreeModalDesc"></p>
+        <div class="pedigree-related-wrap" id="pedigreeRelatedWrap">
+          <span class="pedigree-related-title">Featured Runners in this Lineage (Click to Open Profile)</span>
+          <div class="pedigree-chips" id="pedigreeChips"></div>
+        </div>
         <div class="modal-bottom-actions" id="pedigreeWikiWrap" style="display:none;">
           <span></span>
           <a id="pedigreeWikiBtn" href="#" target="_blank" class="modal-detail-btn">OPEN WIKI &raquo;</a>
         </div>
       </div>
+    </div>
+  </div>
+
+  <!-- ADVANCED STAT FILTER MODAL (umamusume.jp search dialog style) -->
+  <div class="stat-filter-dialog" id="statFilterDialog" role="dialog" aria-modal="true" aria-labelledby="statFilterTitle">
+    <div class="stat-filter-card">
+      <div class="stat-filter-head">
+        <h3 id="statFilterTitle">⚙ Filter by Minimum Stat Rank</h3>
+        <button type="button" class="mobile-drawer__close" id="statFilterClose" style="width:32px;height:32px;font-size:20px;">&times;</button>
+      </div>
+      <div class="stat-filter-body">
+        <div class="stat-filter-row" data-stat="speed">
+          <strong>SPEED</strong>
+          <div class="stat-rank-pills">
+            <button type="button" class="stat-rank-pill active" data-min="any">Any</button>
+            <button type="button" class="stat-rank-pill" data-min="B">B+</button>
+            <button type="button" class="stat-rank-pill" data-min="A">A+</button>
+            <button type="button" class="stat-rank-pill" data-min="S">S+</button>
+            <button type="button" class="stat-rank-pill" data-min="SS">SS</button>
+          </div>
+        </div>
+        <div class="stat-filter-row" data-stat="stamina">
+          <strong>STAMINA</strong>
+          <div class="stat-rank-pills">
+            <button type="button" class="stat-rank-pill active" data-min="any">Any</button>
+            <button type="button" class="stat-rank-pill" data-min="B">B+</button>
+            <button type="button" class="stat-rank-pill" data-min="A">A+</button>
+            <button type="button" class="stat-rank-pill" data-min="S">S+</button>
+            <button type="button" class="stat-rank-pill" data-min="SS">SS</button>
+          </div>
+        </div>
+        <div class="stat-filter-row" data-stat="power">
+          <strong>POWER</strong>
+          <div class="stat-rank-pills">
+            <button type="button" class="stat-rank-pill active" data-min="any">Any</button>
+            <button type="button" class="stat-rank-pill" data-min="B">B+</button>
+            <button type="button" class="stat-rank-pill" data-min="A">A+</button>
+            <button type="button" class="stat-rank-pill" data-min="S">S+</button>
+            <button type="button" class="stat-rank-pill" data-min="SS">SS</button>
+          </div>
+        </div>
+        <div class="stat-filter-row" data-stat="wit">
+          <strong>WIT</strong>
+          <div class="stat-rank-pills">
+            <button type="button" class="stat-rank-pill active" data-min="any">Any</button>
+            <button type="button" class="stat-rank-pill" data-min="B">B+</button>
+            <button type="button" class="stat-rank-pill" data-min="A">A+</button>
+            <button type="button" class="stat-rank-pill" data-min="S">S+</button>
+            <button type="button" class="stat-rank-pill" data-min="SS">SS</button>
+          </div>
+        </div>
+      </div>
+      <div class="stat-filter-foot">
+        <button type="button" class="filter-btn" id="statFilterResetBtn">Reset Stats</button>
+        <button type="button" class="random-btn" id="statFilterApplyBtn">Apply Filter</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- BIRTHDAY CALENDAR MODAL -->
+  <div class="stat-filter-dialog" id="birthdayDialog" role="dialog" aria-modal="true" aria-labelledby="birthdayModalTitle">
+    <div class="bday-card">
+      <div class="bday-head">
+        <h3 id="birthdayModalTitle">🎂 Uma Musume Birthday Calendar</h3>
+        <button type="button" class="mobile-drawer__close" id="birthdayClose" style="width:32px;height:32px;font-size:20px;">&times;</button>
+      </div>
+      <div class="bday-months" id="birthdayMonths"></div>
+      <div class="bday-body">
+        <div class="bday-spotlight-banner" id="birthdayTodayBanner"></div>
+        <div class="bday-grid" id="birthdayGrid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- OFFICIAL WINNING LIVE & PV VIDEO MODAL -->
+  <div class="video-modal-dialog" id="videoModal" role="dialog" aria-modal="true" aria-labelledby="videoModalTitle">
+    <div class="video-modal-card">
+      <div class="video-modal-head">
+        <h3 id="videoModalTitle">🎬 Winning Live Stage</h3>
+        <button type="button" class="mobile-drawer__close" id="videoModalClose" style="width:32px;height:32px;font-size:20px;">&times;</button>
+      </div>
+      <div class="video-embed-wrap">
+        <iframe id="ytPlayerFrame" src="" title="Uma Musume Winning Live" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        <video id="localVideoPlayer" controls playsinline style="display:none;position:absolute;inset:0;width:100%;height:100%;background:#000;"></video>
+        <div id="videoFallbackOverlay" style="display:none;position:absolute;inset:0;background:rgba(10,15,34,0.88);flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;gap:12px;">
+          <img id="videoFallbackPoster" src="" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.26;pointer-events:none;" />
+          <div style="position:relative;z-index:2;max-width:520px;display:flex;flex-direction:column;align-items:center;gap:10px;">
+            <span style="background:rgba(255,150,0,0.22);border:1px solid #ffc833;color:#ffc833;font-size:11px;font-weight:900;padding:4px 10px;border-radius:999px;">LOCAL FILE MODE (file://)</span>
+            <h4 id="videoFallbackHeading" style="margin:0;font-family:var(--font-display);font-size:18px;font-weight:900;">YouTube Embed Requires HTTP Server</h4>
+            <p id="videoFallbackNote" style="margin:0;font-size:13px;line-height:1.55;color:rgba(255,255,255,0.84);">
+              YouTube returns Error 153 when opened via <code>file://</code>. Start XAMPP Apache &amp; open <strong>http://localhost/Beyond-the-Finish-Line/</strong> to play directly inside the modal, or put <code>.mp4</code> files into <code>videos/</code>!
+            </p>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:4px;">
+              <a id="videoWatchYtBtn" href="#" target="_blank" class="btn-uma-deco primary" style="padding:9px 16px;font-size:12.5px;text-decoration:none;">&#9654; Watch on YouTube &nearr;</a>
+              <button type="button" id="videoPickLocalBtn" class="btn-uma-deco ghost" style="padding:9px 14px;font-size:12.5px;">📂 Play Local .mp4</button>
+              <button type="button" id="videoForceEmbedBtn" class="video-pill-btn" style="padding:8px 12px;">Try Embed</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div style="padding:8px 16px;background:#131b36;border-top:1px solid rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:11.5px;">
+        <span id="videoSourceHint" style="color:rgba(255,255,255,0.72);"></span>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+          <button type="button" id="videoPrevBtn" class="video-pill-btn" style="padding:4px 10px;font-size:11px;">&laquo; Prev</button>
+          <button type="button" id="videoNextBtn" class="video-pill-btn" style="padding:4px 10px;font-size:11px;">Next &raquo;</button>
+          <a id="videoBarYtLink" href="#" target="_blank" style="color:#ff79d0;font-weight:800;text-decoration:none;">Open on YouTube &nearr;</a>
+          <button type="button" id="videoBarLocalBtn" class="video-pill-btn" style="padding:4px 10px;font-size:11px;">📂 Load .mp4</button>
+        </div>
+      </div>
+      <input type="file" id="localVideoFileInput" accept="video/mp4,video/webm,video/*" style="display:none;" />
+      <div class="video-modal-pills" id="videoModalPills"></div>
     </div>
   </div>
 
@@ -9258,18 +10355,30 @@ data-color="#e8b4d8"
     let currentFilter = 'all';
     let currentSort = 'default';
     let currentSearch = '';
+    let statMinFilters = { speed: 'any', stamina: 'any', power: 'any', wit: 'any' };
     let activeCardIndex = -1;
     let filteredCards = [];
+
+    function safeGetStorage(key) {
+      try { return localStorage.getItem(key); } catch (_) { return null; }
+    }
+    function safeSetStorage(key, val) {
+      try { localStorage.setItem(key, val); } catch (_) {}
+    }
+    let currentLang = safeGetStorage('umaLang') === 'id' ? 'id' : 'en';
+
+    function toSlug(name) {
+      return (name || '').toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    }
 
     const allCards = Array.from(document.querySelectorAll('#characterGrid .card'));
     allCards.forEach((card, idx) => {
       card.dataset.origIndex = String(idx);
+      card.dataset.slug = toSlug(card.dataset.name);
+      const cardImgEl = card.querySelector('img');
+      if (cardImgEl) card.dataset.thumbImg = cardImgEl.getAttribute('src') || '';
       const v = card.dataset.voice || '';
-      if (v && VALID_LOCAL_VOICES.has(v)) {
-        card.dataset.hasVoice = '1';
-      } else {
-        card.dataset.hasVoice = '0';
-      }
+      card.dataset.hasVoice = (v && VALID_LOCAL_VOICES.has(v)) ? '1' : '0';
     });
 
     /* ── 1. ENHANCE CARDS WITH VERTICAL STRIP & VOICE BADGE ── */
@@ -9344,7 +10453,7 @@ data-color="#e8b4d8"
       const exists = favorites.includes(origIdx);
       favorites = exists ? favorites.filter((f) => f !== origIdx) : [...favorites, origIdx];
       syncCardFavVisual(card, !exists);
-      localStorage.setItem('favorites', JSON.stringify(favorites));
+      safeSetStorage('favorites', JSON.stringify(favorites));
       updateFavCounts();
       if (currentFilter === 'favorites') applyFiltersAndPagination(1);
       syncModalFavButton();
@@ -9392,6 +10501,13 @@ data-color="#e8b4d8"
         }
 
         if (q && !name.includes(q) && !quote.includes(q)) return false;
+
+        for (const statKey of ['speed', 'stamina', 'power', 'wit']) {
+          const minReq = statMinFilters[statKey];
+          if (minReq && minReq !== 'any') {
+            if (getRankScore(card.dataset[statKey]) < getRankScore(minReq)) return false;
+          }
+        }
         return true;
       });
 
@@ -9531,12 +10647,59 @@ data-color="#e8b4d8"
       currentFilter = 'all';
       currentSort = 'default';
       currentSearch = '';
+      statMinFilters = { speed: 'any', stamina: 'any', power: 'any', wit: 'any' };
+      syncStatFilterDialogUI();
       if (searchInput) searchInput.value = '';
       if (searchClear) searchClear.classList.remove('show');
       if (sortSelect) sortSelect.value = 'default';
       filterBtns.forEach((b) => b.classList.toggle('active', b.dataset.filter === 'all'));
       applyFiltersAndPagination(1);
     };
+
+    /* ── ADVANCED STAT FILTER MODAL LOGIC ── */
+    const statFilterDialog = document.getElementById('statFilterDialog');
+    const openStatFilterBtn = document.getElementById('openStatFilterBtn');
+
+    function syncStatFilterDialogUI() {
+      let activeCount = 0;
+      document.querySelectorAll('#statFilterDialog .stat-filter-row').forEach((row) => {
+        const key = row.getAttribute('data-stat');
+        const val = statMinFilters[key] || 'any';
+        if (val !== 'any') activeCount++;
+        row.querySelectorAll('.stat-rank-pill').forEach((pill) => {
+          pill.classList.toggle('active', pill.getAttribute('data-min') === val);
+        });
+      });
+      if (openStatFilterBtn) {
+        openStatFilterBtn.classList.toggle('has-active', activeCount > 0);
+        openStatFilterBtn.textContent = activeCount > 0 ? `⚙ Stat Filter (${activeCount})` : '⚙ Stat Filter';
+      }
+    }
+
+    document.querySelectorAll('#statFilterDialog .stat-rank-pill').forEach((pill) => {
+      pill.addEventListener('click', () => {
+        const row = pill.closest('.stat-filter-row');
+        const key = row?.getAttribute('data-stat');
+        if (!key) return;
+        statMinFilters[key] = pill.getAttribute('data-min') || 'any';
+        syncStatFilterDialogUI();
+      });
+    });
+
+    openStatFilterBtn?.addEventListener('click', () => statFilterDialog?.classList.add('open'));
+    document.getElementById('statFilterClose')?.addEventListener('click', () => statFilterDialog?.classList.remove('open'));
+    statFilterDialog?.addEventListener('click', (e) => {
+      if (e.target === statFilterDialog) statFilterDialog.classList.remove('open');
+    });
+    document.getElementById('statFilterResetBtn')?.addEventListener('click', () => {
+      statMinFilters = { speed: 'any', stamina: 'any', power: 'any', wit: 'any' };
+      syncStatFilterDialogUI();
+      applyFiltersAndPagination(1);
+    });
+    document.getElementById('statFilterApplyBtn')?.addEventListener('click', () => {
+      statFilterDialog?.classList.remove('open');
+      applyFiltersAndPagination(1);
+    });
 
     window.scrollToRoster = function () {
       switchPage('characters', true);
@@ -10435,6 +11598,7 @@ data-color="#e8b4d8"
           trackListEl.appendChild(b);
         });
       }
+      if (typeof renderSoundBgmDeck === 'function') renderSoundBgmDeck();
     }
 
     function selectTrack(idx, autoPlay) {
@@ -10501,7 +11665,23 @@ data-color="#e8b4d8"
     const modalWit = document.getElementById('modalWit');
     const modalDate = document.getElementById('modalDate');
     const modalDetailBtn = document.getElementById('modalDetailBtn');
+    const modalCopyLinkBtn = document.getElementById('modalCopyLinkBtn');
+    const modalCompareBtn = document.getElementById('modalCompareBtn');
+    const visualChangeBar = document.getElementById('visualChangeBar');
+    const vcBtnMain = document.getElementById('vcBtnMain');
+    const vcBtnAlt = document.getElementById('vcBtnAlt');
+    const vcThumbMain = document.getElementById('vcThumbMain');
+    const vcThumbAlt = document.getElementById('vcThumbAlt');
     const characterVoice = document.getElementById('characterVoice');
+
+    function setUrlHash(hashValue) {
+      try {
+        const clean = hashValue.startsWith('#') ? hashValue : '#' + hashValue;
+        if (window.location.hash !== clean) {
+          history.replaceState(null, '', clean);
+        }
+      } catch (_) {}
+    }
 
     const getStatWidth = (rank) => {
       switch ((rank || '').toUpperCase()) {
@@ -10522,11 +11702,16 @@ data-color="#e8b4d8"
     function stopCharacterVoice() {
       characterVoice.pause();
       characterVoice.currentTime = 0;
+      characterVoice.onended = null;
       duckBgm(false);
       if (modalVoiceBtn && !modalVoiceBtn.disabled) {
         modalVoiceBtn.classList.remove('playing');
         modalVoiceBtn.textContent = '🔊 Play Voice Sample';
       }
+      document.querySelectorAll('.sr-play.playing').forEach((b) => {
+        b.classList.remove('playing');
+        b.textContent = '▶ Play';
+      });
     }
 
     function syncModalFavButton() {
@@ -10553,10 +11738,36 @@ data-color="#e8b4d8"
       if (modalVerticalQuote) modalVerticalQuote.textContent = card.dataset.quote || '';
       modalDesc.textContent = card.dataset.desc || '';
 
-      const thumbFallback = card.querySelector('img')?.src || '1.png';
+      const thumbFallback = card.dataset.thumbImg || card.querySelector('img')?.src || '1.png';
+      const mainImgUrl = card.dataset.img || thumbFallback;
       modalImg.onerror = () => { modalImg.src = thumbFallback; };
-      modalImg.src = card.dataset.img || thumbFallback;
+      modalImg.src = mainImgUrl;
       modalImg.alt = card.dataset.name || '';
+
+      // VISUAL CHANGE switcher (only shown when main art & card art are distinct)
+      if (visualChangeBar && vcBtnMain && vcBtnAlt && vcThumbMain && vcThumbAlt) {
+        if (mainImgUrl && thumbFallback && mainImgUrl !== thumbFallback) {
+          vcThumbMain.src = mainImgUrl;
+          vcThumbAlt.src = thumbFallback;
+          vcBtnMain.classList.add('active');
+          vcBtnAlt.classList.remove('active');
+          visualChangeBar.classList.add('show');
+          vcBtnMain.onclick = () => {
+            modalImg.src = mainImgUrl;
+            vcBtnMain.classList.add('active');
+            vcBtnAlt.classList.remove('active');
+          };
+          vcBtnAlt.onclick = () => {
+            modalImg.src = thumbFallback;
+            vcBtnAlt.classList.add('active');
+            vcBtnMain.classList.remove('active');
+          };
+        } else {
+          visualChangeBar.classList.remove('show');
+        }
+      }
+
+      if (card.dataset.slug) setUrlHash('char=' + card.dataset.slug);
 
       modalSpeed.textContent = card.dataset.speed || '-';
       modalStamina.textContent = card.dataset.stamina || '-';
@@ -10649,7 +11860,33 @@ data-color="#e8b4d8"
     function closeCharacterModal() {
       characterModal.style.display = 'none';
       stopCharacterVoice();
+      if (window.location.hash.startsWith('#char=')) {
+        setUrlHash(activePage || 'characters');
+      }
     }
+
+    modalCopyLinkBtn?.addEventListener('click', () => {
+      const url = window.location.href;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(() => {
+          modalCopyLinkBtn.textContent = '✓ Copied!';
+          setTimeout(() => { modalCopyLinkBtn.textContent = '🔗 Share'; }, 1500);
+        }).catch(() => {});
+      } else {
+        modalCopyLinkBtn.textContent = '✓ Ready!';
+        setTimeout(() => { modalCopyLinkBtn.textContent = '🔗 Share'; }, 1500);
+      }
+    });
+
+    modalCompareBtn?.addEventListener('click', () => {
+      if (activeCardIndex < 0) return;
+      const idxStr = String(activeCardIndex);
+      closeCharacterModal();
+      switchPage('compare');
+      if (typeof setCompareSlot === 'function') {
+        setCompareSlot('A', idxStr);
+      }
+    });
 
     document.getElementById('charModalClose')?.addEventListener('click', closeCharacterModal);
     characterModal.addEventListener('click', (e) => {
@@ -10676,6 +11913,36 @@ data-color="#e8b4d8"
     const pLeft = document.getElementById('pedigreeLeftPanel');
     const pWikiWrap = document.getElementById('pedigreeWikiWrap');
     const pWikiBtn = document.getElementById('pedigreeWikiBtn');
+    const pRelatedWrap = document.getElementById('pedigreeRelatedWrap');
+    const pChips = document.getElementById('pedigreeChips');
+
+    const PEDIGREE_SHORT_ALIASES = {
+      'symboli rudolf': 'SYMBOLY RUDOLF',
+      'mcqueen': 'MEJIRO MCQUEEN',
+      'ryan': 'MEJIRO RYAN',
+      'dober': 'MEJIRO DOBER',
+      'ardan': 'MEJIRO ARDAN',
+      'bright': 'MEJIRO BRIGHT',
+      'palmer': 'MEJIRO PALMER'
+    };
+
+    function findRelatedCharactersForPedigree(text) {
+      const lower = (text || '').toLowerCase();
+      const foundMap = new Map();
+      allCards.forEach((c) => {
+        const nm = c.dataset.name || '';
+        if (nm.length >= 4 && lower.includes(nm.toLowerCase())) {
+          foundMap.set(nm, c);
+        }
+      });
+      Object.entries(PEDIGREE_SHORT_ALIASES).forEach(([shortKey, targetName]) => {
+        if (new RegExp('\\b' + shortKey + '\\b', 'i').test(lower)) {
+          const card = getCardByName(targetName);
+          if (card) foundMap.set(card.dataset.name, card);
+        }
+      });
+      return Array.from(foundMap.values());
+    }
 
     if (pModal) {
       document.querySelectorAll('.pedigree-trigger .support-btn').forEach((btn) => {
@@ -10710,6 +11977,29 @@ data-color="#e8b4d8"
             pWikiWrap.style.display = 'flex';
           } else {
             pWikiWrap.style.display = 'none';
+          }
+        }
+
+        if (pRelatedWrap && pChips) {
+          pChips.innerHTML = '';
+          const related = isPedigree ? findRelatedCharactersForPedigree(title + ' ' + desc) : [];
+          if (related.length) {
+            related.forEach((relCard) => {
+              const chip = document.createElement('button');
+              chip.type = 'button';
+              chip.className = 'pedigree-char-chip';
+              chip.style.setProperty('--chip-color', relCard.dataset.color || '#2a5dfa');
+              const cImg = relCard.dataset.thumbImg || relCard.dataset.img || '1.png';
+              chip.innerHTML = `<img src="${cImg}" alt="" onerror="this.src='1.png'" /><span>${relCard.dataset.name} &raquo;</span>`;
+              chip.addEventListener('click', () => {
+                closePedigreeCard();
+                openCharacterModal(relCard);
+              });
+              pChips.appendChild(chip);
+            });
+            pRelatedWrap.classList.add('show');
+          } else {
+            pRelatedWrap.classList.remove('show');
           }
         }
 
@@ -10777,12 +12067,15 @@ data-color="#e8b4d8"
       if (e.key === 'Escape') {
         closeCharacterModal();
         if (pModal) pModal.classList.remove('active');
+        statFilterDialog?.classList.remove('open');
+        closeBirthdayCalendar();
+        closeVideoModal();
         closeMobileMenu();
         playlistPopover?.classList.remove('open');
       }
     });
 
-    /* ── 10. PAGE TAB SWITCHING + STICKY HEADER + MOBILE DRAWER ── */
+    /* ── 10. PAGE TAB SWITCHING + URL HASH ROUTING ── */
     let activePage = 'characters';
     const siteHeader = document.getElementById('siteHeader');
     const goTopBtn = document.getElementById('btnGoTop');
@@ -10794,7 +12087,8 @@ data-color="#e8b4d8"
     }
     window.addEventListener('scroll', updateScrollChrome, { passive: true });
 
-    window.switchPage = function (page, skipScroll) {
+    window.switchPage = function (page, skipScroll, skipHash) {
+      if (!document.getElementById('page-' + page)) page = 'characters';
       activePage = page;
       document.querySelectorAll('.page-section').forEach((el) => { el.style.display = 'none'; });
       const target = document.getElementById('page-' + page);
@@ -10804,10 +12098,277 @@ data-color="#e8b4d8"
         el.classList.toggle('active', el.getAttribute('data-page') === page);
       });
 
+      if (!skipHash) setUrlHash(page);
       if (!skipScroll) window.scrollTo({ top: 0, behavior: 'smooth' });
       updateScrollChrome();
       initSupportImgs();
     };
+
+    function applyHashRoute() {
+      const raw = (window.location.hash || '').replace(/^#/, '');
+      if (!raw) return;
+      if (raw.startsWith('char=')) {
+        const slug = raw.slice(5).toLowerCase();
+        const match = allCards.find((c) => c.dataset.slug === slug);
+        if (match) {
+          switchPage('characters', true, true);
+          openCharacterModal(match);
+        }
+        return;
+      }
+      if (raw.startsWith('team=')) {
+        const parts = raw.slice(5).split(',').map((n) => parseInt(n, 10));
+        if (parts.length === 5 && typeof applyTeamFromArray === 'function') {
+          applyTeamFromArray(parts);
+          switchPage('team', true, true);
+        }
+        return;
+      }
+      if (document.getElementById('page-' + raw)) {
+        switchPage(raw, true, true);
+      }
+    }
+    window.addEventListener('hashchange', applyHashRoute);
+
+    /* ── 10B. SOUND ROOM RENDERER ── */
+    let soundRoomActiveAudio = null;
+    let soundRoomActiveBtn = null;
+
+    function renderSoundBgmDeck() {
+      const bgmGrid = document.getElementById('soundBgmGrid');
+      if (!bgmGrid) return;
+      bgmGrid.innerHTML = '';
+      bgTracks.forEach((t, idx) => {
+        const isCurrent = idx === currentTrackIdx && isMusicPlaying;
+        const card = document.createElement('div');
+        card.className = 'sound-bgm-card' + (isCurrent ? ' playing' : '');
+        card.innerHTML = `
+          <div>
+            <div style="font-size:10px;font-weight:900;color:var(--uma-blue);letter-spacing:0.08em;">TRACK 0${idx + 1}</div>
+            <div style="font-family:var(--font-display);font-weight:900;font-size:14px;">${t.title}</div>
+          </div>
+          <button type="button" class="random-btn" style="padding:8px 14px;font-size:12px;">${isCurrent ? '⏸ Pause' : '▶ Play'}</button>
+        `;
+        card.querySelector('button').addEventListener('click', () => {
+          if (idx === currentTrackIdx) {
+            toggleBgMusic();
+          } else {
+            selectTrack(idx, true);
+          }
+        });
+        bgmGrid.appendChild(card);
+      });
+    }
+
+    function renderSoundRoom() {
+      renderSoundBgmDeck();
+      const voiceGrid = document.getElementById('soundVoiceGrid');
+      const totalBadge = document.getElementById('soundRoomTotalCount');
+      if (!voiceGrid) return;
+
+      const entries = [];
+      allCards.forEach((c) => {
+        if (c.dataset.hasVoice === '1') {
+          entries.push({
+            name: c.dataset.name,
+            img: c.dataset.thumbImg || c.dataset.img || '1.png',
+            voice: c.dataset.voice,
+            card: c
+          });
+        }
+      });
+
+      const extras = [
+        { name: 'OGURI CAP (ALT)', img: getCardByName('OGURI CAP')?.dataset.thumbImg || '1.png', voice: 'Oguri.mp3', card: getCardByName('OGURI CAP') },
+        { name: 'GOLD SHIP (ALT)', img: getCardByName('GOLD SHIP')?.dataset.thumbImg || '1.png', voice: 'goldship.mp3', card: getCardByName('GOLD SHIP') },
+        { name: 'MAMBO (ALT)', img: getCardByName('MATIKANE TANHAUSER')?.dataset.thumbImg || '1.png', voice: 'mambo1.mp3', card: getCardByName('MATIKANE TANHAUSER') }
+      ];
+      extras.forEach((ex) => {
+        if (VALID_LOCAL_VOICES.has(ex.voice)) entries.push(ex);
+      });
+
+      if (totalBadge) totalBadge.textContent = String(entries.length + bgTracks.length);
+
+      function stopRoomVoice() {
+        if (soundRoomActiveAudio) {
+          soundRoomActiveAudio.pause();
+          soundRoomActiveAudio.currentTime = 0;
+        }
+        if (soundRoomActiveBtn) {
+          soundRoomActiveBtn.textContent = '▶ Play';
+          soundRoomActiveBtn.classList.remove('playing');
+        }
+        duckBgm(false);
+        soundRoomActiveBtn = null;
+      }
+
+      voiceGrid.innerHTML = '';
+      entries.forEach((item) => {
+        const el = document.createElement('div');
+        el.className = 'sound-voice-card';
+        el.dataset.searchName = item.name.toLowerCase();
+        el.innerHTML = `
+          <img src="${item.img}" alt="${item.name}" onerror="this.src='1.png'" />
+          <div class="sound-voice-meta">
+            <h4 title="${item.name}">${item.name}</h4>
+            <div class="sound-voice-actions">
+              <button type="button" class="cv-voice-btn sr-play" style="padding:4px 10px;font-size:11px;">▶ Play</button>
+              <button type="button" class="filter-btn sr-profile" style="padding:4px 9px;font-size:10.5px;">Profile &raquo;</button>
+            </div>
+          </div>
+        `;
+        const playBtn = el.querySelector('.sr-play');
+        playBtn.addEventListener('click', () => {
+          if (soundRoomActiveBtn === playBtn && soundRoomActiveAudio && !soundRoomActiveAudio.paused) {
+            stopRoomVoice();
+            return;
+          }
+          stopRoomVoice();
+          stopCharacterVoice();
+          characterVoice.src = item.voice;
+          characterVoice.volume = 0.85;
+          soundRoomActiveAudio = characterVoice;
+          soundRoomActiveBtn = playBtn;
+          characterVoice.play().then(() => {
+            duckBgm(true);
+            playBtn.textContent = '⏸ Stop';
+            playBtn.classList.add('playing');
+          }).catch(() => {});
+          characterVoice.onended = () => {
+            if (soundRoomActiveBtn === playBtn) stopRoomVoice();
+          };
+        });
+        el.querySelector('.sr-profile').addEventListener('click', () => {
+          if (item.card) openCharacterModal(item.card);
+        });
+        voiceGrid.appendChild(el);
+      });
+
+      document.getElementById('soundRoomSearch')?.addEventListener('input', (e) => {
+        const q = e.target.value.trim().toLowerCase();
+        voiceGrid.querySelectorAll('.sound-voice-card').forEach((c) => {
+          c.style.display = (!q || c.dataset.searchName.includes(q)) ? '' : 'none';
+        });
+        document.querySelectorAll('#soundRoomVideoGrid .video-card').forEach((vc) => {
+          const vTitle = (vc.querySelector('h4')?.textContent || '').toLowerCase();
+          vc.style.display = (!q || vTitle.includes(q)) ? '' : 'none';
+        });
+      });
+    }
+
+    /* ── 10C. COMPARE 2 RUNNERS PAGE ── */
+    const selA = document.getElementById('compareSelectA');
+    const selB = document.getElementById('compareSelectB');
+
+    window.setCompareSlot = function (slot, origIdxStr) {
+      if (slot === 'A' && selA) selA.value = origIdxStr;
+      if (slot === 'B' && selB) selB.value = origIdxStr;
+      renderCompare();
+    };
+
+    function renderCompare() {
+      const cardsGrid = document.getElementById('compareCardsGrid');
+      const barsCard = document.getElementById('compareBarsCard');
+      if (!selA || !selB || !cardsGrid || !barsCard) return;
+
+      const cardA = allCards[Number(selA.value)] || allCards[0];
+      const cardB = allCards[Number(selB.value)] || allCards[1] || allCards[0];
+
+      function buildCardHTML(c, label) {
+        const img = c.dataset.img || c.dataset.thumbImg || '1.png';
+        const color = c.dataset.color || '#2a5dfa';
+        const total = ['speed', 'stamina', 'power', 'wit'].reduce((s, k) => s + Math.max(0, getRankScore(c.dataset[k])), 0);
+        return `
+          <div class="compare-card" style="--cmp-color:${color}">
+            <div class="compare-card-head">
+              <img src="${img}" alt="${c.dataset.name}" onerror="this.src='1.png'" />
+              <div style="min-width:0;flex:1;">
+                <span class="modal-cat-pill" style="background:${color};font-size:10px;">${label} &bull; ${(c.dataset.category || '').toUpperCase()}</span>
+                <h3 style="margin:6px 0 4px;font-family:var(--font-display);font-style:italic;font-weight:900;font-size:20px;">${c.dataset.name}</h3>
+                <div style="font-size:12px;color:var(--uma-muted);font-weight:700;">🎂 ${c.dataset.date || '-'} &bull; Stat Score: <strong>${total}</strong></div>
+              </div>
+            </div>
+            <div class="compare-card-body">
+              <p style="margin:0;font-style:italic;font-size:13px;color:var(--uma-blue-deep);">"${c.dataset.quote || ''}"</p>
+              <button type="button" class="support-btn cmp-open-btn" data-idx="${c.dataset.origIndex}">Open Full Profile &raquo;</button>
+            </div>
+          </div>
+        `;
+      }
+
+      cardsGrid.innerHTML = buildCardHTML(cardA, 'RUNNER A') + buildCardHTML(cardB, 'RUNNER B');
+      cardsGrid.querySelectorAll('.cmp-open-btn').forEach((btn) => {
+        btn.addEventListener('click', () => openCharacterModal(allCards[Number(btn.dataset.idx)]));
+      });
+
+      const stats = [
+        { key: 'speed', label: 'SPEED' },
+        { key: 'stamina', label: 'STAMINA' },
+        { key: 'power', label: 'POWER' },
+        { key: 'wit', label: 'WIT' }
+      ];
+
+      let rowsHTML = '<h3 style="margin:0 0 12px;font-family:var(--font-display);font-style:italic;font-weight:900;color:var(--uma-blue-deep);">HEAD-TO-HEAD STAT COMPARISON</h3>';
+      stats.forEach(({ key, label }) => {
+        const rA = cardA.dataset[key] || '-';
+        const rB = cardB.dataset[key] || '-';
+        const sA = getRankScore(rA);
+        const sB = getRankScore(rB);
+        const wA = getStatWidth(rA);
+        const wB = getStatWidth(rB);
+        let badge = '<span class="cmp-win-tag">TIE</span>';
+        if (sA > sB) badge = `<span class="cmp-win-tag a">&laquo; A (${rA} vs ${rB})</span>`;
+        else if (sB > sA) badge = `<span class="cmp-win-tag b">(${rA} vs ${rB}) B &raquo;</span>`;
+        else badge = `<span class="cmp-win-tag">TIE (${rA})</span>`;
+
+        rowsHTML += `
+          <div class="cmp-stat-row">
+            <span class="stat-chevron-label" style="--modal-accent:${cardA.dataset.color || '#2a5dfa'}">${label}</span>
+            <div class="bar cmp-bar-left"><div class="fill" style="width:${wA};background:${cardA.dataset.color || '#2a5dfa'}"></div></div>
+            ${badge}
+            <div class="bar"><div class="fill" style="width:${wB};background:${cardB.dataset.color || '#ff79d0'}"></div></div>
+          </div>
+        `;
+      });
+      barsCard.innerHTML = rowsHTML;
+    }
+
+    function initComparePage() {
+      if (!selA || !selB) return;
+      const sorted = allCards.slice().sort((a, b) => (a.dataset.name || '').localeCompare(b.dataset.name || ''));
+      [selA, selB].forEach((sel) => {
+        sel.innerHTML = '';
+        sorted.forEach((c) => {
+          const opt = document.createElement('option');
+          opt.value = c.dataset.origIndex;
+          opt.textContent = `${c.dataset.name} (${(c.dataset.category || '').toUpperCase()})`;
+          sel.appendChild(opt);
+        });
+      });
+
+      const oguri = getCardByName('OGURI CAP');
+      const tachyon = getCardByName('AGNES TACHYON');
+      selA.value = oguri ? oguri.dataset.origIndex : '0';
+      selB.value = tachyon ? tachyon.dataset.origIndex : '1';
+
+      selA.addEventListener('change', renderCompare);
+      selB.addEventListener('change', renderCompare);
+      document.getElementById('compareSwapBtn')?.addEventListener('click', () => {
+        const tmp = selA.value;
+        selA.value = selB.value;
+        selB.value = tmp;
+        renderCompare();
+      });
+      document.getElementById('compareRandomBtn')?.addEventListener('click', () => {
+        const iA = Math.floor(Math.random() * allCards.length);
+        let iB = Math.floor(Math.random() * allCards.length);
+        if (iB === iA && allCards.length > 1) iB = (iA + 1) % allCards.length;
+        selA.value = String(iA);
+        selB.value = String(iB);
+        renderCompare();
+      });
+      renderCompare();
+    }
 
     const mobileDrawer = document.getElementById('mobileDrawer');
     window.closeMobileMenu = function () { mobileDrawer?.classList.remove('open'); };
@@ -10953,6 +12514,693 @@ data-color="#e8b4d8"
     renderPickupBento();
     applyFiltersAndPagination(1);
     initSupportImgs();
+    renderSoundRoom();
+    initComparePage();
+    applyHashRoute();
+    /* ── 15. WINNING LIVE & OFFICIAL PV THEATER (24 LOCAL + VERIFIED VIDEOS) ── */
+    const WINNING_LIVE_VIDEOS = [
+      { id: '7t5LgFdV2q8', file: 'winning live/Umamusume_ Pretty Derby — Winning Concert _Make Debut!_ [JP + EN Sub].mp4', thumb: 'winning-thumbs/live-01.jpg', title: 'Make Debut!', tag: 'WINNING LIVE', note: 'JP + EN Sub • Iconic Debut Stage' },
+      { id: '', file: 'winning live/ゲーム【ウマ娘 プリティーダービー】ライブ動画「うまぴょい伝説」ゲームサイズVer.mp4', thumb: 'winning-thumbs/live-02.jpg', title: 'Umapyoi Legend (うまぴょい伝説)', tag: 'WINNING LIVE', note: 'Signature Victory Anthem' },
+      { id: '', file: "winning live/Winning Concert Video In-Game Version_ _Girls' Legend U (Special Grand Concert)_.mp4", thumb: 'winning-thumbs/live-03.jpg', title: "Girls' Legend U", tag: 'GRAND LIVE', note: 'Special Grand Concert Stage' },
+      { id: 'tqGLuz6Looc', file: 'winning live/ゲーム【ウマ娘 プリティーダービー】ライブ動画「ユメヲカケル！」ゲームサイズVer.mp4', thumb: 'winning-thumbs/live-04.jpg', title: 'Yume wo Kakeru!', tag: 'WINNING LIVE', note: 'Team Spica • Chasing Dreams' },
+      { id: '', file: 'winning live/ゲーム【ウマ娘 プリティーダービー】オープニングムービー「U.M.A. NEW WORLD!!」.mp4', thumb: 'winning-thumbs/live-05.jpg', title: 'U.M.A. NEW WORLD!!', tag: 'OPENING MOVIE', note: 'Full Game Opening Movie' },
+      { id: '', file: 'winning live/Winning Concert Video In-Game Version_ _Ms. Victoria_.mp4', thumb: 'winning-thumbs/live-06.jpg', title: 'Ms. Victoria', tag: 'WINNING LIVE', note: 'Grand Championship Stage' },
+      { id: '', file: 'winning live/ゲーム【ウマ娘 プリティーダービー】ライブ動画「Legend-Changer」ゲームサイズVer.mp4', thumb: 'winning-thumbs/live-07.jpg', title: 'Legend-Changer', tag: 'WINNING LIVE', note: 'Game Size Live Stage' },
+      { id: 'HZceemLf_IY', file: 'winning live/Winning Concert Video In-Game Version_ _Transforming_.mp4', thumb: 'winning-thumbs/live-08.jpg', title: 'Transforming', tag: 'WINNING LIVE', note: 'In-Game Live Concert' },
+      { id: '', file: 'winning live/Winning Concert In-Game Version_ _Dramatic Journey_.mp4', thumb: 'winning-thumbs/live-09.jpg', title: 'Dramatic Journey', tag: 'WINNING LIVE', note: 'In-Game Live Concert' },
+      { id: '', file: 'winning live/Winning Concert Video In-Game Version_ _Endless Dream!!_.mp4', thumb: 'winning-thumbs/live-10.jpg', title: 'Endless Dream!!', tag: 'WINNING LIVE', note: 'In-Game Live Concert' },
+      { id: '', file: 'winning live/Winning Concert Video In-Game Version_ _Signal of Something New_.mp4', thumb: 'winning-thumbs/live-11.jpg', title: 'Signal of Something New', tag: 'WINNING LIVE', note: 'In-Game Live Concert' },
+      { id: '', file: 'winning live/Winning Concert Video In-Game Version_ _A Little Prayer_.mp4', thumb: 'winning-thumbs/live-12.jpg', title: 'A Little Prayer', tag: 'WINNING LIVE', note: 'In-Game Live Concert' },
+      { id: 'UEU8b7I17Ro', file: 'winning live/ゲーム【ウマ娘 プリティーダービー】ライブ動画「Beyond」ゲームサイズVer.mp4', thumb: 'winning-thumbs/live-13.jpg', title: 'Beyond', tag: 'WINNING LIVE', note: 'Game Size Live Stage' },
+      { id: 'jOG8RglWaKc', file: 'winning live/ゲーム【ウマ娘 プリティーダービー】ライブ動画「VOLTAGE」ゲームサイズVer.mp4', thumb: 'winning-thumbs/live-14.jpg', title: 'VOLTAGE', tag: 'WINNING LIVE', note: 'Game Size Live Stage' },
+      { id: '96Cx62Ud0Nc', file: 'winning live/ゲーム【ウマ娘 プリティーダービー】ライブ動画「UMA Summer」ゲームサイズVer.mp4', thumb: 'winning-thumbs/live-15.jpg', title: 'UMA Summer', tag: 'WINNING LIVE', note: 'Summer Special Stage' },
+      { id: '', file: 'winning live/ゲーム【ウマ娘 プリティーダービー】ライブ動画「STARTING FORCE」ゲームサイズVer.mp4', thumb: 'winning-thumbs/live-16.jpg', title: 'STARTING FORCE', tag: 'WINNING LIVE', note: 'Game Size Live Stage' },
+      { id: '', file: 'winning live/ゲーム【ウマ娘 プリティーダービー】ライブ動画「Ready!! Steady!! Derby!!」ゲームサイズVer.mp4', thumb: 'winning-thumbs/live-17.jpg', title: 'Ready!! Steady!! Derby!!', tag: 'WINNING LIVE', note: 'Game Size Live Stage' },
+      { id: '', file: 'winning live/ゲーム【ウマ娘 プリティーダービー】ライブ動画「UMA IN AMERICA」ゲームサイズVer.mp4', thumb: 'winning-thumbs/live-18.jpg', title: 'UMA IN AMERICA', tag: 'WINNING LIVE', note: 'Game Size Live Stage' },
+      { id: '', file: 'winning live/ゲーム【ウマ娘 プリティーダービー】ライブ動画「ゆこまロマン純情派」ゲームサイズVer.mp4', thumb: 'winning-thumbs/live-19.jpg', title: 'Yukoma Roman Junjoha', tag: 'WINNING LIVE', note: 'Hot Springs Special Stage' },
+      { id: '', file: 'winning live/ゲーム【ウマ娘 プリティーダービー】ライブ動画「ウマすぎ！グルメパレード」ゲームサイズVer.mp4', thumb: 'winning-thumbs/live-20.jpg', title: 'Umasugi! Gourmet Parade', tag: 'WINNING LIVE', note: 'Gourmet Parade Stage' },
+      { id: '', file: "winning live/ゲーム【ウマ娘 プリティーダービー】ライブ動画「タッカー's スキルアップアイランド」ゲームサイズVer.mp4", thumb: 'winning-thumbs/live-21.jpg', title: "Tucker's Skill Up Island", tag: 'WINNING LIVE', note: 'Island Training Stage' },
+      { id: '', file: 'winning live/ゲーム【ウマ娘 プリティーダービー】ライブ動画「トレセンラーメン列伝」ゲームサイズVer.mp4', thumb: 'winning-thumbs/live-22.jpg', title: 'Tracen Ramen Retsuden', tag: 'WINNING LIVE', note: 'Ramen Legend Stage' },
+      { id: '', file: 'winning live/ゲーム【ウマ娘 プリティーダービー】ライブ動画「トレセン音頭」ゲームサイズVer.mp4', thumb: 'winning-thumbs/live-23.jpg', title: 'Tracen Ondo (トレセン音頭)', tag: 'WINNING LIVE', note: 'Festival Ondo Stage' },
+      { id: '', file: 'winning live/ゲーム【ウマ娘 プリティーダービー】ライブ動画「ハロー・ポラリス」ゲームサイズVer.mp4', thumb: 'winning-thumbs/live-24.jpg', title: 'Hello Polaris', tag: 'WINNING LIVE', note: 'Game Size Live Stage' }
+    ];
+
+    const videoModal = document.getElementById('videoModal');
+    const ytPlayerFrame = document.getElementById('ytPlayerFrame');
+    const localVideoPlayer = document.getElementById('localVideoPlayer');
+    const videoFallbackOverlay = document.getElementById('videoFallbackOverlay');
+    const videoFallbackPoster = document.getElementById('videoFallbackPoster');
+    const videoFallbackHeading = document.getElementById('videoFallbackHeading');
+    const videoFallbackNote = document.getElementById('videoFallbackNote');
+    const videoWatchYtBtn = document.getElementById('videoWatchYtBtn');
+    const videoBarYtLink = document.getElementById('videoBarYtLink');
+    const videoSourceHint = document.getElementById('videoSourceHint');
+    const localVideoFileInput = document.getElementById('localVideoFileInput');
+    const videoModalTitle = document.getElementById('videoModalTitle');
+    const videoModalPills = document.getElementById('videoModalPills');
+    let activeVideoIdx = 0;
+
+    function encodeLocalPath(pathStr) {
+      return (pathStr || '').split('/').map((seg) => encodeURIComponent(seg)).join('/');
+    }
+
+    function playLocalBlobOrUrl(srcUrl, titleText, posterUrl) {
+      if (!localVideoPlayer) return;
+      if (ytPlayerFrame) {
+        ytPlayerFrame.src = '';
+        ytPlayerFrame.style.display = 'none';
+      }
+      if (videoFallbackOverlay) videoFallbackOverlay.style.display = 'none';
+      if (posterUrl) localVideoPlayer.poster = posterUrl;
+      localVideoPlayer.style.display = 'block';
+      localVideoPlayer.src = srcUrl;
+      localVideoPlayer.play().catch(() => {});
+      if (videoSourceHint) videoSourceHint.textContent = `▶ Local Concert Video (${activeVideoIdx + 1}/${WINNING_LIVE_VIDEOS.length}): ${titleText}`;
+    }
+
+    function showYoutubeOrFallback(v, forceIframe) {
+      if (!ytPlayerFrame) return;
+      if (localVideoPlayer) {
+        localVideoPlayer.pause();
+        localVideoPlayer.removeAttribute('src');
+        localVideoPlayer.style.display = 'none';
+      }
+      const isFileProto = window.location.protocol === 'file:';
+      const ytWatchUrl = v.id ? `https://www.youtube.com/watch?v=${v.id}` : '';
+      if (videoWatchYtBtn) {
+        videoWatchYtBtn.href = ytWatchUrl || '#';
+        videoWatchYtBtn.style.display = v.id ? 'inline-flex' : 'none';
+      }
+      if (videoBarYtLink) {
+        videoBarYtLink.href = ytWatchUrl || '#';
+        videoBarYtLink.style.display = v.id ? 'inline' : 'none';
+      }
+      if (videoFallbackPoster) videoFallbackPoster.src = v.thumb || (v.id ? `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg` : '1.png');
+
+      if (!v.id || (isFileProto && !forceIframe)) {
+        ytPlayerFrame.src = '';
+        ytPlayerFrame.style.display = 'none';
+        if (videoFallbackOverlay) videoFallbackOverlay.style.display = 'flex';
+        if (videoFallbackHeading) videoFallbackHeading.textContent = v.title;
+        if (videoFallbackNote) {
+          videoFallbackNote.innerHTML = currentLang === 'id'
+            ? `File video <code>${v.file}</code> belum ditemukan. Klik tombol di bawah untuk memilih file MP4 manual.`
+            : `Local file <code>${v.file}</code> could not load. Use the button below to load a local .mp4 file.`;
+        }
+        if (videoSourceHint) videoSourceHint.textContent = `${v.file}`;
+      } else {
+        if (videoFallbackOverlay) videoFallbackOverlay.style.display = 'none';
+        ytPlayerFrame.style.display = 'block';
+        ytPlayerFrame.src = `https://www.youtube.com/embed/${v.id}?autoplay=1&rel=0`;
+        if (videoSourceHint) videoSourceHint.textContent = `Streaming PakaTube! embed (${v.id})`;
+      }
+    }
+
+    window.openVideoModal = function (vidIdx, forceIframe) {
+      activeVideoIdx = ((vidIdx || 0) + WINNING_LIVE_VIDEOS.length) % WINNING_LIVE_VIDEOS.length;
+      const v = WINNING_LIVE_VIDEOS[activeVideoIdx] || WINNING_LIVE_VIDEOS[0];
+      if (!videoModal || !ytPlayerFrame) return;
+      if (isMusicPlaying && typeof toggleBgMusic === 'function') toggleBgMusic();
+      if (typeof stopCharacterVoice === 'function') stopCharacterVoice();
+      if (videoModalTitle) videoModalTitle.textContent = `🎬 ${v.title} — ${v.note}`;
+      if (videoBarYtLink) {
+        videoBarYtLink.href = v.id ? `https://www.youtube.com/watch?v=${v.id}` : '#';
+        videoBarYtLink.style.display = v.id ? 'inline' : 'none';
+      }
+
+      if (videoModalPills) {
+        videoModalPills.innerHTML = '';
+        let activePillEl = null;
+        WINNING_LIVE_VIDEOS.forEach((item, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'video-pill-btn' + (idx === activeVideoIdx ? ' active' : '');
+          btn.textContent = `${idx + 1}. ${item.title}`;
+          btn.addEventListener('click', () => openVideoModal(idx));
+          videoModalPills.appendChild(btn);
+          if (idx === activeVideoIdx) activePillEl = btn;
+        });
+        activePillEl?.scrollIntoView?.({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      }
+
+      if (!forceIframe && localVideoPlayer && v.file) {
+        const encodedSrc = encodeLocalPath(v.file);
+        localVideoPlayer.onerror = () => {
+          localVideoPlayer.onerror = null;
+          showYoutubeOrFallback(v, false);
+        };
+        localVideoPlayer.onended = () => {
+          openVideoModal(activeVideoIdx + 1);
+        };
+        playLocalBlobOrUrl(encodedSrc, v.title, v.thumb);
+      } else {
+        showYoutubeOrFallback(v, !!forceIframe);
+      }
+      videoModal.classList.add('open');
+    };
+
+    window.closeVideoModal = function () {
+      if (!videoModal) return;
+      videoModal.classList.remove('open');
+      if (ytPlayerFrame) ytPlayerFrame.src = '';
+      if (localVideoPlayer) {
+        localVideoPlayer.onerror = null;
+        localVideoPlayer.onended = null;
+        localVideoPlayer.pause();
+        localVideoPlayer.removeAttribute('src');
+        localVideoPlayer.style.display = 'none';
+      }
+      if (videoFallbackOverlay) videoFallbackOverlay.style.display = 'none';
+    };
+
+    document.getElementById('videoPrevBtn')?.addEventListener('click', () => openVideoModal(activeVideoIdx - 1));
+    document.getElementById('videoNextBtn')?.addEventListener('click', () => openVideoModal(activeVideoIdx + 1));
+    document.getElementById('videoForceEmbedBtn')?.addEventListener('click', () => openVideoModal(activeVideoIdx, true));
+    document.getElementById('videoPickLocalBtn')?.addEventListener('click', () => localVideoFileInput?.click());
+    document.getElementById('videoBarLocalBtn')?.addEventListener('click', () => localVideoFileInput?.click());
+    localVideoFileInput?.addEventListener('change', (e) => {
+      const f = e.target.files?.[0];
+      if (!f) return;
+      const blobUrl = URL.createObjectURL(f);
+      playLocalBlobOrUrl(blobUrl, f.name);
+    });
+
+    document.getElementById('videoModalClose')?.addEventListener('click', closeVideoModal);
+    videoModal?.addEventListener('click', (e) => {
+      if (e.target === videoModal) closeVideoModal();
+    });
+
+    function renderVideoGrids() {
+      const grids = [
+        { el: document.getElementById('homeVideoGrid'), count: 8 },
+        { el: document.getElementById('soundRoomVideoGrid'), count: WINNING_LIVE_VIDEOS.length }
+      ];
+      grids.forEach(({ el, count }) => {
+        if (!el) return;
+        el.innerHTML = '';
+        WINNING_LIVE_VIDEOS.slice(0, count).forEach((v, idx) => {
+          const card = document.createElement('div');
+          card.className = 'video-card';
+          const thumbSrc = v.thumb || (v.id ? `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg` : '1.png');
+          card.innerHTML = `
+            <div class="video-card__thumb">
+              <span class="video-card__tag">${v.tag}</span>
+              <img loading="lazy" src="${thumbSrc}" alt="${v.title}" onerror="this.src='1.png'" />
+              <div class="video-play-circle">&#9654;</div>
+            </div>
+            <div class="video-card__body">
+              <h4>${v.title}</h4>
+              <small>${v.note}</small>
+            </div>
+          `;
+          card.addEventListener('click', () => openVideoModal(idx));
+          el.appendChild(card);
+        });
+      });
+    }
+
+    /* ── 16. BIRTHDAY PARSER, TODAY BADGE & 12-MONTH CALENDAR ── */
+    const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+    const MONTH_MAP = Object.fromEntries(MONTHS.map((m, i) => [m.toLowerCase(), i + 1]));
+
+    function parseBirthday(raw) {
+      if (!raw) return null;
+      const m = raw.trim().match(/^(?:(\d{1,2})\s+([A-Za-z]+)|([A-Za-z]+)\s+(\d{1,2}))$/);
+      if (!m) return null;
+      const day = Number(m[1] || m[4]);
+      const monName = (m[2] || m[3] || '').toLowerCase();
+      const month = MONTH_MAP[monName];
+      return (month && day) ? { month, day, label: `${day} ${MONTHS[month - 1]}` } : null;
+    }
+
+    const birthdayEntries = [];
+    const nowDate = new Date();
+    const curMonth = nowDate.getMonth() + 1;
+    const curDay = nowDate.getDate();
+
+    allCards.forEach((card) => {
+      const b = parseBirthday(card.dataset.date);
+      if (!b) return;
+      const isToday = (b.month === curMonth && b.day === curDay);
+      birthdayEntries.push({ card, month: b.month, day: b.day, label: b.label, isToday });
+      if (isToday) {
+        const wrap = card.querySelector('.card-media-wrap');
+        if (wrap && !wrap.querySelector('.card-bday-chip')) {
+          const bChip = document.createElement('span');
+          bChip.className = 'card-bday-chip';
+          bChip.textContent = '🎂 TODAY';
+          wrap.appendChild(bChip);
+        }
+      }
+    });
+
+    const birthdayDialog = document.getElementById('birthdayDialog');
+    let activeBdayMonth = curMonth;
+
+    function renderBirthdayCalendar(monthFilter) {
+      activeBdayMonth = monthFilter;
+      const monthsWrap = document.getElementById('birthdayMonths');
+      const gridWrap = document.getElementById('birthdayGrid');
+      const banner = document.getElementById('birthdayTodayBanner');
+      if (!monthsWrap || !gridWrap || !banner) return;
+
+      monthsWrap.innerHTML = '';
+      const mkBtn = (label, val) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'bday-month-btn' + (activeBdayMonth === val ? ' active' : '');
+        b.textContent = label;
+        b.addEventListener('click', () => renderBirthdayCalendar(val));
+        monthsWrap.appendChild(b);
+      };
+      mkBtn('All (12)', 0);
+      MONTHS.forEach((m, i) => mkBtn(m.slice(0, 3), i + 1));
+
+      const todays = birthdayEntries.filter((e) => e.isToday);
+      if (todays.length) {
+        banner.innerHTML = `<span>🎂 <strong>Today (${curDay} ${MONTHS[curMonth - 1]}):</strong> ${todays.map((t) => t.card.dataset.name).join(', ')}</span><button type="button" class="support-btn" id="bdayOpenTodayBtn">View Profile &raquo;</button>`;
+        banner.querySelector('#bdayOpenTodayBtn')?.addEventListener('click', () => {
+          closeBirthdayCalendar();
+          openCharacterModal(todays[0].card);
+        });
+      } else {
+        const upcoming = birthdayEntries.slice().sort((a, b) => {
+          const da = ((a.month - curMonth + 12) % 12) * 32 + a.day;
+          const db = ((b.month - curMonth + 12) % 12) * 32 + b.day;
+          return da - db;
+        }).find((e) => (e.month > curMonth) || (e.month === curMonth && e.day >= curDay)) || birthdayEntries[0];
+        banner.innerHTML = upcoming
+          ? `<span>🎈 <strong>Next Birthday:</strong> ${upcoming.card.dataset.name} (${upcoming.label})</span><button type="button" class="support-btn" id="bdayOpenNextBtn">Open Profile &raquo;</button>`
+          : '<span>🎂 Character Birthday Archive</span>';
+        banner.querySelector('#bdayOpenNextBtn')?.addEventListener('click', () => {
+          if (upcoming) { closeBirthdayCalendar(); openCharacterModal(upcoming.card); }
+        });
+      }
+
+      const items = (monthFilter === 0 ? birthdayEntries : birthdayEntries.filter((e) => e.month === monthFilter))
+        .slice()
+        .sort((a, b) => (a.month - b.month) || (a.day - b.day));
+
+      gridWrap.innerHTML = '';
+      if (!items.length) {
+        gridWrap.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:var(--uma-muted);font-weight:700;">No recorded birthdays in this month.</p>';
+        return;
+      }
+      items.forEach((e) => {
+        const div = document.createElement('div');
+        div.className = 'bday-item' + (e.isToday ? ' today' : '');
+        const img = e.card.dataset.thumbImg || e.card.dataset.img || '1.png';
+        div.innerHTML = `
+          <img src="${img}" alt="${e.card.dataset.name}" onerror="this.src='1.png'" />
+          <div>
+            <h4>${e.card.dataset.name}</h4>
+            <small>${e.isToday ? '🎂 TODAY!' : e.label}</small>
+          </div>
+        `;
+        div.addEventListener('click', () => {
+          closeBirthdayCalendar();
+          openCharacterModal(e.card);
+        });
+        gridWrap.appendChild(div);
+      });
+    }
+
+    window.openBirthdayCalendar = function () {
+      if (!birthdayDialog) return;
+      renderBirthdayCalendar(curMonth);
+      birthdayDialog.classList.add('open');
+    };
+    window.closeBirthdayCalendar = function () {
+      birthdayDialog?.classList.remove('open');
+    };
+    document.getElementById('birthdayClose')?.addEventListener('click', closeBirthdayCalendar);
+    birthdayDialog?.addEventListener('click', (e) => {
+      if (e.target === birthdayDialog) closeBirthdayCalendar();
+    });
+
+    /* ── 17. DREAM TEAM 5-SLOT LINEUP BUILDER ── */
+    const TEAM_SLOTS = [
+      { key: 'sprint', label: 'SPRINT', color: '#ff4f8b' },
+      { key: 'mile',   label: 'MILE',   color: '#2a5dfa' },
+      { key: 'medium', label: 'MEDIUM', color: '#69c832' },
+      { key: 'long',   label: 'LONG',   color: '#7c4dff' },
+      { key: 'dirt',   label: 'DIRT',   color: '#ff9600' }
+    ];
+    let dreamTeam = {};
+    try { dreamTeam = JSON.parse(localStorage.getItem('umaDreamTeam')) || {}; } catch (_) { dreamTeam = {}; }
+
+    function getDefaultSlotCard(slotKey) {
+      const match = allCards.find((c) => {
+        const cat = (c.dataset.category || '').toLowerCase();
+        return slotKey === 'sprint' ? (cat === 'sprint' || cat === 'short') : cat === slotKey;
+      });
+      return match || allCards[0];
+    }
+
+    TEAM_SLOTS.forEach((s) => {
+      if (dreamTeam[s.key] === undefined || !allCards[Number(dreamTeam[s.key])]) {
+        dreamTeam[s.key] = Number(getDefaultSlotCard(s.key)?.dataset.origIndex || 0);
+      }
+    });
+
+    function saveDreamTeam() {
+      try { localStorage.setItem('umaDreamTeam', JSON.stringify(dreamTeam)); } catch (_) {}
+    }
+
+    window.applyTeamFromArray = function (arr) {
+      TEAM_SLOTS.forEach((s, i) => {
+        if (allCards[arr[i]]) dreamTeam[s.key] = arr[i];
+      });
+      saveDreamTeam();
+      renderDreamTeam();
+    };
+
+    function renderDreamTeam() {
+      const gridWrap = document.getElementById('dreamTeamGrid');
+      const sumWrap = document.getElementById('dreamTeamSummary');
+      if (!gridWrap || !sumWrap) return;
+
+      const sortedCards = allCards.slice().sort((a, b) => (a.dataset.name || '').localeCompare(b.dataset.name || ''));
+      gridWrap.innerHTML = '';
+
+      let totalSpd = 0, totalSta = 0, totalPow = 0, totalWit = 0;
+
+      TEAM_SLOTS.forEach((slot) => {
+        const card = allCards[Number(dreamTeam[slot.key])] || getDefaultSlotCard(slot.key);
+        totalSpd += Math.max(0, getRankScore(card.dataset.speed));
+        totalSta += Math.max(0, getRankScore(card.dataset.stamina));
+        totalPow += Math.max(0, getRankScore(card.dataset.power));
+        totalWit += Math.max(0, getRankScore(card.dataset.wit));
+
+        const el = document.createElement('div');
+        el.className = 'team-slot-card';
+        el.style.setProperty('--slot-color', slot.color);
+        const img = card.dataset.thumbImg || card.dataset.img || '1.png';
+        el.innerHTML = `
+          <div class="team-slot-head">
+            <span>${slot.label}</span>
+            <span>#${Number(card.dataset.origIndex) + 1}</span>
+          </div>
+          <div class="team-slot-media" title="Open profile">
+            <img src="${img}" alt="${card.dataset.name}" onerror="this.src='1.png'" />
+          </div>
+          <div class="team-slot-body">
+            <select aria-label="${slot.label} Runner"></select>
+            <div class="team-slot-stats">
+              <span>SPD ${card.dataset.speed}</span>
+              <span>STA ${card.dataset.stamina}</span>
+              <span>POW ${card.dataset.power}</span>
+              <span>WIT ${card.dataset.wit}</span>
+            </div>
+          </div>
+        `;
+        const sel = el.querySelector('select');
+        sortedCards.forEach((c) => {
+          const opt = document.createElement('option');
+          opt.value = c.dataset.origIndex;
+          opt.textContent = `${c.dataset.name} (${(c.dataset.category || '').toUpperCase()})`;
+          if (Number(c.dataset.origIndex) === Number(card.dataset.origIndex)) opt.selected = true;
+          sel.appendChild(opt);
+        });
+        sel.addEventListener('change', () => {
+          dreamTeam[slot.key] = Number(sel.value);
+          saveDreamTeam();
+          renderDreamTeam();
+        });
+        el.querySelector('.team-slot-media').addEventListener('click', () => openCharacterModal(card));
+        gridWrap.appendChild(el);
+      });
+
+      const avg = (n) => ((n / 35) * 100).toFixed(0);
+      sumWrap.innerHTML = `
+        <h3 style="margin:0 0 12px;font-family:var(--font-display);font-style:italic;font-weight:900;color:var(--uma-blue-deep);">🏆 TEAM POWER OVERVIEW (TOTAL SCORE: ${totalSpd + totalSta + totalPow + totalWit})</h3>
+        <div class="character-stats" style="margin:0;">
+          <div class="stat-row"><span class="stat-chevron-label">SPEED</span><div class="bar"><div class="fill" style="width:${avg(totalSpd)}%;background:#2a5dfa;"></div></div><p class="stat-rank-val">${avg(totalSpd)}%</p></div>
+          <div class="stat-row"><span class="stat-chevron-label">STAMINA</span><div class="bar"><div class="fill" style="width:${avg(totalSta)}%;background:#69c832;"></div></div><p class="stat-rank-val">${avg(totalSta)}%</p></div>
+          <div class="stat-row"><span class="stat-chevron-label">POWER</span><div class="bar"><div class="fill" style="width:${avg(totalPow)}%;background:#ff712f;"></div></div><p class="stat-rank-val">${avg(totalPow)}%</p></div>
+          <div class="stat-row"><span class="stat-chevron-label">WIT</span><div class="bar"><div class="fill" style="width:${avg(totalWit)}%;background:#7c4dff;"></div></div><p class="stat-rank-val">${avg(totalWit)}%</p></div>
+        </div>
+      `;
+    }
+
+    document.getElementById('teamAutoBestBtn')?.addEventListener('click', () => {
+      TEAM_SLOTS.forEach((s) => {
+        const pool = allCards.filter((c) => {
+          const cat = (c.dataset.category || '').toLowerCase();
+          return s.key === 'sprint' ? (cat === 'sprint' || cat === 'short') : cat === s.key;
+        });
+        const best = (pool.length ? pool : allCards).slice().sort((a, b) => {
+          const sa = ['speed','stamina','power','wit'].reduce((t, k) => t + getRankScore(a.dataset[k]), 0);
+          const sb = ['speed','stamina','power','wit'].reduce((t, k) => t + getRankScore(b.dataset[k]), 0);
+          return sb - sa;
+        })[0];
+        if (best) dreamTeam[s.key] = Number(best.dataset.origIndex);
+      });
+      saveDreamTeam();
+      renderDreamTeam();
+    });
+
+    document.getElementById('teamRandomBtn')?.addEventListener('click', () => {
+      TEAM_SLOTS.forEach((s) => {
+        const pool = allCards.filter((c) => {
+          const cat = (c.dataset.category || '').toLowerCase();
+          return s.key === 'sprint' ? (cat === 'sprint' || cat === 'short') : cat === s.key;
+        });
+        const srcPool = pool.length ? pool : allCards;
+        const pick = srcPool[Math.floor(Math.random() * srcPool.length)];
+        if (pick) dreamTeam[s.key] = Number(pick.dataset.origIndex);
+      });
+      saveDreamTeam();
+      renderDreamTeam();
+    });
+
+    document.getElementById('teamShareBtn')?.addEventListener('click', () => {
+      const code = TEAM_SLOTS.map((s) => dreamTeam[s.key]).join(',');
+      setUrlHash('team=' + code);
+      const btn = document.getElementById('teamShareBtn');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(window.location.href).catch(() => {});
+      }
+      if (btn) {
+        btn.textContent = '✓ Link Copied!';
+        setTimeout(() => { btn.textContent = '🔗 Share Team'; }, 1600);
+      }
+    });
+
+    document.getElementById('modalTeamBtn')?.addEventListener('click', () => {
+      if (activeCardIndex < 0) return;
+      const card = allCards[activeCardIndex];
+      let cat = (card?.dataset.category || 'mile').toLowerCase();
+      if (cat === 'short') cat = 'sprint';
+      const targetSlot = TEAM_SLOTS.some((s) => s.key === cat) ? cat : 'mile';
+      dreamTeam[targetSlot] = activeCardIndex;
+      saveDreamTeam();
+      renderDreamTeam();
+      const btn = document.getElementById('modalTeamBtn');
+      if (btn) {
+        btn.textContent = `✓ Added (${targetSlot.toUpperCase()})`;
+        setTimeout(() => { btn.textContent = '🏆 + Team'; }, 1500);
+      }
+    });
+
+    /* ── 18. UMA QUIZ (SILHOUETTE / QUOTE / VOICE) ── */
+    let quizMode = 'silhouette';
+    let quizScoreVal = 0;
+    let quizStreakVal = 0;
+    let quizBestVal = Number(safeGetStorage('umaQuizBest') || 0);
+    let quizLocked = false;
+
+    function syncQuizHUD() {
+      const s = document.getElementById('quizScore');
+      const st = document.getElementById('quizStreak');
+      const b = document.getElementById('quizBest');
+      if (s) s.textContent = String(quizScoreVal);
+      if (st) st.textContent = String(quizStreakVal);
+      if (b) b.textContent = String(quizBestVal);
+    }
+
+    function loadQuizQuestion() {
+      const stage = document.getElementById('quizStage');
+      if (!stage || allCards.length < 4) return;
+      quizLocked = false;
+      syncQuizHUD();
+
+      const voicePool = allCards.filter((c) => c.dataset.hasVoice === '1');
+      const pool = (quizMode === 'voice' && voicePool.length >= 4) ? voicePool : allCards;
+      const answer = pool[Math.floor(Math.random() * pool.length)];
+
+      const choices = [answer];
+      while (choices.length < 4) {
+        const cand = allCards[Math.floor(Math.random() * allCards.length)];
+        if (!choices.includes(cand)) choices.push(cand);
+      }
+      for (let i = choices.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [choices[i], choices[j]] = [choices[j], choices[i]];
+      }
+
+      const ansImg = answer.dataset.img || answer.dataset.thumbImg || '1.png';
+      let promptHTML = '';
+      if (quizMode === 'silhouette') {
+        promptHTML = `
+          <div style="font-size:12px;font-weight:900;color:var(--uma-amber);letter-spacing:0.1em;">WHO IS THIS UMAMUSUME?</div>
+          <div class="quiz-img-stage"><img id="quizRevealImg" class="silhouette" src="${ansImg}" alt="Mystery Uma" onerror="this.src='1.png'" /></div>
+        `;
+      } else if (quizMode === 'quote') {
+        promptHTML = `
+          <div style="font-size:12px;font-weight:900;color:var(--uma-amber);letter-spacing:0.1em;">WHO SAID THIS QUOTE?</div>
+          <blockquote style="margin:6px 0;font-family:var(--font-display);font-style:italic;font-weight:900;font-size:20px;max-width:560px;">"${answer.dataset.quote || ''}"</blockquote>
+          <small style="color:var(--uma-muted);font-weight:700;">Distance: ${(answer.dataset.category || '').toUpperCase()} &bull; Speed: ${answer.dataset.speed}</small>
+        `;
+      } else {
+        promptHTML = `
+          <div style="font-size:12px;font-weight:900;color:var(--uma-amber);letter-spacing:0.1em;">WHOSE VOICE SAMPLE IS THIS?</div>
+          <button type="button" class="cv-voice-btn" id="quizPlayVoiceBtn">🔊 Play Mystery Voice</button>
+          <small style="color:var(--uma-muted);font-weight:700;">Hint: ${(answer.dataset.category || '').toUpperCase()} Runner</small>
+        `;
+      }
+
+      stage.innerHTML = `
+        ${promptHTML}
+        <div class="quiz-options-grid">
+          ${choices.map((c, i) => `<button type="button" class="quiz-option-btn" data-ans-idx="${i}">${c.dataset.name}</button>`).join('')}
+        </div>
+        <div id="quizFeedbackRow" style="display:none;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;">
+          <strong id="quizFeedbackText"></strong>
+          <button type="button" class="filter-btn" id="quizViewCharBtn">View Profile &raquo;</button>
+          <button type="button" class="random-btn" id="quizNextBtn">Next Question &raquo;</button>
+        </div>
+      `;
+
+      const playMysteryVoice = () => {
+        if (!answer.dataset.voice || !VALID_LOCAL_VOICES.has(answer.dataset.voice)) return;
+        stopCharacterVoice();
+        characterVoice.src = answer.dataset.voice;
+        characterVoice.volume = 0.85;
+        characterVoice.play().then(() => duckBgm(true)).catch(() => {});
+      };
+      document.getElementById('quizPlayVoiceBtn')?.addEventListener('click', playMysteryVoice);
+
+      stage.querySelectorAll('.quiz-option-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (quizLocked) return;
+          quizLocked = true;
+          const picked = choices[Number(btn.dataset.ansIdx)];
+          const isRight = picked === answer;
+
+          stage.querySelectorAll('.quiz-option-btn').forEach((ob) => {
+            ob.disabled = true;
+            const c = choices[Number(ob.dataset.ansIdx)];
+            if (c === answer) ob.classList.add('correct');
+            else if (ob === btn && !isRight) ob.classList.add('wrong');
+          });
+
+          const revImg = document.getElementById('quizRevealImg');
+          if (revImg) revImg.classList.remove('silhouette');
+
+          if (isRight) {
+            quizScoreVal += 10;
+            quizStreakVal += 1;
+            if (quizStreakVal > quizBestVal) {
+              quizBestVal = quizStreakVal;
+              try { localStorage.setItem('umaQuizBest', String(quizBestVal)); } catch (_) {}
+            }
+          } else {
+            quizStreakVal = 0;
+          }
+          syncQuizHUD();
+
+          const fbRow = document.getElementById('quizFeedbackRow');
+          const fbText = document.getElementById('quizFeedbackText');
+          if (fbText) fbText.textContent = isRight ? `✓ Correct! It's ${answer.dataset.name}!` : `✗ It was ${answer.dataset.name}!`;
+          if (fbRow) fbRow.style.display = 'flex';
+          document.getElementById('quizViewCharBtn')?.addEventListener('click', () => openCharacterModal(answer));
+          document.getElementById('quizNextBtn')?.addEventListener('click', loadQuizQuestion);
+        });
+      });
+    }
+
+    document.querySelectorAll('.quiz-mode-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.quiz-mode-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        quizMode = btn.getAttribute('data-qmode') || 'silhouette';
+        loadQuizQuestion();
+      });
+    });
+
+    /* ── 19. DARK MODE (NIGHT TURF) & BILINGUAL EN / ID TOGGLE ── */
+    let isDarkMode = safeGetStorage('umaDarkMode') === '1';
+    function syncDarkModeUI() {
+      document.body.classList.toggle('dark-mode', isDarkMode);
+      document.querySelectorAll('.dark-mode-toggle').forEach((el) => {
+        el.textContent = isDarkMode ? '☀ Day' : '🌙 Night';
+      });
+    }
+    window.toggleDarkMode = function () {
+      isDarkMode = !isDarkMode;
+      safeSetStorage('umaDarkMode', isDarkMode ? '1' : '0');
+      syncDarkModeUI();
+    };
+    syncDarkModeUI();
+
+    const I18N_DICT = {
+      en: {
+        winningLiveTitle: 'Winning Live & Official PVs',
+        creatorHeading: 'About Me — Aspiring Software Engineer',
+        creatorGoalLbl: '🎯 GOAL / VISION',
+        creatorEduLbl: '🎓 EDUCATION',
+        creatorBio: 'Becoming a Software Engineer capable of developing impactful technology and building solutions that benefit many people.',
+        creatorPersona: 'Personality: Slightly shy yet approachable, prefers staying relaxed and conserving energy while striving to think and act maturely.',
+        dreamTeamTitle: 'Dream Team Builder',
+        dreamTeamDesc: 'Assemble a balanced 5-runner Twinkle Series lineup across Sprint, Mile, Medium, Long, and Dirt.',
+        umaQuizTitle: 'Uma Quiz Challenge'
+      },
+      id: {
+        winningLiveTitle: 'Winning Live & PV Resmi',
+        creatorHeading: 'Tentang Saya — Calon Software Engineer',
+        creatorGoalLbl: '🎯 CITA-CITA',
+        creatorEduLbl: '🎓 RIWAYAT PENDIDIKAN',
+        creatorBio: 'Bercita-cita menjadi seorang Software Engineer yang mampu mengembangkan teknologi dan menciptakan solusi yang bermanfaat bagi banyak orang.',
+        creatorPersona: 'Kepribadian: Termasuk pribadi yang agak pemalu, tetapi tidak terlalu tertutup. Lebih suka bersikap santai dan menghemat energi, serta berusaha berpikir dan bertindak dengan dewasa.',
+        dreamTeamTitle: 'Penyusun Dream Team',
+        dreamTeamDesc: 'Susun formasi 5 karakter seimbang untuk lintasan Sprint, Mile, Medium, Long, dan Dirt.',
+        umaQuizTitle: 'Tantangan Kuis Uma'
+      }
+    };
+    function applyLanguage(lang) {
+      currentLang = lang;
+      const dict = I18N_DICT[lang] || I18N_DICT.en;
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const k = el.getAttribute('data-i18n');
+        if (dict[k]) el.textContent = dict[k];
+      });
+      const heroDesc = document.querySelector('.kv-copy .BESAR');
+      if (heroDesc) {
+        heroDesc.textContent = lang === 'id'
+          ? 'Setiap balapan menyimpan cerita, dan para legenda ini tak terlupakan. Jelajahi 147 pelari, staf pendukung, karakter anime, Cinderella Gray, silsilah, dan Star Blossom.'
+          : 'Every race tells a story, and these legends are unforgettable. Explore 147 runners, support staff, anime exclusives, Cinderella Gray, lineages, and Star Blossom.';
+      }
+      const searchInpEl = document.getElementById('searchInput');
+      if (searchInpEl) {
+        searchInpEl.placeholder = lang === 'id'
+          ? 'Cari karakter berdasarkan nama atau kutipan...'
+          : 'Search character by name or quote...';
+      }
+      document.querySelectorAll('.lang-toggle-btn').forEach((el) => {
+        el.textContent = lang === 'id' ? '🌐 ID' : '🌐 EN';
+      });
+    }
+    window.toggleLanguage = function () {
+      const next = currentLang === 'en' ? 'id' : 'en';
+      safeSetStorage('umaLang', next);
+      applyLanguage(next);
+    };
+
+    renderVideoGrids();
+    renderDreamTeam();
+    loadQuizQuestion();
+    applyLanguage(currentLang);
     updateScrollChrome();
 
     window.addEventListener('load', () => {
