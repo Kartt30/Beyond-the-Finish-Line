@@ -1814,17 +1814,36 @@
     body.dark-mode .trainer-stack-pill { background: #1e2d54; color: #dbe6ff; border-color: #354e8a; }
     body.dark-mode .bday-spotlight-banner { background: #262040; color: #ffe7a3; }
     body.dark-mode .pagination a { background: #192548; color: #eaf0ff; border-color: #2c3e73; }
+    body.dark-mode .vc-thumb-btn.active { background: var(--uma-blue); color: #ffffff; border-color: var(--uma-yellow); }
+    body.dark-mode .modal-fav-btn { background: #1d2b52; border-color: #3a5294; color: #eef4ff; }
+    body.dark-mode .modal-fav-btn.active { background: #4f3a0a; border-color: #ffc833; color: #ffe285; }
+    body.dark-mode .cv-voice-btn { background: #1d3166; border-color: #4f7cff; color: #ffffff; }
+    body.dark-mode .cv-voice-btn:disabled { background: #192444; border-color: #2d3e6d; color: #8c9cc4; }
+    body.dark-mode .character-modal-right h2 { color: #ffffff; }
+    body.dark-mode .character-modal-right .quote { background: #1c2a4d; color: #eef4ff; }
+    body.dark-mode .character-modal-right .desc { color: #c8d5f2; }
+    body.dark-mode .stat-rank-val { background: #1e2d54; color: #ffffff; }
+    body.dark-mode .bar { background: #23335e; }
+    body.dark-mode .modal-nav-btn { background: #1c2a4d; border-color: #364e8c; color: #eef4ff; }
+    body.dark-mode .modal-bottom-actions { border-top-color: #263868; }
+    body.dark-mode .character-close { background: #1c2a4d; border-color: #3a5294; color: #ffffff; }
+    body.dark-mode .pedigree-char-chip { background: #1c2a4d; color: #eef4ff; }
+    body.dark-mode .slider-arrow-btn { background: #1c2a4d; color: #9ec0ff; border-color: #4f7cff; }
+    body.dark-mode .support-btn { background: #1d2d57; color: #dbe6ff; border-color: #3b5599; }
 
     /* ── MOBILE OPTIMIZATION SUITE ── */
     .site-wrapper { overflow-x: clip; }
     button, a, select, input { touch-action: manipulation; }
     .modal-top-meta { flex-wrap: wrap; }
-    .mobile-bar__actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .mobile-bar { gap: 8px; padding: 0 12px; }
+    .mobile-bar__brand { min-width: 0; flex: 1; overflow: hidden; }
+    .mobile-bar__brand span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .mobile-bar__actions { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
     .mobile-quick-pill {
       border: 1.5px solid rgba(255,255,255,0.45); background: rgba(255,255,255,0.14);
-      color: #fff; border-radius: 999px; padding: 5px 9px;
+      color: #fff; border-radius: 999px; padding: 5px 8px;
       font-family: var(--font-display); font-weight: 900; font-size: 11px;
-      cursor: pointer; white-space: nowrap;
+      cursor: pointer; white-space: nowrap; line-height: 1.1;
     }
 
     @media (max-width: 780px) {
@@ -1881,20 +1900,20 @@
       .banner-slide { height: 138px; }
       .bento-tile.featured { grid-row: span 1; min-height: 190px; }
 
-      .search-filter-panel { padding: 12px; border-radius: 14px; margin-bottom: 16px; }
-      .search-controls-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+      .search-filter-panel { padding: 12px; border-radius: 14px; margin-bottom: 16px; overflow: hidden; max-width: 100%; }
+      .search-controls-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; margin-bottom: 10px; }
       .search-box { grid-column: 1 / -1; min-width: 0; }
       .search-box input { font-size: 14px; padding: 10px 38px; }
       .sort-select, .stat-filter-btn, .search-controls-row .random-btn {
-        width: 100%; padding: 10px 10px; font-size: 12px; text-align: center;
+        width: 100%; min-width: 0; max-width: 100%; padding: 10px 8px; font-size: 11.5px;
+        text-align: center; overflow: hidden; text-overflow: ellipsis;
       }
-      .filter-pills-row { flex-direction: column; align-items: stretch; gap: 8px; }
+      .filter-pills-row { flex-direction: column; align-items: stretch; gap: 8px; width: 100%; min-width: 0; max-width: 100%; }
       .filter-pills {
-        flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch;
-        scrollbar-width: none; padding-bottom: 2px; gap: 6px;
+        width: 100%; min-width: 0; max-width: 100%;
+        flex-wrap: wrap; overflow-x: visible; padding-bottom: 0; gap: 6px;
       }
-      .filter-pills::-webkit-scrollbar { display: none; }
-      .filter-btn { flex-shrink: 0; padding: 6px 12px; font-size: 11.5px; }
+      .filter-btn { padding: 6px 10px; font-size: 11px; }
       .roster-status { text-align: right; font-size: 11.5px; }
 
       .container { gap: 10px; }
@@ -11501,8 +11520,13 @@ data-color="#e8b4d8"
         track.appendChild(slide);
       });
 
-      document.getElementById('sliderPrev')?.addEventListener('click', () => track.scrollBy({ left: -460, behavior: 'smooth' }));
-      document.getElementById('sliderNext')?.addEventListener('click', () => track.scrollBy({ left: 460, behavior: 'smooth' }));
+      const getSliderStep = () => {
+        const firstSlide = track.querySelector('.banner-slide');
+        const gap = parseFloat(window.getComputedStyle(track).gap) || 16;
+        return firstSlide ? Math.round(firstSlide.getBoundingClientRect().width + gap) : 320;
+      };
+      document.getElementById('sliderPrev')?.addEventListener('click', () => track.scrollBy({ left: -getSliderStep(), behavior: 'smooth' }));
+      document.getElementById('sliderNext')?.addEventListener('click', () => track.scrollBy({ left: getSliderStep(), behavior: 'smooth' }));
     }
 
     function renderHighlights() {
@@ -12811,13 +12835,18 @@ data-color="#e8b4d8"
           openCharacterModal(todays[0].card);
         });
       } else {
-        const upcoming = birthdayEntries.slice().sort((a, b) => {
-          const da = ((a.month - curMonth + 12) % 12) * 32 + a.day;
-          const db = ((b.month - curMonth + 12) % 12) * 32 + b.day;
-          return da - db;
-        }).find((e) => (e.month > curMonth) || (e.month === curMonth && e.day >= curDay)) || birthdayEntries[0];
+        const todayStart = new Date(nowDate.getFullYear(), nowDate.getMonth(), nowDate.getDate());
+        const daysUntil = (m, d) => {
+          let next = new Date(nowDate.getFullYear(), m - 1, d);
+          if (next < todayStart) next = new Date(nowDate.getFullYear() + 1, m - 1, d);
+          return Math.round((next - todayStart) / 86400000);
+        };
+        const upcoming = birthdayEntries
+          .slice()
+          .sort((a, b) => daysUntil(a.month, a.day) - daysUntil(b.month, b.day))[0];
+        const diffDays = upcoming ? daysUntil(upcoming.month, upcoming.day) : 0;
         banner.innerHTML = upcoming
-          ? `<span>🎈 <strong>Next Birthday:</strong> ${upcoming.card.dataset.name} (${upcoming.label})</span><button type="button" class="support-btn" id="bdayOpenNextBtn">Open Profile &raquo;</button>`
+          ? `<span>🎈 <strong>Next Birthday:</strong> ${upcoming.card.dataset.name} (${upcoming.label} &bull; in ${diffDays}d)</span><button type="button" class="support-btn" id="bdayOpenNextBtn">Open Profile &raquo;</button>`
           : '<span>🎂 Character Birthday Archive</span>';
         banner.querySelector('#bdayOpenNextBtn')?.addEventListener('click', () => {
           if (upcoming) { closeBirthdayCalendar(); openCharacterModal(upcoming.card); }
@@ -13161,7 +13190,11 @@ data-color="#e8b4d8"
     function syncDarkModeUI() {
       document.body.classList.toggle('dark-mode', isDarkMode);
       document.querySelectorAll('.dark-mode-toggle').forEach((el) => {
-        el.textContent = isDarkMode ? '☀ Day' : '🌙 Night';
+        if (el.classList.contains('mobile-quick-pill')) {
+          el.textContent = isDarkMode ? '☀' : '🌙';
+        } else {
+          el.textContent = isDarkMode ? '☀ Day' : '🌙 Night';
+        }
       });
     }
     window.toggleDarkMode = function () {
@@ -13215,7 +13248,11 @@ data-color="#e8b4d8"
           : 'Search character by name or quote...';
       }
       document.querySelectorAll('.lang-toggle-btn').forEach((el) => {
-        el.textContent = lang === 'id' ? '🌐 ID' : '🌐 EN';
+        if (el.classList.contains('mobile-quick-pill')) {
+          el.textContent = lang === 'id' ? 'ID' : 'EN';
+        } else {
+          el.textContent = lang === 'id' ? '🌐 ID' : '🌐 EN';
+        }
       });
     }
     window.toggleLanguage = function () {
