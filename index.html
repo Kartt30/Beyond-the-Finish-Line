@@ -1470,16 +1470,21 @@
       box-shadow: 0 10px 28px rgba(17, 42, 120, 0.07);
     }
     .cmp-stat-row {
-      display: grid; grid-template-columns: 96px 1fr 110px 1fr; align-items: center; gap: 12px;
-      padding: 10px 0; border-bottom: 1px solid #f0f4fc;
+      display: grid; grid-template-columns: 96px 1fr 128px; align-items: center; gap: 14px;
+      padding: 12px 0; border-bottom: 1px solid #f0f4fc;
     }
     @media (max-width: 640px) {
-      .cmp-stat-row { grid-template-columns: 1fr; gap: 6px; }
+      .cmp-stat-row { grid-template-columns: 1fr; gap: 8px; }
     }
-    .cmp-bar-left { display: flex; justify-content: flex-end; }
+    .cmp-dual-bars { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+    .cmp-bar-line { display: grid; grid-template-columns: 22px 1fr 38px; align-items: center; gap: 8px; }
+    .cmp-runner-tag {
+      font-family: var(--font-display); font-style: italic; font-weight: 900; font-size: 11px;
+      text-align: center; color: var(--uma-muted);
+    }
     .cmp-win-tag {
       font-family: var(--font-display); font-style: italic; font-weight: 900; font-size: 11px;
-      padding: 3px 8px; border-radius: 999px; background: #eef3ff; color: var(--uma-blue-deep);
+      padding: 4px 10px; border-radius: 999px; background: #eef3ff; color: var(--uma-blue-deep);
       text-align: center;
     }
     .cmp-win-tag.a { background: #e2f6e5; color: #166b27; }
@@ -1830,6 +1835,26 @@
     body.dark-mode .pedigree-char-chip { background: #1c2a4d; color: #eef4ff; }
     body.dark-mode .slider-arrow-btn { background: #1c2a4d; color: #9ec0ff; border-color: #4f7cff; }
     body.dark-mode .support-btn { background: #1d2d57; color: #dbe6ff; border-color: #3b5599; }
+    body.dark-mode .kv-spotlight { background: #141e38; border-color: rgba(110, 148, 255, 0.35); }
+    body.dark-mode .kv-spotlight__info h3 { color: #ffffff; }
+    body.dark-mode .kv-spotlight__info p { color: #c7d4f2; }
+    body.dark-mode .kv-spotlight__cta { color: #79a8ff; }
+    body.dark-mode .quiz-score-pills span { background: #1e2d54; color: #eaf0ff; border: 1px solid #354e8a; }
+    body.dark-mode .cmp-stat-row { border-bottom-color: #253663; }
+    body.dark-mode .cmp-win-tag { background: #1e2d54; color: #eaf0ff; border: 1px solid #354e8a; }
+    body.dark-mode .cmp-win-tag.a { background: #143d22; color: #8ef5a8; border: 1px solid #2a7a42; }
+    body.dark-mode .cmp-win-tag.b { background: #4a1533; color: #ff9ed2; border: 1px solid #8c2a60; }
+    body.dark-mode .sound-bgm-card.playing { background: linear-gradient(135deg, #1d2c59, #3b1942) !important; border-color: var(--uma-pink); }
+    body.dark-mode .char-tooltip { background: #141e38; border-color: #3a5294; color: #eaf0ff; }
+    body.dark-mode .char-tooltip-name { color: #ffffff; }
+    body.dark-mode .char-tooltip-img-wrap { background: linear-gradient(160deg, #1a274a 0%, #101830 100%); }
+    body.dark-mode .empty-roster { background: #141e38; border-color: #2f4378; color: #eaf0ff; }
+    body.dark-mode .quiz-img-stage { background: linear-gradient(135deg, #1b284d, #2d1b42); border-color: #364e8c; }
+    body.dark-mode .team-slot-media { background: #192548; }
+    body.dark-mode .quiz-option-btn:hover:not(:disabled) { background: #243666; border-color: var(--uma-blue); }
+    body.dark-mode .stat-filter-btn:hover,
+    body.dark-mode .stat-filter-btn.has-active { background: #22356b; color: #ffffff; border-color: var(--uma-blue); }
+    body.dark-mode .hdr-icon-btn:hover { background: #243666; color: #ffffff; }
 
     /* ── MOBILE OPTIMIZATION SUITE ── */
     .site-wrapper { overflow-x: clip; }
@@ -12348,9 +12373,19 @@ data-color="#e8b4d8"
         rowsHTML += `
           <div class="cmp-stat-row">
             <span class="stat-chevron-label" style="--modal-accent:${cardA.dataset.color || '#2a5dfa'}">${label}</span>
-            <div class="bar cmp-bar-left"><div class="fill" style="width:${wA};background:${cardA.dataset.color || '#2a5dfa'}"></div></div>
+            <div class="cmp-dual-bars">
+              <div class="cmp-bar-line">
+                <span class="cmp-runner-tag">A</span>
+                <div class="bar"><div class="fill" style="width:${wA};background:${cardA.dataset.color || '#2a5dfa'}"></div></div>
+                <span class="stat-rank-val">${rA}</span>
+              </div>
+              <div class="cmp-bar-line">
+                <span class="cmp-runner-tag">B</span>
+                <div class="bar"><div class="fill" style="width:${wB};background:${cardB.dataset.color || '#ff79d0'}"></div></div>
+                <span class="stat-rank-val">${rB}</span>
+              </div>
+            </div>
             ${badge}
-            <div class="bar"><div class="fill" style="width:${wB};background:${cardB.dataset.color || '#ff79d0'}"></div></div>
           </div>
         `;
       });
