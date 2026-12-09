@@ -2216,6 +2216,35 @@
       background: #eef3ff; color: var(--uma-blue-deep); border: 1px solid #d5e0fa;
     }
     .pq-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pq-bars { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 14px; margin: 10px 0 14px; }
+    .pq-bar-item { display: flex; flex-direction: column; gap: 3px; }
+    .pq-bar-head { display: flex; justify-content: space-between; font-size: 10.5px; font-weight: 800; color: var(--uma-muted); }
+    .pq-bar-track { height: 6px; border-radius: 999px; background: #e8eefc; overflow: hidden; }
+    .pq-bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--uma-blue), var(--uma-pink)); }
+    .pq-runners-up {
+      width: 100%; max-width: 680px; margin-top: 14px; padding-top: 14px;
+      border-top: 2px dashed #dce4f7; text-align: left;
+    }
+    .pq-runners-title {
+      font-family: var(--font-display); font-style: italic; font-weight: 900;
+      font-size: 12px; letter-spacing: 0.08em; color: var(--uma-muted); margin: 0 0 10px;
+    }
+    .pq-runners-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .pq-runner-card {
+      display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 14px;
+      background: #f8faff; border: 2px solid #dce4f7; cursor: pointer; transition: all 0.2s ease;
+    }
+    .pq-runner-card:hover { border-color: var(--uma-amber); transform: translateY(-2px); }
+    .pq-runner-card img { width: 46px; height: 46px; border-radius: 10px; object-fit: cover; object-position: 50% 20%; flex-shrink: 0; }
+    .pq-runner-card h4 { margin: 0 0 2px; font-family: var(--font-display); font-weight: 900; font-size: 13px; color: var(--uma-blue-deep); }
+    .pq-runner-card small { font-size: 11px; font-weight: 800; color: var(--uma-amber); }
+    body.dark-mode .pq-bar-track { background: #1e2d54; }
+    body.dark-mode .pq-runners-up { border-top-color: #2c3e6e; }
+    body.dark-mode .pq-runner-card { background: #182342; border-color: #2f4378; }
+    body.dark-mode .pq-runner-card h4 { color: #ffffff; }
+    @media (max-width: 600px) {
+      .pq-bars, .pq-runners-grid { grid-template-columns: 1fr; }
+    }
     body.dark-mode .pq-progress-bar { background: #1e2d54; }
     body.dark-mode .pq-question, body.dark-mode .pq-result-body h3 { color: #ffffff; }
     body.dark-mode .pq-result-desc { color: #d5e1ff; }
@@ -12989,164 +13018,300 @@ data-color="#e8b4d8"
       if (b) b.textContent = String(quizBestVal);
     }
 
+    // 7 Dimensions: [E: Energy, D: Discipline, W: Warmth, A: Ambition, I: Intellect, C: Chaos, G: Grit] (0..10)
+    // Curated lore-accurate personality vectors for ALL 145 official Uma Musume!
+    const UMA_PERSONALITY_DB = {
+      'AGNES TACHYON': [6, 3, 4, 8, 10, 9, 6],
+      'CHEVAL GRAND': [4, 8, 6, 6, 6, 2, 9],
+      'T.M OPERA O': [9, 6, 7, 10, 7, 9, 8],
+      'OGURI CAP': [6, 7, 8, 6, 4, 4, 10],
+      'MANHATTAN CAFE': [2, 6, 4, 5, 8, 5, 8],
+      'DREAM JOURNEY': [4, 7, 4, 8, 8, 4, 8],
+      'TOKAI TEIO': [10, 6, 8, 9, 6, 6, 9],
+      'SILENT SUZUKA': [4, 7, 7, 6, 6, 2, 7],
+      'GOLD SHIP': [9, 1, 6, 7, 6, 10, 8],
+      'FOREVER YOUNG': [8, 7, 7, 9, 6, 5, 9],
+      'RICE SHOWER': [3, 7, 9, 4, 5, 2, 10],
+      'FUJI KISEKI': [7, 8, 9, 7, 8, 3, 7],
+      'KITASAN BLACK': [9, 7, 10, 8, 5, 5, 10],
+      'SATONO DIAMOND': [6, 8, 9, 8, 7, 3, 8],
+      'STAY GOLD': [5, 3, 5, 6, 6, 7, 9],
+      'SYMBOLY RUDOLF': [5, 10, 7, 10, 9, 2, 8],
+      'AGNES DIGITAL': [10, 5, 9, 6, 7, 9, 8],
+      'JUNGLE POCKET': [9, 5, 6, 9, 4, 7, 9],
+      'NARITA TOP ROAD': [7, 9, 9, 7, 6, 2, 9],
+      'ADMIRE VEGA': [2, 8, 4, 8, 7, 2, 9],
+      'ALMOND EYE': [6, 9, 7, 10, 9, 2, 9],
+      'GENTILDONNA': [6, 9, 5, 10, 7, 2, 9],
+      'VODKA': [8, 4, 7, 9, 4, 7, 9],
+      'DAIWA SCARLET': [8, 9, 6, 10, 7, 4, 9],
+      'SEIUN SKY': [4, 2, 6, 6, 10, 8, 5],
+      'NISHINO FLOWER': [5, 8, 10, 5, 7, 2, 7],
+      'SPECIAL WEEK': [9, 6, 10, 7, 4, 5, 9],
+      'MEJIRO MCQUEEN': [5, 9, 7, 9, 8, 2, 8],
+      'MEISHO DOTO': [4, 7, 9, 3, 4, 4, 9],
+      'HARU URARA': [10, 5, 10, 4, 2, 7, 10],
+      'BELNO LIGHT': [5, 8, 10, 4, 9, 2, 7],
+      'TAMAMO CROSS': [9, 6, 7, 9, 5, 7, 10],
+      'MATIKANE TANHAUSER': [7, 7, 9, 5, 5, 5, 9],
+      'EL CONDOR PASA': [10, 6, 8, 9, 5, 8, 9],
+      'GRASS WONDER': [4, 9, 7, 8, 8, 2, 8],
+      'KING HALO': [7, 8, 7, 10, 6, 4, 10],
+      'SUPER CREEK': [4, 7, 10, 5, 7, 2, 7],
+      'DANTSU FLAME': [8, 6, 7, 8, 5, 5, 8],
+      'MR C.B.': [6, 3, 6, 7, 8, 7, 7],
+      'MEJIRO PALMER': [9, 3, 8, 6, 4, 8, 7],
+      'DAITAKU HELIOS': [10, 3, 9, 6, 5, 9, 6],
+      'DAICHI RUBY': [4, 9, 5, 9, 8, 1, 8],
+      'YAE NO MUTEKI': [6, 10, 7, 8, 6, 2, 9],
+      'MIHONO BOURBON': [4, 10, 6, 8, 8, 2, 9],
+      'WINING TICKET': [10, 5, 9, 8, 3, 7, 10],
+      'HISHI AKEBONO': [9, 6, 10, 6, 4, 5, 8],
+      'TWIN TURBO': [10, 1, 7, 8, 2, 10, 9],
+      'BIWA HAYAHIDE': [4, 9, 7, 8, 10, 2, 8],
+      'ASTON MACHAN': [6, 7, 8, 7, 7, 5, 8],
+      'SYMBOLI KRIS S': [2, 9, 5, 8, 7, 1, 9],
+      'TOSEN JORDAN': [8, 4, 7, 7, 5, 7, 7],
+      'MEJIRO DOBER': [4, 8, 6, 7, 7, 2, 8],
+      'MEJIRO RAMONU': [4, 9, 5, 10, 9, 2, 8],
+      'MEJIRO BRIGHT': [2, 5, 8, 5, 7, 4, 7],
+      'MEJIRO ARDAN': [4, 9, 8, 7, 8, 1, 9],
+      'SAKURA CHIYONO O': [8, 8, 9, 7, 5, 3, 9],
+      'SAKURA BAKUSHIN O': [10, 6, 8, 9, 2, 8, 9],
+      'MARUZENSKY': [8, 6, 9, 8, 7, 5, 7],
+      'ORFEVRE': [6, 8, 3, 10, 8, 4, 9],
+      'FENOMENO': [4, 9, 6, 8, 7, 2, 9],
+      'RHEIN KRAFT': [5, 8, 7, 7, 8, 2, 8],
+      'SMART FALCON': [9, 7, 9, 9, 6, 5, 8],
+      'INARI ONE': [9, 6, 8, 8, 5, 6, 9],
+      'FINE MOTION': [7, 6, 9, 6, 8, 5, 6],
+      'AIR GROOVE': [5, 10, 6, 9, 9, 1, 8],
+      'EISHIN FLASH': [4, 10, 7, 8, 9, 1, 8],
+      'NICE NATURE': [5, 6, 9, 3, 7, 4, 8],
+      'INES FUJIN': [9, 7, 9, 7, 5, 4, 9],
+      'MAYANO TOP GUN': [9, 4, 8, 8, 5, 8, 7],
+      'BUENA VISTA': [6, 8, 8, 9, 8, 2, 8],
+      'CESARIO': [4, 9, 7, 8, 8, 1, 8],
+      'TAIKI SHUTTLE': [10, 5, 10, 7, 4, 7, 7],
+      'HISHI AMAZON': [8, 6, 7, 9, 5, 5, 10],
+      'SWEEP TOSHO': [7, 3, 5, 9, 6, 9, 7],
+      'NARITA BRIAN': [4, 6, 2, 10, 7, 3, 10],
+      'NARITA TAISHIN': [3, 6, 4, 8, 7, 3, 9],
+      'YUKINO BIJIN': [6, 8, 9, 6, 6, 2, 8],
+      'MEJIRO RYAN': [7, 8, 8, 7, 5, 3, 9],
+      'CURREN CHAN': [8, 6, 8, 9, 8, 6, 7],
+      'AIR SHAKUR': [3, 7, 2, 8, 10, 4, 7],
+      'GOLD CITY': [6, 7, 6, 9, 6, 3, 8],
+      'SEEKING THE PEARL': [8, 7, 7, 9, 7, 5, 8],
+      'MARVELOUS SUNDAY': [10, 4, 9, 6, 5, 10, 7],
+      'KAWAKAMI PRINCESS': [9, 5, 8, 9, 4, 7, 9],
+      'SHINKO WIND': [8, 2, 5, 7, 4, 9, 7],
+      'ZENNO ROB ROY': [3, 8, 8, 6, 9, 3, 8],
+      'NAKAYAMA FESTA': [5, 2, 4, 8, 7, 8, 8],
+      'BAMBOO MEMORY': [8, 9, 7, 8, 5, 3, 9],
+      'BIKO PEGASUS': [10, 6, 9, 8, 4, 8, 9],
+      'MATIKANE FUKUKITARU': [9, 4, 8, 6, 5, 10, 7],
+      'IKUNO DICTUS': [4, 10, 7, 7, 10, 1, 8],
+      'SIRIUS SYMBOLI': [5, 4, 3, 9, 7, 6, 8],
+      'LITTLE COCON': [7, 6, 5, 9, 7, 5, 8],
+      'TRANSCEND': [8, 6, 7, 8, 9, 6, 7],
+      'STILL IN LOVE': [4, 7, 8, 7, 7, 5, 8],
+      'ONLY LOVE YOU': [8, 6, 9, 7, 5, 4, 7],
+      'CALSTONE LIGHT O': [9, 6, 6, 8, 3, 7, 8],
+      'TANINO GIMLET': [6, 4, 5, 9, 6, 9, 8],
+      'SAKURA LAUREL': [6, 8, 9, 8, 7, 2, 10],
+      'ROSE KINGDOM': [6, 8, 6, 9, 8, 2, 8],
+      'SAKURA CHITOSE O': [8, 7, 8, 7, 6, 4, 8],
+      'ADMIRE GROOVE': [5, 9, 5, 9, 8, 2, 8],
+      'AIR MESSIAH': [4, 8, 6, 8, 8, 2, 8],
+      'BELIEVE': [6, 8, 7, 8, 6, 2, 9],
+      'BLAST ONEPIECE': [7, 6, 7, 8, 5, 5, 9],
+      'BUBBLE GUM FELLOW': [8, 6, 8, 7, 6, 5, 7],
+      'CHRONO GENESIS': [5, 9, 7, 9, 9, 2, 8],
+      'COPANO RICKEY': [9, 6, 9, 7, 6, 8, 7],
+      "CURREN BOUQUETD'OR": [6, 8, 8, 8, 7, 2, 8],
+      'DARING HEART': [7, 7, 6, 9, 7, 4, 8],
+      'DARING TACT': [6, 8, 7, 9, 8, 2, 9],
+      'DURAMENTE': [6, 8, 4, 10, 7, 3, 10],
+      'DURANDAL': [7, 8, 6, 9, 7, 5, 8],
+      'EPIPHANEIA': [7, 7, 6, 9, 6, 4, 9],
+      'ESPOIR CITY': [8, 5, 6, 9, 5, 6, 9],
+      'FURIOSO': [6, 8, 7, 8, 6, 2, 9],
+      'FUSAICHI PANDORA': [8, 5, 7, 9, 7, 7, 8],
+      'GRAN ALEGRIA': [8, 7, 8, 9, 7, 4, 8],
+      'HISHI MIRACLE': [4, 4, 8, 3, 5, 6, 8],
+      'HOKKO TARUMAE': [8, 8, 9, 7, 6, 3, 9],
+      'K.S. MIRACLE': [5, 8, 9, 6, 7, 2, 9],
+      'KATSURAGI ACE': [8, 7, 7, 9, 6, 4, 9],
+      'LOGOTYPE': [6, 8, 7, 8, 7, 2, 8],
+      'LUCKY LILAC': [6, 8, 8, 8, 7, 2, 8],
+      'MARCHE LORRAINE': [6, 8, 6, 9, 7, 3, 9],
+      'NEO UNIVERSE': [4, 6, 6, 7, 10, 7, 7],
+      'NO REASON': [8, 3, 6, 8, 4, 9, 8],
+      'NORTH FLIGHT': [7, 8, 7, 9, 7, 3, 8],
+      'RED DESIRE': [7, 8, 6, 9, 7, 3, 9],
+      'ROYCE AND ROYCE': [6, 7, 8, 7, 7, 4, 8],
+      'SAMSON BIG': [7, 6, 8, 7, 5, 4, 10],
+      'SATONO CROWN': [7, 7, 7, 9, 7, 4, 9],
+      'SOUNDS OF EARTH': [7, 6, 8, 7, 7, 6, 8],
+      'TAP DANCE CITY': [9, 5, 8, 8, 5, 8, 8],
+      'TSURUMARU TSUYOSHI': [6, 7, 9, 6, 5, 3, 10],
+      'VERXINA': [6, 9, 6, 9, 8, 2, 9],
+      'VIVLOS': [8, 6, 8, 8, 7, 6, 7],
+      'VICTOIRE PISA': [6, 9, 6, 9, 8, 2, 8],
+      'WIN VARIATION': [5, 8, 7, 8, 8, 2, 9],
+      'WONDER ACUTE': [4, 8, 9, 5, 7, 2, 9],
+      'YAMANIN ZEPHYR': [5, 7, 7, 7, 7, 3, 8],
+      'RULERSHIP': [6, 8, 5, 10, 8, 3, 8],
+      'KISEKI': [7, 6, 7, 8, 6, 5, 9],
+      'EFFORIA': [8, 7, 6, 9, 6, 4, 9],
+      'PHALAENOPSIS': [4, 9, 7, 8, 8, 1, 9]
+    };
+
+    // 12 Diverse, Non-Repetitive Questions with 5 Distinct Options Each (positive & negative deltas across 7 traits)
     const PERSONALITY_QUESTIONS = [
       {
-        en: 'Before a big race starts, what is going through your mind?',
-        id: 'Sebelum balapan besar dimulai, apa yang ada di pikiranmu?',
+        en: 'It is finally the weekend! How do you recharge your battery?',
+        id: 'Akhirnya akhir pekan! Gimana caramu isi ulang tenaga?',
         opts: [
-          { ico: '⚡', en: 'Dash straight to the front and never look back!', id: 'Langsung melesat ke depan dan jangan menoleh ke belakang!', add: { speed: 2, royal: 1 } },
-          { ico: '🧪', en: 'Calculate every split time, wind angle, and rival stamina.', id: 'Hitung semua tempo, arah angin, dan stamina lawan.', add: { genius: 2, speed: 1 } },
-          { ico: '👑', en: 'The crowd came to witness my shining legend today.', id: 'Semua penonton datang buat menyaksikan legendaku hari ini.', add: { royal: 2, chaos: 1 } },
-          { ico: '🔥', en: 'No matter how tough it gets, I will give 120% until the finish!', id: 'Seberat apa pun, aku bakal kasih 120% sampai garis finis!', add: { grit: 2, heart: 1 } }
+          { ico: '🎉', en: 'Hang out somewhere lively — the louder and more fun, the better!', id: 'Nongkrong di tempat rame — makin seru dan heboh makin mantap!', d: { E: 2.5, W: 1.5, C: 1 } },
+          { ico: '☕', en: 'Quiet solo time with coffee, books, or headphones on.', id: 'Me-time tenang sambil ngopi, baca, atau pasang earphone.', d: { E: -2.5, I: 2, C: -1 } },
+          { ico: '🛏️', en: 'Sleep in late, zero plans, just vibe with the wind.', id: 'Bangun siang, tanpa rencana, ngikutin arus santai aja.', d: { E: -1.5, D: -2.5, C: 1.5 } },
+          { ico: '🛍️', en: 'Dress up, hit a trendy cafe, and take aesthetic photos!', id: 'Dandan keren, ke kafe estetik, dan foto-foto seru!', d: { E: 1.5, A: 1.5, C: 1 } },
+          { ico: '🏃', en: 'Still stick to my workout/hobby routine — consistency feels good.', id: 'Tetap jalanin rutinitas olahraga/hobi — konsisten itu bikin puas.', d: { D: 2.5, G: 1.5, C: -1.5 } }
         ]
       },
       {
-        en: 'How do you handle a brutal training schedule at Tracen Academy?',
-        id: 'Gimana caramu menghadapi jadwal latihan super berat di Tracen Academy?',
+        en: 'You just suffered a painful setback or failed something important. What happens next?',
+        id: 'Kamu baru aja gagal di hal yang penting banget. Apa yang terjadi selanjutnya?',
         opts: [
-          { ico: '🍖', en: 'Train till I drop, then demolish five bowls at the cafeteria!', id: 'Latihan sampai habis tenaga, lalu habisin 5 porsi di kantin!', add: { grit: 2, heart: 1 } },
-          { ico: '🎲', en: 'Skip the boring drill and invent my own wild routine!', id: 'Skip latihan membosankan, bikin rutinitas nyeleneh sendiri!', add: { chaos: 2, grit: 1 } },
-          { ico: '📋', en: 'Follow a strict plan and refine every detail to perfection.', id: 'Ikuti rencana ketat dan sempurnakan setiap detailnya.', add: { royal: 2, genius: 1 } },
-          { ico: '🌸', en: 'Keep smiling and cheer on my teammates so we all finish together.', id: 'Tetap senyum dan semangatin teman biar finis bareng-bareng.', add: { heart: 2, chaos: 1 } }
+          { ico: '🔍', en: 'Dissect every single mistake calmly until I find the exact fix.', id: 'Bedah setiap kesalahan dengan tenang sampai ketemu solusinya.', d: { I: 2.5, D: 2, C: -1.5 } },
+          { ico: '🌧️', en: 'Blame myself for a bit… then wipe my tears and keep trying anyway.', id: 'Sempat nyalahin diri sendiri… tapi habis itu usap air mata dan coba lagi.', d: { W: 1.5, A: -2, G: 2.5 } },
+          { ico: '🔥', en: 'My pride refuses to accept this — I will come back twice as strong!', id: 'Gengsiku nolak kalah gini — aku bakal balik dua kali lebih kuat!', d: { A: 2.5, G: 2, E: 1 } },
+          { ico: '😂', en: 'Laugh it off! Failure just makes the comeback story funnier.', id: 'Ketawain aja! Gagal malah bikin cerita comeback-nya makin kocak.', d: { C: 2.5, E: 1.5, D: -1.5 } },
+          { ico: '🧊', en: 'Say nothing, lock in alone, and train silently until nobody can beat me.', id: 'Diam aja, fokus sendirian, latihan dalam senyap sampai tak terkalahkan.', d: { W: -2.5, G: 2.5, E: -1.5 } }
         ]
       },
       {
-        en: 'Your biggest rival overtakes you on the final corner! Your reaction?',
-        id: 'Rival terberatmu menyalip di tikungan terakhir! Reaksimu?',
+        en: 'Look at your daily schedule or to-do list. Which one sounds most like you?',
+        id: 'Coba lihat jadwal harian atau to-do list kamu. Mana yang paling mirip?',
         opts: [
-          { ico: '💨', en: 'Shift into an impossible top gear — I refuse to lose on speed!', id: 'Masuk gigi tertinggi — pantang kalah soal kecepatan!', add: { speed: 2, grit: 1 } },
-          { ico: '😏', en: 'Just as predicted. Now my final spurt activates.', id: 'Sudah kuprediksi. Saatnya spurt pamungkasku aktif.', add: { genius: 2, royal: 1 } },
-          { ico: '😄', en: 'Haha, now THIS is getting fun! Bring it on!', id: 'Haha, nah INI baru seru! Ayo maju sini!', add: { chaos: 2, speed: 1 } },
-          { ico: '💖', en: 'Remember everyone rooting for me and push with all my heart.', id: 'Ingat semua yang mendukungku lalu dorong dengan sepenuh hati.', add: { heart: 2, grit: 1 } }
+          { ico: '⏱️', en: 'Planned down to the minute — being late bothers me a lot.', id: 'Terjadwal sampai hitungan menit — telat dikit aja rasanya ganggu.', d: { D: 3, I: 1.5, C: -2.5 } },
+          { ico: '🎯', en: 'Structured enough for big goals, flexible for the small stuff.', id: 'Teratur buat target besar, tapi fleksibel buat hal kecil.', d: { D: 1.5, A: 1.5, W: 1 } },
+          { ico: '🌀', en: 'Schedule? I run on pure impulse and somehow still pull it off.', id: 'Jadwal? Aku jalan pakai insting spontan dan anehnya tetap kelar.', d: { D: -3, C: 2.5, E: 1 } },
+          { ico: '🧠', en: 'I skip boring busywork and find the smartest shortcut possible.', id: 'Skip kerjaan ribet, cari jalan pintas paling cerdas.', d: { D: -2, I: 2.5, C: 1.5 } },
+          { ico: '📝', en: 'Not fancy, I just grind the basics every single day without quitting.', id: 'Enggak neko-neko, cukup tekunin dasar-dasarnya tiap hari tanpa nyerah.', d: { D: 1.5, G: 2.5, A: -1 } }
         ]
       },
       {
-        en: 'What is your ideal weekend off from racing?',
-        id: 'Libur akhir pekan idealmu di luar balapan seperti apa?',
+        en: 'In a group project or team, what role do you naturally end up playing?',
+        id: 'Di kerja kelompok atau tim, peran apa yang otomatis kamu ambil?',
         opts: [
-          { ico: '☕', en: 'Quiet café corner with a book or strange mystery.', id: 'Pojokan kafe tenang sambil baca buku atau hal misterius.', add: { genius: 2, grit: 1 } },
-          { ico: '🎤', en: 'Karaoke, shopping, or practicing Winning Live poses!', id: 'Karaoke, jalan-jalan, atau latihan pose Winning Live!', add: { royal: 2, speed: 1 } },
-          { ico: '🎪', en: 'Pulling random pranks or going on an unplanned adventure.', id: 'Isengin teman atau petualangan spontan tanpa rencana.', add: { chaos: 2, heart: 1 } },
-          { ico: '🏃', en: 'A peaceful morning jog just to feel the breeze.', id: 'Jogging pagi santai cuma buat ngerasain angin segar.', add: { speed: 2, heart: 1 } }
+          { ico: '👑', en: 'The natural captain who organizes everyone and sets high standards.', id: 'Kapten alami yang ngatur tim dan pasang standar tinggi.', d: { A: 2.5, D: 2, I: 1 } },
+          { ico: '🤗', en: 'The caretaker who checks on everyone and keeps the team warm.', id: 'Penjaga suasana yang perhatian dan bikin semua orang nyaman.', d: { W: 3, E: 0.5, A: -1 } },
+          { ico: '⚡', en: 'The hype engine! I keep the energy sky-high so nobody gives up.', id: 'Mesin penyemangat! Bikin energi tim meledak biar gak ada yang nyerah.', d: { E: 2.5, W: 2, G: 1 } },
+          { ico: '🐺', en: 'Honestly, just give me the hardest part and let me solo it.', id: 'Jujur, kasih aja bagian tersulitnya dan biarin aku kerjain sendiri.', d: { W: -2.5, A: 1.5, G: 1.5 } },
+          { ico: '🃏', en: 'The wildcard who drops bizarre ideas that somehow turn out genius.', id: 'Si wildcard yang lempar ide nyeleneh tapi ujung-ujungnya jenius.', d: { C: 2.5, I: 2, D: -1.5 } }
         ]
       },
       {
-        en: 'Which role do you naturally take in a group of friends?',
-        id: 'Peran apa yang biasanya otomatis kamu ambil di tongkrongan?',
+        en: 'Be honest — what is your most relatable secret weakness?',
+        id: 'Jujur nih — kelemahan kecil apa yang paling "kamu banget"?',
         opts: [
-          { ico: '🌟', en: 'The natural leader everyone looks up to.', id: 'Pemimpin alami yang diandalkan semua orang.', add: { royal: 2, heart: 1 } },
-          { ico: '🃏', en: 'The mood-maker who keeps things hilariously unpredictable.', id: 'Pencair suasana yang selalu bikin momen tak terduga.', add: { chaos: 2, speed: 1 } },
-          { ico: '🧠', en: 'The quiet strategist with unexpected genius ideas.', id: 'Ahli strategi kalem dengan ide-ide jenius tak terduga.', add: { genius: 2, speed: 1 } },
-          { ico: '🤝', en: 'The loyal backbone who always shows up when needed.', id: 'Sosok setia yang selalu ada pas teman butuh bantuan.', add: { heart: 2, grit: 1 } }
+          { ico: '💭', en: 'Overthinking and feeling like I am not good enough compared to others.', id: 'Suka overthinking dan merasa belum cukup baik dibanding orang lain.', d: { A: -2.5, W: 1.5, E: -1.5 } },
+          { ico: '😤', en: 'Too proud or stubborn to admit I need help.', id: 'Terlalu gengsi atau keras kepala buat minta bantuan.', d: { A: 2.5, W: -1.5, G: 1.5 } },
+          { ico: '🦋', en: 'Easily distracted whenever something shiny, fun, or random pops up!', id: 'Gampang terdistraksi tiap ada hal seru atau random lewat!', d: { E: 2, D: -2.5, C: 2 } },
+          { ico: '❄️', en: 'People think I am cold or scary before they actually get to know me.', id: 'Orang sering ngira aku dingin/galak sebelum beneran kenal.', d: { W: -2.5, E: -1.5, I: 1.5 } },
+          { ico: '🏋️', en: 'Pushing myself way too hard and forgetting to rest.', id: 'Terlalu maksain diri sendiri sampai lupa istirahat.', d: { G: 3, D: 1.5, C: -1 } }
         ]
       },
       {
-        en: 'Pick the motto that resonates with you the most:',
-        id: 'Pilih motto yang paling kena di hatimu:',
+        en: 'Lunchtime at Tracen Cafeteria! What is on your tray?',
+        id: 'Jam makan siang di Kantin Tracen! Apa isi nampanmu?',
         opts: [
-          { ico: '🏆', en: 'Hard work can turn an underdog into a legend.', id: 'Kerja keras bisa mengubah underdog jadi legenda.', add: { grit: 2, heart: 1 } },
-          { ico: '⚡', en: 'Faster than the wind, beyond every limit.', id: 'Lebih cepat dari angin, melampaui segala batas.', add: { speed: 2, genius: 1 } },
-          { ico: '🎭', en: 'Life is a stage — shine louder than anyone else!', id: 'Hidup itu panggung — bersinarlah paling terang!', add: { royal: 2, chaos: 1 } },
-          { ico: '🌈', en: 'Even if I fall ten times, I will get up smiling.', id: 'Walau jatuh sepuluh kali, aku bakal bangkit sambil tersenyum.', add: { heart: 2, chaos: 1 } }
+          { ico: '🍛', en: 'A literal mountain of food — I need maximum fuel!', id: 'Sepiring gunung makanan — butuh bahan bakar maksimal!', d: { E: 1.5, G: 2.5, W: 1.5 } },
+          { ico: '🍰', en: 'Elegant tea and a neatly plated dessert.', id: 'Teh elegan dan dessert manis yang tertata rapi.', d: { D: 2, A: 1.5, C: -1.5 } },
+          { ico: '🧪', en: 'Weirdly specific combo (black coffee, energy jelly, or mystery spice).', id: 'Kombinasi unik (kopi hitam pekat, jelly energi, atau menu eksperimen).', d: { I: 2, C: 2, W: -1 } },
+          { ico: '🍱', en: 'Homemade-style warm meal — and I always share snacks with friends.', id: 'Makanan rumahan hangat — plus selalu bagi-bagi camilan ke teman.', d: { W: 3, C: -1, G: 1 } },
+          { ico: '🍔', en: 'Quick bite on the go — no time to sit still when there is stuff to do!', id: 'Makan cepat sambil jalan — gak betah duduk lama-lama!', d: { E: 2.5, D: -1.5, I: -1 } }
         ]
       },
       {
-        en: 'You just won a G1 trophy! How do you celebrate?',
-        id: 'Kamu baru menang piala G1! Gimana cara merayakannya?',
+        en: 'How do you usually deal with a strong rival?',
+        id: 'Gimana biasanya sikapmu terhadap rival yang kuat?',
         opts: [
-          { ico: '🎉', en: 'Do a dramatic drop-kick or chaotic victory dance!', id: 'Bikin selebrasi heboh atau joget kemenangan super random!', add: { chaos: 2, grit: 1 } },
-          { ico: '💐', en: 'Bow gracefully to the fans and thank my Trainer.', id: 'Membungkuk elegan ke fans dan berterima kasih ke Trainer.', add: { royal: 2, heart: 1 } },
-          { ico: '📊', en: 'Immediately review the race replay to break the record next time.', id: 'Langsung cek replay balapan biar next race pecahin rekor lagi.', add: { genius: 2, speed: 1 } },
-          { ico: '🍽️', en: 'Celebrate with a huge feast together with everyone!', id: 'Rayakan dengan makan besar bareng semua orang!', add: { grit: 2, heart: 1 } }
+          { ico: '🤝', en: 'Respect them deeply — competing together makes both of us stronger.', id: 'Sangat menghormati mereka — bersaing bareng bikin kita sama-sama berkembang.', d: { W: 2, G: 2, D: 1 } },
+          { ico: '⚔️', en: 'Lock eyes and crush them head-on so there is zero doubt who is #1.', id: 'Tatap tajam dan kalahkan langsung biar gak ada keraguan siapa #1.', d: { A: 3, W: -1.5, G: 2 } },
+          { ico: '🎭', en: 'Turn our rivalry into a grand, unforgettable show for everyone!', id: 'Ubah rivalitas kita jadi pertunjukan megah yang tak terlupakan!', d: { A: 2, C: 2.5, E: 1.5 } },
+          { ico: '♟️', en: 'Study their habits quietly and outsmart them when they least expect it.', id: 'Pelajari kebiasaan mereka diam-diam lalu kalahkan lewat strategi.', d: { I: 3, D: 1, E: -1 } },
+          { ico: '😌', en: 'Honestly, I do not stress about rivals — I just run at my own pace.', id: 'Jujur gak terlalu mikirin rival — aku cuma lari pakai ritmeku sendiri.', d: { A: -2, C: 1, E: -1 } }
+        ]
+      },
+      {
+        en: 'What kind of humor or vibe do your friends associate with you?',
+        id: 'Gaya bercanda atau aura seperti apa yang paling nempel di kamu menurut teman?',
+        opts: [
+          { ico: '🤪', en: 'Pure chaotic gremlin — memes, pranks, and unpredictable one-liners.', id: 'Penuh kekacauan kocak — meme, iseng, dan celetukan tak terduga.', d: { C: 3, E: 2, D: -2 } },
+          { ico: '😅', en: 'Relatable, chill, slightly self-deprecating realist.', id: 'Santai, realistis, kadang suka merendah sambil bercanda.', d: { A: -2, W: 2, I: 1.5 } },
+          { ico: '☀️', en: 'Wholesome sunshine — earnest, cheerful, and impossible to stay mad at.', id: 'Sinar matahari tulus — ceria banget sampai orang gak bisa marah.', d: { W: 3, E: 2.5, C: 0.5 } },
+          { ico: '🕶️', en: 'Dry wit, cool deadpan delivery, or mysterious charm.', id: 'Candaan kering, ekspresi datar yang keren, atau aura misterius.', d: { E: -2, I: 2, W: -1.5 } },
+          { ico: '✨', en: 'Polite, poised, and charming — occasionally dramatic when passionate.', id: 'Sopan, berkelas, dan memikat — sesekali heboh pas bahas hal favorit.', d: { D: 2, A: 1.5, C: -1.5 } }
+        ]
+      },
+      {
+        en: 'You are learning a brand-new skill from scratch. What is your method?',
+        id: 'Kamu lagi belajar skill baru dari nol. Metode mana yang kamu pilih?',
+        opts: [
+          { ico: '📚', en: 'Read the theory, stats, and guides thoroughly before touching anything.', id: 'Baca teori, data, dan panduan sampai tuntas sebelum mulai praktik.', d: { I: 3, D: 2, C: -1.5 } },
+          { ico: '🚀', en: 'Skip the tutorial! Jump straight in and feel it out by instinct.', id: 'Skip tutorial! Langsung terjun dan rasain pakai insting.', d: { E: 2.5, I: -2, C: 2 } },
+          { ico: '🥋', en: 'Drill the fundamentals 100 times until muscle memory is spotless.', id: 'Ulangi gerakan dasar 100 kali sampai refleksnya sempurna.', d: { D: 2.5, G: 2.5, C: -1.5 } },
+          { ico: '🎨', en: 'Invent my own weird creative twist instead of copying the textbook.', id: 'Bikin gaya nyeleneh sendiri daripada ngikutin buku panduan.', d: { C: 2.5, I: 1.5, D: -1.5 } },
+          { ico: '👯', en: 'Ask a friend to practice together so we can encourage each other!', id: 'Ajak teman latihan bareng biar bisa saling semangatin!', d: { W: 2.5, E: 1.5, G: 1 } }
+        ]
+      },
+      {
+        en: 'It is midnight and the dorm is quiet. What are you most likely doing?',
+        id: 'Sudah jam 12 malam dan asrama sepi. Kemungkinan besar kamu lagi ngapain?',
+        opts: [
+          { ico: '🌟', en: 'Wide awake daydreaming about big future goals and glory.', id: 'Masih melek ngebayangin target besar dan kejayaan masa depan.', d: { A: 2.5, E: 1, G: 1 } },
+          { ico: '🌌', en: 'Lost in deep, strange thoughts about the universe, fate, or mysteries.', id: 'Tenggelam dalam pikiran aneh & mendalam soal semesta atau misteri.', d: { I: 2.5, C: 2, E: -2 } },
+          { ico: '😴', en: 'Already fast asleep — proper sleep schedule is non-negotiable.', id: 'Sudah tidur pulas — jam tidur teratur itu wajib.', d: { D: 2.5, C: -2, E: -1 } },
+          { ico: '📱', en: 'Still hyped scrolling my favorite fandom, music, or fashion trends!', id: 'Masih semangat scroll hobi favorit, musik, atau tren fashion!', d: { E: 2, C: 1.5, W: 1 } },
+          { ico: '💪', en: 'Quietly doing extra stretches or journaling to be better tomorrow.', id: 'Diam-diam peregangan tambahan atau nulis catatan buat besok lebih baik.', d: { G: 2.5, D: 1.5, W: 1 } }
+        ]
+      },
+      {
+        en: 'Which personal style or aesthetic feels most naturally "you"?',
+        id: 'Gaya atau estetika mana yang paling terasa "kamu banget"?',
+        opts: [
+          { ico: '🖤', en: 'Cool, sharp, slightly rebellious — leather jackets or dark tones.', id: 'Keren, tajam, agak rebel — jaket keren atau warna gelap elegan.', d: { W: -1.5, A: 2, E: 0.5 } },
+          { ico: '🎀', en: 'Graceful, classic, and refined — ribbons, gold trim, timeless class.', id: 'Anggun, klasik, dan berkelas — pita, aksen emas, rapi elegan.', d: { D: 2.5, A: 2, C: -2 } },
+          { ico: '🌈', en: 'Flashy, trendy, bright colors — impossible to miss in a crowd!', id: 'Mencolok, trendi, warna cerah — langsung kelihatan di keramaian!', d: { E: 2.5, C: 2, W: 1.5 } },
+          { ico: '🌸', en: 'Soft, cozy, cute, and warm — comforting vibes everywhere.', id: 'Lembut, nyaman, imut, dan hangat — bikin suasana adem.', d: { W: 3, C: -1, A: -1.5 } },
+          { ico: '👟', en: 'Simple, sporty, and practical — built for action, not showing off.', id: 'Simpel, sporty, dan praktis — dibuat buat aksi, bukan pamer.', d: { G: 2, A: -1, D: 1 } }
+        ]
+      },
+      {
+        en: 'Deep down, what truly drives you forward every day?',
+        id: 'Jauh di lubuk hati, apa yang sebenarnya paling mendorongmu maju tiap hari?',
+        opts: [
+          { ico: '🏆', en: 'Standing at the very top and proving my greatness to the world.', id: 'Berdiri di puncak tertinggi dan membuktikan kehebatanku ke dunia.', d: { A: 3, G: 2, D: 1 } },
+          { ico: '💖', en: 'Making the people who believe in me smile and feel proud.', id: 'Bikin orang-orang yang percaya padaku tersenyum dan bangga.', d: { W: 3, G: 2, A: -0.5 } },
+          { ico: '🔬', en: 'Pure curiosity — seeing how far I can bend the rules and limits.', id: 'Rasa ingin tahu murni — melihat sejauh mana batas bisa ditembus.', d: { I: 3, C: 2, A: 1 } },
+          { ico: '🍃', en: 'Chasing pure freedom and the thrill of living on my own terms.', id: 'Mengejar kebebasan murni dan serunya hidup dengan caraku sendiri.', d: { E: 1.5, D: -2, C: 2 } },
+          { ico: '🔥', en: 'Refusing to ever quit — turning impossible odds into a miracle.', id: 'Pantang menyerah — mengubah peluang mustahil jadi keajaiban.', d: { G: 3, W: 1.5, E: 1 } }
         ]
       }
     ];
 
-    const PERSONALITY_ARCHETYPES = [
-      {
-        name: 'OGURI CAP', primary: 'grit', secondary: 'heart',
-        titleEn: 'The Unstoppable Underdog Legend', titleId: 'Legenda Underdog Tak Terhentikan',
-        descEn: 'Grounded, endlessly determined, and fueled by pure heart (and great food). You let your actions speak louder than words and inspire everyone around you.',
-        descId: 'Rendah hati, tekad baja, dan penuh semangat tulus (plus doyan makan enak!). Kamu membuktikan diri lewat aksi nyata dan jadi inspirasi semua orang.',
-        traits: ['🔥 Iron Grit', '💖 Pure Heart', '🏆 Clutch Finisher']
-      },
-      {
-        name: 'AGNES TACHYON', primary: 'genius', secondary: 'speed',
-        titleEn: 'The Mad Genius of Velocity', titleId: 'Jenius Eksentrik Pengejar Batas Kecepatan',
-        descEn: 'Sharp, analytical, and fascinated by pushing past every limit. You see patterns others miss and thrive when experimenting with bold new ideas.',
-        descId: 'Tajam, analitis, dan selalu penasaran menembus batas. Kamu melihat pola yang terlewat orang lain dan selalu punya ide berani.',
-        traits: ['🧪 Brilliant Mind', '⚡ Limit Breaker', '🔍 Analytical']
-      },
-      {
-        name: 'GOLD SHIP', primary: 'chaos', secondary: 'grit',
-        titleEn: 'The Unpredictable Wildcard', titleId: 'Wildcard Penuh Kejutan',
-        descEn: 'Free-spirited, hilarious, and impossible to box in. People never know what you will do next—until you casually pull off something legendary.',
-        descId: 'Bebas, kocak, dan mustahil ditebak. Orang-orang tak pernah tahu langkahmu berikutnya—sampai tiba-tiba kamu bikin gebrakan legendaris!',
-        traits: ['🎲 Chaotic Fun', '💥 Hidden Power', '😎 Free Spirit']
-      },
-      {
-        name: 'T.M OPERA O', primary: 'royal', secondary: 'chaos',
-        titleEn: 'The Theatrical Overlord', titleId: 'Sang Raja Panggung Karismatik',
-        descEn: 'Confident, dramatic, and radiating main-character energy. You lift the room with your flair and back up every grand promise with real talent.',
-        descId: 'Percaya diri, dramatis, dan punya aura karakter utama. Kamu bikin suasana hidup dan selalu membuktikan ucapan besarmu dengan prestasi.',
-        traits: ['👑 Main Character', '🎭 Theatrical', '✨ High Charisma']
-      },
-      {
-        name: 'SILENT SUZUKA', primary: 'speed', secondary: 'heart',
-        titleEn: 'The Silent Emerald Breeze', titleId: 'Angin Zamrud Pelari Terdepan',
-        descEn: 'Calm, graceful, and happiest when running free in the lead. You do not crave noisy attention—you simply love chasing the purest horizon ahead.',
-        descId: 'Tenang, anggun, dan paling bahagia saat melaju bebas di garis depan. Kamu tak butuh sorotan berisik—cukup menikmati lintasan di depanmu.',
-        traits: ['💨 Pure Speed', '🍃 Serene Focus', '🌟 Front Runner']
-      },
-      {
-        name: 'TOKAI TEIO', primary: 'speed', secondary: 'royal',
-        titleEn: 'The Miracle Monarch', titleId: 'Sang Penguasa Keajaiban',
-        descEn: 'Energetic, proud, and resilient even after tough setbacks. Your dazzling confidence and bounce-back spirit turn every comeback into a miracle.',
-        descId: 'Penuh energi, membanggakan, dan selalu bangkit meski pernah jatuh. Percaya dirimu yang memukau mengubah setiap comeback jadi keajaiban.',
-        traits: ['⚡ Dazzling Step', '👑 Miracle Spirit', '🔥 Resilient']
-      },
-      {
-        name: 'SPECIAL WEEK', primary: 'heart', secondary: 'grit',
-        titleEn: 'The Earnest Dream Chaser', titleId: 'Pengejar Mimpi Penuh Ketulusan',
-        descEn: 'Warm, optimistic, and deeply devoted to the promises you make. Your sincerity brings people together and carries you through any obstacle.',
-        descId: 'Hangat, optimis, dan sangat setia pada janji yang kamu buat. Ketulusanmu menyatukan orang-orang di sekitarmu melewati segala rintangan.',
-        traits: ['💖 Sincere', '🌟 Optimistic', '🤝 Team Spirit']
-      },
-      {
-        name: 'MANHATTAN CAFE', primary: 'genius', secondary: 'grit',
-        titleEn: 'The Quiet Shadow Strategist', titleId: 'Pemikir Sunyi Penuh Misteri',
-        descEn: 'Introspective, composed, and quietly relentless. You prefer peaceful focus over loud crowds, steadily chasing a vision only you can see.',
-        descId: 'Tenang, mendalam, dan gigih dalam diam. Kamu lebih suka fokus damai daripada keramaian, terus mengejar visi unik yang cuma kamu lihat.',
-        traits: ['☕ Calm Aura', '🧠 Deep Thinker', '🌙 Relentless']
-      },
-      {
-        name: 'SYMBOLI RUDOLF', primary: 'royal', secondary: 'genius',
-        titleEn: 'The Emperor of Tracen', titleId: 'Sang Kaisar Tracen Academy',
-        descEn: 'Composed, visionary, and born to lead with dignity. People trust your judgment because you pair high standards with genuine care for others.',
-        descId: 'Berwibawa, visioner, dan terlahir sebagai pemimpin. Orang mempercayaimu karena kamu memadukan standar tinggi dengan kepedulian nyata.',
-        traits: ['👑 Natural Leader', '📋 Strategist', '⚖️ Dignified']
-      },
-      {
-        name: 'HARU URARA', primary: 'heart', secondary: 'chaos',
-        titleEn: 'The Never-Give-Up Sunshine', titleId: 'Sinar Matahari Pantang Menyerah',
-        descEn: 'Radiantly cheerful and impossible to discourage. Win or lose, your infectious smile turns every moment into a victory for everyone watching.',
-        descId: 'Ceria luar biasa dan tak pernah patah semangat. Menang atau kalah, senyummu yang menular bikin semua orang ikut bahagia mendukungmu.',
-        traits: ['🌸 Pure Sunshine', '💪 Unbreakable', '😊 Joyful']
-      },
-      {
-        name: 'DAIWA SCARLET', primary: 'royal', secondary: 'speed',
-        titleEn: 'The Perfectionist Number One', titleId: 'Sang Perfeksionis Nomor Satu',
-        descEn: 'Ambitious, competitive, and fiercely dedicated to being #1. Beneath your fiery pride is someone who works twice as hard as anyone else.',
-        descId: 'Ambisius, kompetitif, dan bertekad jadi nomor satu. Di balik gengsimu yang menyala, kamu bekerja dua kali lebih keras dari siapa pun.',
-        traits: ['🥇 #1 Drive', '⚡ Competitive', '🔥 Hardworking']
-      },
-      {
-        name: 'KITASAN BLACK', primary: 'heart', secondary: 'speed',
-        titleEn: 'The Festival Spirit Ace', titleId: 'Jagoan Berjiwa Festival',
-        descEn: 'Lively, generous, and bursting with festival energy. You love bringing joy to others and always give your loudest cheer and fastest stride.',
-        descId: 'Ramah, ringan tangan, dan penuh energi meriah. Kamu senang membawa kebahagiaan untuk orang lain dan selalu berlari dengan sepenuh tenaga.',
-        traits: ['🎆 Festival Energy', '💖 Generous', '⚡ High Stamina']
-      }
+    const PQ_TRAIT_META = [
+      { key: 'E', en: 'Energy', id: 'Energi', highEn: 'Vibrant', highId: 'Penuh Energi', lowEn: 'Serene', lowId: 'Kalem' },
+      { key: 'D', en: 'Discipline', id: 'Disiplin', highEn: 'Methodical', highId: 'Teratur', lowEn: 'Free-Spirited', lowId: 'Bebas' },
+      { key: 'W', en: 'Warmth', id: 'Kehangatan', highEn: 'Warm-Hearted', highId: 'Hangat', lowEn: 'Lone Wolf', lowId: 'Independen' },
+      { key: 'A', en: 'Ambition', id: 'Ambisi', highEn: 'Ambitious', highId: 'Ambisius', lowEn: 'Humble', lowId: 'Rendah Hati' },
+      { key: 'I', en: 'Intellect', id: 'Strategi', highEn: 'Analytical', highId: 'Analitis', lowEn: 'Instinctive', lowId: 'Instingtif' },
+      { key: 'C', en: 'Wildcard', id: 'Unik', highEn: 'Unpredictable', highId: 'Penuh Kejutan', lowEn: 'Composed', lowId: 'Elegan' },
+      { key: 'G', en: 'Grit', id: 'Tekad', highEn: 'Unbreakable', highId: 'Tekad Baja', lowEn: 'Easygoing', lowId: 'Santai' }
     ];
 
     let pqStep = 0;
@@ -13159,11 +13324,11 @@ data-color="#e8b4d8"
 
       if (pqStep < PERSONALITY_QUESTIONS.length) {
         const q = PERSONALITY_QUESTIONS[pqStep];
-        const pct = Math.round(((pqStep) / PERSONALITY_QUESTIONS.length) * 100);
+        const pct = Math.round((pqStep / PERSONALITY_QUESTIONS.length) * 100);
         stage.innerHTML = `
           <div class="pq-wrap">
             <div class="pq-progress-head">
-              <span>✨ ${isId ? 'TES KEPRIBADIAN UMA' : 'WHICH UMA ARE YOU?'}</span>
+              <span>✨ ${isId ? 'TES KEPRIBADIAN (145 UMA)' : 'WHICH UMA ARE YOU? (145 RUNNERS)'}</span>
               <span>${pqStep + 1} / ${PERSONALITY_QUESTIONS.length}</span>
             </div>
             <div class="pq-progress-bar"><div class="pq-progress-fill" style="width:${pct}%"></div></div>
@@ -13201,24 +13366,47 @@ data-color="#e8b4d8"
         return;
       }
 
-      // Compute trait scores
-      const totals = { speed: 0, genius: 0, royal: 0, chaos: 0, heart: 0, grit: 0 };
+      // Compute 7-dimension user profile normalized to 0..10
+      const raw = { E: 0, D: 0, W: 0, A: 0, I: 0, C: 0, G: 0 };
       pqAnswers.forEach((optIdx, qIdx) => {
         const opt = PERSONALITY_QUESTIONS[qIdx]?.opts[optIdx];
-        if (!opt) return;
-        Object.entries(opt.add).forEach(([k, v]) => { totals[k] = (totals[k] || 0) + v; });
+        if (!opt || !opt.d) return;
+        Object.entries(opt.d).forEach(([k, v]) => { raw[k] = (raw[k] || 0) + v; });
       });
+      const userVec = PQ_TRAIT_META.map((t) => Math.max(1, Math.min(10, Math.round((5.5 + raw[t.key] * 0.45) * 10) / 10)));
 
-      const ranked = PERSONALITY_ARCHETYPES.map((arch) => {
-        const score = (totals[arch.primary] || 0) * 2.2 + (totals[arch.secondary] || 0) * 1.4;
-        return { arch, score };
-      }).sort((a, b) => b.score - a.score);
+      // Score ALL 145 official Uma Musume by Euclidean distance in 7D personality space
+      const officialPool = allCards.filter((c) => (c.dataset.category || '').toLowerCase() !== 'secret');
+      const ranked = officialPool.map((card) => {
+        const key = (card.dataset.name || '').toUpperCase().trim();
+        const vec = UMA_PERSONALITY_DB[key] || [6, 6, 6, 6, 6, 4, 7];
+        let sqDist = 0;
+        for (let i = 0; i < 7; i++) {
+          const diff = userVec[i] - vec[i];
+          sqDist += diff * diff;
+        }
+        const dist = Math.sqrt(sqDist);
+        const matchPct = Math.max(62, Math.min(99, Math.round(100 - dist * 3.1)));
+        return { card, vec, dist, matchPct };
+      }).sort((a, b) => a.dist - b.dist);
 
-      const best = ranked[0].arch;
-      const matchPct = Math.min(99, Math.max(82, Math.round(78 + ranked[0].score * 1.15)));
-      const card = getCardByName(best.name) || allCards[0];
-      const img = card?.dataset.thumbImg || card?.dataset.img || '1.png';
-      const hasVoice = card && isValidVoice(card.dataset.voice);
+      const top1 = ranked[0];
+      const top2 = ranked[1];
+      const top3 = ranked[2];
+      const card = top1.card;
+      const img = card.dataset.thumbImg || card.dataset.img || '1.png';
+      const hasVoice = isValidVoice(card.dataset.voice);
+
+      // Build dynamic trait tags based on user's strongest dimensions
+      const sortedTraits = PQ_TRAIT_META.map((t, i) => ({
+        meta: t,
+        val: userVec[i],
+        extremity: Math.abs(userVec[i] - 5.5)
+      })).sort((a, b) => b.extremity - a.extremity);
+
+      const traitBadges = sortedTraits.slice(0, 3).map((x) =>
+        x.val >= 5.5 ? (isId ? x.meta.highId : x.meta.highEn) : (isId ? x.meta.lowId : x.meta.lowEn)
+      );
 
       if (typeof window.launchUmaCelebration === 'function') {
         window.launchUmaCelebration('sakura');
@@ -13227,15 +13415,24 @@ data-color="#e8b4d8"
       stage.innerHTML = `
         <div class="pq-result">
           <div class="pq-result-media">
-            <img src="${img}" alt="${best.name}" onerror="this.src='1.png'" />
+            <img src="${img}" alt="${card.dataset.name}" onerror="this.src='1.png'" />
           </div>
           <div class="pq-result-body">
-            <span class="pq-match-badge">✨ ${matchPct}% ${isId ? 'COCOK' : 'MATCH'}</span>
-            <h3>${best.name}</h3>
-            <p class="pq-result-sub">${isId ? best.titleId : best.titleEn}</p>
-            <p class="pq-result-desc">${isId ? best.descId : best.descEn}</p>
+            <span class="pq-match-badge">✨ ${top1.matchPct}% ${isId ? 'COCOK DARI 145 UMA' : 'MATCH OUT OF 145 UMA'}</span>
+            <h3>${card.dataset.name}</h3>
+            <p class="pq-result-sub">"${card.dataset.quote || ''}"</p>
+            <p class="pq-result-desc">${card.dataset.desc || ''}</p>
             <div class="pq-traits">
-              ${best.traits.map((t) => `<span class="pq-trait-pill">${t}</span>`).join('')}
+              ${traitBadges.map((t) => `<span class="pq-trait-pill">✦ ${t}</span>`).join('')}
+              <span class="pq-trait-pill">🏁 ${(card.dataset.category || '').toUpperCase()}</span>
+            </div>
+            <div class="pq-bars">
+              ${PQ_TRAIT_META.map((t, i) => `
+                <div class="pq-bar-item">
+                  <div class="pq-bar-head"><span>${isId ? t.id : t.en}</span><span>${Math.round(userVec[i] * 10)}%</span></div>
+                  <div class="pq-bar-track"><div class="pq-bar-fill" style="width:${Math.round(userVec[i] * 10)}%"></div></div>
+                </div>
+              `).join('')}
             </div>
             <div class="pq-actions">
               <button type="button" class="random-btn" id="pqViewProfileBtn">${isId ? 'Lihat Profil' : 'View Profile'} &raquo;</button>
@@ -13245,13 +13442,25 @@ data-color="#e8b4d8"
             </div>
           </div>
         </div>
+        <div class="pq-runners-up">
+          <p class="pq-runners-title">${isId ? 'KECOCOKAN TERDEKAT LAINNYA (#2 & #3 DARI 145 UMA)' : 'CLOSEST RUNNER-UP MATCHES (#2 & #3 OUT OF 145)'}</p>
+          <div class="pq-runners-grid">
+            ${[top2, top3].filter(Boolean).map((r, idx) => `
+              <div class="pq-runner-card" data-pq-runner="${idx + 1}">
+                <img src="${r.card.dataset.thumbImg || r.card.dataset.img || '1.png'}" alt="${r.card.dataset.name}" onerror="this.src='1.png'" />
+                <div>
+                  <h4>${idx === 0 ? '🥈 #2' : '🥉 #3'} ${r.card.dataset.name}</h4>
+                  <small>${r.matchPct}% ${isId ? 'Cocok' : 'Match'} &bull; ${(r.card.dataset.category || '').toUpperCase()}</small>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
       `;
 
-      document.getElementById('pqViewProfileBtn')?.addEventListener('click', () => { if (card) openCharacterModal(card); });
+      document.getElementById('pqViewProfileBtn')?.addEventListener('click', () => openCharacterModal(card));
       document.getElementById('pqSetOshiBtn')?.addEventListener('click', () => {
-        if (card && typeof applyOshiTheme === 'function') {
-          applyOshiTheme(card.dataset.name, card.dataset.color || '#2a5dfa');
-        }
+        if (typeof applyOshiTheme === 'function') applyOshiTheme(card.dataset.name, card.dataset.color || '#2a5dfa');
       });
       document.getElementById('pqPlayVoiceBtn')?.addEventListener('click', () => {
         if (!hasVoice) return;
@@ -13264,6 +13473,10 @@ data-color="#e8b4d8"
         pqStep = 0;
         pqAnswers = [];
         renderPersonalityQuiz();
+      });
+      stage.querySelectorAll('.pq-runner-card').forEach((el) => {
+        const r = el.dataset.pqRunner === '1' ? top2 : top3;
+        if (r) el.addEventListener('click', () => openCharacterModal(r.card));
       });
     }
 
