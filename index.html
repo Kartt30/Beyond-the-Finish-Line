@@ -1178,16 +1178,81 @@
     }
     .music-playlist-popover {
       display: none;
-      width: 280px;
-      background: rgba(20, 28, 56, 0.96);
-      backdrop-filter: blur(12px);
+      width: 300px;
+      max-width: calc(100vw - 24px);
+      background: rgba(20, 28, 56, 0.97);
+      backdrop-filter: blur(14px);
       border: 2px solid rgba(42, 93, 250, 0.65);
-      border-radius: 14px;
-      padding: 10px;
+      border-radius: 16px;
+      padding: 12px;
       color: #fff;
-      box-shadow: 0 16px 40px rgba(8, 14, 42, 0.55);
+      box-shadow: 0 18px 44px rgba(8, 14, 42, 0.58);
     }
     .music-playlist-popover.open { display: block; animation: ctFadeIn 0.2s ease; }
+    .music-visualizer-box {
+      display: flex; align-items: flex-end; justify-content: space-between; gap: 3px;
+      height: 26px; padding: 6px 8px 4px; margin-bottom: 8px;
+      border-radius: 10px; background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.09);
+    }
+    .music-visualizer-box i {
+      flex: 1; height: 4px; border-radius: 3px; display: block;
+      background: linear-gradient(180deg, var(--uma-pink), var(--uma-blue));
+      opacity: 0.45; transition: height 0.25s ease, opacity 0.25s ease;
+    }
+    .music-widget.is-playing .music-visualizer-box i { opacity: 1; }
+    .music-widget.is-playing .music-visualizer-box i:nth-child(odd) { animation: eqTall 0.52s ease-in-out infinite alternate; }
+    .music-widget.is-playing .music-visualizer-box i:nth-child(even) { animation: eqTall 0.68s 0.14s ease-in-out infinite alternate; }
+    .music-widget.is-playing .music-visualizer-box i:nth-child(3n) { animation: eqTall 0.44s 0.22s ease-in-out infinite alternate; }
+    .music-widget.is-playing .music-visualizer-box i:nth-child(4n) { animation: eqTall 0.78s 0.08s ease-in-out infinite alternate; }
+    @keyframes eqTall {
+      0% { height: 4px; }
+      100% { height: 18px; }
+    }
+    .music-seek-wrap {
+      display: flex; flex-direction: column; gap: 5px;
+      padding: 4px 2px 10px; margin-bottom: 8px;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+    }
+    .music-seek-row {
+      display: flex; align-items: center; gap: 8px;
+    }
+    .music-time-text {
+      font-family: var(--font-display); font-weight: 800; font-size: 10.5px;
+      color: rgba(255,255,255,0.78); min-width: 34px; text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+    .music-range {
+      -webkit-appearance: none; appearance: none; flex: 1; height: 5px;
+      border-radius: 999px; background: rgba(255,255,255,0.2); outline: none; cursor: pointer;
+    }
+    .music-range::-webkit-slider-thumb {
+      -webkit-appearance: none; appearance: none; width: 13px; height: 13px;
+      border-radius: 50%; background: var(--uma-pink); border: 2px solid #fff;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.35); cursor: pointer;
+    }
+    .music-range::-moz-range-thumb {
+      width: 13px; height: 13px; border-radius: 50%; background: var(--uma-pink);
+      border: 2px solid #fff; cursor: pointer;
+    }
+    .music-vol-row {
+      display: flex; align-items: center; gap: 8px; margin-top: 2px;
+    }
+    .music-mute-btn {
+      background: rgba(255,255,255,0.12); border: none; color: #fff;
+      width: 26px; height: 24px; border-radius: 7px; font-size: 12px;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .music-mute-btn:hover { background: var(--uma-blue); }
+    .music-bar-pill {
+      position: relative; overflow: hidden;
+    }
+    .music-pill-progress {
+      position: absolute; left: 0; bottom: 0; height: 3px; width: 0%;
+      background: linear-gradient(90deg, var(--uma-pink), var(--uma-yellow));
+      pointer-events: none; transition: width 0.25s linear;
+    }
     .music-playlist-title {
       font-family: var(--font-display); font-style: italic; font-weight: 900;
       font-size: 11px; letter-spacing: 0.12em; color: var(--uma-yellow);
@@ -2110,6 +2175,131 @@
     body.dark-mode .podium-media { background: #192548; }
     body.dark-mode .rank-num { background: #1e2d54; color: #eaf0ff; }
     body.dark-mode .podium-body h3, body.dark-mode .rank-row-info h4 { color: #ffffff; }
+
+    /* ── #4: WHICH UMA ARE YOU? PERSONALITY QUIZ ── */
+    .pq-wrap { width: 100%; max-width: 640px; display: flex; flex-direction: column; gap: 14px; text-align: left; }
+    .pq-progress-head { display: flex; align-items: center; justify-content: space-between; font-size: 12px; font-weight: 900; color: var(--uma-amber); letter-spacing: 0.08em; }
+    .pq-progress-bar { width: 100%; height: 8px; border-radius: 999px; background: #e8eefc; overflow: hidden; }
+    .pq-progress-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--uma-amber), var(--uma-pink)); transition: width 0.28s ease; }
+    .pq-question { margin: 4px 0 2px; font-family: var(--font-display); font-style: italic; font-weight: 900; font-size: 20px; color: var(--uma-blue-deep); line-height: 1.3; }
+    .pq-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .pq-opt-btn {
+      border: 2px solid #dce4f7; background: #f8faff; color: var(--uma-blue-deep);
+      border-radius: 14px; padding: 13px 14px; text-align: left; cursor: pointer;
+      font-family: var(--font-body); font-size: 13.5px; font-weight: 800; line-height: 1.35;
+      transition: all 0.18s ease; display: flex; align-items: flex-start; gap: 9px;
+    }
+    .pq-opt-btn:hover { border-color: var(--uma-amber); background: #fff8eb; transform: translateY(-2px); }
+    .pq-opt-ico { font-size: 17px; flex-shrink: 0; line-height: 1.1; }
+    .pq-nav-row { display: flex; justify-content: space-between; align-items: center; margin-top: 4px; }
+    .pq-result {
+      width: 100%; max-width: 680px; display: grid; grid-template-columns: 200px 1fr; gap: 20px;
+      align-items: center; text-align: left;
+    }
+    .pq-result-media {
+      border-radius: 18px; overflow: hidden; border: 3px solid var(--uma-amber);
+      background: #eef3ff; aspect-ratio: 3 / 4; box-shadow: 0 12px 28px rgba(17, 42, 120, 0.14);
+    }
+    .pq-result-media img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; }
+    .pq-match-badge {
+      display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 999px;
+      background: linear-gradient(135deg, var(--uma-amber), var(--uma-pink)); color: #fff;
+      font-family: var(--font-display); font-style: italic; font-weight: 900; font-size: 12px;
+      margin-bottom: 6px;
+    }
+    .pq-result-body h3 { margin: 0 0 4px; font-family: var(--font-display); font-style: italic; font-weight: 900; font-size: 24px; color: var(--uma-blue-deep); }
+    .pq-result-sub { margin: 0 0 10px; font-size: 13px; font-weight: 800; color: var(--uma-amber); }
+    .pq-result-desc { margin: 0 0 12px; font-size: 13.5px; line-height: 1.55; color: var(--uma-text); font-weight: 600; }
+    .pq-traits { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+    .pq-trait-pill {
+      padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 800;
+      background: #eef3ff; color: var(--uma-blue-deep); border: 1px solid #d5e0fa;
+    }
+    .pq-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    body.dark-mode .pq-progress-bar { background: #1e2d54; }
+    body.dark-mode .pq-question, body.dark-mode .pq-result-body h3 { color: #ffffff; }
+    body.dark-mode .pq-result-desc { color: #d5e1ff; }
+    body.dark-mode .pq-opt-btn { background: #182342; border-color: #2f4378; color: #eaf0ff; }
+    body.dark-mode .pq-opt-btn:hover { background: #22305a; border-color: var(--uma-amber); }
+    body.dark-mode .pq-trait-pill { background: #1e2d54; color: #dbe7ff; border-color: #344c87; }
+    body.dark-mode .pq-result-media { background: #192548; }
+
+    /* ── #5: BIRTHDAY EVENT BANNER & CONFETTI/SAKURA CANVAS ── */
+    #umaFxCanvas {
+      position: fixed; inset: 0; width: 100vw; height: 100vh;
+      pointer-events: none; z-index: 9998;
+    }
+    .home-bday-banner {
+      display: none; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+      margin: 0 0 22px; padding: 14px 18px; border-radius: 18px;
+      background: linear-gradient(135deg, #fff0f7 0%, #fff9e6 100%);
+      border: 2.5px solid var(--uma-pink);
+      box-shadow: 0 10px 28px rgba(255, 121, 208, 0.2);
+    }
+    .home-bday-banner.show { display: flex; }
+    .home-bday-left { display: flex; align-items: center; gap: 12px; min-width: 0; flex: 1; }
+    .home-bday-left img {
+      width: 52px; height: 52px; border-radius: 14px; object-fit: cover; object-position: 50% 20%;
+      border: 2.5px solid var(--uma-pink); flex-shrink: 0;
+    }
+    .home-bday-left h3 {
+      margin: 0 0 2px; font-family: var(--font-display); font-style: italic; font-weight: 900;
+      font-size: 16px; color: #b51773;
+    }
+    .home-bday-left p { margin: 0; font-size: 12.5px; font-weight: 700; color: #5c3a52; }
+    .home-bday-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .celebrate-btn {
+      border: none; border-radius: 999px; padding: 8px 14px; cursor: pointer;
+      background: linear-gradient(135deg, #ff5fb8, #ff9600); color: #fff;
+      font-family: var(--font-display); font-style: italic; font-weight: 900; font-size: 12px;
+      box-shadow: 0 4px 14px rgba(255, 95, 184, 0.35); transition: transform 0.18s ease;
+      white-space: nowrap;
+    }
+    .celebrate-btn:hover { transform: translateY(-2px); }
+    .celebrate-btn.sakura {
+      background: linear-gradient(135deg, #ff79d0, #ff4f8b);
+    }
+    body.dark-mode .home-bday-banner {
+      background: linear-gradient(135deg, #2a1834 0%, #2b2314 100%);
+      border-color: #ff79d0;
+    }
+    body.dark-mode .home-bday-left h3 { color: #ff9ee0; }
+    body.dark-mode .home-bday-left p { color: #e8d9e8; }
+
+    .bday-banner-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+
+    /* ── MOBILE OPTIMIZATION POLISH (UPGRADED WIDGETS & SUBPAGES) ── */
+    @media (max-width: 780px) {
+      .pq-opts { grid-template-columns: 1fr; }
+      .pq-result { grid-template-columns: 1fr; text-align: center; }
+      .pq-result-media { max-width: 210px; margin: 0 auto; }
+      .pq-traits, .pq-actions { justify-content: center; }
+      .quiz-hud { flex-direction: column; align-items: stretch; gap: 10px; }
+      .quiz-modes { justify-content: center; }
+      .quiz-score-pills { justify-content: center; }
+      .quiz-card { padding: 18px 14px; }
+      .quiz-options-grid { grid-template-columns: 1fr; }
+      .rankings-tabs { gap: 6px; }
+      .rank-tab-btn, .rank-secret-toggle { padding: 7px 12px; font-size: 11.5px; }
+      .rank-row { padding: 10px 12px; gap: 10px; }
+      .rank-row img { width: 42px; height: 42px; }
+      .rank-row-info h4 { font-size: 13.5px; }
+      .rank-row-info small { font-size: 10.5px; display: block; line-height: 1.35; }
+      .rank-score-pill { font-size: 11px; padding: 4px 9px; }
+      .bday-spotlight-banner { flex-direction: column; align-items: flex-start; gap: 10px; }
+      .bday-banner-actions { width: 100%; }
+      .uma-footer { padding-bottom: 84px; }
+    }
+    @media (max-width: 480px) {
+      .music-playlist-popover { width: calc(100vw - 20px); padding: 10px; }
+      .quiz-mode-btn { flex: 1 1 calc(50% - 6px); text-align: center; padding: 8px 10px; font-size: 12px; }
+      .pq-question { font-size: 17px; }
+      .pq-opt-btn { padding: 11px 12px; font-size: 12.5px; }
+      .home-bday-banner { padding: 12px 14px; }
+      .home-bday-left h3 { font-size: 14.5px; }
+      .home-bday-actions { width: 100%; }
+      .home-bday-actions button { flex: 1; text-align: center; }
+    }
   </style>
 
 </head>
@@ -2337,6 +2527,7 @@
 
       <!-- TOP HUB OVERVIEW -->
       <div class="index-width">
+        <div class="home-bday-banner" id="homeBirthdayBanner"></div>
         <section class="top-slider-banner">
           <div class="slider-header-row">
             <div class="uma-section-title" style="--sec-color: var(--uma-blue); margin-bottom: 0;">
@@ -10249,6 +10440,7 @@ data-color="#e8b4d8"
               <button type="button" class="quiz-mode-btn active" data-qmode="silhouette">🕶 Silhouette</button>
               <button type="button" class="quiz-mode-btn" data-qmode="quote">💬 Quote</button>
               <button type="button" class="quiz-mode-btn" data-qmode="voice">🔊 Voice</button>
+              <button type="button" class="quiz-mode-btn" data-qmode="personality">✨ Which Uma?</button>
             </div>
             <div class="quiz-score-pills">
               <span>Score: <strong id="quizScore">0</strong></span>
@@ -10318,7 +10510,21 @@ data-color="#e8b4d8"
   <!-- FLOATING MULTI-TRACK MUSIC WIDGET -->
   <div class="music-widget" id="musicWidget">
     <div class="music-playlist-popover" id="musicPlaylistPopover">
-      <div class="music-playlist-title">🎵 BGM Playlist</div>
+      <div class="music-playlist-title">🎵 BGM Player &amp; Playlist</div>
+      <div class="music-visualizer-box" aria-hidden="true">
+        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+      </div>
+      <div class="music-seek-wrap">
+        <div class="music-seek-row">
+          <span class="music-time-text" id="musicTimeCur">0:00</span>
+          <input type="range" id="musicSeekBar" class="music-range" min="0" max="100" value="0" step="0.1" aria-label="Seek track position" />
+          <span class="music-time-text" id="musicTimeDur">0:00</span>
+        </div>
+        <div class="music-vol-row">
+          <button type="button" class="music-mute-btn" id="musicMuteBtn" title="Mute / Unmute">🔊</button>
+          <input type="range" id="musicVolBar" class="music-range" min="0" max="1" value="0.55" step="0.01" aria-label="Music volume" />
+        </div>
+      </div>
       <div id="musicTrackList"></div>
     </div>
     <div class="music-bar-pill">
@@ -10328,7 +10534,8 @@ data-color="#e8b4d8"
         <span id="musicCurrentLabel">Uma Musume OST - Gacha Menu</span>
       </button>
       <button class="music-ctrl-btn" id="musicNextBtn" title="Next Track">&raquo;</button>
-      <button class="music-ctrl-btn" id="musicListToggle" title="Choose Track">☰</button>
+      <button class="music-ctrl-btn" id="musicListToggle" title="Controls & Playlist">☰</button>
+      <div class="music-pill-progress" id="musicPillProgress"></div>
     </div>
   </div>
 
@@ -10339,6 +10546,7 @@ data-color="#e8b4d8"
 
   <audio id="bg-music"></audio>
   <audio id="characterVoice"></audio>
+  <canvas id="umaFxCanvas" aria-hidden="true"></canvas>
 
   <!-- CHARACTER DETAIL MODAL -->
   <div class="character-modal" id="characterModal">
@@ -11095,6 +11303,7 @@ data-color="#e8b4d8"
       const track = bgTracks[currentTrackIdx];
       if (musicLabelEl) musicLabelEl.textContent = track.title;
       if (musicBtnMain) musicBtnMain.classList.toggle('playing', isMusicPlaying);
+      document.getElementById('musicWidget')?.classList.toggle('is-playing', isMusicPlaying);
       document.querySelectorAll('.music-status-label').forEach((el) => {
         el.textContent = isMusicPlaying ? `⏸ ${track.title.split(' - ')[0]}` : '🎵 Play OST';
       });
@@ -11142,8 +11351,82 @@ data-color="#e8b4d8"
       }
     };
 
+    const musicSeekBar = document.getElementById('musicSeekBar');
+    const musicTimeCur = document.getElementById('musicTimeCur');
+    const musicTimeDur = document.getElementById('musicTimeDur');
+    const musicPillProgress = document.getElementById('musicPillProgress');
+    const musicVolBar = document.getElementById('musicVolBar');
+    const musicMuteBtn = document.getElementById('musicMuteBtn');
+    let savedBgmVol = Number(safeGetStorage('umaBgmVol') || 0.55);
+    if (isNaN(savedBgmVol) || savedBgmVol < 0 || savedBgmVol > 1) savedBgmVol = 0.55;
+    let isSeekingMusic = false;
+
+    function fmtAudioTime(sec) {
+      if (!isFinite(sec) || sec < 0) return '0:00';
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${m}:${s < 10 ? '0' : ''}${s}`;
+    }
+
+    function syncVolumeUI() {
+      if (!music) return;
+      const v = music.muted ? 0 : music.volume;
+      if (musicVolBar) musicVolBar.value = String(v);
+      if (musicMuteBtn) musicMuteBtn.textContent = (music.muted || v === 0) ? '🔇' : (v < 0.45 ? '🔉' : '🔊');
+    }
+
     if (music) {
+      music.volume = savedBgmVol;
+      syncVolumeUI();
       music.addEventListener('ended', () => selectTrack(currentTrackIdx + 1, true));
+      music.addEventListener('loadedmetadata', () => {
+        if (musicTimeDur) musicTimeDur.textContent = fmtAudioTime(music.duration);
+        if (musicSeekBar) musicSeekBar.max = String(music.duration || 100);
+      });
+      music.addEventListener('timeupdate', () => {
+        if (!isFinite(music.duration) || music.duration <= 0) return;
+        const pct = (music.currentTime / music.duration) * 100;
+        if (musicPillProgress) musicPillProgress.style.width = `${pct.toFixed(1)}%`;
+        if (!isSeekingMusic) {
+          if (musicSeekBar) {
+            musicSeekBar.max = String(music.duration);
+            musicSeekBar.value = String(music.currentTime);
+          }
+          if (musicTimeCur) musicTimeCur.textContent = fmtAudioTime(music.currentTime);
+          if (musicTimeDur) musicTimeDur.textContent = fmtAudioTime(music.duration);
+        }
+      });
+    }
+
+    if (musicSeekBar && music) {
+      musicSeekBar.addEventListener('input', () => {
+        isSeekingMusic = true;
+        if (musicTimeCur) musicTimeCur.textContent = fmtAudioTime(Number(musicSeekBar.value));
+      });
+      musicSeekBar.addEventListener('change', () => {
+        if (isFinite(music.duration) && music.duration > 0) {
+          music.currentTime = Number(musicSeekBar.value);
+        }
+        isSeekingMusic = false;
+      });
+    }
+
+    if (musicVolBar && music) {
+      musicVolBar.addEventListener('input', () => {
+        const val = Number(musicVolBar.value);
+        music.muted = val === 0;
+        music.volume = val;
+        savedBgmVol = val > 0 ? val : savedBgmVol;
+        safeSetStorage('umaBgmVol', String(val));
+        syncVolumeUI();
+      });
+    }
+    if (musicMuteBtn && music) {
+      musicMuteBtn.addEventListener('click', () => {
+        music.muted = !music.muted;
+        if (!music.muted && music.volume === 0) music.volume = savedBgmVol || 0.55;
+        syncVolumeUI();
+      });
     }
     document.getElementById('musicPrevBtn')?.addEventListener('click', () => selectTrack(currentTrackIdx - 1, true));
     document.getElementById('musicNextBtn')?.addEventListener('click', () => selectTrack(currentTrackIdx + 1, true));
@@ -12325,10 +12608,16 @@ data-color="#e8b4d8"
 
       const todays = birthdayEntries.filter((e) => e.isToday);
       if (todays.length) {
-        banner.innerHTML = `<span>🎂 <strong>Today (${curDay} ${MONTHS[curMonth - 1]}):</strong> ${todays.map((t) => t.card.dataset.name).join(', ')}</span><button type="button" class="support-btn" id="bdayOpenTodayBtn">View Profile &raquo;</button>`;
+        banner.innerHTML = `<span>🎂 <strong>Today (${curDay} ${MONTHS[curMonth - 1]}):</strong> ${todays.map((t) => t.card.dataset.name).join(', ')}</span><div class="bday-banner-actions"><button type="button" class="celebrate-btn" id="bdayCelebrateBtn">🎉 Celebrate!</button><button type="button" class="celebrate-btn sakura" id="bdaySakuraBtn">🌸 Sakura</button><button type="button" class="support-btn" id="bdayOpenTodayBtn">View Profile &raquo;</button></div>`;
         banner.querySelector('#bdayOpenTodayBtn')?.addEventListener('click', () => {
           closeBirthdayCalendar();
           openCharacterModal(todays[0].card);
+        });
+        banner.querySelector('#bdayCelebrateBtn')?.addEventListener('click', () => {
+          window.launchUmaCelebration('both', `🎂 Happy Birthday ${todays[0].card.dataset.name}!`);
+        });
+        banner.querySelector('#bdaySakuraBtn')?.addEventListener('click', () => {
+          window.launchUmaCelebration('sakura', '🌸 Tracen Sakura Petals!');
         });
       } else {
         const todayStart = new Date(nowDate.getFullYear(), nowDate.getMonth(), nowDate.getDate());
@@ -12342,10 +12631,16 @@ data-color="#e8b4d8"
           .sort((a, b) => daysUntil(a.month, a.day) - daysUntil(b.month, b.day))[0];
         const diffDays = upcoming ? daysUntil(upcoming.month, upcoming.day) : 0;
         banner.innerHTML = upcoming
-          ? `<span>🎈 <strong>Next Birthday:</strong> ${upcoming.card.dataset.name} (${upcoming.label} &bull; in ${diffDays}d)</span><button type="button" class="support-btn" id="bdayOpenNextBtn">Open Profile &raquo;</button>`
+          ? `<span>🎈 <strong>Next Birthday:</strong> ${upcoming.card.dataset.name} (${upcoming.label} &bull; in ${diffDays}d)</span><div class="bday-banner-actions"><button type="button" class="celebrate-btn" id="bdayCelebrateBtn">🎉 Confetti</button><button type="button" class="celebrate-btn sakura" id="bdaySakuraBtn">🌸 Sakura</button><button type="button" class="support-btn" id="bdayOpenNextBtn">Open Profile &raquo;</button></div>`
           : '<span>🎂 Character Birthday Archive</span>';
         banner.querySelector('#bdayOpenNextBtn')?.addEventListener('click', () => {
           if (upcoming) { closeBirthdayCalendar(); openCharacterModal(upcoming.card); }
+        });
+        banner.querySelector('#bdayCelebrateBtn')?.addEventListener('click', () => {
+          window.launchUmaCelebration('confetti', upcoming ? `🎉 Early cheer for ${upcoming.card.dataset.name}!` : '🎉 Celebration!');
+        });
+        banner.querySelector('#bdaySakuraBtn')?.addEventListener('click', () => {
+          window.launchUmaCelebration('sakura', '🌸 Tracen Sakura Petals!');
         });
       }
 
@@ -12389,6 +12684,128 @@ data-color="#e8b4d8"
     birthdayDialog?.addEventListener('click', (e) => {
       if (e.target === birthdayDialog) closeBirthdayCalendar();
     });
+
+    /* ── 16B. CONFETTI & SAKURA PETALS CELEBRATION ENGINE + HOME BIRTHDAY BANNER ── */
+    const fxCanvas = document.getElementById('umaFxCanvas');
+    let fxParticles = [];
+    let fxRafId = null;
+
+    function runFxLoop() {
+      if (!fxCanvas || !fxCanvas.getContext) return;
+      const ctx = fxCanvas.getContext('2d');
+      if (!ctx) return;
+      const w = fxCanvas.width = window.innerWidth;
+      const h = fxCanvas.height = window.innerHeight;
+      ctx.clearRect(0, 0, w, h);
+
+      fxParticles = fxParticles.filter((p) => p.life > 0 && p.y < h + 40);
+      fxParticles.forEach((p) => {
+        p.x += p.vx + Math.sin(p.sway += p.swaySpeed) * p.swayAmp;
+        p.y += p.vy;
+        p.rot += p.vrot;
+        p.life -= 1;
+
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.globalAlpha = Math.min(1, p.life / 35);
+        ctx.fillStyle = p.color;
+        if (p.kind === 'sakura') {
+          ctx.beginPath();
+          ctx.ellipse(0, 0, p.size, p.size * 0.56, 0, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.55);
+        }
+        ctx.restore();
+      });
+
+      if (fxParticles.length > 0) {
+        fxRafId = window.requestAnimationFrame(runFxLoop);
+      } else {
+        ctx.clearRect(0, 0, w, h);
+        fxRafId = null;
+      }
+    }
+
+    window.launchUmaCelebration = function (mode, toastMsg) {
+      const m = mode || 'both';
+      const w = window.innerWidth || 1024;
+      const isMobile = w < 600;
+      const confettiColors = ['#ff5fb8', '#ffc833', '#2a5dfa', '#69c832', '#ff712f', '#a78bfa'];
+      const sakuraColors = ['#ffb7dd', '#ff8cc8', '#ffd1ea', '#ff69b4'];
+
+      if (m === 'confetti' || m === 'both') {
+        const count = isMobile ? 42 : 75;
+        for (let i = 0; i < count; i++) {
+          fxParticles.push({
+            kind: 'confetti',
+            x: Math.random() * w,
+            y: -15 - Math.random() * 140,
+            vx: (Math.random() - 0.5) * 3.2,
+            vy: 2.6 + Math.random() * 3.4,
+            size: 7 + Math.random() * 6,
+            rot: Math.random() * Math.PI * 2,
+            vrot: (Math.random() - 0.5) * 0.22,
+            sway: Math.random() * 6,
+            swaySpeed: 0.06,
+            swayAmp: 0.8,
+            color: confettiColors[i % confettiColors.length],
+            life: 160 + Math.floor(Math.random() * 70)
+          });
+        }
+      }
+      if (m === 'sakura' || m === 'both') {
+        const count = isMobile ? 28 : 50;
+        for (let i = 0; i < count; i++) {
+          fxParticles.push({
+            kind: 'sakura',
+            x: Math.random() * w,
+            y: -15 - Math.random() * 180,
+            vx: -0.6 + Math.random() * 1.4,
+            vy: 1.4 + Math.random() * 1.8,
+            size: 6 + Math.random() * 5,
+            rot: Math.random() * Math.PI * 2,
+            vrot: (Math.random() - 0.5) * 0.09,
+            sway: Math.random() * 6,
+            swaySpeed: 0.045,
+            swayAmp: 1.35,
+            color: sakuraColors[i % sakuraColors.length],
+            life: 210 + Math.floor(Math.random() * 90)
+          });
+        }
+      }
+      if (toastMsg && typeof showToast === 'function') showToast(toastMsg);
+      if (!fxRafId && fxCanvas && fxCanvas.getContext) {
+        fxRafId = window.requestAnimationFrame(runFxLoop);
+      }
+    };
+
+    const homeBdayBanner = document.getElementById('homeBirthdayBanner');
+    const todaysBirthdays = birthdayEntries.filter((e) => e.isToday);
+    if (homeBdayBanner && todaysBirthdays.length) {
+      const first = todaysBirthdays[0];
+      const names = todaysBirthdays.map((t) => t.card.dataset.name).join(' & ');
+      const img = first.card.dataset.thumbImg || first.card.dataset.img || '1.png';
+      homeBdayBanner.innerHTML = `
+        <div class="home-bday-left">
+          <img src="${img}" alt="${first.card.dataset.name}" onerror="this.src='1.png'" />
+          <div>
+            <h3>🎂 HAPPY BIRTHDAY ${names}!</h3>
+            <p>Special Tracen Academy birthday event (${curDay} ${MONTHS[curMonth - 1]})</p>
+          </div>
+        </div>
+        <div class="home-bday-actions">
+          <button type="button" class="celebrate-btn" id="homeBdayCelebrateBtn">🎉 Celebrate!</button>
+          <button type="button" class="support-btn" id="homeBdayViewBtn">View Profile &raquo;</button>
+        </div>
+      `;
+      homeBdayBanner.classList.add('show');
+      document.getElementById('homeBdayCelebrateBtn')?.addEventListener('click', () => {
+        window.launchUmaCelebration('both', `🎂 Happy Birthday ${names}!`);
+      });
+      document.getElementById('homeBdayViewBtn')?.addEventListener('click', () => openCharacterModal(first.card));
+    }
 
     /* ── 17. DREAM TEAM 5-SLOT LINEUP BUILDER ── */
     const TEAM_SLOTS = [
@@ -12572,9 +12989,294 @@ data-color="#e8b4d8"
       if (b) b.textContent = String(quizBestVal);
     }
 
+    const PERSONALITY_QUESTIONS = [
+      {
+        en: 'Before a big race starts, what is going through your mind?',
+        id: 'Sebelum balapan besar dimulai, apa yang ada di pikiranmu?',
+        opts: [
+          { ico: '⚡', en: 'Dash straight to the front and never look back!', id: 'Langsung melesat ke depan dan jangan menoleh ke belakang!', add: { speed: 2, royal: 1 } },
+          { ico: '🧪', en: 'Calculate every split time, wind angle, and rival stamina.', id: 'Hitung semua tempo, arah angin, dan stamina lawan.', add: { genius: 2, speed: 1 } },
+          { ico: '👑', en: 'The crowd came to witness my shining legend today.', id: 'Semua penonton datang buat menyaksikan legendaku hari ini.', add: { royal: 2, chaos: 1 } },
+          { ico: '🔥', en: 'No matter how tough it gets, I will give 120% until the finish!', id: 'Seberat apa pun, aku bakal kasih 120% sampai garis finis!', add: { grit: 2, heart: 1 } }
+        ]
+      },
+      {
+        en: 'How do you handle a brutal training schedule at Tracen Academy?',
+        id: 'Gimana caramu menghadapi jadwal latihan super berat di Tracen Academy?',
+        opts: [
+          { ico: '🍖', en: 'Train till I drop, then demolish five bowls at the cafeteria!', id: 'Latihan sampai habis tenaga, lalu habisin 5 porsi di kantin!', add: { grit: 2, heart: 1 } },
+          { ico: '🎲', en: 'Skip the boring drill and invent my own wild routine!', id: 'Skip latihan membosankan, bikin rutinitas nyeleneh sendiri!', add: { chaos: 2, grit: 1 } },
+          { ico: '📋', en: 'Follow a strict plan and refine every detail to perfection.', id: 'Ikuti rencana ketat dan sempurnakan setiap detailnya.', add: { royal: 2, genius: 1 } },
+          { ico: '🌸', en: 'Keep smiling and cheer on my teammates so we all finish together.', id: 'Tetap senyum dan semangatin teman biar finis bareng-bareng.', add: { heart: 2, chaos: 1 } }
+        ]
+      },
+      {
+        en: 'Your biggest rival overtakes you on the final corner! Your reaction?',
+        id: 'Rival terberatmu menyalip di tikungan terakhir! Reaksimu?',
+        opts: [
+          { ico: '💨', en: 'Shift into an impossible top gear — I refuse to lose on speed!', id: 'Masuk gigi tertinggi — pantang kalah soal kecepatan!', add: { speed: 2, grit: 1 } },
+          { ico: '😏', en: 'Just as predicted. Now my final spurt activates.', id: 'Sudah kuprediksi. Saatnya spurt pamungkasku aktif.', add: { genius: 2, royal: 1 } },
+          { ico: '😄', en: 'Haha, now THIS is getting fun! Bring it on!', id: 'Haha, nah INI baru seru! Ayo maju sini!', add: { chaos: 2, speed: 1 } },
+          { ico: '💖', en: 'Remember everyone rooting for me and push with all my heart.', id: 'Ingat semua yang mendukungku lalu dorong dengan sepenuh hati.', add: { heart: 2, grit: 1 } }
+        ]
+      },
+      {
+        en: 'What is your ideal weekend off from racing?',
+        id: 'Libur akhir pekan idealmu di luar balapan seperti apa?',
+        opts: [
+          { ico: '☕', en: 'Quiet café corner with a book or strange mystery.', id: 'Pojokan kafe tenang sambil baca buku atau hal misterius.', add: { genius: 2, grit: 1 } },
+          { ico: '🎤', en: 'Karaoke, shopping, or practicing Winning Live poses!', id: 'Karaoke, jalan-jalan, atau latihan pose Winning Live!', add: { royal: 2, speed: 1 } },
+          { ico: '🎪', en: 'Pulling random pranks or going on an unplanned adventure.', id: 'Isengin teman atau petualangan spontan tanpa rencana.', add: { chaos: 2, heart: 1 } },
+          { ico: '🏃', en: 'A peaceful morning jog just to feel the breeze.', id: 'Jogging pagi santai cuma buat ngerasain angin segar.', add: { speed: 2, heart: 1 } }
+        ]
+      },
+      {
+        en: 'Which role do you naturally take in a group of friends?',
+        id: 'Peran apa yang biasanya otomatis kamu ambil di tongkrongan?',
+        opts: [
+          { ico: '🌟', en: 'The natural leader everyone looks up to.', id: 'Pemimpin alami yang diandalkan semua orang.', add: { royal: 2, heart: 1 } },
+          { ico: '🃏', en: 'The mood-maker who keeps things hilariously unpredictable.', id: 'Pencair suasana yang selalu bikin momen tak terduga.', add: { chaos: 2, speed: 1 } },
+          { ico: '🧠', en: 'The quiet strategist with unexpected genius ideas.', id: 'Ahli strategi kalem dengan ide-ide jenius tak terduga.', add: { genius: 2, speed: 1 } },
+          { ico: '🤝', en: 'The loyal backbone who always shows up when needed.', id: 'Sosok setia yang selalu ada pas teman butuh bantuan.', add: { heart: 2, grit: 1 } }
+        ]
+      },
+      {
+        en: 'Pick the motto that resonates with you the most:',
+        id: 'Pilih motto yang paling kena di hatimu:',
+        opts: [
+          { ico: '🏆', en: 'Hard work can turn an underdog into a legend.', id: 'Kerja keras bisa mengubah underdog jadi legenda.', add: { grit: 2, heart: 1 } },
+          { ico: '⚡', en: 'Faster than the wind, beyond every limit.', id: 'Lebih cepat dari angin, melampaui segala batas.', add: { speed: 2, genius: 1 } },
+          { ico: '🎭', en: 'Life is a stage — shine louder than anyone else!', id: 'Hidup itu panggung — bersinarlah paling terang!', add: { royal: 2, chaos: 1 } },
+          { ico: '🌈', en: 'Even if I fall ten times, I will get up smiling.', id: 'Walau jatuh sepuluh kali, aku bakal bangkit sambil tersenyum.', add: { heart: 2, chaos: 1 } }
+        ]
+      },
+      {
+        en: 'You just won a G1 trophy! How do you celebrate?',
+        id: 'Kamu baru menang piala G1! Gimana cara merayakannya?',
+        opts: [
+          { ico: '🎉', en: 'Do a dramatic drop-kick or chaotic victory dance!', id: 'Bikin selebrasi heboh atau joget kemenangan super random!', add: { chaos: 2, grit: 1 } },
+          { ico: '💐', en: 'Bow gracefully to the fans and thank my Trainer.', id: 'Membungkuk elegan ke fans dan berterima kasih ke Trainer.', add: { royal: 2, heart: 1 } },
+          { ico: '📊', en: 'Immediately review the race replay to break the record next time.', id: 'Langsung cek replay balapan biar next race pecahin rekor lagi.', add: { genius: 2, speed: 1 } },
+          { ico: '🍽️', en: 'Celebrate with a huge feast together with everyone!', id: 'Rayakan dengan makan besar bareng semua orang!', add: { grit: 2, heart: 1 } }
+        ]
+      }
+    ];
+
+    const PERSONALITY_ARCHETYPES = [
+      {
+        name: 'OGURI CAP', primary: 'grit', secondary: 'heart',
+        titleEn: 'The Unstoppable Underdog Legend', titleId: 'Legenda Underdog Tak Terhentikan',
+        descEn: 'Grounded, endlessly determined, and fueled by pure heart (and great food). You let your actions speak louder than words and inspire everyone around you.',
+        descId: 'Rendah hati, tekad baja, dan penuh semangat tulus (plus doyan makan enak!). Kamu membuktikan diri lewat aksi nyata dan jadi inspirasi semua orang.',
+        traits: ['🔥 Iron Grit', '💖 Pure Heart', '🏆 Clutch Finisher']
+      },
+      {
+        name: 'AGNES TACHYON', primary: 'genius', secondary: 'speed',
+        titleEn: 'The Mad Genius of Velocity', titleId: 'Jenius Eksentrik Pengejar Batas Kecepatan',
+        descEn: 'Sharp, analytical, and fascinated by pushing past every limit. You see patterns others miss and thrive when experimenting with bold new ideas.',
+        descId: 'Tajam, analitis, dan selalu penasaran menembus batas. Kamu melihat pola yang terlewat orang lain dan selalu punya ide berani.',
+        traits: ['🧪 Brilliant Mind', '⚡ Limit Breaker', '🔍 Analytical']
+      },
+      {
+        name: 'GOLD SHIP', primary: 'chaos', secondary: 'grit',
+        titleEn: 'The Unpredictable Wildcard', titleId: 'Wildcard Penuh Kejutan',
+        descEn: 'Free-spirited, hilarious, and impossible to box in. People never know what you will do next—until you casually pull off something legendary.',
+        descId: 'Bebas, kocak, dan mustahil ditebak. Orang-orang tak pernah tahu langkahmu berikutnya—sampai tiba-tiba kamu bikin gebrakan legendaris!',
+        traits: ['🎲 Chaotic Fun', '💥 Hidden Power', '😎 Free Spirit']
+      },
+      {
+        name: 'T.M OPERA O', primary: 'royal', secondary: 'chaos',
+        titleEn: 'The Theatrical Overlord', titleId: 'Sang Raja Panggung Karismatik',
+        descEn: 'Confident, dramatic, and radiating main-character energy. You lift the room with your flair and back up every grand promise with real talent.',
+        descId: 'Percaya diri, dramatis, dan punya aura karakter utama. Kamu bikin suasana hidup dan selalu membuktikan ucapan besarmu dengan prestasi.',
+        traits: ['👑 Main Character', '🎭 Theatrical', '✨ High Charisma']
+      },
+      {
+        name: 'SILENT SUZUKA', primary: 'speed', secondary: 'heart',
+        titleEn: 'The Silent Emerald Breeze', titleId: 'Angin Zamrud Pelari Terdepan',
+        descEn: 'Calm, graceful, and happiest when running free in the lead. You do not crave noisy attention—you simply love chasing the purest horizon ahead.',
+        descId: 'Tenang, anggun, dan paling bahagia saat melaju bebas di garis depan. Kamu tak butuh sorotan berisik—cukup menikmati lintasan di depanmu.',
+        traits: ['💨 Pure Speed', '🍃 Serene Focus', '🌟 Front Runner']
+      },
+      {
+        name: 'TOKAI TEIO', primary: 'speed', secondary: 'royal',
+        titleEn: 'The Miracle Monarch', titleId: 'Sang Penguasa Keajaiban',
+        descEn: 'Energetic, proud, and resilient even after tough setbacks. Your dazzling confidence and bounce-back spirit turn every comeback into a miracle.',
+        descId: 'Penuh energi, membanggakan, dan selalu bangkit meski pernah jatuh. Percaya dirimu yang memukau mengubah setiap comeback jadi keajaiban.',
+        traits: ['⚡ Dazzling Step', '👑 Miracle Spirit', '🔥 Resilient']
+      },
+      {
+        name: 'SPECIAL WEEK', primary: 'heart', secondary: 'grit',
+        titleEn: 'The Earnest Dream Chaser', titleId: 'Pengejar Mimpi Penuh Ketulusan',
+        descEn: 'Warm, optimistic, and deeply devoted to the promises you make. Your sincerity brings people together and carries you through any obstacle.',
+        descId: 'Hangat, optimis, dan sangat setia pada janji yang kamu buat. Ketulusanmu menyatukan orang-orang di sekitarmu melewati segala rintangan.',
+        traits: ['💖 Sincere', '🌟 Optimistic', '🤝 Team Spirit']
+      },
+      {
+        name: 'MANHATTAN CAFE', primary: 'genius', secondary: 'grit',
+        titleEn: 'The Quiet Shadow Strategist', titleId: 'Pemikir Sunyi Penuh Misteri',
+        descEn: 'Introspective, composed, and quietly relentless. You prefer peaceful focus over loud crowds, steadily chasing a vision only you can see.',
+        descId: 'Tenang, mendalam, dan gigih dalam diam. Kamu lebih suka fokus damai daripada keramaian, terus mengejar visi unik yang cuma kamu lihat.',
+        traits: ['☕ Calm Aura', '🧠 Deep Thinker', '🌙 Relentless']
+      },
+      {
+        name: 'SYMBOLI RUDOLF', primary: 'royal', secondary: 'genius',
+        titleEn: 'The Emperor of Tracen', titleId: 'Sang Kaisar Tracen Academy',
+        descEn: 'Composed, visionary, and born to lead with dignity. People trust your judgment because you pair high standards with genuine care for others.',
+        descId: 'Berwibawa, visioner, dan terlahir sebagai pemimpin. Orang mempercayaimu karena kamu memadukan standar tinggi dengan kepedulian nyata.',
+        traits: ['👑 Natural Leader', '📋 Strategist', '⚖️ Dignified']
+      },
+      {
+        name: 'HARU URARA', primary: 'heart', secondary: 'chaos',
+        titleEn: 'The Never-Give-Up Sunshine', titleId: 'Sinar Matahari Pantang Menyerah',
+        descEn: 'Radiantly cheerful and impossible to discourage. Win or lose, your infectious smile turns every moment into a victory for everyone watching.',
+        descId: 'Ceria luar biasa dan tak pernah patah semangat. Menang atau kalah, senyummu yang menular bikin semua orang ikut bahagia mendukungmu.',
+        traits: ['🌸 Pure Sunshine', '💪 Unbreakable', '😊 Joyful']
+      },
+      {
+        name: 'DAIWA SCARLET', primary: 'royal', secondary: 'speed',
+        titleEn: 'The Perfectionist Number One', titleId: 'Sang Perfeksionis Nomor Satu',
+        descEn: 'Ambitious, competitive, and fiercely dedicated to being #1. Beneath your fiery pride is someone who works twice as hard as anyone else.',
+        descId: 'Ambisius, kompetitif, dan bertekad jadi nomor satu. Di balik gengsimu yang menyala, kamu bekerja dua kali lebih keras dari siapa pun.',
+        traits: ['🥇 #1 Drive', '⚡ Competitive', '🔥 Hardworking']
+      },
+      {
+        name: 'KITASAN BLACK', primary: 'heart', secondary: 'speed',
+        titleEn: 'The Festival Spirit Ace', titleId: 'Jagoan Berjiwa Festival',
+        descEn: 'Lively, generous, and bursting with festival energy. You love bringing joy to others and always give your loudest cheer and fastest stride.',
+        descId: 'Ramah, ringan tangan, dan penuh energi meriah. Kamu senang membawa kebahagiaan untuk orang lain dan selalu berlari dengan sepenuh tenaga.',
+        traits: ['🎆 Festival Energy', '💖 Generous', '⚡ High Stamina']
+      }
+    ];
+
+    let pqStep = 0;
+    let pqAnswers = [];
+
+    function renderPersonalityQuiz() {
+      const stage = document.getElementById('quizStage');
+      if (!stage) return;
+      const isId = currentLang === 'id';
+
+      if (pqStep < PERSONALITY_QUESTIONS.length) {
+        const q = PERSONALITY_QUESTIONS[pqStep];
+        const pct = Math.round(((pqStep) / PERSONALITY_QUESTIONS.length) * 100);
+        stage.innerHTML = `
+          <div class="pq-wrap">
+            <div class="pq-progress-head">
+              <span>✨ ${isId ? 'TES KEPRIBADIAN UMA' : 'WHICH UMA ARE YOU?'}</span>
+              <span>${pqStep + 1} / ${PERSONALITY_QUESTIONS.length}</span>
+            </div>
+            <div class="pq-progress-bar"><div class="pq-progress-fill" style="width:${pct}%"></div></div>
+            <h3 class="pq-question">${isId ? q.id : q.en}</h3>
+            <div class="pq-opts">
+              ${q.opts.map((o, idx) => `
+                <button type="button" class="pq-opt-btn" data-pq-opt="${idx}">
+                  <span class="pq-opt-ico">${o.ico}</span>
+                  <span>${isId ? o.id : o.en}</span>
+                </button>
+              `).join('')}
+            </div>
+            <div class="pq-nav-row">
+              ${pqStep > 0 ? `<button type="button" class="filter-btn" id="pqBackBtn">&laquo; ${isId ? 'Kembali' : 'Back'}</button>` : '<span></span>'}
+              <button type="button" class="filter-btn" id="pqResetBtn">↺ ${isId ? 'Ulangi' : 'Restart'}</button>
+            </div>
+          </div>
+        `;
+        stage.querySelectorAll('.pq-opt-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            pqAnswers[pqStep] = Number(btn.dataset.pqOpt);
+            pqStep += 1;
+            renderPersonalityQuiz();
+          });
+        });
+        document.getElementById('pqBackBtn')?.addEventListener('click', () => {
+          pqStep = Math.max(0, pqStep - 1);
+          renderPersonalityQuiz();
+        });
+        document.getElementById('pqResetBtn')?.addEventListener('click', () => {
+          pqStep = 0;
+          pqAnswers = [];
+          renderPersonalityQuiz();
+        });
+        return;
+      }
+
+      // Compute trait scores
+      const totals = { speed: 0, genius: 0, royal: 0, chaos: 0, heart: 0, grit: 0 };
+      pqAnswers.forEach((optIdx, qIdx) => {
+        const opt = PERSONALITY_QUESTIONS[qIdx]?.opts[optIdx];
+        if (!opt) return;
+        Object.entries(opt.add).forEach(([k, v]) => { totals[k] = (totals[k] || 0) + v; });
+      });
+
+      const ranked = PERSONALITY_ARCHETYPES.map((arch) => {
+        const score = (totals[arch.primary] || 0) * 2.2 + (totals[arch.secondary] || 0) * 1.4;
+        return { arch, score };
+      }).sort((a, b) => b.score - a.score);
+
+      const best = ranked[0].arch;
+      const matchPct = Math.min(99, Math.max(82, Math.round(78 + ranked[0].score * 1.15)));
+      const card = getCardByName(best.name) || allCards[0];
+      const img = card?.dataset.thumbImg || card?.dataset.img || '1.png';
+      const hasVoice = card && isValidVoice(card.dataset.voice);
+
+      if (typeof window.launchUmaCelebration === 'function') {
+        window.launchUmaCelebration('sakura');
+      }
+
+      stage.innerHTML = `
+        <div class="pq-result">
+          <div class="pq-result-media">
+            <img src="${img}" alt="${best.name}" onerror="this.src='1.png'" />
+          </div>
+          <div class="pq-result-body">
+            <span class="pq-match-badge">✨ ${matchPct}% ${isId ? 'COCOK' : 'MATCH'}</span>
+            <h3>${best.name}</h3>
+            <p class="pq-result-sub">${isId ? best.titleId : best.titleEn}</p>
+            <p class="pq-result-desc">${isId ? best.descId : best.descEn}</p>
+            <div class="pq-traits">
+              ${best.traits.map((t) => `<span class="pq-trait-pill">${t}</span>`).join('')}
+            </div>
+            <div class="pq-actions">
+              <button type="button" class="random-btn" id="pqViewProfileBtn">${isId ? 'Lihat Profil' : 'View Profile'} &raquo;</button>
+              <button type="button" class="filter-btn" id="pqSetOshiBtn">🎨 ${isId ? 'Jadikan Oshi' : 'Set as Oshi'}</button>
+              ${hasVoice ? `<button type="button" class="filter-btn" id="pqPlayVoiceBtn">🔊 Voice</button>` : ''}
+              <button type="button" class="filter-btn" id="pqRetakeBtn">🔄 ${isId ? 'Tes Ulang' : 'Retake'}</button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('pqViewProfileBtn')?.addEventListener('click', () => { if (card) openCharacterModal(card); });
+      document.getElementById('pqSetOshiBtn')?.addEventListener('click', () => {
+        if (card && typeof applyOshiTheme === 'function') {
+          applyOshiTheme(card.dataset.name, card.dataset.color || '#2a5dfa');
+        }
+      });
+      document.getElementById('pqPlayVoiceBtn')?.addEventListener('click', () => {
+        if (!hasVoice) return;
+        stopCharacterVoice();
+        characterVoice.src = card.dataset.voice;
+        characterVoice.volume = 0.85;
+        characterVoice.play().then(() => duckBgm(true)).catch(() => {});
+      });
+      document.getElementById('pqRetakeBtn')?.addEventListener('click', () => {
+        pqStep = 0;
+        pqAnswers = [];
+        renderPersonalityQuiz();
+      });
+    }
+
     function loadQuizQuestion() {
       const stage = document.getElementById('quizStage');
       if (!stage || allCards.length < 4) return;
+      const scorePills = document.querySelector('#page-quiz .quiz-score-pills');
+      if (quizMode === 'personality') {
+        if (scorePills) scorePills.style.display = 'none';
+        renderPersonalityQuiz();
+        return;
+      }
+      if (scorePills) scorePills.style.display = '';
       quizLocked = false;
       syncQuizHUD();
 
@@ -12764,6 +13466,7 @@ data-color="#e8b4d8"
           el.textContent = lang === 'id' ? '🌐 ID' : '🌐 EN';
         }
       });
+      if (quizMode === 'personality') renderPersonalityQuiz();
     }
     window.toggleLanguage = function () {
       const next = currentLang === 'en' ? 'id' : 'en';
