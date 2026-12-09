@@ -2242,6 +2242,34 @@
     body.dark-mode .pq-runners-up { border-top-color: #2c3e6e; }
     body.dark-mode .pq-runner-card { background: #182342; border-color: #2f4378; }
     body.dark-mode .pq-runner-card h4 { color: #ffffff; }
+    .ped-split-photo {
+      width: 100%; height: 220px; display: flex; overflow: hidden;
+      position: relative; background: #141c38;
+    }
+    .ped-split-photo img {
+      flex: 1 1 0; min-width: 0; width: 100%; height: 100% !important;
+      object-fit: cover; object-position: 50% 18%;
+      border-right: 2px solid rgba(255, 255, 255, 0.72);
+      transition: transform 0.35s ease;
+    }
+    .ped-split-photo img:last-child { border-right: none; }
+    .support-card:hover .ped-split-photo img { transform: scale(1.04); }
+    .ped-modal-collage {
+      display: none; position: relative; z-index: 2; width: 100%; height: 100%;
+      min-height: 320px; align-items: stretch; justify-content: center; gap: 4px;
+      padding: 14px;
+    }
+    .ped-modal-collage.show { display: flex; }
+    .ped-modal-collage img {
+      flex: 1 1 0; min-width: 0; width: 100%; height: 100%; max-height: 430px;
+      object-fit: cover; object-position: 50% 18%; border-radius: 14px;
+      border: 2px solid rgba(255,255,255,0.65); box-shadow: 0 10px 26px rgba(0,0,0,0.35);
+    }
+    @media (max-width: 780px) {
+      .ped-modal-collage { min-height: 220px; padding: 10px; }
+      .ped-modal-collage img { max-height: 240px; }
+    }
+
     @media (max-width: 600px) {
       .pq-bars, .pq-runners-grid { grid-template-columns: 1fr; }
     }
@@ -2618,7 +2646,7 @@
                   <img class="contents-slice__img" loading="lazy" src="https://i.pinimg.com/736x/e5/4c/81/e54c81b975cd4244d8e7e9fb7845f64b.jpg" alt="Pedigree" onerror="this.style.display='none'" />
                   <span>🧬</span>
                   <strong>Pedigree</strong>
-                  <small>16 Lineages</small>
+                  <small>24 Lineages</small>
                 </button>
                 <button class="contents-slice" style="--slice-bg: linear-gradient(155deg,#ff4f8b,#c21f5b); --slice-tint: rgba(194, 31, 91, 0.92);" onclick="switchPage('starblossom')">
                   <img class="contents-slice__img" loading="lazy" src="https://i.pinimg.com/736x/c8/13/e6/c813e6a9d11a9d9fac4da1c48e6934dc.jpg" alt="Star Blossom" onerror="this.style.display='none'" />
@@ -9975,7 +10003,7 @@ data-color="#e8b4d8"
         <div class="bread-crumb"><a onclick="switchPage('characters')">Top</a> &rsaquo; <span>Pedigree Relationship</span></div>
         <div class="uma-section-title" style="--sec-color: #d49600;">
           <h2>Pedigree Relationship</h2>
-          <span class="sec-count">16</span>
+          <span class="sec-count">24</span>
         </div>
         <div class="support-header">
           <p>Exploring the historical lineages and deep-rooted bonds between the Uma Musume. Click any card to view lineage details.</p>
@@ -10010,7 +10038,7 @@ data-color="#e8b4d8"
           <div class="support-info">
             <h3 style="color:#ffb300">THE GOLDEN CHAOS</h3>
             <span class="support-role goddess">STAY GOLD LINEAGE</span>
-            <p>Gold Ship, Orfevre, Dream Journey, and Nakayama Festa. Known for their explosive power and... "eccentric" personalities. Inheriting the spirit of Stay Gold, this family dominates the track with unmatched character and a flair for the dramatic.</p>
+            <p>Gold Ship, Orfevre, Dream Journey, Fenomeno, and Nakayama Festa. Known for their explosive power and... "eccentric" personalities. Inheriting the spirit of Stay Gold, this family dominates the track with unmatched character and a flair for the dramatic.</p>
             <a href="https://i.pinimg.com/736x/fe/d0/67/fed06758e38f7f3babe409b064c8fe61.jpg" target="_blank" class="support-btn">VIEW LINEAGE</a>
           </div>
         </div>
@@ -10155,6 +10183,122 @@ data-color="#e8b4d8"
             <span class="support-role coach">GRANDSON OF THE EMPRESS</span>
             <p>Air Groove (Grandmother), Admire Groove (Mother), and Duramente (Offspring). A lineage of pure brilliance. Duramente carries the direct blood of the Empress lineage, combining the unmatched elegance of his mother and the indomitable spirit of his legendary grandmother.</p>
             <a href="https://pbs.twimg.com/media/G9otDrDaMAAllac.jpg" target="_blank" class="support-btn">VIEW LINEAGE</a>
+          </div>
+        </div>
+
+        <!-- MEJIRO MCQUEEN & GOLD SHIP -->
+        <div class="support-card pedigree-trigger" data-title="THE GOLDEN GRANDFATHER" data-bg="linear-gradient(135deg, rgba(135,90,180,0.92), rgba(200,35,60,0.90))" data-fullbody="https://i.pinimg.com/736x/16/06/e5/1606e5af468b24456bf697872c73161b.jpg">
+          <div class="ped-split-photo">
+            <img loading="lazy" src="https://i.pinimg.com/736x/16/06/e5/1606e5af468b24456bf697872c73161b.jpg" alt="Mejiro McQueen" onerror="this.src='1.png'">
+            <img loading="lazy" src="https://i.pinimg.com/736x/37/9c/bc/379cbc718fed159dd476f268d01b03d0.jpg" alt="Gold Ship" onerror="this.src='1.png'">
+          </div>
+          <div class="support-info">
+            <h3 style="color:#d48bff">THE GOLDEN GRANDFATHER</h3>
+            <span class="support-role goddess">GRANDFATHER &amp; GRANDSON</span>
+            <p>Mejiro McQueen and Gold Ship. In real-life racing history, Mejiro McQueen is the maternal grandfather (broodmare sire) of Gold Ship via his daughter Point Flag. The legendary "Stay Gold &times; Mejiro McQueen" cross fused McQueen's aristocratic staying power with Gold Ship's chaotic brilliance.</p>
+            <a href="javascript:void(0)" class="support-btn">VIEW LINEAGE</a>
+          </div>
+        </div>
+
+        <!-- SAKURA BAKUSHIN O & KITASAN BLACK -->
+        <div class="support-card pedigree-trigger" data-title="SPRINT TO STAYER LEGACY" data-bg="linear-gradient(135deg, rgba(210,35,90,0.92), rgba(25,25,35,0.94))" data-fullbody="https://i.pinimg.com/736x/4f/67/69/4f6769860284c4e56893f7cab159e311.jpg">
+          <div class="ped-split-photo">
+            <img loading="lazy" src="https://i.pinimg.com/736x/4f/67/69/4f6769860284c4e56893f7cab159e311.jpg" alt="Sakura Bakushin O" onerror="this.src='1.png'">
+            <img loading="lazy" src="https://i.pinimg.com/736x/29/53/c1/2953c1fdf845b7bf16d796a3ebbb09de.jpg" alt="Kitasan Black" onerror="this.src='1.png'">
+          </div>
+          <div class="support-info">
+            <h3 style="color:#ff7aa8">SPRINT TO STAYER LEGACY</h3>
+            <span class="support-role staff">GRANDFATHER &amp; GRANDSON</span>
+            <p>Sakura Bakushin O and Kitasan Black. Unbelievably, the ultimate sprinter Sakura Bakushin O is the maternal grandfather of 7-time G1 staying champion Kitasan Black (through Bakushin O's daughter Sugar Heart). Bakushin O's explosive early speed combined with Black Tide's stamina to forge a legend.</p>
+            <a href="javascript:void(0)" class="support-btn">VIEW LINEAGE</a>
+          </div>
+        </div>
+
+        <!-- EPIPHANEIA DYNASTY -->
+        <div class="support-card pedigree-trigger" data-title="THE EPIPHANEIA DYNASTY" data-bg="linear-gradient(135deg, rgba(18,55,140,0.94), rgba(140,25,65,0.90))" data-fullbody="https://i.pinimg.com/736x/80/62/16/806216698a6a617ba93e6d0ecebb3aa2.jpg">
+          <div class="ped-split-photo">
+            <img loading="lazy" src="https://i.pinimg.com/736x/a4/bc/27/a4bc27a7173b129ac5fe7bf975cc8c3c.jpg" alt="Symboli Kris S" onerror="this.src='1.png'">
+            <img loading="lazy" src="https://i.pinimg.com/736x/44/7d/72/447d72bf6f5a885b4d76bec61d3a0aef.jpg" alt="Cesario" onerror="this.src='1.png'">
+            <img loading="lazy" src="https://i.pinimg.com/736x/80/62/16/806216698a6a617ba93e6d0ecebb3aa2.jpg" alt="Epiphaneia" onerror="this.src='1.png'">
+          </div>
+          <div class="support-info">
+            <h3 style="color:#7ab8ff">THE EPIPHANEIA DYNASTY</h3>
+            <span class="support-role goddess">MULTI-GENERATION LINEAGE</span>
+            <p>Symboli Kris S, Cesario, Epiphaneia, Daring Tact, and Efforia. Symboli Kris S (sire) and Special Week's daughter Cesario (dam) produced Kikuka Sho &amp; Japan Cup hero Epiphaneia, who then sired undefeated Triple Tiara queen Daring Tact and 2021 Horse of the Year Efforia.</p>
+            <a href="javascript:void(0)" class="support-btn">VIEW LINEAGE</a>
+          </div>
+        </div>
+
+        <!-- ORFEVRE'S HEIRS -->
+        <div class="support-card pedigree-trigger" data-title="THE TYRANT'S HEIRS" data-bg="linear-gradient(135deg, rgba(165,95,0,0.94), rgba(115,20,60,0.92))" data-fullbody="https://i.pinimg.com/736x/37/e4/28/37e4288c0f91ae99cb10794a532fe3e6.jpg">
+          <div class="ped-split-photo">
+            <img loading="lazy" src="https://i.pinimg.com/736x/37/e4/28/37e4288c0f91ae99cb10794a532fe3e6.jpg" alt="Orfevre" onerror="this.src='1.png'">
+            <img loading="lazy" src="https://i.pinimg.com/736x/e4/e7/23/e4e72388492519f5effdd55fc6df825e.jpg" alt="Lucky Lilac" onerror="this.src='1.png'">
+            <img loading="lazy" src="https://i.pinimg.com/736x/77/87/9a/77879a47b96b49d037462f1e4b9641d0.jpg" alt="Marche Lorraine" onerror="this.src='1.png'">
+          </div>
+          <div class="support-info">
+            <h3 style="color:#ffd166">THE TYRANT'S HEIRS</h3>
+            <span class="support-role coach">FATHER &amp; DAUGHTERS</span>
+            <p>Orfevre, Lucky Lilac, and Marche Lorraine. Triple Crown monarch Orfevre passed his golden ferocity to 4-time G1 heroine Lucky Lilac and historic American Breeders' Cup Distaff champion Marche Lorraine, conquering both Japanese turf and global dirt.</p>
+            <a href="javascript:void(0)" class="support-btn">VIEW LINEAGE</a>
+          </div>
+        </div>
+
+        <!-- MANHATTAN CAFE & RED DESIRE -->
+        <div class="support-card pedigree-trigger" data-title="SHADOWS IN THE CAFE" data-bg="linear-gradient(135deg, rgba(25,22,40,0.95), rgba(150,20,35,0.90))" data-fullbody="https://i.pinimg.com/736x/68/67/f9/6867f90bbb21b13cdb5f20c4cf2cd58f.jpg">
+          <div class="ped-split-photo">
+            <img loading="lazy" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQaQdOCbOYK3DmfGnMBVdOs2rSFOJJdt-0AZw&s" alt="Manhattan Cafe" onerror="this.src='1.png'">
+            <img loading="lazy" src="https://i.pinimg.com/736x/68/67/f9/6867f90bbb21b13cdb5f20c4cf2cd58f.jpg" alt="Red Desire" onerror="this.src='1.png'">
+          </div>
+          <div class="support-info">
+            <h3 style="color:#ff6b81">SHADOWS IN THE CAFE</h3>
+            <span class="support-role staff">FATHER &amp; DAUGHTER</span>
+            <p>Manhattan Cafe and Red Desire. Enigmatic stayer Manhattan Cafe sired 2009 Shuka Sho champion Red Desire, who famously battled Buena Vista throughout the Fillies' Triple Crown, inheriting Cafe's composed aura and razor-sharp late-race burst.</p>
+            <a href="javascript:void(0)" class="support-btn">VIEW LINEAGE</a>
+          </div>
+        </div>
+
+        <!-- AIR GROOVE -> RULERSHIP -> KISEKI -->
+        <div class="support-card pedigree-trigger" data-title="THE EMPRESS'S CROWN" data-bg="linear-gradient(135deg, rgba(130,20,30,0.94), rgba(35,60,145,0.92))" data-fullbody="https://i.pinimg.com/736x/c8/ff/d6/c8ffd69d21087c0ca48b3a70a2a02af1.jpg">
+          <div class="ped-split-photo">
+            <img loading="lazy" src="https://i.pinimg.com/736x/c8/ff/d6/c8ffd69d21087c0ca48b3a70a2a02af1.jpg" alt="Air Groove" onerror="this.src='1.png'">
+            <img loading="lazy" src="https://staticdelivery.nexusmods.com/mods/6119/images/thumbnails/12913/12913-1776235991-180081416.png" alt="Rulership" onerror="this.src='1.png'">
+            <img loading="lazy" src="https://i.pinimg.com/736x/18/f0/c6/18f0c609dd9ac3ca83cc79a0bd7b5f73.jpg" alt="Kiseki" onerror="this.src='1.png'">
+          </div>
+          <div class="support-info">
+            <h3 style="color:#ff9e80">THE EMPRESS'S CROWN</h3>
+            <span class="support-role goddess">THREE-GENERATION LINEAGE</span>
+            <p>Air Groove, Rulership, and Kiseki. Beyond Admire Groove, "The Empress" Air Groove also birthed Hong Kong QEII Cup champion Rulership (by King Kamehameha), who went on to sire 2017 Kikuka Sho winner Kiseki — extending the Empress's dynasty across three generations.</p>
+            <a href="javascript:void(0)" class="support-btn">VIEW LINEAGE</a>
+          </div>
+        </div>
+
+        <!-- DARING HEART & DARING TACT -->
+        <div class="support-card pedigree-trigger" data-title="THE DARING HEARTLINE" data-bg="linear-gradient(135deg, rgba(165,30,95,0.92), rgba(45,75,160,0.92))" data-fullbody="https://i.pinimg.com/736x/b8/ea/08/b8ea0813b732ebb05bd5a83bfb5c531d.jpg">
+          <div class="ped-split-photo">
+            <img loading="lazy" src="https://i.pinimg.com/736x/9c/4d/69/9c4d693c161fe9c5c020d43f35c90af0.jpg" alt="Daring Heart" onerror="this.src='1.png'">
+            <img loading="lazy" src="https://i.pinimg.com/736x/b8/ea/08/b8ea0813b732ebb05bd5a83bfb5c531d.jpg" alt="Daring Tact" onerror="this.src='1.png'">
+          </div>
+          <div class="support-info">
+            <h3 style="color:#f48fb1">THE DARING HEARTLINE</h3>
+            <span class="support-role npc">GRANDMOTHER &amp; GRANDDAUGHTER</span>
+            <p>Daring Heart and Daring Tact. Classic miler Daring Heart is the maternal grandmother of undefeated 2020 Fillies' Triple Crown queen Daring Tact (through Daring Bird). Her bold, fearless heart finally achieved the ultimate Triple Tiara dream two generations later.</p>
+            <a href="javascript:void(0)" class="support-btn">VIEW LINEAGE</a>
+          </div>
+        </div>
+
+        <!-- MEJIRO RYAN -> MEJIRO DOBER & MEJIRO BRIGHT -->
+        <div class="support-card pedigree-trigger" data-title="THE MEJIRO SUCCESSORS" data-bg="linear-gradient(135deg, rgba(0,115,85,0.93), rgba(45,65,140,0.92))" data-fullbody="https://i.pinimg.com/736x/54/d1/63/54d16372e404e76e8a11d7d86d8300a2.jpg">
+          <div class="ped-split-photo">
+            <img loading="lazy" src="https://i.pinimg.com/736x/54/d1/63/54d16372e404e76e8a11d7d86d8300a2.jpg" alt="Mejiro Ryan" onerror="this.src='1.png'">
+            <img loading="lazy" src="https://i.pinimg.com/736x/4a/8a/c6/4a8ac61cce77705d892fb7ddde568238.jpg" alt="Mejiro Dober" onerror="this.src='1.png'">
+            <img loading="lazy" src="https://i.pinimg.com/736x/a0/c8/ca/a0c8ca2b6f11ba8c8628f7cc627974d7.jpg" alt="Mejiro Bright" onerror="this.src='1.png'">
+          </div>
+          <div class="support-info">
+            <h3 style="color:#80cbc4">THE MEJIRO SUCCESSORS</h3>
+            <span class="support-role commentator">FATHER &amp; OFFSPRING</span>
+            <p>Mejiro Ryan, Mejiro Dober, and Mejiro Bright. Takarazuka Kinen champion Mejiro Ryan is the proud sire of both 5-time G1 queen Mejiro Dober and Tenno Sho (Spring) stayer Mejiro Bright, carrying the Mejiro family's dedication straight into the next generation.</p>
+            <a href="javascript:void(0)" class="support-btn">VIEW LINEAGE</a>
           </div>
         </div>
         </div>
@@ -10664,6 +10808,7 @@ data-color="#e8b4d8"
       <div class="character-modal-left" id="pedigreeLeftPanel">
         <div class="modal-horseshoe-bg"></div>
         <img id="pedigreeModalImg" src="" alt="" />
+        <div class="ped-modal-collage" id="pedigreeModalCollage"></div>
         <div id="pedigreePlaceholder" style="position:relative;z-index:2;text-align:center;color:rgba(255,255,255,0.55);display:none;">
           <div style="font-size:64px;">🐎</div>
           <div style="font-family:var(--font-display);font-weight:800;font-size:12px;letter-spacing:0.1em;margin-top:8px;">ART UNAVAILABLE</div>
@@ -11740,6 +11885,7 @@ data-color="#e8b4d8"
 
     const PEDIGREE_SHORT_ALIASES = {
       'symboli rudolf': 'SYMBOLY RUDOLF',
+      'silence suzuka': 'SILENT SUZUKA',
       'mcqueen': 'MEJIRO MCQUEEN',
       'ryan': 'MEJIRO RYAN',
       'dober': 'MEJIRO DOBER',
@@ -11825,23 +11971,36 @@ data-color="#e8b4d8"
           }
         }
 
-        const displayImg = fullImg || thumbImg;
-        if (displayImg) {
-          pImg.onerror = () => {
-            if (thumbImg && pImg.src !== thumbImg) {
-              pImg.src = thumbImg;
-            } else {
-              pImg.style.display = 'none';
-              pPlaceholder.style.display = 'block';
-            }
-          };
-          pImg.src = displayImg;
-          pImg.style.display = 'block';
-          pPlaceholder.style.display = 'none';
-        } else {
-          pImg.src = '';
+        const pCollage = document.getElementById('pedigreeModalCollage');
+        const splitImgs = Array.from(card.querySelectorAll('.ped-split-photo img'));
+        if (pCollage && splitImgs.length >= 2) {
           pImg.style.display = 'none';
-          pPlaceholder.style.display = 'block';
+          pPlaceholder.style.display = 'none';
+          pCollage.innerHTML = splitImgs.map((im) => `<img src="${im.getAttribute('src') || '1.png'}" alt="${im.getAttribute('alt') || ''}" onerror="this.src='1.png'" />`).join('');
+          pCollage.classList.add('show');
+        } else {
+          if (pCollage) {
+            pCollage.classList.remove('show');
+            pCollage.innerHTML = '';
+          }
+          const displayImg = fullImg || thumbImg;
+          if (displayImg) {
+            pImg.onerror = () => {
+              if (thumbImg && pImg.src !== thumbImg) {
+                pImg.src = thumbImg;
+              } else {
+                pImg.style.display = 'none';
+                pPlaceholder.style.display = 'block';
+              }
+            };
+            pImg.src = displayImg;
+            pImg.style.display = 'block';
+            pPlaceholder.style.display = 'none';
+          } else {
+            pImg.src = '';
+            pImg.style.display = 'none';
+            pPlaceholder.style.display = 'block';
+          }
         }
         pModal.classList.add('active');
       }
