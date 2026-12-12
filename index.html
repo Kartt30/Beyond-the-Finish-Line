@@ -14,15 +14,7 @@
   <meta property="og:url" content="https://kartt30.github.io/Beyond-the-Finish-Line/" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <script type="importmap">
-    {
-      "imports": {
-        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
-        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/",
-        "@pixiv/three-vrm": "https://unpkg.com/@pixiv/three-vrm@2.1.2/lib/three-vrm.module.js"
-      }
-    }
-  </script>
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,600;0,700;0,800;0,900;1,700;1,800;1,900&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
   <style>
@@ -2315,11 +2307,41 @@
       display: grid; grid-template-columns: minmax(0, 1fr) 310px; gap: 18px; align-items: start;
     }
     .stage3d-viewport {
-      position: relative; width: 100%; height: 540px; border-radius: 22px; overflow: hidden;
-      background: radial-gradient(circle at 50% 35%, #1d2d66 0%, #0b1126 75%);
+      position: relative; width: 100%; height: 560px; border-radius: 22px; overflow: hidden;
+      background: radial-gradient(circle at 50% 35%, #1d2d66 0%, #0b1126 78%);
       border: 3px solid var(--uma-blue); box-shadow: 0 18px 46px rgba(17, 42, 120, 0.28);
+      transition: background 0.3s ease;
     }
-    .stage3d-viewport canvas { display: block; width: 100% !important; height: 100% !important; }
+    .stage3d-viewport.bg-studio { background: radial-gradient(circle at 50% 30%, #ffffff 0%, #dce6f7 80%); }
+    .stage3d-viewport.bg-sunset { background: radial-gradient(circle at 50% 25%, #3d2148 0%, #16102b 78%); }
+    .stage3d-viewport.bg-oshi { background: radial-gradient(circle at 50% 30%, var(--uma-blue) 0%, #0e1736 80%); }
+    .stage3d-viewport model-viewer {
+      width: 100%; height: 100%; display: block; --poster-color: transparent;
+    }
+    .stage3d-model-cards { display: flex; flex-direction: column; gap: 8px; }
+    .stage3d-model-card {
+      display: flex; align-items: center; gap: 10px; padding: 9px 11px; border-radius: 13px;
+      border: 2px solid #dce4f7; background: #f8faff; cursor: pointer; text-align: left;
+      transition: all 0.18s ease; width: 100%;
+    }
+    .stage3d-model-card:hover { border-color: var(--uma-blue); transform: translateY(-1px); }
+    .stage3d-model-card.active {
+      border-color: var(--uma-blue); background: linear-gradient(135deg, rgba(42,93,250,0.12), rgba(255,121,208,0.10));
+      box-shadow: 0 4px 14px rgba(42, 93, 250, 0.18);
+    }
+    .stage3d-model-card img {
+      width: 44px; height: 44px; border-radius: 10px; object-fit: cover; object-position: 50% 18%;
+      border: 2px solid var(--uma-blue); flex-shrink: 0;
+    }
+    .stage3d-model-card strong {
+      display: block; font-family: var(--font-display); font-style: italic; font-weight: 900;
+      font-size: 13px; color: var(--uma-blue-deep);
+    }
+    .stage3d-model-card small { font-size: 11px; font-weight: 700; color: var(--uma-muted); }
+    body.dark-mode .stage3d-model-card { background: #1a2647; border-color: #2f4378; }
+    body.dark-mode .stage3d-model-card.active { background: #223569; border-color: var(--uma-blue); }
+    body.dark-mode .stage3d-model-card strong { color: #ffffff; }
+    body.dark-mode .stage3d-model-card small { color: #a7bae4; }
     .stage3d-hud-top {
       position: absolute; top: 12px; left: 12px; right: 12px; z-index: 5;
       display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
@@ -2556,7 +2578,7 @@
         </button>
         <button class="page-tab" data-page="stage3d" onclick="switchPage('stage3d')">
           <svg class="tab-shoe" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a8 8 0 0 0-8 8c0 4.5 2.5 8.5 5 10.5l1.5-2C8.7 17 7 13.8 7 10a5 5 0 0 1 10 0c0 3.8-1.7 7-3.5 8.5l1.5 2c2.5-2 5-6 5-10.5a8 8 0 0 0-8-8Z"/></svg>
-          3D Stage
+          3D Models
         </button>
         </nav>
         <button type="button" class="hdr-nav-arrow" id="hdrNavNext" aria-label="Scroll navigation right">&rsaquo;</button>
@@ -2606,7 +2628,7 @@
         <button class="mobile-drawer__link" data-page="team" onclick="switchPage('team'); closeMobileMenu()">Dream Team <span>5 &raquo;</span></button>
         <button class="mobile-drawer__link" data-page="quiz" onclick="switchPage('quiz'); closeMobileMenu()">Uma Quiz <span>PLAY &raquo;</span></button>
         <button class="mobile-drawer__link" data-page="rankings" onclick="switchPage('rankings'); closeMobileMenu()">Hall of Fame <span>TOP &raquo;</span></button>
-        <button class="mobile-drawer__link" data-page="stage3d" onclick="switchPage('stage3d'); closeMobileMenu()">3D Dance Stage <span>3D &raquo;</span></button>
+        <button class="mobile-drawer__link" data-page="stage3d" onclick="switchPage('stage3d'); closeMobileMenu()">3D Model Viewer <span>3D &raquo;</span></button>
       </div>
       <div class="mobile-drawer__actions">
         <button class="hdr-pill" style="grid-column:1 / -1;justify-content:center;padding:10px;" onclick="openBirthdayCalendar(); closeMobileMenu()">🎂 Birthday Calendar</button>
@@ -2651,7 +2673,7 @@
             <li><button data-page="team" onclick="switchPage('team')"><svg class="teitetsu" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a8 8 0 0 0-8 8c0 4.5 2.5 8.5 5 10.5l1.5-2C8.7 17 7 13.8 7 10a5 5 0 0 1 10 0c0 3.8-1.7 7-3.5 8.5l1.5 2c2.5-2 5-6 5-10.5a8 8 0 0 0-8-8Z"/></svg>Dream Team</button></li>
             <li><button data-page="quiz" onclick="switchPage('quiz')"><svg class="teitetsu" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a8 8 0 0 0-8 8c0 4.5 2.5 8.5 5 10.5l1.5-2C8.7 17 7 13.8 7 10a5 5 0 0 1 10 0c0 3.8-1.7 7-3.5 8.5l1.5 2c2.5-2 5-6 5-10.5a8 8 0 0 0-8-8Z"/></svg>Uma Quiz</button></li>
             <li><button data-page="rankings" onclick="switchPage('rankings')"><svg class="teitetsu" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a8 8 0 0 0-8 8c0 4.5 2.5 8.5 5 10.5l1.5-2C8.7 17 7 13.8 7 10a5 5 0 0 1 10 0c0 3.8-1.7 7-3.5 8.5l1.5 2c2.5-2 5-6 5-10.5a8 8 0 0 0-8-8Z"/></svg>Rankings</button></li>
-            <li><button data-page="stage3d" onclick="switchPage('stage3d')"><svg class="teitetsu" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a8 8 0 0 0-8 8c0 4.5 2.5 8.5 5 10.5l1.5-2C8.7 17 7 13.8 7 10a5 5 0 0 1 10 0c0 3.8-1.7 7-3.5 8.5l1.5 2c2.5-2 5-6 5-10.5a8 8 0 0 0-8-8Z"/></svg>3D Stage</button></li>
+            <li><button data-page="stage3d" onclick="switchPage('stage3d')"><svg class="teitetsu" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a8 8 0 0 0-8 8c0 4.5 2.5 8.5 5 10.5l1.5-2C8.7 17 7 13.8 7 10a5 5 0 0 1 10 0c0 3.8-1.7 7-3.5 8.5l1.5 2c2.5-2 5-6 5-10.5a8 8 0 0 0-8-8Z"/></svg>3D Models</button></li>
           </ul>
           <div class="kv-sidebar__cta">
             <button class="sidebar-dark-btn oshi-reset-pill" style="width:100%;justify-content:space-between;border-radius:10px;padding:8px 12px;" onclick="resetOshiTheme()">
@@ -10780,87 +10802,100 @@ data-color="#e8b4d8"
       </div>
     </div>
 
-    <!-- 3D DANCE STAGE PAGE (THREE.JS + BLENDER GLB) -->
+    <!-- 3D MODEL VIEWER PAGE -->
     <div id="page-stage3d" class="page-section" style="display:none; --sec-color: var(--uma-pink);">
       <div class="subpage-wrap">
-        <div class="bread-crumb"><a onclick="switchPage('characters')">Top</a> &rsaquo; <span>3D Dance Stage</span></div>
+        <div class="bread-crumb"><a onclick="switchPage('characters')">Top</a> &rsaquo; <span>3D Model Viewer</span></div>
         <div class="uma-section-title" style="--sec-color: var(--uma-pink);">
-          <h2>3D Winning Live Dance Stage</h2>
-          <span class="sec-count">VRM ANIME 3D</span>
+          <h2>3D Uma Musume Model Viewer</h2>
+          <span class="sec-count">3D GALLERY</span>
         </div>
-        <p style="margin:0 0 16px;font-size:14px;color:var(--uma-muted);font-weight:600;">Interactive 3D anime concert stage powered by Three.js &amp; Pixiv Three-VRM! Features open-source CC0 VRoid anime models with real hair physics, blinking &amp; expressions — plus you can drop ANY Uma Musume <code>.vrm</code> or <code>.glb</code> model to dance to your music!</p>
+        <p style="margin:0 0 16px;font-size:14px;color:var(--uma-muted);font-weight:600;">Inspect high-detail 3D Uma Musume figures in 360&deg;. Drag to rotate, scroll or pinch to zoom, switch camera angles, or preview your own local <code>.glb</code> model.</p>
 
         <div class="stage3d-shell">
           <div class="stage3d-viewport" id="stage3dViewport">
             <div class="stage3d-hud-top">
-              <span class="stage3d-badge" id="stage3dNowBadge">🎤 VROID IDOL &bull; IDOL DANCE</span>
+              <span class="stage3d-badge" id="stage3dNowBadge">⭐ CHEVAL GRAND &bull; RACEWEAR</span>
               <span class="stage3d-badge">🖱 Drag 360&deg; &bull; Scroll Zoom</span>
             </div>
-            <div class="stage3d-status" id="stage3dStatus">
-              <div>✨ Loading Cheval Grand 3D Stage...</div>
-              <small style="opacity:0.75;">Initializing Three.js &amp; Draco 3D model</small>
-            </div>
+            <model-viewer
+              id="umaModelViewer"
+              src="assets/models/cheval_racewear.glb"
+              alt="Cheval Grand 3D Model"
+              camera-controls
+              auto-rotate
+              auto-rotate-delay="0"
+              rotation-per-second="18deg"
+              shadow-intensity="1.15"
+              shadow-softness="0.85"
+              exposure="1.05"
+              environment-image="neutral"
+              camera-orbit="0deg 82deg 105%"
+              min-camera-orbit="auto 15deg auto"
+              max-camera-orbit="auto 110deg auto"
+              interaction-prompt="none"
+            ></model-viewer>
           </div>
 
           <div class="stage3d-controls">
             <div class="stage3d-ctrl-group">
-              <span class="stage3d-ctrl-label">💃 Dance Routine</span>
-              <div class="stage3d-btn-row" id="stage3dDanceBtns">
-                <button type="button" class="stage3d-pill active" data-dance="idol">🎵 Idol Dance</button>
-                <button type="button" class="stage3d-pill" data-dance="hop">⚡ Umapyoi Hop</button>
-                <button type="button" class="stage3d-pill" data-dance="spin">💫 Spin Groove</button>
+              <span class="stage3d-ctrl-label">⭐ Select 3D Model</span>
+              <div class="stage3d-model-cards" id="stage3dModelCards">
+                <button type="button" class="stage3d-model-card active" data-model-key="chevalRace">
+                  <img src="https://i.pinimg.com/736x/4e/02/44/4e024468186d8350351f8954aa0e1c4a.jpg" alt="Cheval Grand Racewear" onerror="this.src='1.png'" />
+                  <div>
+                    <strong>CHEVAL GRAND</strong>
+                    <small>Racewear &bull; Captain Cape (2.9 MB)</small>
+                  </div>
+                </button>
+                <button type="button" class="stage3d-model-card" data-model-key="chevalCasual">
+                  <img src="https://i.pinimg.com/736x/4e/02/44/4e024468186d8350351f8954aa0e1c4a.jpg" alt="Cheval Grand Casual" onerror="this.src='1.png'" />
+                  <div>
+                    <strong>CHEVAL GRAND</strong>
+                    <small>Casual Hoodie Outfit (2.9 MB)</small>
+                  </div>
+                </button>
+                <button type="button" class="stage3d-model-card" data-model-key="tachyon">
+                  <img src="https://cdn.dribbble.com/userupload/44358277/file/6418a84a160b0d3c86f87d665966c152.png" alt="Agnes Tachyon" onerror="this.src='1.png'" />
+                  <div>
+                    <strong>AGNES TACHYON</strong>
+                    <small>Tracen Academy Uniform (3.1 MB)</small>
+                  </div>
+                </button>
               </div>
             </div>
 
             <div class="stage3d-ctrl-group">
-              <span class="stage3d-ctrl-label">🌟 3D Character Model</span>
-              <select class="stage3d-select" id="stage3dModelSelect">
-                <option value="chevalRace">⭐ Cheval Grand — Racewear (3D Uma)</option>
-                <option value="chevalCasual">⭐ Cheval Grand — Casual Hoodie (3D Uma)</option>
-                <option value="tachyon">⭐ Agnes Tachyon — Uniform (3D Uma)</option>
-                <option value="sampleA">💃 VRoid Idol A (Full-Body VRM Dancer)</option>
-                <option value="sampleB">💃 VRoid Idol B (Full-Body VRM Dancer)</option>
-                <option value="pixivSample">💃 Pixiv VRM 1.0 (Full-Body VRM Dancer)</option>
-              </select>
+              <span class="stage3d-ctrl-label">📷 Camera Presets</span>
+              <div class="stage3d-btn-row" id="stage3dCamBtns">
+                <button type="button" class="stage3d-pill active" data-orbit="0deg 82deg 105%" data-target="auto auto auto">🎯 Front</button>
+                <button type="button" class="stage3d-pill" data-orbit="12deg 76deg 58%" data-target="0m 1.18m 0m">🔍 Face</button>
+                <button type="button" class="stage3d-pill" data-orbit="180deg 80deg 105%" data-target="auto auto auto">🔄 Back</button>
+                <button type="button" class="stage3d-pill" data-orbit="-35deg 72deg 115%" data-target="auto auto auto">✨ 3/4 View</button>
+              </div>
             </div>
 
             <div class="stage3d-ctrl-group">
-              <span class="stage3d-ctrl-label">💡 Concert Spotlight Theme</span>
-              <select class="stage3d-select" id="stage3dPresetSelect">
-                <option value="tokai">Tokai Teio (Royal Blue)</option>
-                <option value="goldship">Gold Ship (Crimson Gold)</option>
-                <option value="oguri">Oguri Cap (Silver Navy)</option>
-                <option value="cheval">Cheval Grand (Ocean Teal)</option>
-                <option value="special">Special Week (Sakura Violet)</option>
-                <option value="suzuka">Silent Suzuka (Emerald)</option>
-                <option value="tachyon">Agnes Tachyon (Amber Mint)</option>
-                <option value="kitasan">Kitasan Black (Festival Red)</option>
-                <option value="mcqueen">Mejiro McQueen (Lavender)</option>
-                <option value="urara">Haru Urara (Sakura Pink)</option>
-              </select>
-              <button type="button" class="stage3d-pill" id="stage3dDailyRollBtn">🎲 Randomize Dance &amp; Lights!</button>
-            </div>
-
-            <div class="stage3d-ctrl-group">
-              <span class="stage3d-ctrl-label">⚡ Dance Speed: <strong id="stage3dSpeedVal">1.0x</strong></span>
-              <input type="range" id="stage3dSpeedRange" min="0.4" max="2.0" step="0.1" value="1.0" class="music-range" style="background:#cbd8f7;" />
+              <span class="stage3d-ctrl-label">🎨 Backdrop &amp; Lighting</span>
+              <div class="stage3d-btn-row" id="stage3dBgBtns">
+                <button type="button" class="stage3d-pill active" data-bg="">🌙 Night</button>
+                <button type="button" class="stage3d-pill" data-bg="bg-studio">☀️ Studio</button>
+                <button type="button" class="stage3d-pill" data-bg="bg-sunset">🌆 Dusk</button>
+                <button type="button" class="stage3d-pill" data-bg="bg-oshi">🎨 Oshi</button>
+              </div>
+              <span class="stage3d-ctrl-label" style="margin-top:4px;">💡 Brightness: <strong id="stage3dExpVal">1.05</strong></span>
+              <input type="range" id="stage3dExpRange" min="0.5" max="1.8" step="0.05" value="1.05" class="music-range" style="background:#cbd8f7;" />
               <div class="stage3d-btn-row">
-                <button type="button" class="stage3d-pill active" id="stage3dPlayBtn">⏸ Pause</button>
-                <button type="button" class="stage3d-pill active" id="stage3dOrbitBtn">🎥 Auto-Spin</button>
-                <button type="button" class="stage3d-pill" id="stage3dConfettiBtn">🎉 Confetti</button>
+                <button type="button" class="stage3d-pill active" id="stage3dOrbitBtn">🔄 Auto-Rotate</button>
+                <button type="button" class="stage3d-pill" id="stage3dOpenProfileBtn">📖 View Profile &raquo;</button>
               </div>
             </div>
 
             <div class="stage3d-ctrl-group">
-              <span class="stage3d-ctrl-label">🎵 Music &amp; Custom Uma .VRM / .GLB</span>
-              <button type="button" class="stage3d-pill" onclick="toggleBgMusic()">🎵 Play / Pause Site OST</button>
-              <label class="stage3d-file-label">
-                🎧 Upload Own MP3 / WAV
-                <input type="file" id="stage3dAudioInput" accept="audio/*" style="display:none;" />
-              </label>
+              <span class="stage3d-ctrl-label">🧊 Preview Custom 3D File</span>
               <label class="stage3d-file-label glb">
-                🧊 Load Custom .VRM / .GLB Model
-                <input type="file" id="stage3dGlbInput" accept=".vrm,.glb,.gltf" style="display:none;" />
+                📂 Load Local .GLB / .GLTF Model
+                <input type="file" id="stage3dGlbInput" accept=".glb,.gltf" style="display:none;" />
               </label>
             </div>
           </div>
@@ -10884,7 +10919,7 @@ data-color="#e8b4d8"
           <button onclick="switchPage('team')">Dream Team</button>
           <button onclick="switchPage('quiz')">Uma Quiz</button>
           <button onclick="switchPage('rankings')">Rankings</button>
-          <button onclick="switchPage('stage3d')">3D Stage</button>
+          <button onclick="switchPage('stage3d')">3D Models</button>
           <button onclick="openBirthdayCalendar()">Birthdays</button>
         </div>
         <p class="uma-footer__disclaimer">
@@ -14302,472 +14337,87 @@ data-color="#e8b4d8"
     });
     setTimeout(() => document.getElementById('umaLoader')?.classList.add('hidden'), 1100);
 
-    /* ── 21. 3D WINNING LIVE DANCE STAGE (THREE.JS + PIXIV THREE-VRM) ── */
-    const STAGE3D_MODELS = {
-      chevalRace:  { label: 'CHEVAL GRAND (RACEWEAR)', url: 'assets/models/cheval_racewear.glb', light: 'cheval' },
-      chevalCasual:{ label: 'CHEVAL GRAND (CASUAL)',   url: 'assets/models/cheval_casual.glb',   light: 'cheval' },
-      tachyon:     { label: 'AGNES TACHYON',           url: 'assets/models/agnes_tachyon.glb',   light: 'tachyon' },
-      sampleA:     { label: 'VROID IDOL A',            url: 'https://raw.githubusercontent.com/madjin/vrm-samples/master/vroid/stable/AvatarSample_A.vrm', light: 'tokai' },
-      sampleB:     { label: 'VROID IDOL B',            url: 'https://raw.githubusercontent.com/madjin/vrm-samples/master/vroid/stable/AvatarSample_B.vrm', light: 'urara' },
-      pixivSample: { label: 'PIXIV VRM 1.0',           url: 'https://raw.githubusercontent.com/pixiv/three-vrm/dev/packages/three-vrm/examples/models/VRM1_Constraint_Twist_Sample.vrm', light: 'special' }
+    /* ── 21. 3D UMA MUSUME MODEL VIEWER (GOOGLE MODEL-VIEWER) ── */
+    const GALLERY_3D_MODELS = {
+      chevalRace:   { label: 'CHEVAL GRAND • RACEWEAR', charName: 'CHEVAL GRAND',  url: 'assets/models/cheval_racewear.glb' },
+      chevalCasual: { label: 'CHEVAL GRAND • CASUAL',   charName: 'CHEVAL GRAND',  url: 'assets/models/cheval_casual.glb' },
+      tachyon:      { label: 'AGNES TACHYON • UNIFORM', charName: 'AGNES TACHYON', url: 'assets/models/agnes_tachyon.glb' }
     };
 
-    const STAGE3D_LIGHTS = {
-      tokai:    { name: 'TOKAI TEIO',      primary: 0x2a5dfa, rim: 0xff5fb8 },
-      goldship: { name: 'GOLD SHIP',       primary: 0xff3b5c, rim: 0xffc833 },
-      oguri:    { name: 'OGURI CAP',       primary: 0x4a90ff, rim: 0xc0d6ff },
-      cheval:   { name: 'CHEVAL GRAND',    primary: 0x16b8c4, rim: 0xffd166 },
-      special:  { name: 'SPECIAL WEEK',    primary: 0xa855f7, rim: 0xff79d0 },
-      suzuka:   { name: 'SILENT SUZUKA',   primary: 0x22c55e, rim: 0xfacc15 },
-      tachyon:  { name: 'AGNES TACHYON',   primary: 0xf59e0b, rim: 0x10b981 },
-      kitasan:  { name: 'KITASAN BLACK',   primary: 0xef4444, rim: 0xfbbf24 },
-      mcqueen:  { name: 'MEJIRO MCQUEEN',  primary: 0xa78bfa, rim: 0xfcd34d },
-      urara:    { name: 'HARU URARA',      primary: 0xff79d0, rim: 0xffd166 }
-    };
+    let active3dKey = 'chevalRace';
+    const mvEl = document.getElementById('umaModelViewer');
+    const mvBadge = document.getElementById('stage3dNowBadge');
+    const mvViewport = document.getElementById('stage3dViewport');
 
-    const st3d = {
-      inited: false, running: false, rafId: null,
-      THREE: null, GLTFLoader: null, DRACOLoader: null, OrbitControls: null, VRMMod: null,
-      scene: null, camera: null, renderer: null, controls: null, clock: null,
-      spotMain: null, rimLight: null, ringMesh: null, stars: null,
-      currentObj: null, currentVrm: null, currentMixer: null,
-      baseHipsY: 0.95, baseObjY: 0, danceTime: 0,
-      modelKey: 'chevalRace', modelLabel: 'CHEVAL GRAND (RACEWEAR)',
-      danceMode: 'idol', lightPreset: 'cheval',
-      speed: 1.0, paused: false, autoOrbit: true, customAudio: null
-    };
-
-    function updateStage3dBadge() {
-      const badge = document.getElementById('stage3dNowBadge');
-      if (!badge) return;
-      const dMap = { idol: 'IDOL DANCE', hop: 'UMAPYOI HOP', spin: 'SPIN GROOVE' };
-      badge.textContent = `🎤 ${st3d.modelLabel} • ${dMap[st3d.danceMode] || 'DANCE'}`;
-    }
-
-    function applyStage3dLightPreset(key) {
-      st3d.lightPreset = key;
-      const p = STAGE3D_LIGHTS[key] || STAGE3D_LIGHTS.tokai;
-      if (st3d.spotMain) st3d.spotMain.color.setHex(p.primary);
-      if (st3d.rimLight) st3d.rimLight.color.setHex(p.rim);
-      if (st3d.ringMesh && st3d.ringMesh.material) {
-        st3d.ringMesh.material.color.setHex(p.primary);
-        if (st3d.ringMesh.material.emissive) st3d.ringMesh.material.emissive.setHex(p.primary);
-      }
-      updateStage3dBadge();
-    }
-
-    function animateVrmDance(vrm, t, dt) {
-      if (!vrm || !vrm.humanoid) return;
-      const getB = (n) => vrm.humanoid.getNormalizedBoneNode(n);
-      const hips = getB('hips');
-      const spine = getB('spine');
-      const chest = getB('chest');
-      const head = getB('head');
-      const lUA = getB('leftUpperArm'), lLA = getB('leftLowerArm');
-      const rUA = getB('rightUpperArm'), rLA = getB('rightLowerArm');
-      const lUL = getB('leftUpperLeg'), lLL = getB('leftLowerLeg');
-      const rUL = getB('rightUpperLeg'), rLL = getB('rightLowerLeg');
-
-      const s = Math.sin(t * 3.2);
-      const c = Math.cos(t * 3.2);
-      const b2 = Math.abs(Math.sin(t * 6.4));
-
-      // Reset root spin if not spin mode
-      if (st3d.currentObj) {
-        st3d.currentObj.rotation.y = (st3d.danceMode === 'spin') ? (t * 2.1) : 0;
-      }
-
-      if (st3d.danceMode === 'idol') {
-        if (hips) {
-          hips.position.x = s * 0.06;
-          hips.position.y = st3d.baseHipsY + b2 * 0.055;
-          hips.rotation.set(0.05 * b2, s * 0.16, s * 0.08);
-        }
-        if (spine) spine.rotation.set(0.04, -s * 0.08, -s * 0.06);
-        if (chest) chest.rotation.set(0.05 * b2, s * 0.10, -s * 0.05);
-        if (head)  head.rotation.set(0.08 * c, s * 0.18, -s * 0.14);
-
-        if (lUA) lUA.rotation.set(0.35 + 0.45 * s, 0.2, 0.55 + 0.45 * s);
-        if (lLA) lLA.rotation.set(0, 0.75 + 0.35 * c, 0.25);
-        if (rUA) rUA.rotation.set(0.35 - 0.45 * s, -0.2, -0.55 + 0.45 * s);
-        if (rLA) rLA.rotation.set(0, -0.75 + 0.35 * c, -0.25);
-
-        if (lUL) lUL.rotation.set(0.18 * Math.max(0, s) + 0.08 * (1 - b2), 0, 0.04);
-        if (lLL) lLL.rotation.set(-0.34 * Math.max(0, s) - 0.16 * (1 - b2), 0, 0);
-        if (rUL) rUL.rotation.set(0.18 * Math.max(0, -s) + 0.08 * (1 - b2), 0, -0.04);
-        if (rLL) rLL.rotation.set(-0.34 * Math.max(0, -s) - 0.16 * (1 - b2), 0, 0);
-      } else if (st3d.danceMode === 'hop') {
-        const hop = Math.max(0, Math.sin(t * 6.4));
-        if (hips) {
-          hips.position.x = s * 0.045;
-          hips.position.y = st3d.baseHipsY + hop * 0.18;
-          hips.rotation.set(0.08 * (1 - hop), s * 0.12, s * 0.06);
-        }
-        if (spine) spine.rotation.set(-0.06 * hop, 0, -s * 0.05);
-        if (chest) chest.rotation.set(-0.05 * hop, 0, 0);
-        if (head)  head.rotation.set(-0.10 * hop, s * 0.14, -s * 0.10);
-
-        if (lUA) lUA.rotation.set(0.25, 0.15, -0.65 - 0.45 * hop);
-        if (lLA) lLA.rotation.set(0, 0.45 + 0.25 * c, 0.2);
-        if (rUA) rUA.rotation.set(0.25, -0.15, 0.65 + 0.45 * hop);
-        if (rLA) rLA.rotation.set(0, -0.45 - 0.25 * c, -0.2);
-
-        if (lUL) lUL.rotation.set(0.35 * hop, 0, 0.06);
-        if (lLL) lLL.rotation.set(-0.65 * hop, 0, 0);
-        if (rUL) rUL.rotation.set(0.35 * hop, 0, -0.06);
-        if (rLL) rLL.rotation.set(-0.65 * hop, 0, 0);
-      } else {
-        if (hips) {
-          hips.position.x = 0;
-          hips.position.y = st3d.baseHipsY + b2 * 0.07;
-          hips.rotation.set(0.06 * b2, 0, 0.06 * s);
-        }
-        if (spine) spine.rotation.set(0.04, 0, 0.08 * s);
-        if (chest) chest.rotation.set(0.05, 0.12 * c, 0);
-        if (head)  head.rotation.set(0.05, 0.12 * c, -0.10 * s);
-
-        if (lUA) lUA.rotation.set(0.25, 0.25, -0.35 - 0.30 * s);
-        if (lLA) lLA.rotation.set(0, 0.60, 0.2);
-        if (rUA) rUA.rotation.set(0.25, -0.25, 0.35 + 0.30 * c);
-        if (rLA) rLA.rotation.set(0, -0.60, -0.2);
-
-        if (lUL) lUL.rotation.set(0.20 * s, 0, 0.04);
-        if (lLL) lLL.rotation.set(-0.32 * Math.max(0, s), 0, 0);
-        if (rUL) rUL.rotation.set(-0.20 * s, 0, -0.04);
-        if (rLL) rLL.rotation.set(-0.32 * Math.max(0, -s), 0, 0);
-      }
-
-      // Cheerful smile + natural eye blinking
-      if (vrm.expressionManager) {
-        const blinkCycle = t % 3.6;
-        const blinkVal = (blinkCycle > 3.45) ? Math.sin(((blinkCycle - 3.45) / 0.15) * Math.PI) : 0;
-        try {
-          vrm.expressionManager.setValue('happy', 0.55);
-          vrm.expressionManager.setValue('blink', blinkVal);
-        } catch (_) {}
-      }
-      vrm.update(dt);
-    }
-
-    function loadStage3dModelUrl(url, label) {
-      const statusEl = document.getElementById('stage3dStatus');
-      if (statusEl) {
-        statusEl.classList.remove('hidden');
-        statusEl.innerHTML = `<div>✨ Downloading ${label || '3D VRM Model'}...</div><small style="opacity:0.8;">First load may take a few seconds (~15 MB sculpted anime model)</small>`;
-      }
-      const loader = new st3d.GLTFLoader();
-      if (st3d.DRACOLoader) {
-        const draco = new st3d.DRACOLoader();
-        draco.setDecoderPath('https://www.gstatic.com/draco/versioned/decoders/1.5.6/');
-        loader.setDRACOLoader(draco);
-      }
-      if (st3d.VRMMod && st3d.VRMMod.VRMLoaderPlugin) {
-        loader.register((parser) => new st3d.VRMMod.VRMLoaderPlugin(parser));
-      }
-      loader.load(url, (gltf) => {
-        if (st3d.currentObj && st3d.scene) st3d.scene.remove(st3d.currentObj);
-        st3d.currentVrm = null;
-        st3d.currentMixer = null;
-
-        const vrm = gltf.userData?.vrm || null;
-        const root = vrm ? vrm.scene : gltf.scene;
-        if (vrm && st3d.VRMMod && st3d.VRMMod.VRMUtils) {
-          try { st3d.VRMMod.VRMUtils.rotateVRM0(vrm); } catch (_) {}
-        }
-
-        // Normalize height to ~1.58m and place feet on stage Y=0
-        const box = new st3d.THREE.Box3().setFromObject(root);
-        const size = new st3d.THREE.Vector3();
-        box.getSize(size);
-        if (size.y > 0.05 && (size.y > 2.2 || size.y < 1.0)) {
-          root.scale.setScalar(1.58 / size.y);
-          box.setFromObject(root);
-        }
-        root.position.y -= box.min.y;
-        st3d.baseObjY = root.position.y;
-
-        st3d.scene.add(root);
-        st3d.currentObj = root;
-        st3d.currentVrm = vrm;
-        st3d.modelLabel = (label || 'CUSTOM 3D').toUpperCase();
-
-        if (vrm && vrm.humanoid) {
-          const hips = vrm.humanoid.getNormalizedBoneNode('hips');
-          st3d.baseHipsY = hips ? hips.position.y : 0.95;
-        } else if (gltf.animations && gltf.animations.length) {
-          const mixer = new st3d.THREE.AnimationMixer(root);
-          mixer.clipAction(gltf.animations[0]).play();
-          st3d.currentMixer = mixer;
-        }
-
-        if (st3d.camera && st3d.controls) {
-          st3d.camera.position.set(0, 1.38, 2.75);
-          st3d.controls.target.set(0, 0.92, 0);
-          st3d.controls.update();
-        }
-        updateStage3dBadge();
-        if (statusEl) statusEl.classList.add('hidden');
-        if (typeof showToast === 'function') showToast(`✨ Loaded ${label || '3D Model'}!`);
-      }, (prog) => {
-        if (statusEl && prog && prog.total > 0) {
-          const pct = Math.min(99, Math.round((prog.loaded / prog.total) * 100));
-          statusEl.innerHTML = `<div>✨ Loading ${label || '3D Model'}... ${pct}%</div><small style="opacity:0.8;">Streaming sculpted anime VRM model</small>`;
-        }
-      }, () => {
-        if (statusEl) {
-          statusEl.classList.remove('hidden');
-          statusEl.innerHTML = `
-            <div>⚠️ Failed to stream model from CDN.</div>
-            <small style="max-width:340px;opacity:0.85;">Check your internet connection or click <strong>"🧊 Load Custom .VRM / .GLB Model"</strong> to load any local model directly!</small>
-          `;
-        }
+    function select3dModel(key) {
+      const m = GALLERY_3D_MODELS[key];
+      if (!m || !mvEl) return;
+      active3dKey = key;
+      mvEl.setAttribute('src', m.url);
+      mvEl.setAttribute('alt', m.label);
+      if (mvBadge) mvBadge.textContent = `⭐ ${m.label}`;
+      document.querySelectorAll('#stage3dModelCards .stage3d-model-card').forEach((btn) => {
+        btn.classList.toggle('active', btn.getAttribute('data-model-key') === key);
       });
     }
 
-    function renderStage3dLoop() {
-      if (!st3d.running) return;
-      st3d.rafId = window.requestAnimationFrame(renderStage3dLoop);
-      const dt = st3d.clock ? Math.min(0.06, st3d.clock.getDelta()) : 0.016;
-      if (!st3d.paused) {
-        st3d.danceTime += dt * st3d.speed;
-        if (st3d.currentVrm) {
-          animateVrmDance(st3d.currentVrm, st3d.danceTime, dt);
-        } else if (st3d.currentMixer) {
-          st3d.currentMixer.update(dt * st3d.speed);
-        } else if (st3d.currentObj) {
-          const t = st3d.danceTime;
-          if (st3d.danceMode === 'hop') {
-            const hop = Math.max(0, Math.sin(t * 6.0));
-            st3d.currentObj.position.y = st3d.baseObjY + hop * 0.22;
-            st3d.currentObj.rotation.z = Math.sin(t * 3.0) * 0.08;
-            st3d.currentObj.rotation.y = Math.sin(t * 3.0) * 0.22;
-          } else if (st3d.danceMode === 'spin') {
-            st3d.currentObj.position.y = st3d.baseObjY + Math.abs(Math.sin(t * 4.0)) * 0.06;
-            st3d.currentObj.rotation.z = 0;
-            st3d.currentObj.rotation.y = t * 1.8;
-          } else {
-            const b = Math.abs(Math.sin(t * 5.2));
-            st3d.currentObj.position.y = st3d.baseObjY + b * 0.09;
-            st3d.currentObj.rotation.z = Math.sin(t * 2.6) * 0.06;
-            st3d.currentObj.rotation.y = Math.sin(t * 2.6) * 0.28;
-          }
-        }
-        if (st3d.ringMesh) st3d.ringMesh.rotation.z += dt * 0.65 * st3d.speed;
-        if (st3d.stars) st3d.stars.rotation.y += dt * 0.12;
-      } else if (st3d.currentVrm) {
-        st3d.currentVrm.update(dt);
-      }
-      if (st3d.controls) {
-        st3d.controls.autoRotate = st3d.autoOrbit;
-        st3d.controls.update();
-      }
-      if (st3d.renderer && st3d.scene && st3d.camera) {
-        st3d.renderer.render(st3d.scene, st3d.camera);
-      }
-    }
+    document.querySelectorAll('#stage3dModelCards .stage3d-model-card').forEach((btn) => {
+      btn.addEventListener('click', () => select3dModel(btn.getAttribute('data-model-key')));
+    });
 
-    window.pauseStage3D = function () {
-      st3d.running = false;
-      if (st3d.rafId) {
-        window.cancelAnimationFrame(st3d.rafId);
-        st3d.rafId = null;
-      }
-    };
-
-    window.initOrResumeStage3D = async function () {
-      const vp = document.getElementById('stage3dViewport');
-      if (!vp) return;
-      if (st3d.inited) {
-        st3d.running = true;
-        if (st3d.clock) st3d.clock.getDelta();
-        renderStage3dLoop();
-        return;
-      }
-      st3d.inited = true;
-
-      try {
-        const [THREE, gltfMod, dracoMod, orbitMod, VRMMod] = await Promise.all([
-          import('three'),
-          import('three/addons/loaders/GLTFLoader.js'),
-          import('three/addons/loaders/DRACOLoader.js'),
-          import('three/addons/controls/OrbitControls.js'),
-          import('@pixiv/three-vrm').catch(() => null)
-        ]);
-        st3d.THREE = THREE;
-        st3d.GLTFLoader = gltfMod.GLTFLoader;
-        st3d.DRACOLoader = dracoMod.DRACOLoader;
-        st3d.OrbitControls = orbitMod.OrbitControls;
-        st3d.VRMMod = VRMMod;
-
-        const w = vp.clientWidth || 720;
-        const h = vp.clientHeight || 520;
-        const sc = new THREE.Scene();
-        sc.fog = new THREE.FogExp2(0x0b1126, 0.065);
-        st3d.scene = sc;
-
-        const cam = new THREE.PerspectiveCamera(38, w / h, 0.1, 60);
-        cam.position.set(0, 1.38, 2.75);
-        st3d.camera = cam;
-
-        const ren = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-        ren.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-        ren.setSize(w, h);
-        ren.outputColorSpace = THREE.SRGBColorSpace;
-        vp.appendChild(ren.domElement);
-        st3d.renderer = ren;
-
-        const ctrl = new orbitMod.OrbitControls(cam, ren.domElement);
-        ctrl.enableDamping = true;
-        ctrl.target.set(0, 0.92, 0);
-        ctrl.minDistance = 1.3;
-        ctrl.maxDistance = 6.5;
-        ctrl.maxPolarAngle = Math.PI * 0.54;
-        ctrl.autoRotate = st3d.autoOrbit;
-        ctrl.autoRotateSpeed = 1.2;
-        st3d.controls = ctrl;
-        st3d.clock = new THREE.Clock();
-
-        sc.add(new THREE.HemisphereLight(0xffffff, 0x26386e, 1.45));
-        const keyLight = new THREE.DirectionalLight(0xffffff, 1.5);
-        keyLight.position.set(1.8, 3.8, 3.2);
-        sc.add(keyLight);
-
-        const spot = new THREE.PointLight(0x2a5dfa, 4.5, 12);
-        spot.position.set(0, 3.4, 1.8);
-        sc.add(spot);
-        st3d.spotMain = spot;
-
-        const rim = new THREE.PointLight(0xff5fb8, 3.5, 10);
-        rim.position.set(-2.2, 2.2, -1.8);
-        sc.add(rim);
-        st3d.rimLight = rim;
-
-        const deck = new THREE.Mesh(
-          new THREE.CylinderGeometry(1.85, 2.05, 0.16, 48),
-          new THREE.MeshStandardMaterial({ color: 0x16224a, roughness: 0.3, metalness: 0.5 })
-        );
-        deck.position.y = -0.08;
-        sc.add(deck);
-
-        const ring = new THREE.Mesh(
-          new THREE.TorusGeometry(1.82, 0.04, 12, 64),
-          new THREE.MeshStandardMaterial({ color: 0x2a5dfa, emissive: 0x2a5dfa, emissiveIntensity: 0.95, roughness: 0.2 })
-        );
-        ring.rotation.x = Math.PI / 2;
-        ring.position.y = 0.02;
-        sc.add(ring);
-        st3d.ringMesh = ring;
-
-        const starGeo = new THREE.BufferGeometry();
-        const starPos = new Float32Array(240 * 3);
-        for (let i = 0; i < 240; i++) {
-          const ang = Math.random() * Math.PI * 2;
-          const rad = 2.0 + Math.random() * 5.2;
-          starPos[i * 3]     = Math.cos(ang) * rad;
-          starPos[i * 3 + 1] = 0.3 + Math.random() * 4.5;
-          starPos[i * 3 + 2] = Math.sin(ang) * rad;
-        }
-        starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
-        const stars = new THREE.Points(starGeo, new THREE.PointsMaterial({ color: 0xffd166, size: 0.06, transparent: true, opacity: 0.85 }));
-        sc.add(stars);
-        st3d.stars = stars;
-
-        window.addEventListener('resize', () => {
-          if (!st3d.running || !st3d.renderer || !st3d.camera) return;
-          const nw = vp.clientWidth || 720;
-          const nh = vp.clientHeight || 520;
-          st3d.camera.aspect = nw / nh;
-          st3d.camera.updateProjectionMatrix();
-          st3d.renderer.setSize(nw, nh);
-        });
-
-        st3d.running = true;
-        renderStage3dLoop();
-        const m = STAGE3D_MODELS[st3d.modelKey];
-        if (m.light) applyStage3dLightPreset(m.light);
-        loadStage3dModelUrl(m.url, m.label);
-      } catch (err) {
-        const statusEl = document.getElementById('stage3dStatus');
-        if (statusEl) {
-          statusEl.classList.remove('hidden');
-          statusEl.innerHTML = '<div>⚠️ 3D Stage requires an internet connection to load Three.js &amp; Pixiv VRM.</div>';
-        }
-      }
-    };
-
-    document.querySelectorAll('#stage3dDanceBtns .stage3d-pill').forEach((btn) => {
+    document.querySelectorAll('#stage3dCamBtns .stage3d-pill').forEach((btn) => {
       btn.addEventListener('click', () => {
-        document.querySelectorAll('#stage3dDanceBtns .stage3d-pill').forEach((b) => b.classList.remove('active'));
+        document.querySelectorAll('#stage3dCamBtns .stage3d-pill').forEach((b) => b.classList.remove('active'));
         btn.classList.add('active');
-        st3d.danceMode = btn.getAttribute('data-dance') || 'idol';
-        updateStage3dBadge();
+        if (!mvEl) return;
+        const orb = btn.getAttribute('data-orbit') || '0deg 82deg 105%';
+        const tgt = btn.getAttribute('data-target') || 'auto auto auto';
+        mvEl.setAttribute('camera-orbit', orb);
+        mvEl.setAttribute('camera-target', tgt);
       });
     });
-    document.getElementById('stage3dModelSelect')?.addEventListener('change', (e) => {
-      const m = STAGE3D_MODELS[e.target.value];
-      if (!m || !st3d.GLTFLoader) return;
-      st3d.modelKey = e.target.value;
-      if (m.light) {
-        applyStage3dLightPreset(m.light);
-        const lSel = document.getElementById('stage3dPresetSelect');
-        if (lSel) lSel.value = m.light;
-      }
-      loadStage3dModelUrl(m.url, m.label);
-    });
-    document.getElementById('stage3dPresetSelect')?.addEventListener('change', (e) => {
-      applyStage3dLightPreset(e.target.value);
-    });
-    document.getElementById('stage3dDailyRollBtn')?.addEventListener('click', () => {
-      const lKeys = Object.keys(STAGE3D_LIGHTS);
-      const dKeys = ['idol', 'hop', 'spin'];
-      const rl = lKeys[Math.floor(Math.random() * lKeys.length)];
-      const rd = dKeys[Math.floor(Math.random() * dKeys.length)];
-      st3d.danceMode = rd;
-      const sel = document.getElementById('stage3dPresetSelect');
-      if (sel) sel.value = rl;
-      document.querySelectorAll('#stage3dDanceBtns .stage3d-pill').forEach((b) => {
-        b.classList.toggle('active', b.getAttribute('data-dance') === rd);
+
+    document.querySelectorAll('#stage3dBgBtns .stage3d-pill').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#stage3dBgBtns .stage3d-pill').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        if (!mvViewport) return;
+        mvViewport.classList.remove('bg-studio', 'bg-sunset', 'bg-oshi');
+        const cls = btn.getAttribute('data-bg');
+        if (cls) mvViewport.classList.add(cls);
       });
-      applyStage3dLightPreset(rl);
-      if (typeof window.launchUmaCelebration === 'function') window.launchUmaCelebration('confetti', `🎲 Stage set to ${STAGE3D_LIGHTS[rl].name}!`);
     });
-    document.getElementById('stage3dSpeedRange')?.addEventListener('input', (e) => {
-      st3d.speed = Number(e.target.value) || 1.0;
-      const lbl = document.getElementById('stage3dSpeedVal');
-      if (lbl) lbl.textContent = `${st3d.speed.toFixed(1)}x`;
+
+    document.getElementById('stage3dExpRange')?.addEventListener('input', (e) => {
+      const v = Number(e.target.value) || 1.05;
+      if (mvEl) mvEl.setAttribute('exposure', String(v));
+      const lbl = document.getElementById('stage3dExpVal');
+      if (lbl) lbl.textContent = v.toFixed(2);
     });
-    document.getElementById('stage3dPlayBtn')?.addEventListener('click', (e) => {
-      st3d.paused = !st3d.paused;
-      e.currentTarget.classList.toggle('active', !st3d.paused);
-      e.currentTarget.textContent = st3d.paused ? '▶ Play' : '⏸ Pause';
-    });
+
     document.getElementById('stage3dOrbitBtn')?.addEventListener('click', (e) => {
-      st3d.autoOrbit = !st3d.autoOrbit;
-      e.currentTarget.classList.toggle('active', st3d.autoOrbit);
+      if (!mvEl) return;
+      const isAuto = mvEl.hasAttribute('auto-rotate');
+      if (isAuto) mvEl.removeAttribute('auto-rotate');
+      else mvEl.setAttribute('auto-rotate', '');
+      e.currentTarget.classList.toggle('active', !isAuto);
     });
-    document.getElementById('stage3dConfettiBtn')?.addEventListener('click', () => {
-      if (typeof window.launchUmaCelebration === 'function') window.launchUmaCelebration('both', '🎉 Winning Live Encore!');
+
+    document.getElementById('stage3dOpenProfileBtn')?.addEventListener('click', () => {
+      const m = GALLERY_3D_MODELS[active3dKey];
+      const card = m ? getCardByName(m.charName) : null;
+      if (card) openCharacterModal(card);
     });
-    document.getElementById('stage3dAudioInput')?.addEventListener('change', (e) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      if (st3d.customAudio) { st3d.customAudio.pause(); }
-      const url = URL.createObjectURL(file);
-      st3d.customAudio = new Audio(url);
-      st3d.customAudio.loop = true;
-      st3d.customAudio.play().catch(() => {});
-      if (typeof showToast === 'function') showToast(`🎧 Playing custom track: ${file.name}`);
-    });
+
     document.getElementById('stage3dGlbInput')?.addEventListener('change', (e) => {
       const file = e.target.files?.[0];
-      if (!file || !st3d.GLTFLoader) return;
+      if (!file || !mvEl) return;
       const url = URL.createObjectURL(file);
-      loadStage3dModelUrl(url, file.name.replace(/\.[^.]+$/, ''));
+      mvEl.setAttribute('src', url);
+      if (mvBadge) mvBadge.textContent = `🧊 ${file.name.replace(/\.[^.]+$/, '').toUpperCase()}`;
+      document.querySelectorAll('#stage3dModelCards .stage3d-model-card').forEach((b) => b.classList.remove('active'));
+      if (typeof showToast === 'function') showToast(`🧊 Previewing ${file.name}!`);
     });
-
-    if (activePage === 'stage3d' || (window.location.hash || '').toLowerCase() === '#stage3d') {
-      window.initOrResumeStage3D();
-    }
   })();
   </script>
 </body>
