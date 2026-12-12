@@ -10813,11 +10813,14 @@ data-color="#e8b4d8"
             </div>
 
             <div class="stage3d-ctrl-group">
-              <span class="stage3d-ctrl-label">🌟 Stage Model (Open-Source CC0 VRM)</span>
+              <span class="stage3d-ctrl-label">🌟 3D Character Model</span>
               <select class="stage3d-select" id="stage3dModelSelect">
-                <option value="sampleA">VRoid Idol A (CC0 Anime VRM)</option>
-                <option value="sampleB">VRoid Idol B (CC0 Anime VRM)</option>
-                <option value="pixivSample">Pixiv VRM 1.0 Sample (CC0)</option>
+                <option value="chevalRace">⭐ Cheval Grand — Racewear (3D Uma)</option>
+                <option value="chevalCasual">⭐ Cheval Grand — Casual Hoodie (3D Uma)</option>
+                <option value="tachyon">⭐ Agnes Tachyon — Uniform (3D Uma)</option>
+                <option value="sampleA">💃 VRoid Idol A (Full-Body VRM Dancer)</option>
+                <option value="sampleB">💃 VRoid Idol B (Full-Body VRM Dancer)</option>
+                <option value="pixivSample">💃 Pixiv VRM 1.0 (Full-Body VRM Dancer)</option>
               </select>
             </div>
 
@@ -14301,9 +14304,12 @@ data-color="#e8b4d8"
 
     /* ── 21. 3D WINNING LIVE DANCE STAGE (THREE.JS + PIXIV THREE-VRM) ── */
     const STAGE3D_MODELS = {
-      sampleA:     { label: 'VROID IDOL A',      url: 'https://raw.githubusercontent.com/madjin/vrm-samples/master/vroid/stable/AvatarSample_A.vrm' },
-      sampleB:     { label: 'VROID IDOL B',      url: 'https://raw.githubusercontent.com/madjin/vrm-samples/master/vroid/stable/AvatarSample_B.vrm' },
-      pixivSample: { label: 'PIXIV VRM 1.0',     url: 'https://raw.githubusercontent.com/pixiv/three-vrm/dev/packages/three-vrm/examples/models/VRM1_Constraint_Twist_Sample.vrm' }
+      chevalRace:  { label: 'CHEVAL GRAND (RACEWEAR)', url: 'assets/models/cheval_racewear.glb', light: 'cheval' },
+      chevalCasual:{ label: 'CHEVAL GRAND (CASUAL)',   url: 'assets/models/cheval_casual.glb',   light: 'cheval' },
+      tachyon:     { label: 'AGNES TACHYON',           url: 'assets/models/agnes_tachyon.glb',   light: 'tachyon' },
+      sampleA:     { label: 'VROID IDOL A',            url: 'https://raw.githubusercontent.com/madjin/vrm-samples/master/vroid/stable/AvatarSample_A.vrm', light: 'tokai' },
+      sampleB:     { label: 'VROID IDOL B',            url: 'https://raw.githubusercontent.com/madjin/vrm-samples/master/vroid/stable/AvatarSample_B.vrm', light: 'urara' },
+      pixivSample: { label: 'PIXIV VRM 1.0',           url: 'https://raw.githubusercontent.com/pixiv/three-vrm/dev/packages/three-vrm/examples/models/VRM1_Constraint_Twist_Sample.vrm', light: 'special' }
     };
 
     const STAGE3D_LIGHTS = {
@@ -14321,13 +14327,13 @@ data-color="#e8b4d8"
 
     const st3d = {
       inited: false, running: false, rafId: null,
-      THREE: null, GLTFLoader: null, OrbitControls: null, VRMMod: null,
+      THREE: null, GLTFLoader: null, DRACOLoader: null, OrbitControls: null, VRMMod: null,
       scene: null, camera: null, renderer: null, controls: null, clock: null,
       spotMain: null, rimLight: null, ringMesh: null, stars: null,
       currentObj: null, currentVrm: null, currentMixer: null,
-      baseHipsY: 0.95, danceTime: 0,
-      modelKey: 'sampleA', modelLabel: 'VROID IDOL A',
-      danceMode: 'idol', lightPreset: 'tokai',
+      baseHipsY: 0.95, baseObjY: 0, danceTime: 0,
+      modelKey: 'chevalRace', modelLabel: 'CHEVAL GRAND (RACEWEAR)',
+      danceMode: 'idol', lightPreset: 'cheval',
       speed: 1.0, paused: false, autoOrbit: true, customAudio: null
     };
 
@@ -14450,6 +14456,11 @@ data-color="#e8b4d8"
         statusEl.innerHTML = `<div>✨ Downloading ${label || '3D VRM Model'}...</div><small style="opacity:0.8;">First load may take a few seconds (~15 MB sculpted anime model)</small>`;
       }
       const loader = new st3d.GLTFLoader();
+      if (st3d.DRACOLoader) {
+        const draco = new st3d.DRACOLoader();
+        draco.setDecoderPath('https://www.gstatic.com/draco/versioned/decoders/1.5.6/');
+        loader.setDRACOLoader(draco);
+      }
       if (st3d.VRMMod && st3d.VRMMod.VRMLoaderPlugin) {
         loader.register((parser) => new st3d.VRMMod.VRMLoaderPlugin(parser));
       }
@@ -14473,6 +14484,7 @@ data-color="#e8b4d8"
           box.setFromObject(root);
         }
         root.position.y -= box.min.y;
+        st3d.baseObjY = root.position.y;
 
         st3d.scene.add(root);
         st3d.currentObj = root;
@@ -14518,8 +14530,28 @@ data-color="#e8b4d8"
       const dt = st3d.clock ? Math.min(0.06, st3d.clock.getDelta()) : 0.016;
       if (!st3d.paused) {
         st3d.danceTime += dt * st3d.speed;
-        if (st3d.currentVrm) animateVrmDance(st3d.currentVrm, st3d.danceTime, dt);
-        else if (st3d.currentMixer) st3d.currentMixer.update(dt * st3d.speed);
+        if (st3d.currentVrm) {
+          animateVrmDance(st3d.currentVrm, st3d.danceTime, dt);
+        } else if (st3d.currentMixer) {
+          st3d.currentMixer.update(dt * st3d.speed);
+        } else if (st3d.currentObj) {
+          const t = st3d.danceTime;
+          if (st3d.danceMode === 'hop') {
+            const hop = Math.max(0, Math.sin(t * 6.0));
+            st3d.currentObj.position.y = st3d.baseObjY + hop * 0.22;
+            st3d.currentObj.rotation.z = Math.sin(t * 3.0) * 0.08;
+            st3d.currentObj.rotation.y = Math.sin(t * 3.0) * 0.22;
+          } else if (st3d.danceMode === 'spin') {
+            st3d.currentObj.position.y = st3d.baseObjY + Math.abs(Math.sin(t * 4.0)) * 0.06;
+            st3d.currentObj.rotation.z = 0;
+            st3d.currentObj.rotation.y = t * 1.8;
+          } else {
+            const b = Math.abs(Math.sin(t * 5.2));
+            st3d.currentObj.position.y = st3d.baseObjY + b * 0.09;
+            st3d.currentObj.rotation.z = Math.sin(t * 2.6) * 0.06;
+            st3d.currentObj.rotation.y = Math.sin(t * 2.6) * 0.28;
+          }
+        }
         if (st3d.ringMesh) st3d.ringMesh.rotation.z += dt * 0.65 * st3d.speed;
         if (st3d.stars) st3d.stars.rotation.y += dt * 0.12;
       } else if (st3d.currentVrm) {
@@ -14554,14 +14586,16 @@ data-color="#e8b4d8"
       st3d.inited = true;
 
       try {
-        const [THREE, gltfMod, orbitMod, VRMMod] = await Promise.all([
+        const [THREE, gltfMod, dracoMod, orbitMod, VRMMod] = await Promise.all([
           import('three'),
           import('three/addons/loaders/GLTFLoader.js'),
+          import('three/addons/loaders/DRACOLoader.js'),
           import('three/addons/controls/OrbitControls.js'),
           import('@pixiv/three-vrm')
         ]);
         st3d.THREE = THREE;
         st3d.GLTFLoader = gltfMod.GLTFLoader;
+        st3d.DRACOLoader = dracoMod.DRACOLoader;
         st3d.OrbitControls = orbitMod.OrbitControls;
         st3d.VRMMod = VRMMod;
 
@@ -14650,6 +14684,7 @@ data-color="#e8b4d8"
         st3d.running = true;
         renderStage3dLoop();
         const m = STAGE3D_MODELS[st3d.modelKey];
+        if (m.light) applyStage3dLightPreset(m.light);
         loadStage3dModelUrl(m.url, m.label);
       } catch (err) {
         const statusEl = document.getElementById('stage3dStatus');
@@ -14672,6 +14707,11 @@ data-color="#e8b4d8"
       const m = STAGE3D_MODELS[e.target.value];
       if (!m || !st3d.GLTFLoader) return;
       st3d.modelKey = e.target.value;
+      if (m.light) {
+        applyStage3dLightPreset(m.light);
+        const lSel = document.getElementById('stage3dPresetSelect');
+        if (lSel) lSel.value = m.light;
+      }
       loadStage3dModelUrl(m.url, m.label);
     });
     document.getElementById('stage3dPresetSelect')?.addEventListener('change', (e) => {
