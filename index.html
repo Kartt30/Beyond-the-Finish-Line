@@ -10869,11 +10869,12 @@ data-color="#e8b4d8"
 
           <div class="stage3d-controls">
             <div class="stage3d-ctrl-group">
-              <span class="stage3d-ctrl-label">⭐ Select 3D Model (<span id="stage3dModelCount">3</span>)</span>
+              <span class="stage3d-ctrl-label">⭐ Select 3D Model (<span id="stage3dModelCount">5</span>)</span>
               <div class="stage3d-filter-row" id="stage3dFilterRow">
                 <button type="button" class="stage3d-filter-chip active" data-3d-char="all">All</button>
                 <button type="button" class="stage3d-filter-chip" data-3d-char="CHEVAL GRAND">Cheval Grand</button>
                 <button type="button" class="stage3d-filter-chip" data-3d-char="AGNES TACHYON">Agnes Tachyon</button>
+                <button type="button" class="stage3d-filter-chip" data-3d-char="MANHATTAN CAFE">Manhattan Cafe</button>
               </div>
               <div class="stage3d-model-cards" id="stage3dModelCards">
                 <button type="button" class="stage3d-model-card active" data-model-key="chevalRace" data-3d-char="CHEVAL GRAND">
@@ -10891,10 +10892,24 @@ data-color="#e8b4d8"
                   </div>
                 </button>
                 <button type="button" class="stage3d-model-card" data-model-key="tachyon" data-3d-char="AGNES TACHYON">
-                  <img src="https://cdn.dribbble.com/userupload/44358277/file/6418a84a160b0d3c86f87d665966c152.png" alt="Agnes Tachyon" onerror="this.src='1.png'" />
+                  <img src="https://cdn.dribbble.com/userupload/44358277/file/6418a84a160b0d3c86f87d665966c152.png" alt="Agnes Tachyon Uniform" onerror="this.src='1.png'" />
                   <div>
                     <strong>AGNES TACHYON</strong>
                     <small>Tracen Academy Uniform</small>
+                  </div>
+                </button>
+                <button type="button" class="stage3d-model-card" data-model-key="tachyonLab" data-3d-char="AGNES TACHYON">
+                  <img src="https://cdn.dribbble.com/userupload/44358277/file/6418a84a160b0d3c86f87d665966c152.png" alt="Agnes Tachyon Lab Coat" onerror="this.src='1.png'" />
+                  <div>
+                    <strong>AGNES TACHYON</strong>
+                    <small>Racewear &bull; Lab Coat</small>
+                  </div>
+                </button>
+                <button type="button" class="stage3d-model-card" data-model-key="cafe" data-3d-char="MANHATTAN CAFE">
+                  <img src="https://i.pinimg.com/736x/68/67/f9/6867f90bbb21b13cdb5f20c4cf2cd58f.jpg" alt="Manhattan Cafe Racewear" onerror="this.src='1.png'" />
+                  <div>
+                    <strong>MANHATTAN CAFE</strong>
+                    <small>Racewear &bull; Coffee Coat</small>
                   </div>
                 </button>
               </div>
@@ -14374,9 +14389,11 @@ data-color="#e8b4d8"
 
     /* ── 21. 3D UMA MUSUME MODEL VIEWER (GOOGLE MODEL-VIEWER) ── */
     const GALLERY_3D_MODELS = {
-      chevalRace:   { label: 'CHEVAL GRAND • RACEWEAR', charName: 'CHEVAL GRAND',  url: 'assets/models/cheval_racewear.glb?v=polish4' },
-      chevalCasual: { label: 'CHEVAL GRAND • CASUAL',   charName: 'CHEVAL GRAND',  url: 'assets/models/cheval_casual.glb?v=polish4' },
-      tachyon:      { label: 'AGNES TACHYON • UNIFORM', charName: 'AGNES TACHYON', url: 'assets/models/agnes_tachyon.glb?v=polish4' }
+      chevalRace:   { label: 'CHEVAL GRAND • RACEWEAR',   charName: 'CHEVAL GRAND',   url: 'assets/models/cheval_racewear.glb?v=polish4' },
+      chevalCasual: { label: 'CHEVAL GRAND • CASUAL',     charName: 'CHEVAL GRAND',   url: 'assets/models/cheval_casual.glb?v=polish4' },
+      tachyon:      { label: 'AGNES TACHYON • UNIFORM',   charName: 'AGNES TACHYON',  url: 'assets/models/agnes_tachyon.glb?v=polish4' },
+      tachyonLab:   { label: 'AGNES TACHYON • LAB COAT',  charName: 'AGNES TACHYON',  url: 'assets/models/agnes_tachyon_lab.glb?v=polish5' },
+      cafe:         { label: 'MANHATTAN CAFE • RACEWEAR', charName: 'MANHATTAN CAFE', url: 'assets/models/manhattan_cafe.glb?v=polish5' }
     };
 
     let active3dKey = 'chevalRace';
