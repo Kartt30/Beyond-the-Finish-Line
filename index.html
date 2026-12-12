@@ -2318,7 +2318,33 @@
     .stage3d-viewport model-viewer {
       width: 100%; height: 100%; display: block; --poster-color: transparent;
     }
-    .stage3d-model-cards { display: flex; flex-direction: column; gap: 8px; }
+    .stage3d-model-cards {
+      display: flex; flex-direction: column; gap: 8px;
+      max-height: 245px; overflow-y: auto; padding-right: 4px;
+      scrollbar-width: thin; scrollbar-color: rgba(42, 93, 250, 0.35) transparent;
+    }
+    .stage3d-model-cards::-webkit-scrollbar { width: 5px; }
+    .stage3d-model-cards::-webkit-scrollbar-thumb { background: rgba(42, 93, 250, 0.35); border-radius: 999px; }
+    .stage3d-filter-row { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 4px; }
+    .stage3d-filter-chip {
+      border: 1.5px solid #dce4f7; background: #fff; color: var(--uma-blue-deep);
+      border-radius: 999px; padding: 4px 10px; font-family: var(--font-display);
+      font-weight: 800; font-size: 11px; cursor: pointer; transition: all 0.16s;
+    }
+    .stage3d-filter-chip.active { background: var(--uma-blue); border-color: var(--uma-blue); color: #fff; }
+    body.dark-mode .stage3d-filter-chip:not(.active) { background: #1a2647; color: #dbe7ff; border-color: #2f4378; }
+    .stage3d-hud-bottom {
+      position: absolute; bottom: 12px; left: 12px; right: 12px; z-index: 5;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      pointer-events: none;
+    }
+    .stage3d-hud-btn {
+      pointer-events: auto; border: 1.5px solid rgba(255,255,255,0.28);
+      background: rgba(12, 18, 40, 0.82); backdrop-filter: blur(8px); color: #fff;
+      border-radius: 999px; padding: 6px 12px; font-family: var(--font-display);
+      font-weight: 800; font-size: 11px; cursor: pointer; transition: background 0.18s;
+    }
+    .stage3d-hud-btn:hover { background: var(--uma-blue); border-color: var(--uma-blue); }
     .stage3d-model-card {
       display: flex; align-items: center; gap: 10px; padding: 9px 11px; border-radius: 13px;
       border: 2px solid #dce4f7; background: #f8faff; cursor: pointer; text-align: left;
@@ -10818,6 +10844,10 @@ data-color="#e8b4d8"
               <span class="stage3d-badge" id="stage3dNowBadge">⭐ CHEVAL GRAND &bull; RACEWEAR</span>
               <span class="stage3d-badge">🖱 Drag 360&deg; &bull; Scroll Zoom</span>
             </div>
+            <div class="stage3d-hud-bottom">
+              <button type="button" class="stage3d-hud-btn" id="stage3dResetCamBtn">↺ Reset View</button>
+              <button type="button" class="stage3d-hud-btn" id="stage3dFullscreenBtn">⛶ Fullscreen</button>
+            </div>
             <model-viewer
               id="umaModelViewer"
               src="assets/models/cheval_racewear.glb?v=polish4"
@@ -10839,23 +10869,28 @@ data-color="#e8b4d8"
 
           <div class="stage3d-controls">
             <div class="stage3d-ctrl-group">
-              <span class="stage3d-ctrl-label">⭐ Select 3D Model</span>
+              <span class="stage3d-ctrl-label">⭐ Select 3D Model (<span id="stage3dModelCount">3</span>)</span>
+              <div class="stage3d-filter-row" id="stage3dFilterRow">
+                <button type="button" class="stage3d-filter-chip active" data-3d-char="all">All</button>
+                <button type="button" class="stage3d-filter-chip" data-3d-char="CHEVAL GRAND">Cheval Grand</button>
+                <button type="button" class="stage3d-filter-chip" data-3d-char="AGNES TACHYON">Agnes Tachyon</button>
+              </div>
               <div class="stage3d-model-cards" id="stage3dModelCards">
-                <button type="button" class="stage3d-model-card active" data-model-key="chevalRace">
+                <button type="button" class="stage3d-model-card active" data-model-key="chevalRace" data-3d-char="CHEVAL GRAND">
                   <img src="https://i.pinimg.com/736x/58/9b/a1/589ba14665b14d37af179f438a9abc2f.jpg" alt="Cheval Grand Racewear" onerror="this.src='1.png'" />
                   <div>
                     <strong>CHEVAL GRAND</strong>
                     <small>Racewear &bull; Captain Cape</small>
                   </div>
                 </button>
-                <button type="button" class="stage3d-model-card" data-model-key="chevalCasual">
+                <button type="button" class="stage3d-model-card" data-model-key="chevalCasual" data-3d-char="CHEVAL GRAND">
                   <img src="https://i.pinimg.com/736x/58/9b/a1/589ba14665b14d37af179f438a9abc2f.jpg" alt="Cheval Grand Casual" onerror="this.src='1.png'" />
                   <div>
                     <strong>CHEVAL GRAND</strong>
                     <small>Casual Hoodie Outfit</small>
                   </div>
                 </button>
-                <button type="button" class="stage3d-model-card" data-model-key="tachyon">
+                <button type="button" class="stage3d-model-card" data-model-key="tachyon" data-3d-char="AGNES TACHYON">
                   <img src="https://cdn.dribbble.com/userupload/44358277/file/6418a84a160b0d3c86f87d665966c152.png" alt="Agnes Tachyon" onerror="this.src='1.png'" />
                   <div>
                     <strong>AGNES TACHYON</strong>
@@ -14363,6 +14398,35 @@ data-color="#e8b4d8"
 
     document.querySelectorAll('#stage3dModelCards .stage3d-model-card').forEach((btn) => {
       btn.addEventListener('click', () => select3dModel(btn.getAttribute('data-model-key')));
+    });
+
+    document.querySelectorAll('#stage3dFilterRow .stage3d-filter-chip').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        document.querySelectorAll('#stage3dFilterRow .stage3d-filter-chip').forEach((c) => c.classList.remove('active'));
+        chip.classList.add('active');
+        const filterChar = chip.getAttribute('data-3d-char') || 'all';
+        let visCount = 0;
+        document.querySelectorAll('#stage3dModelCards .stage3d-model-card').forEach((card) => {
+          const show = (filterChar === 'all' || card.getAttribute('data-3d-char') === filterChar);
+          card.style.display = show ? 'flex' : 'none';
+          if (show) visCount++;
+        });
+        const cntEl = document.getElementById('stage3dModelCount');
+        if (cntEl) cntEl.textContent = String(visCount);
+      });
+    });
+
+    document.getElementById('stage3dResetCamBtn')?.addEventListener('click', () => {
+      if (!mvEl) return;
+      mvEl.setAttribute('camera-orbit', '0deg 82deg 105%');
+      mvEl.setAttribute('camera-target', 'auto auto auto');
+      document.querySelectorAll('#stage3dCamBtns .stage3d-pill').forEach((b, idx) => b.classList.toggle('active', idx === 0));
+    });
+
+    document.getElementById('stage3dFullscreenBtn')?.addEventListener('click', () => {
+      if (!mvViewport) return;
+      if (document.fullscreenElement) document.exitFullscreen?.();
+      else mvViewport.requestFullscreen?.();
     });
 
     document.querySelectorAll('#stage3dCamBtns .stage3d-pill').forEach((btn) => {
