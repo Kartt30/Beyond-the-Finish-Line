@@ -2326,6 +2326,18 @@
     .stage3d-model-cards::-webkit-scrollbar { width: 5px; }
     .stage3d-model-cards::-webkit-scrollbar-thumb { background: rgba(42, 93, 250, 0.35); border-radius: 999px; }
     .stage3d-filter-row { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 4px; }
+    .stage3d-outfit-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .stage3d-outfit-pill {
+      flex: 1 1 calc(50% - 6px); border: 1.5px solid #dce4f7; background: #fff; color: var(--uma-blue-deep);
+      border-radius: 11px; padding: 8px 10px; font-family: var(--font-display);
+      font-weight: 800; font-size: 11.5px; cursor: pointer; transition: all 0.16s; text-align: center;
+    }
+    .stage3d-outfit-pill:hover { border-color: var(--uma-blue); }
+    .stage3d-outfit-pill.active {
+      background: linear-gradient(135deg, var(--uma-blue), #3b82f6); border-color: var(--uma-blue); color: #fff;
+      box-shadow: 0 4px 12px rgba(42, 93, 250, 0.28);
+    }
+    body.dark-mode .stage3d-outfit-pill:not(.active) { background: #1a2647; color: #dbe7ff; border-color: #2f4378; }
     .stage3d-filter-chip {
       border: 1.5px solid #dce4f7; background: #fff; color: var(--uma-blue-deep);
       border-radius: 999px; padding: 4px 10px; font-family: var(--font-display);
@@ -10869,50 +10881,35 @@ data-color="#e8b4d8"
 
           <div class="stage3d-controls">
             <div class="stage3d-ctrl-group">
-              <span class="stage3d-ctrl-label">⭐ Select 3D Model (<span id="stage3dModelCount">5</span>)</span>
-              <div class="stage3d-filter-row" id="stage3dFilterRow">
-                <button type="button" class="stage3d-filter-chip active" data-3d-char="all">All</button>
-                <button type="button" class="stage3d-filter-chip" data-3d-char="CHEVAL GRAND">Cheval Grand</button>
-                <button type="button" class="stage3d-filter-chip" data-3d-char="AGNES TACHYON">Agnes Tachyon</button>
-                <button type="button" class="stage3d-filter-chip" data-3d-char="MANHATTAN CAFE">Manhattan Cafe</button>
-              </div>
+              <span class="stage3d-ctrl-label">⭐ Select Character (<span id="stage3dModelCount">3</span>)</span>
               <div class="stage3d-model-cards" id="stage3dModelCards">
-                <button type="button" class="stage3d-model-card active" data-model-key="chevalRace" data-3d-char="CHEVAL GRAND">
-                  <img src="https://i.pinimg.com/736x/58/9b/a1/589ba14665b14d37af179f438a9abc2f.jpg" alt="Cheval Grand Racewear" onerror="this.src='1.png'" />
+                <button type="button" class="stage3d-model-card active" data-char-id="cheval">
+                  <img src="https://i.pinimg.com/736x/58/9b/a1/589ba14665b14d37af179f438a9abc2f.jpg" alt="Cheval Grand" onerror="this.src='1.png'" />
                   <div>
                     <strong>CHEVAL GRAND</strong>
-                    <small>Racewear &bull; Captain Cape</small>
+                    <small>2 Outfits Available</small>
                   </div>
                 </button>
-                <button type="button" class="stage3d-model-card" data-model-key="chevalCasual" data-3d-char="CHEVAL GRAND">
-                  <img src="https://i.pinimg.com/736x/58/9b/a1/589ba14665b14d37af179f438a9abc2f.jpg" alt="Cheval Grand Casual" onerror="this.src='1.png'" />
-                  <div>
-                    <strong>CHEVAL GRAND</strong>
-                    <small>Casual Hoodie Outfit</small>
-                  </div>
-                </button>
-                <button type="button" class="stage3d-model-card" data-model-key="tachyon" data-3d-char="AGNES TACHYON">
-                  <img src="https://cdn.dribbble.com/userupload/44358277/file/6418a84a160b0d3c86f87d665966c152.png" alt="Agnes Tachyon Uniform" onerror="this.src='1.png'" />
+                <button type="button" class="stage3d-model-card" data-char-id="tachyon">
+                  <img src="https://cdn.dribbble.com/userupload/44358277/file/6418a84a160b0d3c86f87d665966c152.png" alt="Agnes Tachyon" onerror="this.src='1.png'" />
                   <div>
                     <strong>AGNES TACHYON</strong>
-                    <small>Tracen Academy Uniform</small>
+                    <small>2 Outfits Available</small>
                   </div>
                 </button>
-                <button type="button" class="stage3d-model-card" data-model-key="tachyonLab" data-3d-char="AGNES TACHYON">
-                  <img src="https://cdn.dribbble.com/userupload/44358277/file/6418a84a160b0d3c86f87d665966c152.png" alt="Agnes Tachyon Lab Coat" onerror="this.src='1.png'" />
-                  <div>
-                    <strong>AGNES TACHYON</strong>
-                    <small>Racewear &bull; Lab Coat</small>
-                  </div>
-                </button>
-                <button type="button" class="stage3d-model-card" data-model-key="cafe" data-3d-char="MANHATTAN CAFE">
-                  <img src="https://i.pinimg.com/736x/68/67/f9/6867f90bbb21b13cdb5f20c4cf2cd58f.jpg" alt="Manhattan Cafe Racewear" onerror="this.src='1.png'" />
+                <button type="button" class="stage3d-model-card" data-char-id="cafe">
+                  <img src="https://i.pinimg.com/736x/12/08/df/1208dfaa82a682732af86a7d7bb47410.jpg" alt="Manhattan Cafe" onerror="this.src='1.png'" />
                   <div>
                     <strong>MANHATTAN CAFE</strong>
-                    <small>Racewear &bull; Coffee Coat</small>
+                    <small>1 Outfit Available</small>
                   </div>
                 </button>
               </div>
+            </div>
+
+            <div class="stage3d-ctrl-group">
+              <span class="stage3d-ctrl-label">👗 Select Outfit</span>
+              <div class="stage3d-outfit-row" id="stage3dOutfitRow"></div>
             </div>
 
             <div class="stage3d-ctrl-group">
@@ -14389,49 +14386,63 @@ data-color="#e8b4d8"
 
     /* ── 21. 3D UMA MUSUME MODEL VIEWER (GOOGLE MODEL-VIEWER) ── */
     const GALLERY_3D_MODELS = {
-      chevalRace:   { label: 'CHEVAL GRAND • RACEWEAR',   charName: 'CHEVAL GRAND',   url: 'assets/models/cheval_racewear.glb?v=polish4' },
-      chevalCasual: { label: 'CHEVAL GRAND • CASUAL',     charName: 'CHEVAL GRAND',   url: 'assets/models/cheval_casual.glb?v=polish4' },
-      tachyon:      { label: 'AGNES TACHYON • UNIFORM',   charName: 'AGNES TACHYON',  url: 'assets/models/agnes_tachyon.glb?v=polish4' },
-      tachyonLab:   { label: 'AGNES TACHYON • LAB COAT',  charName: 'AGNES TACHYON',  url: 'assets/models/agnes_tachyon_lab.glb?v=polish5' },
-      cafe:         { label: 'MANHATTAN CAFE • RACEWEAR', charName: 'MANHATTAN CAFE', url: 'assets/models/manhattan_cafe.glb?v=polish5' }
+      chevalRace:   { label: 'CHEVAL GRAND • RACEWEAR',   outfitName: 'Racewear • Captain Cape', charId: 'cheval',  charName: 'CHEVAL GRAND',   url: 'assets/models/cheval_racewear.glb?v=polish4' },
+      chevalCasual: { label: 'CHEVAL GRAND • CASUAL',     outfitName: 'Casual Hoodie',           charId: 'cheval',  charName: 'CHEVAL GRAND',   url: 'assets/models/cheval_casual.glb?v=polish4' },
+      tachyon:      { label: 'AGNES TACHYON • UNIFORM',   outfitName: 'Tracen Uniform',          charId: 'tachyon', charName: 'AGNES TACHYON',  url: 'assets/models/agnes_tachyon.glb?v=polish4' },
+      tachyonLab:   { label: 'AGNES TACHYON • LAB COAT',  outfitName: 'Racewear • Lab Coat',     charId: 'tachyon', charName: 'AGNES TACHYON',  url: 'assets/models/agnes_tachyon_lab.glb?v=polish6' },
+      cafe:         { label: 'MANHATTAN CAFE • RACEWEAR', outfitName: 'Racewear • Coffee Coat',  charId: 'cafe',    charName: 'MANHATTAN CAFE', url: 'assets/models/manhattan_cafe.glb?v=polish6' }
+    };
+    const GALLERY_3D_CHAR_OUTFITS = {
+      cheval:  ['chevalRace', 'chevalCasual'],
+      tachyon: ['tachyon', 'tachyonLab'],
+      cafe:    ['cafe']
     };
 
     let active3dKey = 'chevalRace';
+    let active3dChar = 'cheval';
     const mvEl = document.getElementById('umaModelViewer');
     const mvBadge = document.getElementById('stage3dNowBadge');
     const mvViewport = document.getElementById('stage3dViewport');
+    const outfitRowEl = document.getElementById('stage3dOutfitRow');
+
+    function render3dOutfits(charId) {
+      if (!outfitRowEl) return;
+      const keys = GALLERY_3D_CHAR_OUTFITS[charId] || [];
+      outfitRowEl.innerHTML = keys.map((k) => {
+        const m = GALLERY_3D_MODELS[k];
+        return `<button type="button" class="stage3d-outfit-pill${k === active3dKey ? ' active' : ''}" data-model-key="${k}">${m.outfitName}</button>`;
+      }).join('');
+      outfitRowEl.querySelectorAll('.stage3d-outfit-pill').forEach((btn) => {
+        btn.addEventListener('click', () => select3dModel(btn.getAttribute('data-model-key')));
+      });
+    }
 
     function select3dModel(key) {
       const m = GALLERY_3D_MODELS[key];
       if (!m || !mvEl) return;
       active3dKey = key;
+      active3dChar = m.charId;
       mvEl.setAttribute('src', m.url);
       mvEl.setAttribute('alt', m.label);
       if (mvBadge) mvBadge.textContent = `⭐ ${m.label}`;
       document.querySelectorAll('#stage3dModelCards .stage3d-model-card').forEach((btn) => {
-        btn.classList.toggle('active', btn.getAttribute('data-model-key') === key);
+        btn.classList.toggle('active', btn.getAttribute('data-char-id') === active3dChar);
       });
+      render3dOutfits(active3dChar);
+    }
+
+    function select3dCharacter(charId) {
+      const keys = GALLERY_3D_CHAR_OUTFITS[charId];
+      if (!keys || !keys.length) return;
+      const nextKey = keys.includes(active3dKey) ? active3dKey : keys[0];
+      select3dModel(nextKey);
     }
 
     document.querySelectorAll('#stage3dModelCards .stage3d-model-card').forEach((btn) => {
-      btn.addEventListener('click', () => select3dModel(btn.getAttribute('data-model-key')));
+      btn.addEventListener('click', () => select3dCharacter(btn.getAttribute('data-char-id')));
     });
 
-    document.querySelectorAll('#stage3dFilterRow .stage3d-filter-chip').forEach((chip) => {
-      chip.addEventListener('click', () => {
-        document.querySelectorAll('#stage3dFilterRow .stage3d-filter-chip').forEach((c) => c.classList.remove('active'));
-        chip.classList.add('active');
-        const filterChar = chip.getAttribute('data-3d-char') || 'all';
-        let visCount = 0;
-        document.querySelectorAll('#stage3dModelCards .stage3d-model-card').forEach((card) => {
-          const show = (filterChar === 'all' || card.getAttribute('data-3d-char') === filterChar);
-          card.style.display = show ? 'flex' : 'none';
-          if (show) visCount++;
-        });
-        const cntEl = document.getElementById('stage3dModelCount');
-        if (cntEl) cntEl.textContent = String(visCount);
-      });
-    });
+    render3dOutfits(active3dChar);
 
     document.getElementById('stage3dResetCamBtn')?.addEventListener('click', () => {
       if (!mvEl) return;
