@@ -10820,7 +10820,7 @@ data-color="#e8b4d8"
             </div>
             <model-viewer
               id="umaModelViewer"
-              src="assets/models/cheval_racewear.glb"
+              src="assets/models/cheval_racewear.glb?v=rig2"
               alt="Cheval Grand 3D Model"
               camera-controls
               autoplay
@@ -14354,9 +14354,9 @@ data-color="#e8b4d8"
 
     /* ── 21. 3D UMA MUSUME MODEL VIEWER (GOOGLE MODEL-VIEWER) ── */
     const GALLERY_3D_MODELS = {
-      chevalRace:   { label: 'CHEVAL GRAND • RACEWEAR', charName: 'CHEVAL GRAND',  url: 'assets/models/cheval_racewear.glb' },
-      chevalCasual: { label: 'CHEVAL GRAND • CASUAL',   charName: 'CHEVAL GRAND',  url: 'assets/models/cheval_casual.glb' },
-      tachyon:      { label: 'AGNES TACHYON • UNIFORM', charName: 'AGNES TACHYON', url: 'assets/models/agnes_tachyon.glb' }
+      chevalRace:   { label: 'CHEVAL GRAND • RACEWEAR', charName: 'CHEVAL GRAND',  url: 'assets/models/cheval_racewear.glb?v=rig2' },
+      chevalCasual: { label: 'CHEVAL GRAND • CASUAL',   charName: 'CHEVAL GRAND',  url: 'assets/models/cheval_casual.glb?v=rig2' },
+      tachyon:      { label: 'AGNES TACHYON • UNIFORM', charName: 'AGNES TACHYON', url: 'assets/models/agnes_tachyon.glb?v=rig2' }
     };
 
     let active3dKey = 'chevalRace';
@@ -14366,13 +14366,26 @@ data-color="#e8b4d8"
     const mvBadge = document.getElementById('stage3dNowBadge');
     const mvViewport = document.getElementById('stage3dViewport');
 
+    function apply3dPoseNow() {
+      if (!mvEl) return;
+      const avail = Array.isArray(mvEl.availableAnimations) ? mvEl.availableAnimations : [];
+      const chosen = avail.includes(active3dPose) ? active3dPose : (avail[0] || active3dPose);
+      mvEl.animationName = chosen;
+      mvEl.setAttribute('animation-name', chosen);
+      if (is3dPosePlaying && typeof mvEl.play === 'function') mvEl.play();
+      else if (!is3dPosePlaying && typeof mvEl.pause === 'function') mvEl.pause();
+    }
+
+    mvEl?.addEventListener('load', () => {
+      apply3dPoseNow();
+    });
+
     function select3dModel(key) {
       const m = GALLERY_3D_MODELS[key];
       if (!m || !mvEl) return;
       active3dKey = key;
       mvEl.setAttribute('src', m.url);
       mvEl.setAttribute('alt', m.label);
-      mvEl.setAttribute('animation-name', active3dPose);
       if (mvBadge) mvBadge.textContent = `⭐ ${m.label}`;
       document.querySelectorAll('#stage3dModelCards .stage3d-model-card').forEach((btn) => {
         btn.classList.toggle('active', btn.getAttribute('data-model-key') === key);
@@ -14384,10 +14397,7 @@ data-color="#e8b4d8"
         document.querySelectorAll('#stage3dPoseBtns .stage3d-pill[data-pose]').forEach((b) => b.classList.remove('active'));
         btn.classList.add('active');
         active3dPose = btn.getAttribute('data-pose') || 'Pose_Idle';
-        if (mvEl) {
-          mvEl.setAttribute('animation-name', active3dPose);
-          if (typeof mvEl.play === 'function' && is3dPosePlaying) mvEl.play();
-        }
+        apply3dPoseNow();
       });
     });
 
@@ -14395,10 +14405,7 @@ data-color="#e8b4d8"
       is3dPosePlaying = !is3dPosePlaying;
       e.currentTarget.classList.toggle('active', is3dPosePlaying);
       e.currentTarget.textContent = is3dPosePlaying ? '⏸ Freeze' : '▶ Animate';
-      if (mvEl) {
-        if (is3dPosePlaying && typeof mvEl.play === 'function') mvEl.play();
-        else if (!is3dPosePlaying && typeof mvEl.pause === 'function') mvEl.pause();
-      }
+      apply3dPoseNow();
     });
 
     document.querySelectorAll('#stage3dModelCards .stage3d-model-card').forEach((btn) => {
