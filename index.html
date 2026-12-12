@@ -10823,6 +10823,9 @@ data-color="#e8b4d8"
               src="assets/models/cheval_racewear.glb"
               alt="Cheval Grand 3D Model"
               camera-controls
+              autoplay
+              animation-name="Pose_Idle"
+              animation-crossfade-duration="350"
               auto-rotate
               auto-rotate-delay="0"
               rotation-per-second="18deg"
@@ -10862,6 +10865,18 @@ data-color="#e8b4d8"
                     <small>Tracen Academy Uniform</small>
                   </div>
                 </button>
+              </div>
+            </div>
+
+            <div class="stage3d-ctrl-group">
+              <span class="stage3d-ctrl-label">🦴 Rigged Pose &amp; Motion</span>
+              <div class="stage3d-btn-row" id="stage3dPoseBtns">
+                <button type="button" class="stage3d-pill active" data-pose="Pose_Idle">🌿 Idle</button>
+                <button type="button" class="stage3d-pill" data-pose="Pose_HeroStance">⚡ Hero</button>
+                <button type="button" class="stage3d-pill" data-pose="Pose_CuteTilt">✨ Cute Tilt</button>
+                <button type="button" class="stage3d-pill" data-pose="Pose_VictoryBow">🙇 Bow</button>
+                <button type="button" class="stage3d-pill" data-pose="Pose_IdolGroove">🎵 Groove</button>
+                <button type="button" class="stage3d-pill active" id="stage3dPosePlayBtn">⏸ Freeze</button>
               </div>
             </div>
 
@@ -14345,6 +14360,8 @@ data-color="#e8b4d8"
     };
 
     let active3dKey = 'chevalRace';
+    let active3dPose = 'Pose_Idle';
+    let is3dPosePlaying = true;
     const mvEl = document.getElementById('umaModelViewer');
     const mvBadge = document.getElementById('stage3dNowBadge');
     const mvViewport = document.getElementById('stage3dViewport');
@@ -14355,11 +14372,34 @@ data-color="#e8b4d8"
       active3dKey = key;
       mvEl.setAttribute('src', m.url);
       mvEl.setAttribute('alt', m.label);
+      mvEl.setAttribute('animation-name', active3dPose);
       if (mvBadge) mvBadge.textContent = `⭐ ${m.label}`;
       document.querySelectorAll('#stage3dModelCards .stage3d-model-card').forEach((btn) => {
         btn.classList.toggle('active', btn.getAttribute('data-model-key') === key);
       });
     }
+
+    document.querySelectorAll('#stage3dPoseBtns .stage3d-pill[data-pose]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#stage3dPoseBtns .stage3d-pill[data-pose]').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        active3dPose = btn.getAttribute('data-pose') || 'Pose_Idle';
+        if (mvEl) {
+          mvEl.setAttribute('animation-name', active3dPose);
+          if (typeof mvEl.play === 'function' && is3dPosePlaying) mvEl.play();
+        }
+      });
+    });
+
+    document.getElementById('stage3dPosePlayBtn')?.addEventListener('click', (e) => {
+      is3dPosePlaying = !is3dPosePlaying;
+      e.currentTarget.classList.toggle('active', is3dPosePlaying);
+      e.currentTarget.textContent = is3dPosePlaying ? '⏸ Freeze' : '▶ Animate';
+      if (mvEl) {
+        if (is3dPosePlaying && typeof mvEl.play === 'function') mvEl.play();
+        else if (!is3dPosePlaying && typeof mvEl.pause === 'function') mvEl.pause();
+      }
+    });
 
     document.querySelectorAll('#stage3dModelCards .stage3d-model-card').forEach((btn) => {
       btn.addEventListener('click', () => select3dModel(btn.getAttribute('data-model-key')));
