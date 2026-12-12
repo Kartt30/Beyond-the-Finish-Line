@@ -1,2 +1,4 @@
 # Local Winning Live MP4 videos (contains >100 MB files; kept locally for offline/XAMPP playback)
 winning live/
+# Raw downloaded 3D models (optimized Draco GLBs live in assets/models/)
+Uma Model/

@@ -10862,7 +10862,7 @@ data-color="#e8b4d8"
             </div>
             <model-viewer
               id="umaModelViewer"
-              src="assets/models/cheval_racewear.glb?v=polish4"
+              src="assets/models/cheval_grand_race.glb?v=off1"
               alt="Cheval Grand 3D Model"
               camera-controls
               auto-rotate
@@ -10883,27 +10883,41 @@ data-color="#e8b4d8"
 
           <div class="stage3d-controls">
             <div class="stage3d-ctrl-group">
-              <span class="stage3d-ctrl-label">⭐ Select Character (<span id="stage3dModelCount">3</span>)</span>
+              <span class="stage3d-ctrl-label">⭐ Select Character (<span id="stage3dModelCount">5</span>)</span>
               <div class="stage3d-model-cards" id="stage3dModelCards">
                 <button type="button" class="stage3d-model-card active" data-char-id="cheval">
                   <img src="https://i.pinimg.com/736x/58/9b/a1/589ba14665b14d37af179f438a9abc2f.jpg" alt="Cheval Grand" onerror="this.src='1.png'" />
                   <div>
                     <strong>CHEVAL GRAND</strong>
-                    <small>2 Outfits Available</small>
+                    <small>3 Outfits Available</small>
                   </div>
                 </button>
                 <button type="button" class="stage3d-model-card" data-char-id="tachyon">
                   <img src="https://cdn.dribbble.com/userupload/44358277/file/6418a84a160b0d3c86f87d665966c152.png" alt="Agnes Tachyon" onerror="this.src='1.png'" />
                   <div>
                     <strong>AGNES TACHYON</strong>
-                    <small>2 Outfits Available</small>
+                    <small>3 Outfits Available</small>
                   </div>
                 </button>
                 <button type="button" class="stage3d-model-card" data-char-id="cafe">
                   <img src="https://i.pinimg.com/736x/12/08/df/1208dfaa82a682732af86a7d7bb47410.jpg" alt="Manhattan Cafe" onerror="this.src='1.png'" />
                   <div>
                     <strong>MANHATTAN CAFE</strong>
-                    <small>1 Outfit Available</small>
+                    <small>2 Outfits Available</small>
+                  </div>
+                </button>
+                <button type="button" class="stage3d-model-card" data-char-id="almond">
+                  <img src="https://umamusu.wiki/w/images/5/58/Almond_Eye_%28Main%29.png" alt="Almond Eye" onerror="this.src='1.png'" />
+                  <div>
+                    <strong>ALMOND EYE</strong>
+                    <small>2 Outfits Available</small>
+                  </div>
+                </button>
+                <button type="button" class="stage3d-model-card" data-char-id="dream">
+                  <img src="https://umamusu.wiki/w/images/a/a7/Dream_Journey_%28Stage%29.png" alt="Dream Journey" onerror="this.src='1.png'" />
+                  <div>
+                    <strong>DREAM JOURNEY</strong>
+                    <small>3 Outfits Available</small>
                   </div>
                 </button>
               </div>
@@ -10918,7 +10932,7 @@ data-color="#e8b4d8"
               <span class="stage3d-ctrl-label">📷 Camera Presets</span>
               <div class="stage3d-btn-row" id="stage3dCamBtns">
                 <button type="button" class="stage3d-pill active" data-orbit="0deg 82deg 105%" data-target="auto auto auto">🎯 Front</button>
-                <button type="button" class="stage3d-pill" data-orbit="12deg 76deg 58%" data-target="0m 1.18m 0m">🔍 Face</button>
+                <button type="button" class="stage3d-pill" data-orbit="12deg 76deg 52%" data-target="face">🔍 Face</button>
                 <button type="button" class="stage3d-pill" data-orbit="180deg 80deg 105%" data-target="auto auto auto">🔄 Back</button>
                 <button type="button" class="stage3d-pill" data-orbit="-35deg 72deg 115%" data-target="auto auto auto">✨ 3/4 View</button>
               </div>
@@ -14388,16 +14402,26 @@ data-color="#e8b4d8"
 
     /* ── 21. 3D UMA MUSUME MODEL VIEWER (GOOGLE MODEL-VIEWER) ── */
     const GALLERY_3D_MODELS = {
-      chevalRace:   { label: 'CHEVAL GRAND • RACEWEAR',   outfitName: 'Racewear • Captain Cape', charId: 'cheval',  charName: 'CHEVAL GRAND',   url: 'assets/models/cheval_racewear.glb?v=polish4' },
-      chevalCasual: { label: 'CHEVAL GRAND • CASUAL',     outfitName: 'Casual Hoodie',           charId: 'cheval',  charName: 'CHEVAL GRAND',   url: 'assets/models/cheval_casual.glb?v=polish4' },
-      tachyon:      { label: 'AGNES TACHYON • UNIFORM',   outfitName: 'Tracen Uniform',          charId: 'tachyon', charName: 'AGNES TACHYON',  url: 'assets/models/agnes_tachyon.glb?v=polish7' },
-      tachyonLab:   { label: 'AGNES TACHYON • LAB COAT',  outfitName: 'Racewear • Lab Coat',     charId: 'tachyon', charName: 'AGNES TACHYON',  url: 'assets/models/agnes_tachyon_lab.glb?v=polish7' },
-      cafe:         { label: 'MANHATTAN CAFE • RACEWEAR', outfitName: 'Racewear • Coffee Coat',  charId: 'cafe',    charName: 'MANHATTAN CAFE', url: 'assets/models/manhattan_cafe.glb?v=polish7' }
+      chevalRace:    { label: 'CHEVAL GRAND • RACEWEAR',   outfitName: 'Racewear',        charId: 'cheval',  charName: 'CHEVAL GRAND',   url: 'assets/models/cheval_grand_race.glb?v=off1' },
+      chevalCasual:  { label: 'CHEVAL GRAND • CASUAL',     outfitName: 'Casual',          charId: 'cheval',  charName: 'CHEVAL GRAND',   url: 'assets/models/cheval_grand_casual.glb?v=off1' },
+      chevalSummer:  { label: 'CHEVAL GRAND • SUMMER',     outfitName: 'Summer Swimsuit', charId: 'cheval',  charName: 'CHEVAL GRAND',   url: 'assets/models/cheval_grand_summer.glb?v=off1' },
+      tachyonRace:   { label: 'AGNES TACHYON • RACEWEAR',  outfitName: 'Racewear',        charId: 'tachyon', charName: 'AGNES TACHYON',  url: 'assets/models/tachyon_race.glb?v=off1' },
+      tachyonSigma:  { label: 'AGNES TACHYON • SIGMA',     outfitName: 'Alt • Sigma',     charId: 'tachyon', charName: 'AGNES TACHYON',  url: 'assets/models/tachyon_sigma.glb?v=off1' },
+      tachyonCasual: { label: 'AGNES TACHYON • CASUAL',    outfitName: 'Casual',          charId: 'tachyon', charName: 'AGNES TACHYON',  url: 'assets/models/tachyon_casual.glb?v=off1' },
+      cafeRace:      { label: 'MANHATTAN CAFE • RACEWEAR', outfitName: 'Racewear',        charId: 'cafe',    charName: 'MANHATTAN CAFE', url: 'assets/models/cafe_race.glb?v=off1' },
+      cafeWedding:   { label: 'MANHATTAN CAFE • WEDDING',  outfitName: 'Wedding Dress',   charId: 'cafe',    charName: 'MANHATTAN CAFE', url: 'assets/models/cafe_wedding.glb?v=off1' },
+      almondRace:    { label: 'ALMOND EYE • RACEWEAR',     outfitName: 'Racewear',        charId: 'almond',  charName: 'ALMOND EYE',     url: 'assets/models/almond_eye_race.glb?v=off1' },
+      almondCasual:  { label: 'ALMOND EYE • CASUAL',       outfitName: 'Casual',          charId: 'almond',  charName: 'ALMOND EYE',     url: 'assets/models/almond_eye_casual.glb?v=off1' },
+      dreamRace:     { label: 'DREAM JOURNEY • RACEWEAR',  outfitName: 'Racewear',        charId: 'dream',   charName: 'DREAM JOURNEY',  url: 'assets/models/dream_journey_race.glb?v=off1' },
+      dreamCasual:   { label: 'DREAM JOURNEY • CASUAL',    outfitName: 'Casual',          charId: 'dream',   charName: 'DREAM JOURNEY',  url: 'assets/models/dream_journey_casual.glb?v=off1' },
+      dreamXmas:     { label: 'DREAM JOURNEY • CHRISTMAS', outfitName: 'Christmas',       charId: 'dream',   charName: 'DREAM JOURNEY',  url: 'assets/models/dream_journey_xmas.glb?v=off1' }
     };
     const GALLERY_3D_CHAR_OUTFITS = {
-      cheval:  ['chevalRace', 'chevalCasual'],
-      tachyon: ['tachyon', 'tachyonLab'],
-      cafe:    ['cafe']
+      cheval:  ['chevalRace', 'chevalCasual', 'chevalSummer'],
+      tachyon: ['tachyonRace', 'tachyonSigma', 'tachyonCasual'],
+      cafe:    ['cafeRace', 'cafeWedding'],
+      almond:  ['almondRace', 'almondCasual'],
+      dream:   ['dreamRace', 'dreamCasual', 'dreamXmas']
     };
 
     let active3dKey = 'chevalRace';
@@ -14465,7 +14489,14 @@ data-color="#e8b4d8"
         btn.classList.add('active');
         if (!mvEl) return;
         const orb = btn.getAttribute('data-orbit') || '0deg 82deg 105%';
-        const tgt = btn.getAttribute('data-target') || 'auto auto auto';
+        let tgt = btn.getAttribute('data-target') || 'auto auto auto';
+        if (tgt === 'face' && typeof mvEl.getBoundingBoxCenter === 'function' && typeof mvEl.getDimensions === 'function') {
+          const c = mvEl.getBoundingBoxCenter();
+          const d = mvEl.getDimensions();
+          tgt = `${c.x.toFixed(3)}m ${(c.y + d.y * 0.34).toFixed(3)}m ${c.z.toFixed(3)}m`;
+        } else if (tgt === 'face') {
+          tgt = 'auto auto auto';
+        }
         mvEl.setAttribute('camera-orbit', orb);
         mvEl.setAttribute('camera-target', tgt);
       });
