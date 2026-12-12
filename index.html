@@ -14,6 +14,14 @@
   <meta property="og:url" content="https://kartt30.github.io/Beyond-the-Finish-Line/" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,600;0,700;0,800;0,900;1,700;1,800;1,900&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
   <style>
@@ -2300,6 +2308,81 @@
       object-fit: cover; object-position: 50% 18%; border-radius: 14px;
       border: 2px solid rgba(255,255,255,0.65); box-shadow: 0 10px 26px rgba(0,0,0,0.35);
     }
+
+    /* ── 3D DANCE STAGE (THREE.JS + BLENDER GLB) ── */
+    .stage3d-shell {
+      display: grid; grid-template-columns: minmax(0, 1fr) 310px; gap: 18px; align-items: start;
+    }
+    .stage3d-viewport {
+      position: relative; width: 100%; height: 540px; border-radius: 22px; overflow: hidden;
+      background: radial-gradient(circle at 50% 35%, #1d2d66 0%, #0b1126 75%);
+      border: 3px solid var(--uma-blue); box-shadow: 0 18px 46px rgba(17, 42, 120, 0.28);
+    }
+    .stage3d-viewport canvas { display: block; width: 100% !important; height: 100% !important; }
+    .stage3d-hud-top {
+      position: absolute; top: 12px; left: 12px; right: 12px; z-index: 5;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+      pointer-events: none;
+    }
+    .stage3d-badge {
+      background: rgba(12, 18, 40, 0.82); backdrop-filter: blur(8px); color: #fff;
+      border: 1.5px solid rgba(255,255,255,0.25); border-radius: 999px;
+      padding: 6px 12px; font-family: var(--font-display); font-style: italic; font-weight: 900;
+      font-size: 11.5px; pointer-events: auto;
+    }
+    .stage3d-status {
+      position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 10px; color: #fff; font-family: var(--font-display); font-weight: 800; font-size: 14px;
+      background: rgba(10, 16, 36, 0.72); z-index: 6; text-align: center; padding: 20px;
+    }
+    .stage3d-status.hidden { display: none; }
+    .stage3d-controls {
+      background: #fff; border: 2px solid #dce4f7; border-radius: 20px; padding: 16px;
+      display: flex; flex-direction: column; gap: 14px; box-shadow: 0 10px 28px rgba(17, 42, 120, 0.08);
+    }
+    .stage3d-ctrl-group { display: flex; flex-direction: column; gap: 7px; }
+    .stage3d-ctrl-label {
+      font-family: var(--font-display); font-style: italic; font-weight: 900;
+      font-size: 11.5px; letter-spacing: 0.08em; color: var(--uma-blue-deep); text-transform: uppercase;
+    }
+    .stage3d-btn-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .stage3d-pill {
+      flex: 1 1 auto; border: 2px solid #dce4f7; background: #f8faff; color: var(--uma-blue-deep);
+      border-radius: 10px; padding: 7px 10px; font-family: var(--font-display); font-weight: 800;
+      font-size: 11.5px; cursor: pointer; transition: all 0.18s; text-align: center;
+    }
+    .stage3d-pill:hover { border-color: var(--uma-blue); }
+    .stage3d-pill.active {
+      background: var(--uma-blue); border-color: var(--uma-blue); color: #fff;
+      box-shadow: 0 4px 12px rgba(42, 93, 250, 0.28);
+    }
+    .stage3d-select {
+      width: 100%; padding: 8px 10px; border-radius: 10px; border: 2px solid #dce4f7;
+      background: #f8faff; color: var(--uma-blue-deep); font-family: var(--font-body);
+      font-weight: 700; font-size: 12.5px;
+    }
+    .stage3d-file-label {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      width: 100%; padding: 9px 12px; border-radius: 11px; cursor: pointer;
+      border: 2px dashed var(--uma-pink); background: #fff5fa; color: #b51773;
+      font-family: var(--font-display); font-weight: 900; font-size: 12px; transition: all 0.18s;
+    }
+    .stage3d-file-label:hover { background: #ffe4f2; }
+    .stage3d-file-label.glb { border-color: var(--uma-blue); background: #f0f5ff; color: var(--uma-blue-deep); }
+    body.dark-mode .stage3d-controls { background: #141e38; border-color: rgba(110, 148, 255, 0.28); }
+    body.dark-mode .stage3d-ctrl-label { color: #9ec0ff; }
+    body.dark-mode .stage3d-pill:not(.active), body.dark-mode .stage3d-select {
+      background: #1a2647; color: #eaf0ff; border-color: #2f4378;
+    }
+    body.dark-mode .stage3d-file-label { background: #2a1834; color: #ff9ee0; }
+    body.dark-mode .stage3d-file-label.glb { background: #18264d; color: #a8c7ff; }
+    @media (max-width: 960px) {
+      .stage3d-shell { grid-template-columns: 1fr; }
+      .stage3d-viewport { height: 420px; }
+    }
+    @media (max-width: 480px) {
+      .stage3d-viewport { height: 350px; }
+    }
     @media (max-width: 780px) {
       .ped-modal-collage { min-height: 220px; padding: 10px; }
       .ped-modal-collage img { max-height: 240px; }
@@ -2470,6 +2553,10 @@
           <svg class="tab-shoe" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a8 8 0 0 0-8 8c0 4.5 2.5 8.5 5 10.5l1.5-2C8.7 17 7 13.8 7 10a5 5 0 0 1 10 0c0 3.8-1.7 7-3.5 8.5l1.5 2c2.5-2 5-6 5-10.5a8 8 0 0 0-8-8Z"/></svg>
           Rankings
         </button>
+        <button class="page-tab" data-page="stage3d" onclick="switchPage('stage3d')">
+          <svg class="tab-shoe" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a8 8 0 0 0-8 8c0 4.5 2.5 8.5 5 10.5l1.5-2C8.7 17 7 13.8 7 10a5 5 0 0 1 10 0c0 3.8-1.7 7-3.5 8.5l1.5 2c2.5-2 5-6 5-10.5a8 8 0 0 0-8-8Z"/></svg>
+          3D Stage
+        </button>
         </nav>
         <button type="button" class="hdr-nav-arrow" id="hdrNavNext" aria-label="Scroll navigation right">&rsaquo;</button>
       </div>
@@ -2518,6 +2605,7 @@
         <button class="mobile-drawer__link" data-page="team" onclick="switchPage('team'); closeMobileMenu()">Dream Team <span>5 &raquo;</span></button>
         <button class="mobile-drawer__link" data-page="quiz" onclick="switchPage('quiz'); closeMobileMenu()">Uma Quiz <span>PLAY &raquo;</span></button>
         <button class="mobile-drawer__link" data-page="rankings" onclick="switchPage('rankings'); closeMobileMenu()">Hall of Fame <span>TOP &raquo;</span></button>
+        <button class="mobile-drawer__link" data-page="stage3d" onclick="switchPage('stage3d'); closeMobileMenu()">3D Dance Stage <span>3D &raquo;</span></button>
       </div>
       <div class="mobile-drawer__actions">
         <button class="hdr-pill" style="grid-column:1 / -1;justify-content:center;padding:10px;" onclick="openBirthdayCalendar(); closeMobileMenu()">🎂 Birthday Calendar</button>
@@ -2562,6 +2650,7 @@
             <li><button data-page="team" onclick="switchPage('team')"><svg class="teitetsu" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a8 8 0 0 0-8 8c0 4.5 2.5 8.5 5 10.5l1.5-2C8.7 17 7 13.8 7 10a5 5 0 0 1 10 0c0 3.8-1.7 7-3.5 8.5l1.5 2c2.5-2 5-6 5-10.5a8 8 0 0 0-8-8Z"/></svg>Dream Team</button></li>
             <li><button data-page="quiz" onclick="switchPage('quiz')"><svg class="teitetsu" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a8 8 0 0 0-8 8c0 4.5 2.5 8.5 5 10.5l1.5-2C8.7 17 7 13.8 7 10a5 5 0 0 1 10 0c0 3.8-1.7 7-3.5 8.5l1.5 2c2.5-2 5-6 5-10.5a8 8 0 0 0-8-8Z"/></svg>Uma Quiz</button></li>
             <li><button data-page="rankings" onclick="switchPage('rankings')"><svg class="teitetsu" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a8 8 0 0 0-8 8c0 4.5 2.5 8.5 5 10.5l1.5-2C8.7 17 7 13.8 7 10a5 5 0 0 1 10 0c0 3.8-1.7 7-3.5 8.5l1.5 2c2.5-2 5-6 5-10.5a8 8 0 0 0-8-8Z"/></svg>Rankings</button></li>
+            <li><button data-page="stage3d" onclick="switchPage('stage3d')"><svg class="teitetsu" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a8 8 0 0 0-8 8c0 4.5 2.5 8.5 5 10.5l1.5-2C8.7 17 7 13.8 7 10a5 5 0 0 1 10 0c0 3.8-1.7 7-3.5 8.5l1.5 2c2.5-2 5-6 5-10.5a8 8 0 0 0-8-8Z"/></svg>3D Stage</button></li>
           </ul>
           <div class="kv-sidebar__cta">
             <button class="sidebar-dark-btn oshi-reset-pill" style="width:100%;justify-content:space-between;border-radius:10px;padding:8px 12px;" onclick="resetOshiTheme()">
@@ -10690,6 +10779,93 @@ data-color="#e8b4d8"
       </div>
     </div>
 
+    <!-- 3D DANCE STAGE PAGE (THREE.JS + BLENDER GLB) -->
+    <div id="page-stage3d" class="page-section" style="display:none; --sec-color: var(--uma-pink);">
+      <div class="subpage-wrap">
+        <div class="bread-crumb"><a onclick="switchPage('characters')">Top</a> &rsaquo; <span>3D Dance Stage</span></div>
+        <div class="uma-section-title" style="--sec-color: var(--uma-pink);">
+          <h2>3D Winning Live Dance Stage</h2>
+          <span class="sec-count">BLENDER 3D</span>
+        </div>
+        <p style="margin:0 0 16px;font-size:14px;color:var(--uma-muted);font-weight:600;">Interactive 3D concert stage powered by Three.js &amp; Blender 5.3! Drag to rotate 360&deg;, pick a dance move, spawn up to 5 dancers, play your own MP3, or load any custom Blender <code>.glb</code> model.</p>
+
+        <div class="stage3d-shell">
+          <div class="stage3d-viewport" id="stage3dViewport">
+            <div class="stage3d-hud-top">
+              <span class="stage3d-badge" id="stage3dNowBadge">🎤 CHIBI UMA &bull; IDOL DANCE</span>
+              <span class="stage3d-badge">🖱 Drag 360&deg; &bull; Scroll Zoom</span>
+            </div>
+            <div class="stage3d-status" id="stage3dStatus">
+              <div>✨ Loading 3D Concert Stage...</div>
+              <small style="opacity:0.75;">Initializing Three.js &amp; Blender GLB dancer</small>
+            </div>
+          </div>
+
+          <div class="stage3d-controls">
+            <div class="stage3d-ctrl-group">
+              <span class="stage3d-ctrl-label">💃 Dance Routine</span>
+              <div class="stage3d-btn-row" id="stage3dDanceBtns">
+                <button type="button" class="stage3d-pill active" data-dance="AN_Uma_IdolDance">🎵 Idol Dance</button>
+                <button type="button" class="stage3d-pill" data-dance="AN_Uma_UmapyoiHop">⚡ Umapyoi Hop</button>
+                <button type="button" class="stage3d-pill" data-dance="AN_Uma_SpinGroove">💫 Spin Groove</button>
+              </div>
+            </div>
+
+            <div class="stage3d-ctrl-group">
+              <span class="stage3d-ctrl-label">🌟 Stage Formation</span>
+              <div class="stage3d-btn-row" id="stage3dFormBtns">
+                <button type="button" class="stage3d-pill active" data-count="1">👤 Solo (1)</button>
+                <button type="button" class="stage3d-pill" data-count="3">👯 Trio (3)</button>
+                <button type="button" class="stage3d-pill" data-count="5">🌟 Live (5)</button>
+              </div>
+            </div>
+
+            <div class="stage3d-ctrl-group">
+              <span class="stage3d-ctrl-label">🎨 Character Theme / Daily Roll</span>
+              <select class="stage3d-select" id="stage3dPresetSelect">
+                <option value="tokai">Tokai Teio (Royal Blue &amp; Chestnut)</option>
+                <option value="goldship">Gold Ship (Silver Hair &amp; Crimson)</option>
+                <option value="oguri">Oguri Cap (Ash Silver &amp; Navy)</option>
+                <option value="cheval">Cheval Grand (Blonde &amp; Ocean Teal)</option>
+                <option value="special">Special Week (Violet &amp; Sakura Pink)</option>
+                <option value="suzuka">Silent Suzuka (Emerald &amp; Auburn)</option>
+                <option value="tachyon">Agnes Tachyon (Amber &amp; Lab Coat)</option>
+                <option value="kitasan">Kitasan Black (Festival Red &amp; Jet)</option>
+                <option value="mcqueen">Mejiro McQueen (Lavender &amp; Gold)</option>
+                <option value="rice">Rice Shower (Midnight Blue &amp; Rose)</option>
+                <option value="scarlet">Daiwa Scarlet (Scarlet &amp; Royal)</option>
+                <option value="urara">Haru Urara (Sakura Pink &amp; Sunshine)</option>
+              </select>
+              <button type="button" class="stage3d-pill" id="stage3dDailyRollBtn">🎲 Randomize Stage &amp; Uma!</button>
+            </div>
+
+            <div class="stage3d-ctrl-group">
+              <span class="stage3d-ctrl-label">⚡ Dance Speed: <strong id="stage3dSpeedVal">1.0x</strong></span>
+              <input type="range" id="stage3dSpeedRange" min="0.4" max="2.0" step="0.1" value="1.0" class="music-range" style="background:#cbd8f7;" />
+              <div class="stage3d-btn-row">
+                <button type="button" class="stage3d-pill active" id="stage3dPlayBtn">⏸ Pause</button>
+                <button type="button" class="stage3d-pill active" id="stage3dOrbitBtn">🎥 Auto-Spin</button>
+                <button type="button" class="stage3d-pill" id="stage3dConfettiBtn">🎉 Confetti</button>
+              </div>
+            </div>
+
+            <div class="stage3d-ctrl-group">
+              <span class="stage3d-ctrl-label">🎵 Music &amp; Custom Blender Model</span>
+              <button type="button" class="stage3d-pill" onclick="toggleBgMusic()">🎵 Play / Pause Site OST</button>
+              <label class="stage3d-file-label">
+                🎧 Upload Own MP3 / WAV
+                <input type="file" id="stage3dAudioInput" accept="audio/*" style="display:none;" />
+              </label>
+              <label class="stage3d-file-label glb">
+                🧊 Load Custom Blender .GLB
+                <input type="file" id="stage3dGlbInput" accept=".glb,.gltf" style="display:none;" />
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <!-- FOOTER -->
     <footer class="uma-footer">
       <div class="uma-footer__inner">
@@ -10706,6 +10882,7 @@ data-color="#e8b4d8"
           <button onclick="switchPage('team')">Dream Team</button>
           <button onclick="switchPage('quiz')">Uma Quiz</button>
           <button onclick="switchPage('rankings')">Rankings</button>
+          <button onclick="switchPage('stage3d')">3D Stage</button>
           <button onclick="openBirthdayCalendar()">Birthdays</button>
         </div>
         <p class="uma-footer__disclaimer">
@@ -12122,6 +12299,11 @@ data-color="#e8b4d8"
       if (!skipScroll) window.scrollTo({ top: 0, behavior: 'smooth' });
       updateScrollChrome();
       initSupportImgs();
+      if (page === 'stage3d' && typeof window.initOrResumeStage3D === 'function') {
+        window.initOrResumeStage3D();
+      } else if (typeof window.pauseStage3D === 'function') {
+        window.pauseStage3D();
+      }
     };
 
     function applyHashRoute() {
@@ -14117,6 +14299,359 @@ data-color="#e8b4d8"
       setTimeout(() => document.getElementById('umaLoader')?.classList.add('hidden'), 280);
     });
     setTimeout(() => document.getElementById('umaLoader')?.classList.add('hidden'), 1100);
+
+    /* ── 21. 3D WINNING LIVE DANCE STAGE (THREE.JS + BLENDER GLB) ── */
+    const STAGE3D_PRESETS = {
+      tokai:    { name: 'TOKAI TEIO',      hair: 0x4b2e21, outfit: 0x1e56e8, eye: 0x2277ff, ribbon: 0xff4fa3, light: 0x2a5dfa },
+      goldship: { name: 'GOLD SHIP',       hair: 0xd9dde8, outfit: 0xd62839, eye: 0xd94848, ribbon: 0xffc833, light: 0xff3b5c },
+      oguri:    { name: 'OGURI CAP',       hair: 0xb9c2d6, outfit: 0x22387a, eye: 0x4a78c2, ribbon: 0xff79d0, light: 0x4a90ff },
+      cheval:   { name: 'CHEVAL GRAND',    hair: 0xe6c87a, outfit: 0x0d7c8c, eye: 0x2ab8c4, ribbon: 0xffd166, light: 0x16b8c4 },
+      special:  { name: 'SPECIAL WEEK',    hair: 0x3b242c, outfit: 0x7c3aed, eye: 0x9b5de5, ribbon: 0xff66b3, light: 0xa855f7 },
+      suzuka:   { name: 'SILENT SUZUKA',   hair: 0xb8512a, outfit: 0x16a34a, eye: 0x22c55e, ribbon: 0xfacc15, light: 0x22c55e },
+      tachyon:  { name: 'AGNES TACHYON',   hair: 0x6b4a33, outfit: 0xe2e8f0, eye: 0xf59e0b, ribbon: 0x10b981, light: 0xf59e0b },
+      kitasan:  { name: 'KITASAN BLACK',   hair: 0x1f1b24, outfit: 0xc81e1e, eye: 0xef4444, ribbon: 0xfbbf24, light: 0xef4444 },
+      mcqueen:  { name: 'MEJIRO MCQUEEN',  hair: 0xc4b5fd, outfit: 0x6d28d9, eye: 0x8b5cf6, ribbon: 0xfcd34d, light: 0xa78bfa },
+      rice:     { name: 'RICE SHOWER',     hair: 0x1e2238, outfit: 0x312e81, eye: 0x818cf8, ribbon: 0xf43f5e, light: 0x6366f1 },
+      scarlet:  { name: 'DAIWA SCARLET',   hair: 0xc2542b, outfit: 0x2563eb, eye: 0xef4444, ribbon: 0xffd700, light: 0xf43f5e },
+      urara:    { name: 'HARU URARA',      hair: 0xff85b3, outfit: 0xff4f8b, eye: 0xff69b4, ribbon: 0xffd166, light: 0xff79d0 }
+    };
+
+    const st3d = {
+      inited: false, running: false, rafId: null,
+      THREE: null, GLTFLoader: null, OrbitControls: null, SkeletonUtils: null,
+      scene: null, camera: null, renderer: null, controls: null, clock: null,
+      spotMain: null, ringMesh: null, stars: null,
+      baseGltf: null, dancers: [], mixers: [],
+      danceName: 'AN_Uma_IdolDance', count: 1, preset: 'tokai',
+      speed: 1.0, paused: false, autoOrbit: true, customAudio: null
+    };
+
+    function updateStage3dBadge() {
+      const badge = document.getElementById('stage3dNowBadge');
+      if (!badge) return;
+      const p = STAGE3D_PRESETS[st3d.preset] || STAGE3D_PRESETS.tokai;
+      const dLabel = (st3d.danceName || 'DANCE').replace('AN_Uma_', '').replace(/([A-Z])/g, ' $1').trim().toUpperCase();
+      badge.textContent = `🎤 ${p.name} (${st3d.count}x) • ${dLabel}`;
+    }
+
+    function applyStage3dPreset(presetKey) {
+      st3d.preset = presetKey;
+      const p = STAGE3D_PRESETS[presetKey] || STAGE3D_PRESETS.tokai;
+      if (st3d.spotMain) st3d.spotMain.color.setHex(p.light);
+      if (st3d.ringMesh && st3d.ringMesh.material) {
+        st3d.ringMesh.material.color.setHex(p.light);
+        if (st3d.ringMesh.material.emissive) st3d.ringMesh.material.emissive.setHex(p.light);
+      }
+      st3d.dancers.forEach((root) => {
+        root.traverse((obj) => {
+          if (!obj.isMesh || !obj.material) return;
+          const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+          mats.forEach((m) => {
+            if (m.name === 'MAT_Hair') m.color.setHex(p.hair);
+            else if (m.name === 'MAT_OutfitMain') m.color.setHex(p.outfit);
+            else if (m.name === 'MAT_EyeIris') { m.color.setHex(p.eye); if (m.emissive) m.emissive.setHex(p.eye); }
+            else if (m.name === 'MAT_RibbonPink') m.color.setHex(p.ribbon);
+          });
+        });
+      });
+      updateStage3dBadge();
+    }
+
+    function rebuildStage3dDancers() {
+      if (!st3d.scene || !st3d.baseGltf || !st3d.SkeletonUtils) return;
+      st3d.dancers.forEach((d) => st3d.scene.remove(d));
+      st3d.dancers = [];
+      st3d.mixers = [];
+
+      const layouts = {
+        1: [[0, 0, 0]],
+        3: [[0, 0, 0.25], [-0.95, 0, -0.35], [0.95, 0, -0.35]],
+        5: [[0, 0, 0.45], [-0.9, 0, -0.05], [0.9, 0, -0.05], [-1.75, 0, -0.65], [1.75, 0, -0.65]]
+      };
+      const posList = layouts[st3d.count] || layouts[1];
+      const clips = st3d.baseGltf.animations || [];
+      const chosenClip = clips.find((c) => c.name === st3d.danceName) || clips[0];
+
+      posList.forEach((pos, idx) => {
+        const clone = st3d.SkeletonUtils.clone(st3d.baseGltf.scene);
+        // Clone materials per dancer so tinting never mutates shared references unexpectedly
+        clone.traverse((o) => {
+          if (o.isMesh && o.material) {
+            o.material = Array.isArray(o.material) ? o.material.map((m) => m.clone()) : o.material.clone();
+          }
+        });
+        clone.position.set(pos[0], pos[1], pos[2]);
+        st3d.scene.add(clone);
+        st3d.dancers.push(clone);
+
+        if (chosenClip) {
+          const mixer = new st3d.THREE.AnimationMixer(clone);
+          const action = mixer.clipAction(chosenClip);
+          action.play();
+          action.time = (idx * 0.14) % Math.max(0.1, chosenClip.duration);
+          st3d.mixers.push(mixer);
+        }
+      });
+
+      applyStage3dPreset(st3d.preset);
+      if (st3d.camera && st3d.controls) {
+        const dist = st3d.count === 5 ? 4.3 : (st3d.count === 3 ? 3.3 : 2.55);
+        st3d.camera.position.set(0, 1.35, dist);
+        st3d.controls.target.set(0, 0.72, 0);
+        st3d.controls.update();
+      }
+    }
+
+    function loadStage3dModelUrl(url, label) {
+      const statusEl = document.getElementById('stage3dStatus');
+      if (statusEl) {
+        statusEl.classList.remove('hidden');
+        statusEl.innerHTML = `<div>✨ Loading ${label || '3D Model'}...</div>`;
+      }
+      const loader = new st3d.GLTFLoader();
+      loader.load(url, (gltf) => {
+        // Normalize model height to ~1.35m and rest feet on Y=0
+        const box = new st3d.THREE.Box3().setFromObject(gltf.scene);
+        const size = new st3d.THREE.Vector3();
+        box.getSize(size);
+        if (size.y > 0.01 && (size.y > 2.2 || size.y < 0.6)) {
+          const s = 1.35 / size.y;
+          gltf.scene.scale.setScalar(s);
+          box.setFromObject(gltf.scene);
+        }
+        gltf.scene.position.y -= box.min.y;
+        st3d.baseGltf = gltf;
+        if (gltf.animations && gltf.animations.length && !gltf.animations.some((a) => a.name === st3d.danceName)) {
+          st3d.danceName = gltf.animations[0].name;
+        }
+        rebuildStage3dDancers();
+        if (statusEl) statusEl.classList.add('hidden');
+        if (typeof showToast === 'function' && label) showToast(`🧊 Loaded ${label}!`);
+      }, undefined, () => {
+        if (statusEl) {
+          statusEl.classList.remove('hidden');
+          statusEl.innerHTML = `
+            <div>⚠️ Unable to auto-load <code>assets/uma_dancer.glb</code> on local file://</div>
+            <small style="max-width:340px;opacity:0.85;">Open via GitHub Pages / localhost, or click <strong>"🧊 Load Custom Blender .GLB"</strong> on the right to pick <code>assets/uma_dancer.glb</code> directly!</small>
+          `;
+        }
+      });
+    }
+
+    function renderStage3dLoop() {
+      if (!st3d.running) return;
+      st3d.rafId = window.requestAnimationFrame(renderStage3dLoop);
+      const dt = st3d.clock ? Math.min(0.08, st3d.clock.getDelta()) : 0.016;
+      if (!st3d.paused) {
+        st3d.mixers.forEach((m) => m.update(dt * st3d.speed));
+        if (st3d.ringMesh) st3d.ringMesh.rotation.z += dt * 0.7 * st3d.speed;
+        if (st3d.stars) st3d.stars.rotation.y += dt * 0.12;
+      }
+      if (st3d.controls) {
+        st3d.controls.autoRotate = st3d.autoOrbit;
+        st3d.controls.update();
+      }
+      if (st3d.renderer && st3d.scene && st3d.camera) {
+        st3d.renderer.render(st3d.scene, st3d.camera);
+      }
+    }
+
+    window.pauseStage3D = function () {
+      st3d.running = false;
+      if (st3d.rafId) {
+        window.cancelAnimationFrame(st3d.rafId);
+        st3d.rafId = null;
+      }
+    };
+
+    window.initOrResumeStage3D = async function () {
+      const vp = document.getElementById('stage3dViewport');
+      if (!vp) return;
+      if (st3d.inited) {
+        st3d.running = true;
+        if (st3d.clock) st3d.clock.getDelta();
+        renderStage3dLoop();
+        return;
+      }
+      st3d.inited = true;
+
+      try {
+        const [THREE, gltfMod, orbitMod, skelMod] = await Promise.all([
+          import('three'),
+          import('three/addons/loaders/GLTFLoader.js'),
+          import('three/addons/controls/OrbitControls.js'),
+          import('three/addons/utils/SkeletonUtils.js')
+        ]);
+        st3d.THREE = THREE;
+        st3d.GLTFLoader = gltfMod.GLTFLoader;
+        st3d.OrbitControls = orbitMod.OrbitControls;
+        st3d.SkeletonUtils = skelMod;
+
+        const w = vp.clientWidth || 720;
+        const h = vp.clientHeight || 500;
+        const sc = new THREE.Scene();
+        sc.fog = new THREE.FogExp2(0x0b1126, 0.08);
+        st3d.scene = sc;
+
+        const cam = new THREE.PerspectiveCamera(42, w / h, 0.1, 60);
+        cam.position.set(0, 1.35, 2.55);
+        st3d.camera = cam;
+
+        const ren = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        ren.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        ren.setSize(w, h);
+        ren.toneMapping = THREE.ACESFilmicToneMapping;
+        ren.toneMappingExposure = 1.15;
+        vp.appendChild(ren.domElement);
+        st3d.renderer = ren;
+
+        const ctrl = new orbitMod.OrbitControls(cam, ren.domElement);
+        ctrl.enableDamping = true;
+        ctrl.target.set(0, 0.72, 0);
+        ctrl.minDistance = 1.4;
+        ctrl.maxDistance = 7.5;
+        ctrl.maxPolarAngle = Math.PI * 0.52;
+        ctrl.autoRotate = st3d.autoOrbit;
+        ctrl.autoRotateSpeed = 1.4;
+        st3d.controls = ctrl;
+        st3d.clock = new THREE.Clock();
+
+        // Concert Stage Lighting
+        sc.add(new THREE.HemisphereLight(0xffffff, 0x223366, 1.35));
+        const keyLight = new THREE.DirectionalLight(0xffffff, 1.4);
+        keyLight.position.set(2.5, 4.5, 3.5);
+        sc.add(keyLight);
+
+        const spot = new THREE.PointLight(0x2a5dfa, 4.5, 12);
+        spot.position.set(0, 3.2, 1.6);
+        sc.add(spot);
+        st3d.spotMain = spot;
+
+        const rimPink = new THREE.PointLight(0xff5fb8, 3.2, 10);
+        rimPink.position.set(-2.4, 2.2, -1.8);
+        sc.add(rimPink);
+
+        // Glowing Tracen Concert Stage Deck + Ring
+        const deck = new THREE.Mesh(
+          new THREE.CylinderGeometry(2.35, 2.55, 0.18, 48),
+          new THREE.MeshStandardMaterial({ color: 0x16224a, roughness: 0.32, metalness: 0.55 })
+        );
+        deck.position.y = -0.09;
+        sc.add(deck);
+
+        const ring = new THREE.Mesh(
+          new THREE.TorusGeometry(2.32, 0.045, 12, 64),
+          new THREE.MeshStandardMaterial({ color: 0x2a5dfa, emissive: 0x2a5dfa, emissiveIntensity: 0.9, roughness: 0.2 })
+        );
+        ring.rotation.x = Math.PI / 2;
+        ring.position.y = 0.02;
+        sc.add(ring);
+        st3d.ringMesh = ring;
+
+        // Floating Concert Starlight Particles
+        const starGeo = new THREE.BufferGeometry();
+        const starPos = new Float32Array(240 * 3);
+        for (let i = 0; i < 240; i++) {
+          const ang = Math.random() * Math.PI * 2;
+          const rad = 2.4 + Math.random() * 5.5;
+          starPos[i * 3]     = Math.cos(ang) * rad;
+          starPos[i * 3 + 1] = 0.3 + Math.random() * 4.5;
+          starPos[i * 3 + 2] = Math.sin(ang) * rad;
+        }
+        starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
+        const stars = new THREE.Points(starGeo, new THREE.PointsMaterial({ color: 0xffd166, size: 0.065, transparent: true, opacity: 0.85 }));
+        sc.add(stars);
+        st3d.stars = stars;
+
+        window.addEventListener('resize', () => {
+          if (!st3d.running || !st3d.renderer || !st3d.camera) return;
+          const nw = vp.clientWidth || 720;
+          const nh = vp.clientHeight || 500;
+          st3d.camera.aspect = nw / nh;
+          st3d.camera.updateProjectionMatrix();
+          st3d.renderer.setSize(nw, nh);
+        });
+
+        st3d.running = true;
+        renderStage3dLoop();
+        loadStage3dModelUrl('assets/uma_dancer.glb', 'Blender Chibi Uma');
+      } catch (err) {
+        const statusEl = document.getElementById('stage3dStatus');
+        if (statusEl) {
+          statusEl.classList.remove('hidden');
+          statusEl.innerHTML = '<div>⚠️ 3D Stage requires an internet connection to load Three.js.</div>';
+        }
+      }
+    };
+
+    // Wire 3D Stage UI controls
+    document.querySelectorAll('#stage3dDanceBtns .stage3d-pill').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#stage3dDanceBtns .stage3d-pill').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        st3d.danceName = btn.getAttribute('data-dance') || 'AN_Uma_IdolDance';
+        rebuildStage3dDancers();
+      });
+    });
+    document.querySelectorAll('#stage3dFormBtns .stage3d-pill').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#stage3dFormBtns .stage3d-pill').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        st3d.count = Number(btn.getAttribute('data-count') || 1);
+        rebuildStage3dDancers();
+      });
+    });
+    document.getElementById('stage3dPresetSelect')?.addEventListener('change', (e) => {
+      applyStage3dPreset(e.target.value);
+    });
+    document.getElementById('stage3dDailyRollBtn')?.addEventListener('click', () => {
+      const keys = Object.keys(STAGE3D_PRESETS);
+      const dances = ['AN_Uma_IdolDance', 'AN_Uma_UmapyoiHop', 'AN_Uma_SpinGroove'];
+      const rk = keys[Math.floor(Math.random() * keys.length)];
+      const rd = dances[Math.floor(Math.random() * dances.length)];
+      st3d.preset = rk;
+      st3d.danceName = rd;
+      const sel = document.getElementById('stage3dPresetSelect');
+      if (sel) sel.value = rk;
+      document.querySelectorAll('#stage3dDanceBtns .stage3d-pill').forEach((b) => {
+        b.classList.toggle('active', b.getAttribute('data-dance') === rd);
+      });
+      rebuildStage3dDancers();
+      if (typeof window.launchUmaCelebration === 'function') window.launchUmaCelebration('confetti', `🎲 Rolled ${STAGE3D_PRESETS[rk].name}!`);
+    });
+    document.getElementById('stage3dSpeedRange')?.addEventListener('input', (e) => {
+      st3d.speed = Number(e.target.value) || 1.0;
+      const lbl = document.getElementById('stage3dSpeedVal');
+      if (lbl) lbl.textContent = `${st3d.speed.toFixed(1)}x`;
+    });
+    document.getElementById('stage3dPlayBtn')?.addEventListener('click', (e) => {
+      st3d.paused = !st3d.paused;
+      e.currentTarget.classList.toggle('active', !st3d.paused);
+      e.currentTarget.textContent = st3d.paused ? '▶ Play' : '⏸ Pause';
+    });
+    document.getElementById('stage3dOrbitBtn')?.addEventListener('click', (e) => {
+      st3d.autoOrbit = !st3d.autoOrbit;
+      e.currentTarget.classList.toggle('active', st3d.autoOrbit);
+    });
+    document.getElementById('stage3dConfettiBtn')?.addEventListener('click', () => {
+      if (typeof window.launchUmaCelebration === 'function') window.launchUmaCelebration('both', '🎉 Winning Live Encore!');
+    });
+    document.getElementById('stage3dAudioInput')?.addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      if (st3d.customAudio) { st3d.customAudio.pause(); }
+      const url = URL.createObjectURL(file);
+      st3d.customAudio = new Audio(url);
+      st3d.customAudio.loop = true;
+      st3d.customAudio.play().catch(() => {});
+      if (typeof showToast === 'function') showToast(`🎧 Playing custom track: ${file.name}`);
+    });
+    document.getElementById('stage3dGlbInput')?.addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (!file || !st3d.GLTFLoader) return;
+      const url = URL.createObjectURL(file);
+      loadStage3dModelUrl(url, file.name);
+    });
   })();
   </script>
 </body>
