@@ -10894,7 +10894,7 @@ data-color="#e8b4d8"
             </div>
             <model-viewer
               id="umaModelViewer"
-              src="assets/models/cheval_grand_race.glb?v=pose12"
+              src="assets/models/cheval_grand_race.glb?v=pose13"
               alt="Cheval Grand 3D Model"
               camera-controls
               auto-rotate
@@ -10927,7 +10927,7 @@ data-color="#e8b4d8"
                   <img src="https://cdn.dribbble.com/userupload/44358277/file/6418a84a160b0d3c86f87d665966c152.png" alt="Agnes Tachyon" onerror="this.src='1.png'" />
                   <div>
                     <strong>AGNES TACHYON</strong>
-                    <small>3 Outfits Available</small>
+                    <small>4 Outfits Available</small>
                   </div>
                 </button>
                 <button type="button" class="stage3d-model-card" data-char-id="cafe">
@@ -14433,11 +14433,12 @@ data-color="#e8b4d8"
 
     /* ── 21. 3D UMA MUSUME MODEL VIEWER (GOOGLE MODEL-VIEWER) ── */
     const GALLERY_3D_MODELS = {
-      chevalRace:    { label: 'CHEVAL GRAND • RACEWEAR',   outfitName: 'Racewear',        charId: 'cheval',  charName: 'CHEVAL GRAND',   url: 'assets/models/cheval_grand_race.glb?v=pose12' },
-      chevalCasual:  { label: 'CHEVAL GRAND • CASUAL',     outfitName: 'Casual',          charId: 'cheval',  charName: 'CHEVAL GRAND',   url: 'assets/models/cheval_grand_casual.glb?v=pose12' },
+      chevalRace:    { label: 'CHEVAL GRAND • RACEWEAR',   outfitName: 'Racewear',        charId: 'cheval',  charName: 'CHEVAL GRAND',   url: 'assets/models/cheval_grand_race.glb?v=pose13' },
+      chevalCasual:  { label: 'CHEVAL GRAND • CASUAL',     outfitName: 'Casual',          charId: 'cheval',  charName: 'CHEVAL GRAND',   url: 'assets/models/cheval_grand_casual.glb?v=pose13' },
       chevalSummer:  { label: 'CHEVAL GRAND • SUMMER',     outfitName: 'Summer Swimsuit', charId: 'cheval',  charName: 'CHEVAL GRAND',   url: 'assets/models/cheval_grand_summer.glb?v=pose12' },
       tachyonRace:   { label: 'AGNES TACHYON • RACEWEAR',  outfitName: 'Racewear',        charId: 'tachyon', charName: 'AGNES TACHYON',  url: 'assets/models/tachyon_race.glb?v=pose11' },
-      tachyonSigma:  { label: 'AGNES TACHYON • SIGMA',     outfitName: 'Alt • Sigma',     charId: 'tachyon', charName: 'AGNES TACHYON',  url: 'assets/models/tachyon_sigma.glb?v=pose11' },
+      tachyonSigma:  { label: 'AGNES TACHYON • SIGMA',     outfitName: 'Alt • Sigma',     charId: 'tachyon', charName: 'AGNES TACHYON',  url: 'assets/models/tachyon_sigma.glb?v=pose13' },
+      tachyonSummer: { label: 'AGNES TACHYON • SUMMER',    outfitName: 'Summer Lab',      charId: 'tachyon', charName: 'AGNES TACHYON',  url: 'assets/models/tachyon_summer.glb?v=pose13' },
       tachyonCasual: { label: 'AGNES TACHYON • CASUAL',    outfitName: 'Casual',          charId: 'tachyon', charName: 'AGNES TACHYON',  url: 'assets/models/tachyon_casual.glb?v=pose11' },
       cafeRace:      { label: 'MANHATTAN CAFE • RACEWEAR', outfitName: 'Racewear',        charId: 'cafe',    charName: 'MANHATTAN CAFE', url: 'assets/models/cafe_race.glb?v=pose9' },
       cafeWedding:   { label: 'MANHATTAN CAFE • WEDDING',  outfitName: 'Wedding Dress',   charId: 'cafe',    charName: 'MANHATTAN CAFE', url: 'assets/models/cafe_wedding.glb?v=pose9' },
@@ -14449,7 +14450,7 @@ data-color="#e8b4d8"
     };
     const GALLERY_3D_CHAR_OUTFITS = {
       cheval:  ['chevalRace', 'chevalCasual', 'chevalSummer'],
-      tachyon: ['tachyonRace', 'tachyonSigma', 'tachyonCasual'],
+      tachyon: ['tachyonRace', 'tachyonSigma', 'tachyonSummer', 'tachyonCasual'],
       cafe:    ['cafeRace', 'cafeWedding'],
       almond:  ['almondRace', 'almondCasual'],
       dream:   ['dreamRace', 'dreamCasual', 'dreamXmas']
