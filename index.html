@@ -10914,7 +10914,7 @@ data-color="#e8b4d8"
 
           <div class="stage3d-controls">
             <div class="stage3d-ctrl-group">
-              <span class="stage3d-ctrl-label">⭐ Select Character (<span id="stage3dModelCount">5</span>)</span>
+              <span class="stage3d-ctrl-label">⭐ Select Character (<span id="stage3dModelCount">10</span>)</span>
               <div class="stage3d-model-cards" id="stage3dModelCards">
                 <button type="button" class="stage3d-model-card active" data-char-id="cheval">
                   <img src="https://i.pinimg.com/736x/58/9b/a1/589ba14665b14d37af179f438a9abc2f.jpg" alt="Cheval Grand" onerror="this.src='1.png'" />
@@ -10949,6 +10949,41 @@ data-color="#e8b4d8"
                   <div>
                     <strong>DREAM JOURNEY</strong>
                     <small>3 Outfits Available</small>
+                  </div>
+                </button>
+                <button type="button" class="stage3d-model-card" data-char-id="oguri">
+                  <img src="https://umamusu.wiki/w/images/1/1f/Oguri_Cap_%28Main%29.png" alt="Oguri Cap" onerror="this.src='1.png'" />
+                  <div>
+                    <strong>OGURI CAP</strong>
+                    <small>2 Outfits Available</small>
+                  </div>
+                </button>
+                <button type="button" class="stage3d-model-card" data-char-id="teio">
+                  <img src="https://umamusu.wiki/w/images/7/7f/Tokai_Teio_%28Main%29.png" alt="Tokai Teio" onerror="this.src='1.png'" />
+                  <div>
+                    <strong>TOKAI TEIO</strong>
+                    <small>4 Outfits Available</small>
+                  </div>
+                </button>
+                <button type="button" class="stage3d-model-card" data-char-id="suzuka">
+                  <img src="https://umamusu.wiki/w/images/b/be/Silence_Suzuka_%28Main%29.png" alt="Silence Suzuka" onerror="this.src='1.png'" />
+                  <div>
+                    <strong>SILENCE SUZUKA</strong>
+                    <small>3 Outfits Available</small>
+                  </div>
+                </button>
+                <button type="button" class="stage3d-model-card" data-char-id="goldship">
+                  <img src="https://umamusu.wiki/w/images/8/8e/Gold_Ship_%28Main%29.png" alt="Gold Ship" onerror="this.src='1.png'" />
+                  <div>
+                    <strong>GOLD SHIP</strong>
+                    <small>3 Outfits Available</small>
+                  </div>
+                </button>
+                <button type="button" class="stage3d-model-card" data-char-id="foreveryoung">
+                  <img src="https://i.pinimg.com/736x/21/16/18/21161895739847ccc00521b9e3d555ec.jpg" alt="Forever Young" onerror="this.src='1.png'" />
+                  <div>
+                    <strong>FOREVER YOUNG</strong>
+                    <small>1 Outfit Available</small>
                   </div>
                 </button>
               </div>
@@ -14446,14 +14481,32 @@ data-color="#e8b4d8"
       almondCasual:  { label: 'ALMOND EYE • CASUAL',       outfitName: 'Casual',          charId: 'almond',  charName: 'ALMOND EYE',     url: 'assets/models/almond_eye_casual.glb?v=pose9' },
       dreamRace:     { label: 'DREAM JOURNEY • RACEWEAR',  outfitName: 'Racewear',        charId: 'dream',   charName: 'DREAM JOURNEY',  url: 'assets/models/dream_journey_race.glb?v=pose9' },
       dreamCasual:   { label: 'DREAM JOURNEY • CASUAL',    outfitName: 'Casual',          charId: 'dream',   charName: 'DREAM JOURNEY',  url: 'assets/models/dream_journey_casual.glb?v=pose9' },
-      dreamXmas:     { label: 'DREAM JOURNEY • CHRISTMAS', outfitName: 'Christmas',       charId: 'dream',   charName: 'DREAM JOURNEY',  url: 'assets/models/dream_journey_xmas.glb?v=pose9' }
+      dreamXmas:         { label: 'DREAM JOURNEY • CHRISTMAS',    outfitName: 'Christmas',         charId: 'dream',        charName: 'DREAM JOURNEY',  url: 'assets/models/dream_journey_xmas.glb?v=pose9' },
+      oguriRace:         { label: 'OGURI CAP • RACEWEAR',         outfitName: 'Racewear',          charId: 'oguri',        charName: 'OGURI CAP',      url: 'assets/models/oguri_cap_race.glb?v=pose1' },
+      oguriAnime:        { label: 'OGURI CAP • ANIME',            outfitName: 'Anime Collab',      charId: 'oguri',        charName: 'OGURI CAP',      url: 'assets/models/oguri_cap_anime.glb?v=pose1' },
+      teioRace:          { label: 'TOKAI TEIO • RACEWEAR',        outfitName: 'Racewear',          charId: 'teio',         charName: 'TOKAI TEIO',     url: 'assets/models/tokai_teio_race.glb?v=pose1' },
+      teioAnime:         { label: 'TOKAI TEIO • ANIME',           outfitName: 'Anime Collab',      charId: 'teio',         charName: 'TOKAI TEIO',     url: 'assets/models/tokai_teio_anime.glb?v=pose1' },
+      teioCasual:        { label: 'TOKAI TEIO • CASUAL',          outfitName: 'Casual',            charId: 'teio',         charName: 'TOKAI TEIO',     url: 'assets/models/tokai_teio_casual.glb?v=pose1' },
+      teioFestival:      { label: 'TOKAI TEIO • FESTIVAL',        outfitName: 'Festival',          charId: 'teio',         charName: 'TOKAI TEIO',     url: 'assets/models/tokai_teio_festival.glb?v=pose1' },
+      suzukaRace:        { label: 'SILENCE SUZUKA • RACEWEAR',    outfitName: 'Racewear',          charId: 'suzuka',       charName: 'SILENCE SUZUKA', url: 'assets/models/silence_suzuka_race.glb?v=pose1' },
+      suzukaCasual:      { label: 'SILENCE SUZUKA • CASUAL',      outfitName: 'Casual',            charId: 'suzuka',       charName: 'SILENCE SUZUKA', url: 'assets/models/silence_suzuka_casual.glb?v=pose1' },
+      suzukaSummer:      { label: 'SILENCE SUZUKA • SUMMER',      outfitName: 'Summer Swimsuit',   charId: 'suzuka',       charName: 'SILENCE SUZUKA', url: 'assets/models/silence_suzuka_summer.glb?v=pose1' },
+      goldshipRace:      { label: 'GOLD SHIP • RACEWEAR',         outfitName: 'Racewear',          charId: 'goldship',     charName: 'GOLD SHIP',      url: 'assets/models/gold_ship_race.glb?v=pose1' },
+      goldshipSummer:    { label: 'GOLD SHIP • SUMMER',           outfitName: 'Summer Swimsuit',   charId: 'goldship',     charName: 'GOLD SHIP',      url: 'assets/models/gold_ship_summer.glb?v=pose1' },
+      goldshipLarc:      { label: 'GOLD SHIP • PROJECT L\'ARC',   outfitName: 'Project L\'Arc',    charId: 'goldship',     charName: 'GOLD SHIP',      url: 'assets/models/gold_ship_larc.glb?v=pose1' },
+      foreveryoungRace:  { label: 'FOREVER YOUNG • RACEWEAR',     outfitName: 'Racewear',          charId: 'foreveryoung', charName: 'FOREVER YOUNG',  url: 'assets/models/forever_young_race.glb?v=pose1' }
     };
     const GALLERY_3D_CHAR_OUTFITS = {
-      cheval:  ['chevalRace', 'chevalCasual', 'chevalSummer'],
-      tachyon: ['tachyonRace', 'tachyonSigma', 'tachyonSummer', 'tachyonCasual'],
-      cafe:    ['cafeRace', 'cafeWedding'],
-      almond:  ['almondRace', 'almondCasual'],
-      dream:   ['dreamRace', 'dreamCasual', 'dreamXmas']
+      cheval:       ['chevalRace', 'chevalCasual', 'chevalSummer'],
+      tachyon:      ['tachyonRace', 'tachyonSigma', 'tachyonSummer', 'tachyonCasual'],
+      cafe:         ['cafeRace', 'cafeWedding'],
+      almond:       ['almondRace', 'almondCasual'],
+      dream:        ['dreamRace', 'dreamCasual', 'dreamXmas'],
+      oguri:        ['oguriRace', 'oguriAnime'],
+      teio:         ['teioRace', 'teioAnime', 'teioCasual', 'teioFestival'],
+      suzuka:       ['suzukaRace', 'suzukaCasual', 'suzukaSummer'],
+      goldship:     ['goldshipRace', 'goldshipSummer', 'goldshipLarc'],
+      foreveryoung: ['foreveryoungRace']
     };
 
     let active3dKey = 'chevalRace';
