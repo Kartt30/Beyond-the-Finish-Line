@@ -10941,7 +10941,7 @@ data-color="#e8b4d8"
             </div>
             <model-viewer
               id="umaModelViewer"
-              src="assets/models/cheval_grand_race.glb?v=anim4"
+              src="assets/models/cheval_grand_race.glb?v=anim5"
               alt="Cheval Grand 3D Model"
               camera-controls
               autoplay
@@ -11084,6 +11084,7 @@ data-color="#e8b4d8"
               <input type="range" id="stage3dExpRange" min="0.5" max="1.8" step="0.05" value="1.05" class="music-range" style="background:#cbd8f7;" />
               <div class="stage3d-btn-row">
                 <button type="button" class="stage3d-pill active" id="stage3dOrbitBtn">🔄 Auto-Rotate</button>
+                <button type="button" class="stage3d-pill active" id="stage3dPhysicsBtn">💨 Physics: ON</button>
                 <button type="button" class="stage3d-pill" id="stage3dOpenProfileBtn">📖 View Profile &raquo;</button>
               </div>
             </div>
@@ -14570,33 +14571,33 @@ data-color="#e8b4d8"
 
     /* ── 21. 3D UMA MUSUME MODEL VIEWER (GOOGLE MODEL-VIEWER) ── */
     const GALLERY_3D_MODELS = {
-      chevalRace:        { label: 'CHEVAL GRAND • RACEWEAR',        outfitName: 'Racewear',        charId: 'cheval',       charName: 'CHEVAL GRAND',   url: 'assets/models/cheval_grand_race.glb?v=anim4' },
-      chevalCasual:      { label: 'CHEVAL GRAND • CASUAL',          outfitName: 'Casual',          charId: 'cheval',       charName: 'CHEVAL GRAND',   url: 'assets/models/cheval_grand_casual.glb?v=anim4' },
-      chevalSummer:      { label: 'CHEVAL GRAND • SUMMER',          outfitName: 'Summer Swimsuit', charId: 'cheval',       charName: 'CHEVAL GRAND',   url: 'assets/models/cheval_grand_summer.glb?v=anim4' },
-      tachyonRace:       { label: 'AGNES TACHYON • RACEWEAR',       outfitName: 'Racewear',        charId: 'tachyon',      charName: 'AGNES TACHYON',  url: 'assets/models/tachyon_race.glb?v=anim4' },
-      tachyonSigma:      { label: 'AGNES TACHYON • SIGMA',          outfitName: 'Alt • Sigma',     charId: 'tachyon',      charName: 'AGNES TACHYON',  url: 'assets/models/tachyon_sigma.glb?v=anim4' },
-      tachyonSummer:     { label: 'AGNES TACHYON • SUMMER',         outfitName: 'Summer Lab',      charId: 'tachyon',      charName: 'AGNES TACHYON',  url: 'assets/models/tachyon_summer.glb?v=anim4' },
-      tachyonCasual:     { label: 'AGNES TACHYON • CASUAL',         outfitName: 'Casual',          charId: 'tachyon',      charName: 'AGNES TACHYON',  url: 'assets/models/tachyon_casual.glb?v=anim4' },
-      cafeRace:          { label: 'MANHATTAN CAFE • RACEWEAR',      outfitName: 'Racewear',        charId: 'cafe',         charName: 'MANHATTAN CAFE', url: 'assets/models/cafe_race.glb?v=anim4' },
-      cafeWedding:       { label: 'MANHATTAN CAFE • WEDDING',       outfitName: 'Wedding Dress',   charId: 'cafe',         charName: 'MANHATTAN CAFE', url: 'assets/models/cafe_wedding.glb?v=anim4' },
-      almondRace:        { label: 'ALMOND EYE • RACEWEAR',          outfitName: 'Racewear',        charId: 'almond',       charName: 'ALMOND EYE',     url: 'assets/models/almond_eye_race.glb?v=anim4' },
-      almondCasual:      { label: 'ALMOND EYE • CASUAL',            outfitName: 'Casual',          charId: 'almond',       charName: 'ALMOND EYE',     url: 'assets/models/almond_eye_casual.glb?v=anim4' },
-      dreamRace:         { label: 'DREAM JOURNEY • RACEWEAR',       outfitName: 'Racewear',        charId: 'dream',        charName: 'DREAM JOURNEY',  url: 'assets/models/dream_journey_race.glb?v=anim4' },
-      dreamCasual:       { label: 'DREAM JOURNEY • CASUAL',         outfitName: 'Casual',          charId: 'dream',        charName: 'DREAM JOURNEY',  url: 'assets/models/dream_journey_casual.glb?v=anim4' },
-      dreamXmas:         { label: 'DREAM JOURNEY • CHRISTMAS',      outfitName: 'Christmas',       charId: 'dream',        charName: 'DREAM JOURNEY',  url: 'assets/models/dream_journey_xmas.glb?v=anim4' },
-      oguriRace:         { label: 'OGURI CAP • RACEWEAR',           outfitName: 'Racewear',        charId: 'oguri',        charName: 'OGURI CAP',      url: 'assets/models/oguri_cap_race.glb?v=anim4' },
-      oguriAnime:        { label: 'OGURI CAP • ANIME',              outfitName: 'Anime Collab',    charId: 'oguri',        charName: 'OGURI CAP',      url: 'assets/models/oguri_cap_anime.glb?v=anim4' },
-      teioRace:          { label: 'TOKAI TEIO • RACEWEAR',          outfitName: 'Racewear',        charId: 'teio',         charName: 'TOKAI TEIO',     url: 'assets/models/tokai_teio_race.glb?v=anim4' },
-      teioAnime:         { label: 'TOKAI TEIO • ANIME',             outfitName: 'Anime Collab',    charId: 'teio',         charName: 'TOKAI TEIO',     url: 'assets/models/tokai_teio_anime.glb?v=anim4' },
-      teioCasual:        { label: 'TOKAI TEIO • CASUAL',            outfitName: 'Casual',          charId: 'teio',         charName: 'TOKAI TEIO',     url: 'assets/models/tokai_teio_casual.glb?v=anim4' },
-      teioFestival:      { label: 'TOKAI TEIO • FESTIVAL',          outfitName: 'Festival',        charId: 'teio',         charName: 'TOKAI TEIO',     url: 'assets/models/tokai_teio_festival.glb?v=anim4' },
-      suzukaRace:        { label: 'SILENCE SUZUKA • RACEWEAR',      outfitName: 'Racewear',        charId: 'suzuka',       charName: 'SILENCE SUZUKA', url: 'assets/models/silence_suzuka_race.glb?v=anim4' },
-      suzukaCasual:      { label: 'SILENCE SUZUKA • CASUAL',        outfitName: 'Casual',          charId: 'suzuka',       charName: 'SILENCE SUZUKA', url: 'assets/models/silence_suzuka_casual.glb?v=anim4' },
-      suzukaSummer:      { label: 'SILENCE SUZUKA • SUMMER',        outfitName: 'Summer Swimsuit', charId: 'suzuka',       charName: 'SILENCE SUZUKA', url: 'assets/models/silence_suzuka_summer.glb?v=anim4' },
-      goldshipRace:      { label: 'GOLD SHIP • RACEWEAR',           outfitName: 'Racewear',        charId: 'goldship',     charName: 'GOLD SHIP',      url: 'assets/models/gold_ship_race.glb?v=anim4' },
-      goldshipSummer:    { label: 'GOLD SHIP • SUMMER',             outfitName: 'Summer Swimsuit', charId: 'goldship',     charName: 'GOLD SHIP',      url: 'assets/models/gold_ship_summer.glb?v=anim4' },
-      goldshipLarc:      { label: 'GOLD SHIP • PROJECT L\'ARC',     outfitName: 'Project L\'Arc',  charId: 'goldship',     charName: 'GOLD SHIP',      url: 'assets/models/gold_ship_larc.glb?v=anim4' },
-      foreveryoungRace:  { label: 'FOREVER YOUNG • RACEWEAR',       outfitName: 'Racewear',        charId: 'foreveryoung', charName: 'FOREVER YOUNG',  url: 'assets/models/forever_young_race.glb?v=anim4' }
+      chevalRace:        { label: 'CHEVAL GRAND • RACEWEAR',        outfitName: 'Racewear',        charId: 'cheval',       charName: 'CHEVAL GRAND',   url: 'assets/models/cheval_grand_race.glb?v=anim5' },
+      chevalCasual:      { label: 'CHEVAL GRAND • CASUAL',          outfitName: 'Casual',          charId: 'cheval',       charName: 'CHEVAL GRAND',   url: 'assets/models/cheval_grand_casual.glb?v=anim5' },
+      chevalSummer:      { label: 'CHEVAL GRAND • SUMMER',          outfitName: 'Summer Swimsuit', charId: 'cheval',       charName: 'CHEVAL GRAND',   url: 'assets/models/cheval_grand_summer.glb?v=anim5' },
+      tachyonRace:       { label: 'AGNES TACHYON • RACEWEAR',       outfitName: 'Racewear',        charId: 'tachyon',      charName: 'AGNES TACHYON',  url: 'assets/models/tachyon_race.glb?v=anim5' },
+      tachyonSigma:      { label: 'AGNES TACHYON • SIGMA',          outfitName: 'Alt • Sigma',     charId: 'tachyon',      charName: 'AGNES TACHYON',  url: 'assets/models/tachyon_sigma.glb?v=anim5' },
+      tachyonSummer:     { label: 'AGNES TACHYON • SUMMER',         outfitName: 'Summer Lab',      charId: 'tachyon',      charName: 'AGNES TACHYON',  url: 'assets/models/tachyon_summer.glb?v=anim5' },
+      tachyonCasual:     { label: 'AGNES TACHYON • CASUAL',         outfitName: 'Casual',          charId: 'tachyon',      charName: 'AGNES TACHYON',  url: 'assets/models/tachyon_casual.glb?v=anim5' },
+      cafeRace:          { label: 'MANHATTAN CAFE • RACEWEAR',      outfitName: 'Racewear',        charId: 'cafe',         charName: 'MANHATTAN CAFE', url: 'assets/models/cafe_race.glb?v=anim5' },
+      cafeWedding:       { label: 'MANHATTAN CAFE • WEDDING',       outfitName: 'Wedding Dress',   charId: 'cafe',         charName: 'MANHATTAN CAFE', url: 'assets/models/cafe_wedding.glb?v=anim5' },
+      almondRace:        { label: 'ALMOND EYE • RACEWEAR',          outfitName: 'Racewear',        charId: 'almond',       charName: 'ALMOND EYE',     url: 'assets/models/almond_eye_race.glb?v=anim5' },
+      almondCasual:      { label: 'ALMOND EYE • CASUAL',            outfitName: 'Casual',          charId: 'almond',       charName: 'ALMOND EYE',     url: 'assets/models/almond_eye_casual.glb?v=anim5' },
+      dreamRace:         { label: 'DREAM JOURNEY • RACEWEAR',       outfitName: 'Racewear',        charId: 'dream',        charName: 'DREAM JOURNEY',  url: 'assets/models/dream_journey_race.glb?v=anim5' },
+      dreamCasual:       { label: 'DREAM JOURNEY • CASUAL',         outfitName: 'Casual',          charId: 'dream',        charName: 'DREAM JOURNEY',  url: 'assets/models/dream_journey_casual.glb?v=anim5' },
+      dreamXmas:         { label: 'DREAM JOURNEY • CHRISTMAS',      outfitName: 'Christmas',       charId: 'dream',        charName: 'DREAM JOURNEY',  url: 'assets/models/dream_journey_xmas.glb?v=anim5' },
+      oguriRace:         { label: 'OGURI CAP • RACEWEAR',           outfitName: 'Racewear',        charId: 'oguri',        charName: 'OGURI CAP',      url: 'assets/models/oguri_cap_race.glb?v=anim5' },
+      oguriAnime:        { label: 'OGURI CAP • ANIME',              outfitName: 'Anime Collab',    charId: 'oguri',        charName: 'OGURI CAP',      url: 'assets/models/oguri_cap_anime.glb?v=anim5' },
+      teioRace:          { label: 'TOKAI TEIO • RACEWEAR',          outfitName: 'Racewear',        charId: 'teio',         charName: 'TOKAI TEIO',     url: 'assets/models/tokai_teio_race.glb?v=anim5' },
+      teioAnime:         { label: 'TOKAI TEIO • ANIME',             outfitName: 'Anime Collab',    charId: 'teio',         charName: 'TOKAI TEIO',     url: 'assets/models/tokai_teio_anime.glb?v=anim5' },
+      teioCasual:        { label: 'TOKAI TEIO • CASUAL',            outfitName: 'Casual',          charId: 'teio',         charName: 'TOKAI TEIO',     url: 'assets/models/tokai_teio_casual.glb?v=anim5' },
+      teioFestival:      { label: 'TOKAI TEIO • FESTIVAL',          outfitName: 'Festival',        charId: 'teio',         charName: 'TOKAI TEIO',     url: 'assets/models/tokai_teio_festival.glb?v=anim5' },
+      suzukaRace:        { label: 'SILENCE SUZUKA • RACEWEAR',      outfitName: 'Racewear',        charId: 'suzuka',       charName: 'SILENCE SUZUKA', url: 'assets/models/silence_suzuka_race.glb?v=anim5' },
+      suzukaCasual:      { label: 'SILENCE SUZUKA • CASUAL',        outfitName: 'Casual',          charId: 'suzuka',       charName: 'SILENCE SUZUKA', url: 'assets/models/silence_suzuka_casual.glb?v=anim5' },
+      suzukaSummer:      { label: 'SILENCE SUZUKA • SUMMER',        outfitName: 'Summer Swimsuit', charId: 'suzuka',       charName: 'SILENCE SUZUKA', url: 'assets/models/silence_suzuka_summer.glb?v=anim5' },
+      goldshipRace:      { label: 'GOLD SHIP • RACEWEAR',           outfitName: 'Racewear',        charId: 'goldship',     charName: 'GOLD SHIP',      url: 'assets/models/gold_ship_race.glb?v=anim5' },
+      goldshipSummer:    { label: 'GOLD SHIP • SUMMER',             outfitName: 'Summer Swimsuit', charId: 'goldship',     charName: 'GOLD SHIP',      url: 'assets/models/gold_ship_summer.glb?v=anim5' },
+      goldshipLarc:      { label: 'GOLD SHIP • PROJECT L\'ARC',     outfitName: 'Project L\'Arc',  charId: 'goldship',     charName: 'GOLD SHIP',      url: 'assets/models/gold_ship_larc.glb?v=anim5' },
+      foreveryoungRace:  { label: 'FOREVER YOUNG • RACEWEAR',       outfitName: 'Racewear',        charId: 'foreveryoung', charName: 'FOREVER YOUNG',  url: 'assets/models/forever_young_race.glb?v=anim5' }
     };
     const GALLERY_3D_CHAR_OUTFITS = {
       cheval:       ['chevalRace', 'chevalCasual', 'chevalSummer'],
@@ -14644,6 +14645,315 @@ data-color="#e8b4d8"
 
     mvEl?.addEventListener('load', () => {
       apply3dAnimation();
+      init3dSpringPhysics();
+    });
+
+    // === REAL-TIME SPRING-BONE PHYSICS ENGINE (Hair, Cape/Skirt/Coat, Ribbons, Bust) ===
+    // Driven by 360° camera spin angular velocity, pitch drag, & live animation body acceleration
+    let stage3dPhysicsEnabled = true;
+    let mvThreeScene = null;
+    let springBones = [];
+    let springHipBone = null;
+    let prevOrbitTheta = null;
+    let prevOrbitPhi = null;
+    let prevSpinOmega = 0;
+    let prevHipY = null;
+    let prevHipVy = 0;
+    let springRafId = 0;
+    let springLastTs = 0;
+    let _tmpQ1 = null;
+    let _tmpQ2 = null;
+
+    let mvNeedsRenderFn = null;
+    let dragSpinPulse = 0;
+    let dragPitchPulse = 0;
+    let isPointerDragging3d = false;
+    let lastPtrX = 0;
+    let lastPtrY = 0;
+
+    function getModelViewerThreeScene() {
+      if (!mvEl) return null;
+      mvNeedsRenderFn = null;
+      const syms = Object.getOwnPropertySymbols(mvEl);
+      let foundScene = null;
+      for (const s of syms) {
+        const val = mvEl[s];
+        if (!val) continue;
+        if (typeof val === 'function' && /needsRender|queueRender/i.test(s.description || '')) {
+          mvNeedsRenderFn = val.bind(mvEl);
+        }
+        if (typeof val === 'object') {
+          if (typeof val.traverse === 'function' && (val.isScene || Array.isArray(val.children))) {
+            foundScene = val;
+          } else if (val.scene && typeof val.scene.traverse === 'function') {
+            foundScene = val.scene;
+          }
+        }
+      }
+      return foundScene;
+    }
+
+    mvEl?.addEventListener('pointerdown', (e) => {
+      isPointerDragging3d = true;
+      lastPtrX = e.clientX;
+      lastPtrY = e.clientY;
+    });
+    window.addEventListener('pointermove', (e) => {
+      if (!isPointerDragging3d) return;
+      const dx = e.clientX - lastPtrX;
+      const dy = e.clientY - lastPtrY;
+      lastPtrX = e.clientX;
+      lastPtrY = e.clientY;
+      dragSpinPulse = Math.max(-18, Math.min(18, dragSpinPulse * 0.5 + dx * 0.28));
+      dragPitchPulse = Math.max(-12, Math.min(12, dragPitchPulse * 0.5 + dy * 0.22));
+    });
+    window.addEventListener('pointerup', () => { isPointerDragging3d = false; });
+    window.addEventListener('pointercancel', () => { isPointerDragging3d = false; });
+
+    function reset3dSpringPhysics() {
+      for (const sb of springBones) {
+        sb.a1 = 0; sb.v1 = 0;
+        sb.a2 = 0; sb.v2 = 0;
+        sb.bone.quaternion.copy(sb.baseQuat);
+      }
+      if (mvThreeScene && typeof mvThreeScene.queueRender === 'function') {
+        mvThreeScene.queueRender();
+      }
+    }
+
+    function init3dSpringPhysics() {
+      springBones = [];
+      springHipBone = null;
+      prevOrbitTheta = null;
+      prevOrbitPhi = null;
+      prevSpinOmega = 0;
+      prevHipY = null;
+      prevHipVy = 0;
+      mvThreeScene = getModelViewerThreeScene();
+      if (!mvThreeScene) return;
+
+      try { mvThreeScene.updateMatrixWorld(true); } catch (_) {}
+
+      let Vec3 = null, Quat = null;
+      const rawBones = [];
+      mvThreeScene.traverse((obj) => {
+        if (obj && obj.isBone) {
+          if (!Vec3 && obj.position) Vec3 = obj.position.constructor;
+          if (!Quat && obj.quaternion) Quat = obj.quaternion.constructor;
+          rawBones.push(obj);
+          const n = obj.name || '';
+          if (!springHipBone && /^Hip_/i.test(n) && !/Handle|_end_/i.test(n)) {
+            springHipBone = obj;
+          }
+        }
+      });
+      if (!Vec3 || !Quat || !rawBones.length) return;
+      _tmpQ1 = new Quat();
+      _tmpQ2 = new Quat();
+
+      const centerW = new Vec3(0, 0.85, 0);
+      if (springHipBone) {
+        centerW.setFromMatrixPosition(springHipBone.matrixWorld);
+      }
+      const upW = new Vec3(0, 1, 0);
+
+      for (const bone of rawBones) {
+        const name = bone.name || '';
+        if (/Handle|_end_|Tail/i.test(name)) continue;
+
+        let kind = '';
+        if (/^Sp_Ch_Bust|Bust0|Mune/i.test(name)) {
+          kind = 'bust';
+        } else if (/^Sp_He_Hair/i.test(name)) {
+          kind = 'hair';
+        } else if (/^Sp_(Hi_(C|M)?Skirt|Ch_Mantle|Sh_Mantle|Wa_Jacket|Ch_Tie|Ch_Ribbon|Ch_Coll|Sh_Collar|Hi_Belt|Wa_Belt|El_Sleeve|Ar_Acc|He_Acc)/i.test(name)) {
+          kind = 'cloth';
+        } else {
+          continue;
+        }
+
+        // Parse chain depth (00, 01, 02, 03...) for progressive cascading follow-through
+        const segMatch = name.match(/_(\d{2})(?:_\d+)?$/);
+        const seg = segMatch ? Math.min(6, parseInt(segMatch[1], 10)) : 0;
+
+        const worldQ = new Quat();
+        bone.getWorldQuaternion(worldQ);
+        const invWorldQ = worldQ.clone().invert();
+        const headW = new Vec3().setFromMatrixPosition(bone.matrixWorld);
+
+        // Radial outward direction from character vertical centerline
+        const radialW = new Vec3(headW.x - centerW.x, 0, headW.z - centerW.z);
+        if (radialW.lengthSq() < 1e-5) {
+          radialW.set(0, 0, kind === 'bust' ? 1 : -1);
+        } else {
+          radialW.normalize();
+        }
+
+        // Tangential spin direction (around world Y)
+        const tangW = upW.clone().cross(radialW);
+        if (tangW.lengthSq() < 1e-5) tangW.set(1, 0, 0);
+        else tangW.normalize();
+
+        // Bone aim axis in world space (typically local +Y; fallback to child offset if present)
+        const dirW = new Vec3(0, 1, 0);
+        const childBone = bone.children && bone.children.find((c) => c.isBone);
+        if (childBone && childBone.position.lengthSq() > 1e-6) {
+          dirW.copy(childBone.position).applyQuaternion(worldQ).normalize();
+        } else {
+          dirW.applyQuaternion(worldQ).normalize();
+        }
+
+        let axis1L, axis2L;
+        if (kind === 'bust') {
+          // Bust axis1 = world X (soft vertical bounce up/down), axis2 = world Y (subtle lateral inertia)
+          axis1L = new Vec3(1, 0, 0).applyQuaternion(invWorldQ).normalize();
+          axis2L = new Vec3(0, 1, 0).applyQuaternion(invWorldQ).normalize();
+        } else {
+          // Hair & Cloth: axis1 = tangential swirl drag, axis2 = outward centrifugal flare (NEVER clips inward!)
+          const swirlAxisW = dirW.clone().cross(tangW);
+          if (swirlAxisW.lengthSq() < 1e-5) swirlAxisW.set(0, 0, 1);
+          else swirlAxisW.normalize();
+
+          const flareAxisW = dirW.clone().cross(radialW);
+          if (flareAxisW.lengthSq() < 1e-5) flareAxisW.set(1, 0, 0);
+          else flareAxisW.normalize();
+
+          axis1L = swirlAxisW.applyQuaternion(invWorldQ).normalize();
+          axis2L = flareAxisW.applyQuaternion(invWorldQ).normalize();
+        }
+
+        const isHair = kind === 'hair';
+        const isBust = kind === 'bust';
+        springBones.push({
+          bone,
+          kind,
+          seg,
+          baseQuat: bone.quaternion.clone(),
+          axis1L,
+          axis2L,
+          stiff: isBust ? 88 : (isHair ? Math.max(18, 42 - seg * 4.5) : Math.max(15, 34 - seg * 4.0)),
+          damp: isBust ? 6.8 : (isHair ? 5.0 : 4.6),
+          gain1: isBust ? 0.22 : (isHair ? (0.28 + seg * 0.10) : (0.32 + seg * 0.11)),
+          gain2: isBust ? 0.16 : (isHair ? (0.18 + seg * 0.08) : (0.24 + seg * 0.09)),
+          max1: isBust ? 0.17 : (isHair ? 0.56 : 0.60),
+          max2: isBust ? 0.14 : (isHair ? 0.48 : 0.55),
+          phase: (headW.x * 5.7 + headW.z * 4.3 + seg * 0.85),
+          a1: 0, v1: 0,
+          a2: 0, v2: 0
+        });
+      }
+
+      window.__stage3dSpringCount = springBones.length;
+      if (!springRafId) {
+        springLastTs = performance.now();
+        springRafId = requestAnimationFrame(step3dSpringPhysics);
+      }
+    }
+
+    function step3dSpringPhysics(now) {
+      springRafId = requestAnimationFrame(step3dSpringPhysics);
+      if (!stage3dPhysicsEnabled || !springBones.length || !mvEl || !mvThreeScene) return;
+      const pageEl = document.getElementById('page-stage3d');
+      if (pageEl && pageEl.style.display === 'none') return;
+
+      const dt = Math.min(0.033, Math.max(0.004, (now - springLastTs) / 1000));
+      springLastTs = now;
+
+      let omega = 0;
+      let vPhi = 0;
+      let alphaSpin = 0;
+      if (typeof mvEl.getCameraOrbit === 'function') {
+        try {
+          const orb = mvEl.getCameraOrbit();
+          if (prevOrbitTheta !== null) {
+            let dTh = orb.theta - prevOrbitTheta;
+            while (dTh > Math.PI) dTh -= Math.PI * 2;
+            while (dTh < -Math.PI) dTh += Math.PI * 2;
+            const dPh = orb.phi - prevOrbitPhi;
+            omega = Math.max(-16, Math.min(16, dTh / dt));
+            vPhi = Math.max(-12, Math.min(12, dPh / dt));
+            alphaSpin = Math.max(-45, Math.min(45, (omega - prevSpinOmega) / dt));
+          }
+          prevOrbitTheta = orb.theta;
+          prevOrbitPhi = orb.phi;
+          prevSpinOmega = omega;
+        } catch (_) {}
+      }
+
+      // Blend tactile pointer drag pulse & decay cleanly
+      omega = Math.max(-18, Math.min(18, omega - dragSpinPulse * 0.45));
+      vPhi = Math.max(-12, Math.min(12, vPhi + dragPitchPulse * 0.35));
+      dragSpinPulse *= Math.pow(0.08, dt);
+      dragPitchPulse *= Math.pow(0.08, dt);
+
+      // Live vertical body bounce acceleration from playing animation (Idle breathing / Cheer jump!)
+      let bodyAccY = 0;
+      if (springHipBone) {
+        const curHipY = springHipBone.position.y;
+        if (prevHipY !== null) {
+          const vy = (curHipY - prevHipY) / dt;
+          bodyAccY = Math.max(-18, Math.min(18, (vy - prevHipVy) / dt));
+          prevHipVy = vy;
+        }
+        prevHipY = curHipY;
+      }
+
+      const tSec = now * 0.001;
+      const absOmega = Math.abs(omega);
+      let anyMoved = false;
+
+      for (let i = 0; i < springBones.length; i++) {
+        const s = springBones[i];
+        let target1 = 0;
+        let target2 = 0;
+
+        if (s.kind === 'bust') {
+          // Soft vertical bounce from Cheer/Idle hip acceleration + pitch drag + sudden spin starts/stops
+          const bounceImpulse = (-bodyAccY * 0.35 + vPhi * 0.35 + Math.abs(alphaSpin) * 0.045);
+          target1 = Math.max(-s.max1, Math.min(s.max1, bounceImpulse * s.gain1));
+          // Subtle lateral inertia reacting to spin angular velocity & spin jerk
+          target2 = Math.max(-s.max2, Math.min(s.max2, (omega * 0.16 + alphaSpin * 0.04) * s.gain2));
+        } else {
+          // Hair & Cape/Coat/Skirt: gentle ambient breeze + strong spin trail + outward centrifugal billow!
+          const breeze = 0.042 * Math.sin(tSec * 1.55 + s.phase) + 0.018 * Math.sin(tSec * 2.7 + s.phase * 1.4);
+          // Tangential drag lags smoothly opposite to spin direction (puter-puter!)
+          const swirlDrive = (omega * 0.32 + alphaSpin * 0.03) * s.gain1 + breeze;
+          // Centrifugal outward flare + vertical jump billow (always >= 0 outward away from body!)
+          const flareDrive = (Math.min(1.6, absOmega * 0.24 + absOmega * absOmega * 0.035) + Math.max(0, -bodyAccY * 0.14) + Math.abs(vPhi) * 0.08) * s.gain2 + Math.abs(breeze) * 0.45;
+          target1 = Math.max(-s.max1, Math.min(s.max1, swirlDrive));
+          target2 = Math.max(-0.08, Math.min(s.max2, flareDrive));
+        }
+
+        // 2nd-order Damped Spring integration (Wiggle-2 / Hooke's Law)
+        const acc1 = (target1 - s.a1) * s.stiff - s.v1 * s.damp;
+        s.v1 += acc1 * dt;
+        s.a1 = Math.max(-s.max1, Math.min(s.max1, s.a1 + s.v1 * dt));
+
+        const acc2 = (target2 - s.a2) * s.stiff - s.v2 * s.damp;
+        s.v2 += acc2 * dt;
+        s.a2 = Math.max(-s.max2, Math.min(s.max2, s.a2 + s.v2 * dt));
+
+        _tmpQ1.setFromAxisAngle(s.axis1L, s.a1);
+        _tmpQ2.setFromAxisAngle(s.axis2L, s.a2);
+        s.bone.quaternion.copy(s.baseQuat).multiply(_tmpQ1).multiply(_tmpQ2);
+
+        if (Math.abs(s.a1) > 0.002 || Math.abs(s.a2) > 0.002 || Math.abs(s.v1) > 0.004 || Math.abs(s.v2) > 0.004) {
+          anyMoved = true;
+        }
+      }
+
+      if (anyMoved) {
+        if (typeof mvThreeScene.queueRender === 'function') mvThreeScene.queueRender();
+        else if (mvNeedsRenderFn) mvNeedsRenderFn();
+      }
+    }
+
+    document.getElementById('stage3dPhysicsBtn')?.addEventListener('click', (e) => {
+      const btn = e.currentTarget;
+      stage3dPhysicsEnabled = !stage3dPhysicsEnabled;
+      btn.classList.toggle('active', stage3dPhysicsEnabled);
+      btn.textContent = stage3dPhysicsEnabled ? '💨 Physics: ON' : '💨 Physics: OFF';
+      if (!stage3dPhysicsEnabled) reset3dSpringPhysics();
     });
 
     mvEl?.addEventListener('camera-change', () => {
