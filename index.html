@@ -970,7 +970,7 @@
     .support-info { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 7px; flex: 1; }
     .support-info h3 {
       margin: 0; font-family: var(--font-display); font-weight: 900;
-      font-size: 13.5px; letter-spacing: 0.04em; color: #1f2538 !important;
+      font-size: 13.5px; letter-spacing: 0.04em; color: #1f2538;
     }
     .support-info p { display: none; }
     .support-role {
@@ -2455,11 +2455,12 @@
         -webkit-overflow-scrolling: touch; box-sizing: border-box;
       }
       .stage3d-model-card {
-        flex: 0 0 auto; width: 178px; scroll-snap-align: start; padding: 8px 10px;
+        flex: 0 0 auto; width: auto; min-width: 196px; max-width: 245px; scroll-snap-align: start; padding: 8px 12px;
       }
+      .stage3d-model-card > div { min-width: 0; flex: 1; }
       .stage3d-model-card img { width: 40px; height: 40px; }
       .stage3d-model-card strong { font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-      .stage3d-model-card small { font-size: 10.5px; }
+      .stage3d-model-card small { display: block; font-size: 10.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
       .stage3d-outfit-pill, .stage3d-pill { min-height: 38px; padding: 8px 10px; font-size: 11.5px; }
       .stage3d-hud-top { top: 10px; left: 10px; right: 10px; }
       .stage3d-hud-bottom { bottom: 10px; left: 10px; right: 10px; }
@@ -2469,7 +2470,7 @@
     @media (max-width: 480px) {
       .stage3d-viewport { height: 375px; }
       .stage3d-hud-top .stage3d-badge:nth-child(2) { display: none; }
-      .stage3d-model-card { width: 164px; }
+      .stage3d-model-card { min-width: 190px; max-width: 235px; }
       .stage3d-btn-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
     }
     @media (max-width: 780px) {
