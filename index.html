@@ -2351,6 +2351,77 @@
       border: 4px solid #facc15;
       box-shadow: 0 0 42px rgba(250, 204, 21, 0.45), inset 0 0 18px rgba(255, 255, 255, 0.35);
     }
+    /* Concert Stage Spotlights, Wind FX & Tap Reaction Layers */
+    .stage3d-spotlights {
+      position: absolute; inset: 0; z-index: 1; pointer-events: none;
+      opacity: 0; transition: opacity 0.45s ease; overflow: hidden;
+    }
+    .stage3d-viewport.concert-active .stage3d-spotlights { opacity: 1; }
+    .stage3d-viewport.concert-active {
+      background: radial-gradient(circle at 50% 24%, color-mix(in srgb, var(--oshi-color, #38bdf8) 38%, #101633) 0%, #070b1a 82%) !important;
+      box-shadow: 0 0 38px color-mix(in srgb, var(--oshi-color, #38bdf8) 45%, transparent), 0 18px 46px rgba(10, 18, 48, 0.45);
+    }
+    .stage3d-spot-beam {
+      position: absolute; top: -18%; width: 220px; height: 145%;
+      transform-origin: top center; filter: blur(16px); opacity: 0.46; mix-blend-mode: screen;
+      background: linear-gradient(180deg, var(--oshi-color, #38bdf8) 0%, color-mix(in srgb, var(--oshi-color, #38bdf8) 45%, #ffffff) 32%, transparent 82%);
+      clip-path: polygon(44% 0%, 56% 0%, 100% 100%, 0% 100%);
+    }
+    .stage3d-spot-beam.beam-l { left: 6%; animation: spotSweepL 3.2s ease-in-out infinite alternate; }
+    .stage3d-spot-beam.beam-c { left: 50%; margin-left: -110px; opacity: 0.34; animation: spotPulseC 1.6s ease-in-out infinite; }
+    .stage3d-spot-beam.beam-r { right: 6%; animation: spotSweepR 3.6s ease-in-out infinite alternate; }
+    .stage3d-concert-glitter {
+      position: absolute; inset: 0; pointer-events: none;
+      background-image:
+        radial-gradient(circle at 18% 72%, color-mix(in srgb, var(--oshi-color, #38bdf8) 85%, #fff) 0 3px, transparent 5px),
+        radial-gradient(circle at 82% 66%, #fde047 0 3px, transparent 5px),
+        radial-gradient(circle at 30% 28%, #f472b6 0 2.5px, transparent 5px),
+        radial-gradient(circle at 72% 24%, #ffffff 0 2.5px, transparent 5px),
+        radial-gradient(circle at 50% 84%, var(--oshi-color, #38bdf8) 0 3px, transparent 6px);
+      animation: glitterFloat 2.4s ease-in-out infinite alternate;
+    }
+    @keyframes spotSweepL { 0% { transform: rotate(-22deg) scaleY(1); } 100% { transform: rotate(16deg) scaleY(1.06); } }
+    @keyframes spotSweepR { 0% { transform: rotate(22deg) scaleY(1); } 100% { transform: rotate(-16deg) scaleY(1.06); } }
+    @keyframes spotPulseC { 0%, 100% { opacity: 0.24; transform: scaleX(0.95); } 50% { opacity: 0.52; transform: scaleX(1.12); } }
+    @keyframes glitterFloat { 0% { transform: translateY(0px); opacity: 0.45; } 100% { transform: translateY(-10px); opacity: 0.92; } }
+    .stage3d-wind-fx {
+      position: absolute; inset: 0; z-index: 3; pointer-events: none; overflow: hidden;
+      opacity: 0; transition: opacity 0.25s ease;
+    }
+    .stage3d-wind-fx.active { opacity: 1; }
+    .stage3d-wind-streak {
+      position: absolute; height: 2px; border-radius: 99px;
+      background: linear-gradient(90deg, transparent, rgba(224, 242, 254, 0.72), transparent);
+      animation: windGustMove 0.75s linear infinite;
+    }
+    @keyframes windGustMove {
+      0% { transform: translateX(-160px) skewX(-12deg); opacity: 0; }
+      25% { opacity: 0.85; }
+      100% { transform: translateX(760px) skewX(-12deg); opacity: 0; }
+    }
+    .stage3d-tap-layer { position: absolute; inset: 0; z-index: 5; pointer-events: none; overflow: hidden; }
+    .stage3d-tap-pop {
+      position: absolute; font-size: 18px; font-weight: 900; user-select: none;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+      animation: tapPopFloat 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .stage3d-tap-tag {
+      position: absolute; padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 900;
+      color: #fff; background: rgba(15, 23, 52, 0.84); border: 1.5px solid var(--oshi-color, #38bdf8);
+      box-shadow: 0 4px 14px rgba(0,0,0,0.35); white-space: nowrap;
+      animation: tapTagRise 1.35s ease-out forwards;
+    }
+    @keyframes tapPopFloat {
+      0% { transform: translate(-50%, -50%) scale(0.45); opacity: 0; }
+      25% { opacity: 1; }
+      100% { transform: translate(calc(-50% + var(--tx, 0px)), calc(-50% - 58px)) scale(1.2); opacity: 0; }
+    }
+    @keyframes tapTagRise {
+      0% { transform: translate(-50%, 0) scale(0.85); opacity: 0; }
+      18% { transform: translate(-50%, -10px) scale(1); opacity: 1; }
+      80% { opacity: 1; }
+      100% { transform: translate(-50%, -28px) scale(0.95); opacity: 0; }
+    }
     .stage3d-search-input {
       width: 100%; padding: 8px 11px; border-radius: 10px; border: 2px solid #dce4f7;
       background: #f8faff; color: var(--uma-blue-deep); font-family: var(--font-body);
@@ -10926,11 +10997,24 @@ data-color="#e8b4d8"
         <p style="margin:0 0 16px;font-size:14px;color:var(--uma-muted);font-weight:600;">Inspect high-detail 3D Uma Musume figures in 360&deg;. Drag to rotate, scroll or pinch to zoom, switch camera angles, or preview your own local <code>.glb</code> model.</p>
 
         <div class="stage3d-shell">
-          <div class="stage3d-viewport" id="stage3dViewport">
+          <div class="stage3d-viewport" id="stage3dViewport" style="--oshi-color:#38bdf8;">
+            <div class="stage3d-spotlights" id="stage3dSpotlights" aria-hidden="true">
+              <div class="stage3d-spot-beam beam-l"></div>
+              <div class="stage3d-spot-beam beam-c"></div>
+              <div class="stage3d-spot-beam beam-r"></div>
+              <div class="stage3d-concert-glitter"></div>
+            </div>
             <div class="stage3d-floor stage-holo" id="stage3dFloor"></div>
+            <div class="stage3d-wind-fx" id="stage3dWindFx" aria-hidden="true">
+              <span class="stage3d-wind-streak" style="top:22%;left:-10%;width:140px;animation-delay:0s;"></span>
+              <span class="stage3d-wind-streak" style="top:44%;left:-15%;width:185px;animation-delay:0.22s;"></span>
+              <span class="stage3d-wind-streak" style="top:65%;left:-8%;width:155px;animation-delay:0.45s;"></span>
+              <span class="stage3d-wind-streak" style="top:34%;left:-12%;width:120px;animation-delay:0.58s;"></span>
+            </div>
+            <div class="stage3d-tap-layer" id="stage3dTapLayer" aria-hidden="true"></div>
             <div class="stage3d-hud-top">
               <span class="stage3d-badge" id="stage3dNowBadge">⭐ CHEVAL GRAND &bull; RACEWEAR</span>
-              <span class="stage3d-badge">🖱 Drag 360&deg; &bull; Scroll Zoom</span>
+              <span class="stage3d-badge">🖱 Drag 360&deg; &bull; 💛 Tap Uma</span>
             </div>
             <div class="stage3d-hud-bottom">
               <button type="button" class="stage3d-hud-btn" id="stage3dResetCamBtn">↺ Reset View</button>
@@ -11047,12 +11131,38 @@ data-color="#e8b4d8"
             </div>
 
             <div class="stage3d-ctrl-group">
-              <span class="stage3d-ctrl-label">🎭 Motion &amp; Expression</span>
+              <span class="stage3d-ctrl-label">🎭 Motion, Concert &amp; Tap Voice</span>
               <div class="stage3d-btn-row" id="stage3dAnimBtns">
                 <button type="button" class="stage3d-pill active" data-anim="Idle">✨ Idle</button>
                 <button type="button" class="stage3d-pill" data-anim="Cheer">💃 Cheer</button>
                 <button type="button" class="stage3d-pill" data-anim="Wink">😉 Wink</button>
                 <button type="button" class="stage3d-pill" data-anim="">🧍 Pose</button>
+              </div>
+              <div class="stage3d-btn-row" style="margin-top:4px;">
+                <button type="button" class="stage3d-pill" id="stage3dConcertBtn">🎤 Concert Mode</button>
+                <button type="button" class="stage3d-pill" id="stage3dVoiceTestBtn">🔊 Play Voice</button>
+              </div>
+            </div>
+
+            <div class="stage3d-ctrl-group">
+              <span class="stage3d-ctrl-label">💨 Real-Time Physics &amp; Wind: <strong id="stage3dWindVal">0.25</strong></span>
+              <input type="range" id="stage3dWindRange" min="0" max="2" step="0.05" value="0.25" class="music-range" style="background:#cbd8f7;" />
+              <div class="stage3d-btn-row" style="margin-top:4px;">
+                <button type="button" class="stage3d-pill active" id="stage3dPhysicsBtn">💨 Physics: ON</button>
+                <button type="button" class="stage3d-pill" id="stage3dWindBurstBtn">🌬️ Wind Burst</button>
+              </div>
+            </div>
+
+            <div class="stage3d-ctrl-group">
+              <span class="stage3d-ctrl-label">📸 Photo Booth Pro Frame</span>
+              <div class="stage3d-btn-row" id="stage3dFrameBtns">
+                <button type="button" class="stage3d-pill active" data-frame="card">🖼 Archive</button>
+                <button type="button" class="stage3d-pill" data-frame="poster">🎤 Poster</button>
+                <button type="button" class="stage3d-pill" data-frame="polaroid">📷 Polaroid</button>
+                <button type="button" class="stage3d-pill" data-frame="clean">✨ Clean</button>
+              </div>
+              <div class="stage3d-btn-row" style="margin-top:4px;">
+                <button type="button" class="stage3d-pill active" id="stage3dBokehBtn">✨ Bokeh Glare: ON</button>
               </div>
             </div>
 
@@ -11084,7 +11194,6 @@ data-color="#e8b4d8"
               <input type="range" id="stage3dExpRange" min="0.5" max="1.8" step="0.05" value="1.05" class="music-range" style="background:#cbd8f7;" />
               <div class="stage3d-btn-row">
                 <button type="button" class="stage3d-pill active" id="stage3dOrbitBtn">🔄 Auto-Rotate</button>
-                <button type="button" class="stage3d-pill active" id="stage3dPhysicsBtn">💨 Physics: ON</button>
                 <button type="button" class="stage3d-pill" id="stage3dOpenProfileBtn">📖 View Profile &raquo;</button>
               </div>
             </div>
@@ -14648,28 +14757,142 @@ data-color="#e8b4d8"
       init3dSpringPhysics();
     });
 
-    // === REAL-TIME SPRING-BONE PHYSICS ENGINE (Hair, Cape/Skirt/Coat, Ribbons, Bust) ===
-    // Driven by 360° camera spin angular velocity, pitch drag, & live animation body acceleration
+    // === OSHI COLORS & INTERACTIVE STAGE 3D FEATURES (Physics v2, Wind, Tap/Headpat Voice, Concert, Photo Booth Pro) ===
+    const STAGE3D_OSHI_COLORS = {
+      cheval: '#38bdf8',
+      tachyon: '#10b981',
+      cafe: '#6366f1',
+      almond: '#60a5fa',
+      dream: '#e11d48',
+      oguri: '#93c5fd',
+      teio: '#2563eb',
+      suzuka: '#22c55e',
+      goldship: '#ef4444',
+      foreveryoung: '#f59e0b'
+    };
+
     let stage3dPhysicsEnabled = true;
+    let stage3dWindStrength = 0.25;
+    let stage3dWindBurst = 0;
+    let stage3dHeadpatPulse = 0;
+    let stage3dConcertMode = false;
+    let stage3dFrameStyle = 'card';
+    let stage3dBokehEnabled = true;
+    let tapRevertTimer = 0;
+    let savedPreTapAnim = null;
+
     let mvThreeScene = null;
     let springBones = [];
     let springHipBone = null;
+    let springHeadBone = null;
+    let springChestBone = null;
     let prevOrbitTheta = null;
     let prevOrbitPhi = null;
     let prevSpinOmega = 0;
     let prevHipY = null;
     let prevHipVy = 0;
+    let prevHeadX = null;
+    let prevHeadVx = 0;
+    let prevChestX = null;
     let springRafId = 0;
     let springLastTs = 0;
     let _tmpQ1 = null;
     let _tmpQ2 = null;
+    let _tmpV1 = null;
 
     let mvNeedsRenderFn = null;
     let dragSpinPulse = 0;
     let dragPitchPulse = 0;
     let isPointerDragging3d = false;
-    let lastPtrX = 0;
-    let lastPtrY = 0;
+    let ptrDownX = 0, ptrDownY = 0, ptrDownTime = 0, ptrTotalMove = 0;
+    let lastPtrX = 0, lastPtrY = 0;
+
+    function updateStage3dOshiColor() {
+      const col = STAGE3D_OSHI_COLORS[active3dChar] || '#38bdf8';
+      if (mvViewport) mvViewport.style.setProperty('--oshi-color', col);
+    }
+
+    function playActive3dVoice() {
+      const m = GALLERY_3D_MODELS[active3dKey];
+      const card = m ? getCardByName(m.charName) : null;
+      const voiceSrc = card?.dataset?.voice || '';
+      if (!voiceSrc || typeof characterVoice === 'undefined') return false;
+      try {
+        if (typeof stopCharacterVoice === 'function') stopCharacterVoice();
+        characterVoice.src = voiceSrc;
+        characterVoice.volume = 0.88;
+        characterVoice.play().then(() => {
+          if (typeof duckBgm === 'function') duckBgm(true);
+        }).catch(() => {});
+        characterVoice.onended = () => {
+          if (typeof duckBgm === 'function') duckBgm(false);
+        };
+        return true;
+      } catch (_) {
+        return false;
+      }
+    }
+
+    function spawnTapReactionFx(clientX, clientY, isHeadpat) {
+      const layer = document.getElementById('stage3dTapLayer');
+      if (!layer || !mvViewport) return;
+      const rect = mvViewport.getBoundingClientRect();
+      const x = Math.max(32, Math.min(rect.width - 32, clientX - rect.left));
+      const y = Math.max(36, Math.min(rect.height - 36, clientY - rect.top));
+      const icons = isHeadpat ? ['💛', '✨', '💖', '⭐', '🌸'] : ['✨', '🎵', '⭐', '💫', '🔥'];
+      icons.forEach((ic, idx) => {
+        const span = document.createElement('span');
+        span.className = 'stage3d-tap-pop';
+        span.textContent = ic;
+        span.style.left = `${x + (idx - 2) * 14}px`;
+        span.style.top = `${y + (idx % 2 ? -8 : 8)}px`;
+        span.style.setProperty('--tx', `${(idx - 2) * 22}px`);
+        span.style.animationDelay = `${idx * 45}ms`;
+        layer.appendChild(span);
+        setTimeout(() => span.remove(), 1150);
+      });
+      const tag = document.createElement('span');
+      tag.className = 'stage3d-tap-tag';
+      const m = GALLERY_3D_MODELS[active3dKey];
+      const shortName = m ? m.charName : 'UMA';
+      tag.textContent = isHeadpat ? `💛 Headpat! ${shortName} ✨` : `🎉 Cheer! ${shortName} 🎵`;
+      tag.style.left = `${x}px`;
+      tag.style.top = `${Math.max(54, y - 24)}px`;
+      layer.appendChild(tag);
+      setTimeout(() => tag.remove(), 1450);
+    }
+
+    function trigger3dTapReaction(clientX, clientY) {
+      if (!mvEl || !mvViewport) return;
+      const rect = mvViewport.getBoundingClientRect();
+      const relY = rect.height > 0 ? (clientY - rect.top) / rect.height : 0.35;
+      const isHeadpat = relY < 0.44;
+      const reactAnim = isHeadpat ? 'Wink' : 'Cheer';
+
+      spawnTapReactionFx(clientX, clientY, isHeadpat);
+      playActive3dVoice();
+      stage3dHeadpatPulse = isHeadpat ? 1.45 : 1.85;
+
+      // Temporarily play Wink / Cheer reaction then return smoothly to prior mode
+      if (savedPreTapAnim === null) savedPreTapAnim = active3dAnim;
+      active3dAnim = reactAnim;
+      apply3dAnimation();
+      document.querySelectorAll('#stage3dAnimBtns .stage3d-pill').forEach((b) => {
+        b.classList.toggle('active', (b.getAttribute('data-anim') || '') === active3dAnim);
+      });
+
+      clearTimeout(tapRevertTimer);
+      tapRevertTimer = setTimeout(() => {
+        if (!stage3dConcertMode && savedPreTapAnim !== null) {
+          active3dAnim = savedPreTapAnim;
+          apply3dAnimation();
+          document.querySelectorAll('#stage3dAnimBtns .stage3d-pill').forEach((b) => {
+            b.classList.toggle('active', (b.getAttribute('data-anim') || '') === active3dAnim);
+          });
+        }
+        savedPreTapAnim = null;
+      }, isHeadpat ? 2300 : 2800);
+    }
 
     function getModelViewerThreeScene() {
       if (!mvEl) return null;
@@ -14695,19 +14918,30 @@ data-color="#e8b4d8"
 
     mvEl?.addEventListener('pointerdown', (e) => {
       isPointerDragging3d = true;
-      lastPtrX = e.clientX;
-      lastPtrY = e.clientY;
+      ptrDownX = lastPtrX = e.clientX;
+      ptrDownY = lastPtrY = e.clientY;
+      ptrDownTime = performance.now();
+      ptrTotalMove = 0;
     });
     window.addEventListener('pointermove', (e) => {
       if (!isPointerDragging3d) return;
       const dx = e.clientX - lastPtrX;
       const dy = e.clientY - lastPtrY;
+      ptrTotalMove += Math.hypot(dx, dy);
       lastPtrX = e.clientX;
       lastPtrY = e.clientY;
-      dragSpinPulse = Math.max(-18, Math.min(18, dragSpinPulse * 0.5 + dx * 0.28));
-      dragPitchPulse = Math.max(-12, Math.min(12, dragPitchPulse * 0.5 + dy * 0.22));
+      dragSpinPulse = Math.max(-18, Math.min(18, dragSpinPulse * 0.52 + dx * 0.26));
+      dragPitchPulse = Math.max(-12, Math.min(12, dragPitchPulse * 0.52 + dy * 0.20));
     });
-    window.addEventListener('pointerup', () => { isPointerDragging3d = false; });
+    window.addEventListener('pointerup', (e) => {
+      if (isPointerDragging3d) {
+        const dtMs = performance.now() - ptrDownTime;
+        if (ptrTotalMove < 6 && dtMs < 340 && e.target === mvEl) {
+          trigger3dTapReaction(e.clientX, e.clientY);
+        }
+      }
+      isPointerDragging3d = false;
+    });
     window.addEventListener('pointercancel', () => { isPointerDragging3d = false; });
 
     function reset3dSpringPhysics() {
@@ -14718,17 +14952,24 @@ data-color="#e8b4d8"
       }
       if (mvThreeScene && typeof mvThreeScene.queueRender === 'function') {
         mvThreeScene.queueRender();
+      } else if (mvNeedsRenderFn) {
+        mvNeedsRenderFn();
       }
     }
 
     function init3dSpringPhysics() {
       springBones = [];
       springHipBone = null;
+      springHeadBone = null;
+      springChestBone = null;
       prevOrbitTheta = null;
       prevOrbitPhi = null;
       prevSpinOmega = 0;
       prevHipY = null;
       prevHipVy = 0;
+      prevHeadX = null;
+      prevHeadVx = 0;
+      prevChestX = null;
       mvThreeScene = getModelViewerThreeScene();
       if (!mvThreeScene) return;
 
@@ -14742,21 +14983,22 @@ data-color="#e8b4d8"
           if (!Quat && obj.quaternion) Quat = obj.quaternion.constructor;
           rawBones.push(obj);
           const n = obj.name || '';
-          if (!springHipBone && /^Hip_/i.test(n) && !/Handle|_end_/i.test(n)) {
-            springHipBone = obj;
-          }
+          if (!springHipBone && /^Hip_/i.test(n) && !/Handle|_end_/i.test(n)) springHipBone = obj;
+          if (!springHeadBone && /^Head_/i.test(n) && !/Handle|_end_/i.test(n)) springHeadBone = obj;
+          if (!springChestBone && /^Chest_/i.test(n) && !/Handle|_end_/i.test(n)) springChestBone = obj;
         }
       });
       if (!Vec3 || !Quat || !rawBones.length) return;
       _tmpQ1 = new Quat();
       _tmpQ2 = new Quat();
+      _tmpV1 = new Vec3();
 
       const centerW = new Vec3(0, 0.85, 0);
-      if (springHipBone) {
-        centerW.setFromMatrixPosition(springHipBone.matrixWorld);
-      }
+      if (springHipBone) centerW.setFromMatrixPosition(springHipBone.matrixWorld);
       const upW = new Vec3(0, 1, 0);
 
+      // Step 1: Collect candidate spring bones and sort topologically (parent before child via chain depth)
+      const candidates = [];
       for (const bone of rawBones) {
         const name = bone.name || '';
         if (/Handle|_end_|Tail/i.test(name)) continue;
@@ -14772,16 +15014,24 @@ data-color="#e8b4d8"
           continue;
         }
 
-        // Parse chain depth (00, 01, 02, 03...) for progressive cascading follow-through
         const segMatch = name.match(/_(\d{2})(?:_\d+)?$/);
         const seg = segMatch ? Math.min(6, parseInt(segMatch[1], 10)) : 0;
+        candidates.push({ bone, name, kind, seg });
+      }
+      candidates.sort((a, b) => a.seg - b.seg);
+
+      // Map bone -> spring entry for parent-child wave propagation & leaf direction inheritance
+      const boneToSpring = new Map();
+
+      for (const item of candidates) {
+        const { bone, kind, seg } = item;
+        const parentSpring = bone.parent ? (boneToSpring.get(bone.parent) || null) : null;
 
         const worldQ = new Quat();
         bone.getWorldQuaternion(worldQ);
         const invWorldQ = worldQ.clone().invert();
         const headW = new Vec3().setFromMatrixPosition(bone.matrixWorld);
 
-        // Radial outward direction from character vertical centerline
         const radialW = new Vec3(headW.x - centerW.x, 0, headW.z - centerW.z);
         if (radialW.lengthSq() < 1e-5) {
           radialW.set(0, 0, kind === 'bust' ? 1 : -1);
@@ -14789,27 +15039,29 @@ data-color="#e8b4d8"
           radialW.normalize();
         }
 
-        // Tangential spin direction (around world Y)
         const tangW = upW.clone().cross(radialW);
         if (tangW.lengthSq() < 1e-5) tangW.set(1, 0, 0);
         else tangW.normalize();
 
-        // Bone aim axis in world space (typically local +Y; fallback to child offset if present)
+        // CRITICAL (Blender MCP verified): Terminal leaf bones on Umamusume rigs point UP (+Z) in local Y!
+        // Always inherit dirW from parentSpring when no bone child exists so tips bend WITH the chain!
         const dirW = new Vec3(0, 1, 0);
-        const childBone = bone.children && bone.children.find((c) => c.isBone);
+        const childBone = bone.children && bone.children.find((c) => c.isBone && !/Handle|_end_/i.test(c.name || ''));
         if (childBone && childBone.position.lengthSq() > 1e-6) {
           dirW.copy(childBone.position).applyQuaternion(worldQ).normalize();
+        } else if (parentSpring && parentSpring.dirW) {
+          dirW.copy(parentSpring.dirW);
         } else {
           dirW.applyQuaternion(worldQ).normalize();
+          if (dirW.y > 0.65 && kind !== 'bust') dirW.set(radialW.x * 0.2, -0.95, radialW.z * 0.2).normalize();
         }
 
         let axis1L, axis2L;
         if (kind === 'bust') {
-          // Bust axis1 = world X (soft vertical bounce up/down), axis2 = world Y (subtle lateral inertia)
+          // Soft vertical bounce (world X) + gentle lateral inertia (world Y)
           axis1L = new Vec3(1, 0, 0).applyQuaternion(invWorldQ).normalize();
           axis2L = new Vec3(0, 1, 0).applyQuaternion(invWorldQ).normalize();
         } else {
-          // Hair & Cloth: axis1 = tangential swirl drag, axis2 = outward centrifugal flare (NEVER clips inward!)
           const swirlAxisW = dirW.clone().cross(tangW);
           if (swirlAxisW.lengthSq() < 1e-5) swirlAxisW.set(0, 0, 1);
           else swirlAxisW.normalize();
@@ -14824,23 +15076,31 @@ data-color="#e8b4d8"
 
         const isHair = kind === 'hair';
         const isBust = kind === 'bust';
-        springBones.push({
+        const isLeaf = !childBone;
+        // Progressive silky stiffness gradient: roots anchored, tips soft & airy
+        const entry = {
           bone,
           kind,
           seg,
+          isLeaf,
+          parentSpring,
+          dirW: dirW.clone(),
           baseQuat: bone.quaternion.clone(),
           axis1L,
           axis2L,
-          stiff: isBust ? 88 : (isHair ? Math.max(18, 42 - seg * 4.5) : Math.max(15, 34 - seg * 4.0)),
-          damp: isBust ? 6.8 : (isHair ? 5.0 : 4.6),
-          gain1: isBust ? 0.22 : (isHair ? (0.28 + seg * 0.10) : (0.32 + seg * 0.11)),
-          gain2: isBust ? 0.16 : (isHair ? (0.18 + seg * 0.08) : (0.24 + seg * 0.09)),
-          max1: isBust ? 0.17 : (isHair ? 0.56 : 0.60),
-          max2: isBust ? 0.14 : (isHair ? 0.48 : 0.55),
-          phase: (headW.x * 5.7 + headW.z * 4.3 + seg * 0.85),
+          stiff: isBust ? (seg === 0 ? 105 : 78) : (isHair ? Math.max(16, 48 - seg * 7.5) : Math.max(14, 38 - seg * 6.0)),
+          damp: isBust ? (seg === 0 ? 7.6 : 6.4) : (isHair ? Math.max(3.6, 5.8 - seg * 0.45) : Math.max(3.2, 5.2 - seg * 0.4)),
+          gain1: isBust ? (seg === 0 ? 0.16 : 0.06) : (isHair ? (0.18 + seg * 0.09) : (0.22 + seg * 0.10)),
+          gain2: isBust ? (seg === 0 ? 0.12 : 0.05) : (isHair ? (0.14 + seg * 0.07) : (0.18 + seg * 0.08)),
+          max1: isBust ? (seg === 0 ? 0.14 : 0.06) : (isHair ? (0.24 + seg * 0.09) : (0.26 + seg * 0.10)),
+          max2: isBust ? (seg === 0 ? 0.11 : 0.05) : (isHair ? (0.20 + seg * 0.08) : (0.24 + seg * 0.09)),
+          phase: (headW.x * 5.2 + headW.z * 4.1 + seg * 0.72),
+          windBias: (radialW.x * 0.65 + 0.35),
           a1: 0, v1: 0,
           a2: 0, v2: 0
-        });
+        };
+        springBones.push(entry);
+        boneToSpring.set(bone, entry);
       }
 
       window.__stage3dSpringCount = springBones.length;
@@ -14881,12 +15141,16 @@ data-color="#e8b4d8"
       }
 
       // Blend tactile pointer drag pulse & decay cleanly
-      omega = Math.max(-18, Math.min(18, omega - dragSpinPulse * 0.45));
-      vPhi = Math.max(-12, Math.min(12, vPhi + dragPitchPulse * 0.35));
+      omega = Math.max(-18, Math.min(18, omega - dragSpinPulse * 0.42));
+      vPhi = Math.max(-12, Math.min(12, vPhi + dragPitchPulse * 0.32));
       dragSpinPulse *= Math.pow(0.08, dt);
       dragPitchPulse *= Math.pow(0.08, dt);
 
-      // Live vertical body bounce acceleration from playing animation (Idle breathing / Cheer jump!)
+      // Decay Wind Burst & Headpat impulse smoothly
+      stage3dWindBurst *= Math.pow(0.18, dt);
+      stage3dHeadpatPulse *= Math.pow(0.12, dt);
+
+      // Live vertical body bounce acceleration + Head/Chest animation motion coupling!
       let bodyAccY = 0;
       if (springHipBone) {
         const curHipY = springHipBone.position.y;
@@ -14897,34 +15161,62 @@ data-color="#e8b4d8"
         }
         prevHipY = curHipY;
       }
+      let headSwayVel = 0;
+      if (springHeadBone && _tmpV1) {
+        _tmpV1.setFromMatrixPosition(springHeadBone.matrixWorld);
+        if (prevHeadX !== null) {
+          const hvx = (_tmpV1.x - prevHeadX) / dt;
+          headSwayVel = Math.max(-8, Math.min(8, hvx - prevHeadVx * 0.3));
+          prevHeadVx = hvx;
+        }
+        prevHeadX = _tmpV1.x;
+      }
 
       const tSec = now * 0.001;
       const absOmega = Math.abs(omega);
+      const totalWind = stage3dWindStrength + stage3dWindBurst * 2.1;
+      const windFxEl = document.getElementById('stage3dWindFx');
+      if (windFxEl) windFxEl.classList.toggle('active', totalWind > 0.65);
+
       let anyMoved = false;
 
       for (let i = 0; i < springBones.length; i++) {
         const s = springBones[i];
+        const p = s.parentSpring;
         let target1 = 0;
         let target2 = 0;
 
         if (s.kind === 'bust') {
-          // Soft vertical bounce from Cheer/Idle hip acceleration + pitch drag + sudden spin starts/stops
-          const bounceImpulse = (-bodyAccY * 0.35 + vPhi * 0.35 + Math.abs(alphaSpin) * 0.045);
-          target1 = Math.max(-s.max1, Math.min(s.max1, bounceImpulse * s.gain1));
-          // Subtle lateral inertia reacting to spin angular velocity & spin jerk
-          target2 = Math.max(-s.max2, Math.min(s.max2, (omega * 0.16 + alphaSpin * 0.04) * s.gain2));
+          // Natural damped tissue response (reacts to Cheer/Idle vertical bounce, spin start/stop, tap, never jittery)
+          const rawVert = (-bodyAccY * 0.28 + vPhi * 0.26 + Math.abs(alphaSpin) * 0.032 + stage3dHeadpatPulse * 0.38 * Math.sin(tSec * 16));
+          const rawLat = (omega * 0.13 + alphaSpin * 0.03);
+          target1 = p ? (p.a1 * 0.52 + p.v1 * 0.04 + rawVert * s.gain1) : (rawVert * s.gain1);
+          target2 = p ? (p.a2 * 0.52 + p.v2 * 0.04 + rawLat * s.gain2) : (rawLat * s.gain2);
+          target1 = Math.max(-s.max1, Math.min(s.max1, target1));
+          target2 = Math.max(-s.max2, Math.min(s.max2, target2));
         } else {
-          // Hair & Cape/Coat/Skirt: gentle ambient breeze + strong spin trail + outward centrifugal billow!
-          const breeze = 0.042 * Math.sin(tSec * 1.55 + s.phase) + 0.018 * Math.sin(tSec * 2.7 + s.phase * 1.4);
-          // Tangential drag lags smoothly opposite to spin direction (puter-puter!)
-          const swirlDrive = (omega * 0.32 + alphaSpin * 0.03) * s.gain1 + breeze;
-          // Centrifugal outward flare + vertical jump billow (always >= 0 outward away from body!)
-          const flareDrive = (Math.min(1.6, absOmega * 0.24 + absOmega * absOmega * 0.035) + Math.max(0, -bodyAccY * 0.14) + Math.abs(vPhi) * 0.08) * s.gain2 + Math.abs(breeze) * 0.45;
-          target1 = Math.max(-s.max1, Math.min(s.max1, swirlDrive));
-          target2 = Math.max(-0.08, Math.min(s.max2, flareDrive));
+          // Travelling multi-harmonic wind + spin wave delayed progressively along chain depth!
+          const lagT = tSec - s.seg * 0.13;
+          const gust = totalWind * (0.28 + 0.16 * Math.sin(lagT * 2.5 + s.phase) + 0.09 * Math.sin(lagT * 4.7 + s.phase * 1.5));
+          const idleShimmer = 0.028 * Math.sin(lagT * 1.45 + s.phase) + (s.kind === 'hair' ? headSwayVel * 0.06 : 0);
+          const patRipple = s.kind === 'hair' ? (stage3dHeadpatPulse * 0.16 * Math.sin(tSec * 13 - s.seg * 0.7)) : 0;
+
+          const directSwirl = (omega * 0.28 + alphaSpin * 0.025) * s.gain1 + gust * 0.62 * s.gain1 + idleShimmer + patRipple;
+          const directFlare = (Math.min(1.5, absOmega * 0.20 + absOmega * absOmega * 0.028) + totalWind * 0.42 + Math.max(0, -bodyAccY * 0.12) + Math.abs(vPhi) * 0.06) * s.gain2 + Math.abs(patRipple) * 0.5;
+
+          if (p) {
+            // Hierarchical wave coupling: child inherits & lags behind parent angle + velocity!
+            target1 = p.a1 * 0.58 + p.v1 * 0.085 + directSwirl * 0.65;
+            target2 = p.a2 * 0.55 + p.v2 * 0.075 + directFlare * 0.65;
+          } else {
+            target1 = directSwirl;
+            target2 = directFlare;
+          }
+          target1 = Math.max(-s.max1, Math.min(s.max1, target1));
+          target2 = Math.max(-0.06, Math.min(s.max2, target2));
         }
 
-        // 2nd-order Damped Spring integration (Wiggle-2 / Hooke's Law)
+        // 2nd-order Damped Spring integration (Hooke's Law + Velocity Damping)
         const acc1 = (target1 - s.a1) * s.stiff - s.v1 * s.damp;
         s.v1 += acc1 * dt;
         s.a1 = Math.max(-s.max1, Math.min(s.max1, s.a1 + s.v1 * dt));
@@ -14937,7 +15229,7 @@ data-color="#e8b4d8"
         _tmpQ2.setFromAxisAngle(s.axis2L, s.a2);
         s.bone.quaternion.copy(s.baseQuat).multiply(_tmpQ1).multiply(_tmpQ2);
 
-        if (Math.abs(s.a1) > 0.002 || Math.abs(s.a2) > 0.002 || Math.abs(s.v1) > 0.004 || Math.abs(s.v2) > 0.004) {
+        if (Math.abs(s.a1) > 0.0018 || Math.abs(s.a2) > 0.0018 || Math.abs(s.v1) > 0.003 || Math.abs(s.v2) > 0.003) {
           anyMoved = true;
         }
       }
@@ -14948,6 +15240,7 @@ data-color="#e8b4d8"
       }
     }
 
+    // Physics, Wind, Voice, Concert & Photo Booth Pro UI bindings
     document.getElementById('stage3dPhysicsBtn')?.addEventListener('click', (e) => {
       const btn = e.currentTarget;
       stage3dPhysicsEnabled = !stage3dPhysicsEnabled;
@@ -14955,6 +15248,73 @@ data-color="#e8b4d8"
       btn.textContent = stage3dPhysicsEnabled ? '💨 Physics: ON' : '💨 Physics: OFF';
       if (!stage3dPhysicsEnabled) reset3dSpringPhysics();
     });
+
+    document.getElementById('stage3dWindRange')?.addEventListener('input', (e) => {
+      stage3dWindStrength = Number(e.target.value) || 0;
+      const lbl = document.getElementById('stage3dWindVal');
+      if (lbl) lbl.textContent = stage3dWindStrength.toFixed(2);
+    });
+
+    document.getElementById('stage3dWindBurstBtn')?.addEventListener('click', () => {
+      if (!stage3dPhysicsEnabled) {
+        stage3dPhysicsEnabled = true;
+        const pBtn = document.getElementById('stage3dPhysicsBtn');
+        if (pBtn) { pBtn.classList.add('active'); pBtn.textContent = '💨 Physics: ON'; }
+      }
+      stage3dWindBurst = 1.65;
+      dragSpinPulse = (Math.random() > 0.5 ? 1 : -1) * 7.5;
+      if (typeof showToast === 'function') showToast('🌬️ Wind Burst!');
+    });
+
+    document.getElementById('stage3dVoiceTestBtn')?.addEventListener('click', () => {
+      const ok = playActive3dVoice();
+      if (ok && mvViewport) {
+        const r = mvViewport.getBoundingClientRect();
+        spawnTapReactionFx(r.left + r.width * 0.5, r.top + r.height * 0.34, true);
+      } else if (typeof showToast === 'function') {
+        showToast('Voice line not found for this character.');
+      }
+    });
+
+    document.getElementById('stage3dConcertBtn')?.addEventListener('click', (e) => {
+      const btn = e.currentTarget;
+      stage3dConcertMode = !stage3dConcertMode;
+      btn.classList.toggle('active', stage3dConcertMode);
+      btn.textContent = stage3dConcertMode ? '🎤 Concert: LIVE' : '🎤 Concert Mode';
+      updateStage3dOshiColor();
+      mvViewport?.classList.toggle('concert-active', stage3dConcertMode);
+      if (stage3dConcertMode) {
+        active3dAnim = 'Cheer';
+        apply3dAnimation();
+        document.querySelectorAll('#stage3dAnimBtns .stage3d-pill').forEach((b) => {
+          b.classList.toggle('active', (b.getAttribute('data-anim') || '') === 'Cheer');
+        });
+        if (typeof isMusicPlaying !== 'undefined' && !isMusicPlaying && typeof toggleBgMusic === 'function') {
+          toggleBgMusic();
+        }
+        if (typeof showToast === 'function') showToast('🎤 Concert Mode LIVE! Synced with Stage BGM');
+      } else {
+        if (typeof isMusicPlaying !== 'undefined' && isMusicPlaying && typeof toggleBgMusic === 'function') {
+          toggleBgMusic();
+        }
+      }
+    });
+
+    document.querySelectorAll('#stage3dFrameBtns .stage3d-pill').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#stage3dFrameBtns .stage3d-pill').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        stage3dFrameStyle = btn.getAttribute('data-frame') || 'card';
+      });
+    });
+
+    document.getElementById('stage3dBokehBtn')?.addEventListener('click', (e) => {
+      stage3dBokehEnabled = !stage3dBokehEnabled;
+      e.currentTarget.classList.toggle('active', stage3dBokehEnabled);
+      e.currentTarget.textContent = stage3dBokehEnabled ? '✨ Bokeh Glare: ON' : '✨ Bokeh Glare: OFF';
+    });
+
+    updateStage3dOshiColor();
 
     mvEl?.addEventListener('camera-change', () => {
       if (!mvFloor || typeof mvEl.getCameraOrbit !== 'function') return;
@@ -14989,6 +15349,7 @@ data-color="#e8b4d8"
       document.querySelectorAll('#stage3dModelCards .stage3d-model-card').forEach((btn) => {
         btn.classList.toggle('active', btn.getAttribute('data-char-id') === active3dChar);
       });
+      updateStage3dOshiColor();
       render3dOutfits(active3dChar);
     }
 
@@ -15065,42 +15426,166 @@ data-color="#e8b4d8"
         img.onload = () => {
           const w = img.naturalWidth || mvEl.clientWidth || 960;
           const h = img.naturalHeight || mvEl.clientHeight || 720;
+          const isPolaroid = stage3dFrameStyle === 'polaroid';
+          const padTop = isPolaroid ? Math.round(w * 0.04) : 0;
+          const padSide = isPolaroid ? Math.round(w * 0.04) : 0;
+          const padBot = isPolaroid ? Math.round(h * 0.16) : 0;
           const cvs = document.createElement('canvas');
-          cvs.width = w;
-          cvs.height = h;
+          cvs.width = w + padSide * 2;
+          cvs.height = h + padTop + padBot;
           const ctx = cvs.getContext('2d');
-          const bgStops = mvViewport?.classList.contains('bg-studio')
-            ? ['#ffffff', '#dce6f7']
-            : mvViewport?.classList.contains('bg-sunset')
-              ? ['#3d2148', '#16102b']
-              : mvViewport?.classList.contains('bg-oshi')
-                ? ['#2a5dfa', '#0e1736']
-                : ['#1d2d66', '#0b1126'];
-          const grad = ctx.createRadialGradient(w * 0.5, h * 0.35, 10, w * 0.5, h * 0.45, Math.max(w, h) * 0.72);
+          const oshiCol = STAGE3D_OSHI_COLORS[active3dChar] || '#38bdf8';
+
+          if (isPolaroid) {
+            ctx.fillStyle = '#f8fafc';
+            ctx.fillRect(0, 0, cvs.width, cvs.height);
+          }
+
+          ctx.save();
+          ctx.translate(padSide, padTop);
+          const bgStops = stage3dConcertMode
+            ? [oshiCol, '#070b1a']
+            : mvViewport?.classList.contains('bg-studio')
+              ? ['#ffffff', '#dce6f7']
+              : mvViewport?.classList.contains('bg-sunset')
+                ? ['#3d2148', '#16102b']
+                : mvViewport?.classList.contains('bg-oshi')
+                  ? [oshiCol, '#0e1736']
+                  : ['#1d2d66', '#0b1126'];
+          const grad = ctx.createRadialGradient(w * 0.5, h * 0.34, 12, w * 0.5, h * 0.48, Math.max(w, h) * 0.78);
           grad.addColorStop(0, bgStops[0]);
           grad.addColorStop(1, bgStops[1]);
           ctx.fillStyle = grad;
           ctx.fillRect(0, 0, w, h);
+
+          // Concert Spotlight Beams in snapshot when Concert Mode or Poster style is active
+          if (stage3dConcertMode || stage3dFrameStyle === 'poster') {
+            ctx.save();
+            ctx.globalCompositeOperation = 'screen';
+            const beams = [[w * 0.12, -20, w * 0.42, h], [w * 0.88, -20, w * 0.58, h], [w * 0.5, -20, w * 0.5, h]];
+            beams.forEach(([x0, y0, x1, y1], bi) => {
+              const bg = ctx.createLinearGradient(x0, y0, x1, y1);
+              bg.addColorStop(0, oshiCol);
+              bg.addColorStop(0.55, 'rgba(255,255,255,0.18)');
+              bg.addColorStop(1, 'rgba(0,0,0,0)');
+              ctx.fillStyle = bg;
+              ctx.globalAlpha = bi === 2 ? 0.28 : 0.38;
+              ctx.beginPath();
+              ctx.moveTo(x0 - 24, y0);
+              ctx.lineTo(x0 + 24, y0);
+              ctx.lineTo(x1 + w * 0.20, y1);
+              ctx.lineTo(x1 - w * 0.20, y1);
+              ctx.closePath();
+              ctx.fill();
+            });
+            ctx.restore();
+          }
+
+          // Optional Bokeh & Glare Orbs behind character
+          if (stage3dBokehEnabled && stage3dFrameStyle !== 'clean') {
+            ctx.save();
+            ctx.globalCompositeOperation = 'screen';
+            const orbs = [
+              [0.14, 0.22, 0.085, oshiCol, 0.26], [0.86, 0.28, 0.10, '#fde047', 0.22],
+              [0.22, 0.76, 0.065, '#f472b6', 0.20], [0.80, 0.72, 0.075, oshiCol, 0.24],
+              [0.52, 0.14, 0.055, '#ffffff', 0.22], [0.08, 0.52, 0.045, '#ffffff', 0.18]
+            ];
+            orbs.forEach(([rx, ry, rr, col, al]) => {
+              const rad = Math.min(w, h) * rr;
+              const og = ctx.createRadialGradient(w * rx, h * ry, 2, w * rx, h * ry, rad);
+              og.addColorStop(0, col);
+              og.addColorStop(1, 'rgba(255,255,255,0)');
+              ctx.globalAlpha = al;
+              ctx.fillStyle = og;
+              ctx.beginPath();
+              ctx.arc(w * rx, h * ry, rad, 0, Math.PI * 2);
+              ctx.fill();
+            });
+            ctx.restore();
+          }
+
           ctx.drawImage(img, 0, 0, w, h);
           URL.revokeObjectURL(imgUrl);
 
           const m = GALLERY_3D_MODELS[active3dKey];
+          const charTitle = m ? m.charName : 'UMA STAGE 3D';
+          const outfitSub = m ? m.outfitName.toUpperCase() : '3D SHOWCASE';
           const label = m ? m.label : 'UMA STAGE 3D';
-          ctx.fillStyle = 'rgba(12, 18, 40, 0.72)';
-          const tagW = Math.min(w - 32, Math.max(220, label.length * 10 + 38));
-          ctx.fillRect(16, h - 46, tagW, 30);
-          ctx.fillStyle = '#ffffff';
-          ctx.font = 'italic 900 13px sans-serif';
-          ctx.fillText(`★ ${label}`, 28, h - 26);
+
+          // Frame Overlays (Archive Card / Concert Poster / Polaroid / Clean)
+          if (stage3dFrameStyle === 'card') {
+            ctx.strokeStyle = oshiCol;
+            ctx.lineWidth = Math.max(6, Math.round(w * 0.008));
+            ctx.strokeRect(12, 12, w - 24, h - 24);
+            ctx.strokeStyle = 'rgba(255,255,255,0.45)';
+            ctx.lineWidth = 2;
+            ctx.strokeRect(22, 22, w - 44, h - 44);
+            // Header pill
+            ctx.fillStyle = 'rgba(10, 16, 38, 0.80)';
+            ctx.fillRect(28, 28, Math.min(w - 56, 280), 30);
+            ctx.fillStyle = oshiCol;
+            ctx.font = '900 12px sans-serif';
+            ctx.fillText('BEYOND THE FINISH LINE  •  ARCHIVE 3D', 40, 47);
+            // Footer nameplate
+            const barH = 62;
+            const fg = ctx.createLinearGradient(0, h - barH - 22, 0, h - 12);
+            fg.addColorStop(0, 'rgba(8, 14, 34, 0.15)');
+            fg.addColorStop(1, 'rgba(8, 14, 34, 0.90)');
+            ctx.fillStyle = fg;
+            ctx.fillRect(15, h - barH - 12, w - 30, barH);
+            ctx.fillStyle = '#fde047';
+            ctx.font = '900 13px sans-serif';
+            ctx.fillText('★★★  UMA MUSUME ARCHIVE', 32, h - 46);
+            ctx.fillStyle = '#ffffff';
+            ctx.font = `italic 900 ${Math.max(20, Math.round(w * 0.028))}px sans-serif`;
+            ctx.fillText(`${charTitle}  •  ${outfitSub}`, 32, h - 22);
+          } else if (stage3dFrameStyle === 'poster') {
+            // Bold Concert Live Poster style
+            const topG = ctx.createLinearGradient(0, 0, 0, 88);
+            topG.addColorStop(0, 'rgba(6, 10, 26, 0.88)');
+            topG.addColorStop(1, 'rgba(6, 10, 26, 0)');
+            ctx.fillStyle = topG;
+            ctx.fillRect(0, 0, w, 88);
+            ctx.fillStyle = '#fde047';
+            ctx.font = '900 13px sans-serif';
+            ctx.fillText('★ WINNING LIVE 3D STAGE  •  BEYOND THE FINISH LINE', 26, 34);
+            const botG = ctx.createLinearGradient(0, h - 104, 0, h);
+            botG.addColorStop(0, 'rgba(6, 10, 26, 0)');
+            botG.addColorStop(1, 'rgba(6, 10, 26, 0.94)');
+            ctx.fillStyle = botG;
+            ctx.fillRect(0, h - 104, w, 104);
+            ctx.fillStyle = oshiCol;
+            ctx.fillRect(26, h - 76, 6, 52);
+            ctx.fillStyle = '#ffffff';
+            ctx.font = `italic 900 ${Math.max(26, Math.round(w * 0.036))}px sans-serif`;
+            ctx.fillText(charTitle, 44, h - 46);
+            ctx.fillStyle = '#cbd5e1';
+            ctx.font = '800 14px sans-serif';
+            ctx.fillText(`${outfitSub}  •  SPECIAL EDITION PHOTO`, 44, h - 24);
+          } else if (stage3dFrameStyle === 'polaroid') {
+            ctx.strokeStyle = 'rgba(15, 23, 42, 0.14)';
+            ctx.lineWidth = 2;
+            ctx.strokeRect(0, 0, w, h);
+          }
+          ctx.restore();
+
+          if (isPolaroid) {
+            ctx.fillStyle = '#0f172a';
+            ctx.font = `italic 900 ${Math.max(20, Math.round(w * 0.028))}px sans-serif`;
+            ctx.fillText(`★ ${label}`, padSide + 8, h + padTop + Math.round(padBot * 0.46));
+            ctx.fillStyle = '#64748b';
+            ctx.font = '700 13px sans-serif';
+            ctx.fillText('Beyond the Finish Line — Uma Musume 3D Archive', padSide + 8, h + padTop + Math.round(padBot * 0.76));
+          }
 
           const outUrl = cvs.toDataURL('image/png');
           const a = document.createElement('a');
           a.href = outUrl;
-          a.download = `${(active3dKey || 'uma_stage3d')}.png`;
+          a.download = `${(active3dKey || 'uma_stage3d')}_${stage3dFrameStyle}.png`;
           document.body.appendChild(a);
           a.click();
           a.remove();
-          if (typeof showToast === 'function') showToast('📸 Snapshot saved as PNG!');
+          if (typeof showToast === 'function') showToast(`📸 Photo Booth (${stage3dFrameStyle.toUpperCase()}) saved!`);
         };
         img.src = imgUrl;
       } catch (err) {
