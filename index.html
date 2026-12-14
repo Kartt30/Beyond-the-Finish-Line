@@ -1163,6 +1163,14 @@
       border-color: transparent transparent var(--uma-yellow) transparent;
     }
     .modal-detail-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(42, 93, 250, 0.4); }
+    .modal-3d-btn {
+      display: inline-flex; align-items: center; gap: 6px; border: none; cursor: pointer;
+      padding: 10px 18px; background: linear-gradient(135deg, var(--uma-pink), #7c3aed);
+      color: #fff; font-family: var(--font-display); font-style: italic; font-weight: 900;
+      font-size: 13px; letter-spacing: 0.06em; border-radius: 6px;
+      box-shadow: 0 6px 18px rgba(236, 72, 153, 0.32); transition: all 0.2s;
+    }
+    .modal-3d-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(236, 72, 153, 0.45); }
 
     @media (max-width: 780px) {
       .character-modal-content { flex-direction: column; max-height: 92vh; }
@@ -2318,8 +2326,42 @@
     .stage3d-viewport.bg-sunset { background: radial-gradient(circle at 50% 25%, #3d2148 0%, #16102b 78%); }
     .stage3d-viewport.bg-oshi { background: radial-gradient(circle at 50% 30%, var(--uma-blue) 0%, #0e1736 80%); }
     .stage3d-viewport model-viewer {
+      position: relative; z-index: 2;
       width: 100%; height: 100%; display: block; --poster-color: transparent;
     }
+    .stage3d-floor {
+      position: absolute; left: 50%; bottom: 44px; width: 280px; height: 280px;
+      margin-left: -140px; margin-bottom: -110px; border-radius: 50%; z-index: 1;
+      pointer-events: none; transform: perspective(650px) rotateX(74deg); transform-origin: center center;
+      transition: background 0.3s ease, box-shadow 0.3s ease, opacity 0.25s ease;
+    }
+    .stage3d-floor.stage-none { opacity: 0; }
+    .stage3d-floor.stage-holo {
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.38) 0%, rgba(42, 93, 250, 0.22) 52%, transparent 74%);
+      border: 3px solid rgba(103, 232, 249, 0.72);
+      box-shadow: 0 0 36px rgba(56, 189, 248, 0.48), inset 0 0 28px rgba(255, 121, 208, 0.26);
+    }
+    .stage3d-floor.stage-turf {
+      background: repeating-linear-gradient(90deg, #278c47 0 24px, #31a657 24px 48px);
+      border: 4px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45), inset 0 0 26px rgba(10, 48, 22, 0.48);
+    }
+    .stage3d-floor.stage-podium {
+      background: radial-gradient(circle, #fde68a 0%, #f59e0b 46%, #1e293b 48%, #0f172a 76%);
+      border: 4px solid #facc15;
+      box-shadow: 0 0 42px rgba(250, 204, 21, 0.45), inset 0 0 18px rgba(255, 255, 255, 0.35);
+    }
+    .stage3d-search-input {
+      width: 100%; padding: 8px 11px; border-radius: 10px; border: 2px solid #dce4f7;
+      background: #f8faff; color: var(--uma-blue-deep); font-family: var(--font-body);
+      font-weight: 700; font-size: 12.5px; box-sizing: border-box; outline: none;
+      transition: border-color 0.18s;
+    }
+    .stage3d-search-input:focus { border-color: var(--uma-blue); }
+    body.dark-mode .stage3d-search-input {
+      background: #1a2647; color: #eaf0ff; border-color: #2f4378;
+    }
+    body.dark-mode .stage3d-search-input::placeholder { color: #8ea3d4; }
     .stage3d-model-cards {
       display: flex; flex-direction: column; gap: 8px;
       max-height: 245px; overflow-y: auto; padding-right: 4px;
@@ -10885,19 +10927,25 @@ data-color="#e8b4d8"
 
         <div class="stage3d-shell">
           <div class="stage3d-viewport" id="stage3dViewport">
+            <div class="stage3d-floor stage-holo" id="stage3dFloor"></div>
             <div class="stage3d-hud-top">
               <span class="stage3d-badge" id="stage3dNowBadge">⭐ CHEVAL GRAND &bull; RACEWEAR</span>
               <span class="stage3d-badge">🖱 Drag 360&deg; &bull; Scroll Zoom</span>
             </div>
             <div class="stage3d-hud-bottom">
               <button type="button" class="stage3d-hud-btn" id="stage3dResetCamBtn">↺ Reset View</button>
-              <button type="button" class="stage3d-hud-btn" id="stage3dFullscreenBtn">⛶ Fullscreen</button>
+              <div style="display:flex;gap:6px;pointer-events:auto;">
+                <button type="button" class="stage3d-hud-btn" id="stage3dSnapBtn">📸 Snapshot PNG</button>
+                <button type="button" class="stage3d-hud-btn" id="stage3dFullscreenBtn">⛶ Fullscreen</button>
+              </div>
             </div>
             <model-viewer
               id="umaModelViewer"
-              src="assets/models/cheval_grand_race.glb?v=pose14"
+              src="assets/models/cheval_grand_race.glb?v=anim1"
               alt="Cheval Grand 3D Model"
               camera-controls
+              autoplay
+              animation-name="Idle"
               auto-rotate
               auto-rotate-delay="0"
               rotation-per-second="18deg"
@@ -10916,6 +10964,8 @@ data-color="#e8b4d8"
           <div class="stage3d-controls">
             <div class="stage3d-ctrl-group">
               <span class="stage3d-ctrl-label">⭐ Select Character (<span id="stage3dModelCount">10</span>)</span>
+              <input type="search" id="stage3dCharSearch" class="stage3d-search-input" placeholder="🔍 Search 3D character..." autocomplete="off" />
+              <div id="stage3dEmptySearch" style="display:none;font-size:12px;font-weight:700;color:var(--uma-muted);padding:8px 4px;text-align:center;">No matching 3D character found.</div>
               <div class="stage3d-model-cards" id="stage3dModelCards">
                 <button type="button" class="stage3d-model-card active" data-char-id="cheval">
                   <img src="https://i.pinimg.com/736x/58/9b/a1/589ba14665b14d37af179f438a9abc2f.jpg" alt="Cheval Grand" onerror="this.src='1.png'" />
@@ -10996,6 +11046,16 @@ data-color="#e8b4d8"
             </div>
 
             <div class="stage3d-ctrl-group">
+              <span class="stage3d-ctrl-label">🎭 Motion &amp; Expression</span>
+              <div class="stage3d-btn-row" id="stage3dAnimBtns">
+                <button type="button" class="stage3d-pill active" data-anim="Idle">✨ Idle</button>
+                <button type="button" class="stage3d-pill" data-anim="Cheer">💃 Cheer</button>
+                <button type="button" class="stage3d-pill" data-anim="Wink">😉 Wink</button>
+                <button type="button" class="stage3d-pill" data-anim="">🧍 Pose</button>
+              </div>
+            </div>
+
+            <div class="stage3d-ctrl-group">
               <span class="stage3d-ctrl-label">📷 Camera Presets</span>
               <div class="stage3d-btn-row" id="stage3dCamBtns">
                 <button type="button" class="stage3d-pill active" data-orbit="0deg 82deg 105%" data-target="auto auto auto">🎯 Front</button>
@@ -11006,12 +11066,18 @@ data-color="#e8b4d8"
             </div>
 
             <div class="stage3d-ctrl-group">
-              <span class="stage3d-ctrl-label">🎨 Backdrop &amp; Lighting</span>
+              <span class="stage3d-ctrl-label">🎨 Backdrop &amp; Stage Floor</span>
               <div class="stage3d-btn-row" id="stage3dBgBtns">
                 <button type="button" class="stage3d-pill active" data-bg="">🌙 Night</button>
                 <button type="button" class="stage3d-pill" data-bg="bg-studio">☀️ Studio</button>
                 <button type="button" class="stage3d-pill" data-bg="bg-sunset">🌆 Dusk</button>
                 <button type="button" class="stage3d-pill" data-bg="bg-oshi">🎨 Oshi</button>
+              </div>
+              <div class="stage3d-btn-row" id="stage3dFloorBtns" style="margin-top:4px;">
+                <button type="button" class="stage3d-pill active" data-floor="stage-holo">💠 Holo</button>
+                <button type="button" class="stage3d-pill" data-floor="stage-turf">🌱 Turf</button>
+                <button type="button" class="stage3d-pill" data-floor="stage-podium">🏆 Podium</button>
+                <button type="button" class="stage3d-pill" data-floor="stage-none">🚫 None</button>
               </div>
               <span class="stage3d-ctrl-label" style="margin-top:4px;">💡 Brightness: <strong id="stage3dExpVal">1.05</strong></span>
               <input type="range" id="stage3dExpRange" min="0.5" max="1.8" step="0.05" value="1.05" class="music-range" style="background:#cbd8f7;" />
@@ -11178,7 +11244,10 @@ data-color="#e8b4d8"
             <button class="modal-nav-btn" id="modalPrevBtn">&laquo; PREV</button>
             <button class="modal-nav-btn" id="modalNextBtn">NEXT &raquo;</button>
           </div>
-          <a id="modalDetailBtn" href="#" target="_blank" class="modal-detail-btn">WIKI DETAIL &raquo;</a>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <button type="button" id="modalView3dBtn" class="modal-3d-btn" style="display:none;">🧊 3D VIEW</button>
+            <a id="modalDetailBtn" href="#" target="_blank" class="modal-detail-btn">WIKI DETAIL &raquo;</a>
+          </div>
         </div>
       </div>
     </div>
@@ -11340,7 +11409,21 @@ data-color="#e8b4d8"
     const VALID_LOCAL_VOICES = new Set(["AI.mp3", "HAru.mp3", "KITASAN.mp3", "Oguri.mp3", "Opera.mp3", "UMA.mp3", "bakushin.mp3", "cafe.mp3", "cap.mp3", "condor.mp3", "daiwa.mp3", "diko.mp3", "fufutaro.mp3", "gentil.mp3", "goldship.mp3", "grass.mp3", "hallo.mp3", "mambo.mp3", "mambo1.mp3", "mbg.mp3", "mpoi.mp3", "nice.mp3", "ost-uma-gacha-menu.mp3", "ship.mp3", "suzuka.mp3", "tachyon.mp3", "teio.mp3", "turbo.mp3", "vodka.mp3", "week.mp3", "winning.mp3"]);
     const isValidVoice = (v) => Boolean(v && (VALID_LOCAL_VOICES.has(v) || /^https?:\/\//i.test(v)));
     const NAME_ALIASES = {
-      'SYMBOLI RUDOLF': 'SYMBOLY RUDOLF'
+      'SYMBOLI RUDOLF': 'SYMBOLY RUDOLF',
+      'SILENCE SUZUKA': 'SILENT SUZUKA'
+    };
+    const CHAR_NAME_TO_3D_ID = {
+      'CHEVAL GRAND': 'cheval',
+      'AGNES TACHYON': 'tachyon',
+      'MANHATTAN CAFE': 'cafe',
+      'ALMOND EYE': 'almond',
+      'DREAM JOURNEY': 'dream',
+      'OGURI CAP': 'oguri',
+      'TOKAI TEIO': 'teio',
+      'SILENT SUZUKA': 'suzuka',
+      'SILENCE SUZUKA': 'suzuka',
+      'GOLD SHIP': 'goldship',
+      'FOREVER YOUNG': 'foreveryoung'
     };
 
     let currentPage = 1;
@@ -12143,6 +12226,23 @@ data-color="#e8b4d8"
 
       const cardLink = card.querySelector('.content a');
       modalDetailBtn.href = cardLink ? cardLink.getAttribute('href') : '#';
+      const modal3dBtn = document.getElementById('modalView3dBtn');
+      const target3dId = CHAR_NAME_TO_3D_ID[(card.dataset.name || '').toUpperCase()] || '';
+      if (modal3dBtn) {
+        if (target3dId) {
+          modal3dBtn.style.display = 'inline-flex';
+          modal3dBtn.onclick = () => {
+            characterModal.style.display = 'none';
+            stopCharacterVoice();
+            switchPage('stage3d', true);
+            window.select3dCharacterById?.(target3dId);
+            document.getElementById('page-stage3d')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          };
+        } else {
+          modal3dBtn.style.display = 'none';
+          modal3dBtn.onclick = null;
+        }
+      }
       syncModalFavButton();
 
       stopCharacterVoice();
@@ -14469,33 +14569,33 @@ data-color="#e8b4d8"
 
     /* ── 21. 3D UMA MUSUME MODEL VIEWER (GOOGLE MODEL-VIEWER) ── */
     const GALLERY_3D_MODELS = {
-      chevalRace:    { label: 'CHEVAL GRAND • RACEWEAR',   outfitName: 'Racewear',        charId: 'cheval',  charName: 'CHEVAL GRAND',   url: 'assets/models/cheval_grand_race.glb?v=pose14' },
-      chevalCasual:  { label: 'CHEVAL GRAND • CASUAL',     outfitName: 'Casual',          charId: 'cheval',  charName: 'CHEVAL GRAND',   url: 'assets/models/cheval_grand_casual.glb?v=pose14' },
-      chevalSummer:  { label: 'CHEVAL GRAND • SUMMER',     outfitName: 'Summer Swimsuit', charId: 'cheval',  charName: 'CHEVAL GRAND',   url: 'assets/models/cheval_grand_summer.glb?v=pose12' },
-      tachyonRace:   { label: 'AGNES TACHYON • RACEWEAR',  outfitName: 'Racewear',        charId: 'tachyon', charName: 'AGNES TACHYON',  url: 'assets/models/tachyon_race.glb?v=pose11' },
-      tachyonSigma:  { label: 'AGNES TACHYON • SIGMA',     outfitName: 'Alt • Sigma',     charId: 'tachyon', charName: 'AGNES TACHYON',  url: 'assets/models/tachyon_sigma.glb?v=pose13' },
-      tachyonSummer: { label: 'AGNES TACHYON • SUMMER',    outfitName: 'Summer Lab',      charId: 'tachyon', charName: 'AGNES TACHYON',  url: 'assets/models/tachyon_summer.glb?v=pose13' },
-      tachyonCasual: { label: 'AGNES TACHYON • CASUAL',    outfitName: 'Casual',          charId: 'tachyon', charName: 'AGNES TACHYON',  url: 'assets/models/tachyon_casual.glb?v=pose11' },
-      cafeRace:      { label: 'MANHATTAN CAFE • RACEWEAR', outfitName: 'Racewear',        charId: 'cafe',    charName: 'MANHATTAN CAFE', url: 'assets/models/cafe_race.glb?v=pose9' },
-      cafeWedding:   { label: 'MANHATTAN CAFE • WEDDING',  outfitName: 'Wedding Dress',   charId: 'cafe',    charName: 'MANHATTAN CAFE', url: 'assets/models/cafe_wedding.glb?v=pose9' },
-      almondRace:    { label: 'ALMOND EYE • RACEWEAR',     outfitName: 'Racewear',        charId: 'almond',  charName: 'ALMOND EYE',     url: 'assets/models/almond_eye_race.glb?v=pose9' },
-      almondCasual:  { label: 'ALMOND EYE • CASUAL',       outfitName: 'Casual',          charId: 'almond',  charName: 'ALMOND EYE',     url: 'assets/models/almond_eye_casual.glb?v=pose9' },
-      dreamRace:     { label: 'DREAM JOURNEY • RACEWEAR',  outfitName: 'Racewear',        charId: 'dream',   charName: 'DREAM JOURNEY',  url: 'assets/models/dream_journey_race.glb?v=pose9' },
-      dreamCasual:   { label: 'DREAM JOURNEY • CASUAL',    outfitName: 'Casual',          charId: 'dream',   charName: 'DREAM JOURNEY',  url: 'assets/models/dream_journey_casual.glb?v=pose9' },
-      dreamXmas:         { label: 'DREAM JOURNEY • CHRISTMAS',    outfitName: 'Christmas',         charId: 'dream',        charName: 'DREAM JOURNEY',  url: 'assets/models/dream_journey_xmas.glb?v=pose9' },
-      oguriRace:         { label: 'OGURI CAP • RACEWEAR',         outfitName: 'Racewear',          charId: 'oguri',        charName: 'OGURI CAP',      url: 'assets/models/oguri_cap_race.glb?v=pose1' },
-      oguriAnime:        { label: 'OGURI CAP • ANIME',            outfitName: 'Anime Collab',      charId: 'oguri',        charName: 'OGURI CAP',      url: 'assets/models/oguri_cap_anime.glb?v=pose1' },
-      teioRace:          { label: 'TOKAI TEIO • RACEWEAR',        outfitName: 'Racewear',          charId: 'teio',         charName: 'TOKAI TEIO',     url: 'assets/models/tokai_teio_race.glb?v=pose1' },
-      teioAnime:         { label: 'TOKAI TEIO • ANIME',           outfitName: 'Anime Collab',      charId: 'teio',         charName: 'TOKAI TEIO',     url: 'assets/models/tokai_teio_anime.glb?v=pose1' },
-      teioCasual:        { label: 'TOKAI TEIO • CASUAL',          outfitName: 'Casual',            charId: 'teio',         charName: 'TOKAI TEIO',     url: 'assets/models/tokai_teio_casual.glb?v=pose1' },
-      teioFestival:      { label: 'TOKAI TEIO • FESTIVAL',        outfitName: 'Festival',          charId: 'teio',         charName: 'TOKAI TEIO',     url: 'assets/models/tokai_teio_festival.glb?v=pose1' },
-      suzukaRace:        { label: 'SILENCE SUZUKA • RACEWEAR',    outfitName: 'Racewear',          charId: 'suzuka',       charName: 'SILENCE SUZUKA', url: 'assets/models/silence_suzuka_race.glb?v=pose1' },
-      suzukaCasual:      { label: 'SILENCE SUZUKA • CASUAL',      outfitName: 'Casual',            charId: 'suzuka',       charName: 'SILENCE SUZUKA', url: 'assets/models/silence_suzuka_casual.glb?v=pose1' },
-      suzukaSummer:      { label: 'SILENCE SUZUKA • SUMMER',      outfitName: 'Summer Swimsuit',   charId: 'suzuka',       charName: 'SILENCE SUZUKA', url: 'assets/models/silence_suzuka_summer.glb?v=pose1' },
-      goldshipRace:      { label: 'GOLD SHIP • RACEWEAR',         outfitName: 'Racewear',          charId: 'goldship',     charName: 'GOLD SHIP',      url: 'assets/models/gold_ship_race.glb?v=pose1' },
-      goldshipSummer:    { label: 'GOLD SHIP • SUMMER',           outfitName: 'Summer Swimsuit',   charId: 'goldship',     charName: 'GOLD SHIP',      url: 'assets/models/gold_ship_summer.glb?v=pose1' },
-      goldshipLarc:      { label: 'GOLD SHIP • PROJECT L\'ARC',   outfitName: 'Project L\'Arc',    charId: 'goldship',     charName: 'GOLD SHIP',      url: 'assets/models/gold_ship_larc.glb?v=pose1' },
-      foreveryoungRace:  { label: 'FOREVER YOUNG • RACEWEAR',     outfitName: 'Racewear',          charId: 'foreveryoung', charName: 'FOREVER YOUNG',  url: 'assets/models/forever_young_race.glb?v=pose1' }
+      chevalRace:        { label: 'CHEVAL GRAND • RACEWEAR',        outfitName: 'Racewear',        charId: 'cheval',       charName: 'CHEVAL GRAND',   url: 'assets/models/cheval_grand_race.glb?v=anim1' },
+      chevalCasual:      { label: 'CHEVAL GRAND • CASUAL',          outfitName: 'Casual',          charId: 'cheval',       charName: 'CHEVAL GRAND',   url: 'assets/models/cheval_grand_casual.glb?v=anim1' },
+      chevalSummer:      { label: 'CHEVAL GRAND • SUMMER',          outfitName: 'Summer Swimsuit', charId: 'cheval',       charName: 'CHEVAL GRAND',   url: 'assets/models/cheval_grand_summer.glb?v=anim1' },
+      tachyonRace:       { label: 'AGNES TACHYON • RACEWEAR',       outfitName: 'Racewear',        charId: 'tachyon',      charName: 'AGNES TACHYON',  url: 'assets/models/tachyon_race.glb?v=anim1' },
+      tachyonSigma:      { label: 'AGNES TACHYON • SIGMA',          outfitName: 'Alt • Sigma',     charId: 'tachyon',      charName: 'AGNES TACHYON',  url: 'assets/models/tachyon_sigma.glb?v=anim1' },
+      tachyonSummer:     { label: 'AGNES TACHYON • SUMMER',         outfitName: 'Summer Lab',      charId: 'tachyon',      charName: 'AGNES TACHYON',  url: 'assets/models/tachyon_summer.glb?v=anim1' },
+      tachyonCasual:     { label: 'AGNES TACHYON • CASUAL',         outfitName: 'Casual',          charId: 'tachyon',      charName: 'AGNES TACHYON',  url: 'assets/models/tachyon_casual.glb?v=anim1' },
+      cafeRace:          { label: 'MANHATTAN CAFE • RACEWEAR',      outfitName: 'Racewear',        charId: 'cafe',         charName: 'MANHATTAN CAFE', url: 'assets/models/cafe_race.glb?v=anim1' },
+      cafeWedding:       { label: 'MANHATTAN CAFE • WEDDING',       outfitName: 'Wedding Dress',   charId: 'cafe',         charName: 'MANHATTAN CAFE', url: 'assets/models/cafe_wedding.glb?v=anim1' },
+      almondRace:        { label: 'ALMOND EYE • RACEWEAR',          outfitName: 'Racewear',        charId: 'almond',       charName: 'ALMOND EYE',     url: 'assets/models/almond_eye_race.glb?v=anim1' },
+      almondCasual:      { label: 'ALMOND EYE • CASUAL',            outfitName: 'Casual',          charId: 'almond',       charName: 'ALMOND EYE',     url: 'assets/models/almond_eye_casual.glb?v=anim1' },
+      dreamRace:         { label: 'DREAM JOURNEY • RACEWEAR',       outfitName: 'Racewear',        charId: 'dream',        charName: 'DREAM JOURNEY',  url: 'assets/models/dream_journey_race.glb?v=anim1' },
+      dreamCasual:       { label: 'DREAM JOURNEY • CASUAL',         outfitName: 'Casual',          charId: 'dream',        charName: 'DREAM JOURNEY',  url: 'assets/models/dream_journey_casual.glb?v=anim1' },
+      dreamXmas:         { label: 'DREAM JOURNEY • CHRISTMAS',      outfitName: 'Christmas',       charId: 'dream',        charName: 'DREAM JOURNEY',  url: 'assets/models/dream_journey_xmas.glb?v=anim1' },
+      oguriRace:         { label: 'OGURI CAP • RACEWEAR',           outfitName: 'Racewear',        charId: 'oguri',        charName: 'OGURI CAP',      url: 'assets/models/oguri_cap_race.glb?v=anim1' },
+      oguriAnime:        { label: 'OGURI CAP • ANIME',              outfitName: 'Anime Collab',    charId: 'oguri',        charName: 'OGURI CAP',      url: 'assets/models/oguri_cap_anime.glb?v=anim1' },
+      teioRace:          { label: 'TOKAI TEIO • RACEWEAR',          outfitName: 'Racewear',        charId: 'teio',         charName: 'TOKAI TEIO',     url: 'assets/models/tokai_teio_race.glb?v=anim1' },
+      teioAnime:         { label: 'TOKAI TEIO • ANIME',             outfitName: 'Anime Collab',    charId: 'teio',         charName: 'TOKAI TEIO',     url: 'assets/models/tokai_teio_anime.glb?v=anim1' },
+      teioCasual:        { label: 'TOKAI TEIO • CASUAL',            outfitName: 'Casual',          charId: 'teio',         charName: 'TOKAI TEIO',     url: 'assets/models/tokai_teio_casual.glb?v=anim1' },
+      teioFestival:      { label: 'TOKAI TEIO • FESTIVAL',          outfitName: 'Festival',        charId: 'teio',         charName: 'TOKAI TEIO',     url: 'assets/models/tokai_teio_festival.glb?v=anim1' },
+      suzukaRace:        { label: 'SILENCE SUZUKA • RACEWEAR',      outfitName: 'Racewear',        charId: 'suzuka',       charName: 'SILENCE SUZUKA', url: 'assets/models/silence_suzuka_race.glb?v=anim1' },
+      suzukaCasual:      { label: 'SILENCE SUZUKA • CASUAL',        outfitName: 'Casual',          charId: 'suzuka',       charName: 'SILENCE SUZUKA', url: 'assets/models/silence_suzuka_casual.glb?v=anim1' },
+      suzukaSummer:      { label: 'SILENCE SUZUKA • SUMMER',        outfitName: 'Summer Swimsuit', charId: 'suzuka',       charName: 'SILENCE SUZUKA', url: 'assets/models/silence_suzuka_summer.glb?v=anim1' },
+      goldshipRace:      { label: 'GOLD SHIP • RACEWEAR',           outfitName: 'Racewear',        charId: 'goldship',     charName: 'GOLD SHIP',      url: 'assets/models/gold_ship_race.glb?v=anim1' },
+      goldshipSummer:    { label: 'GOLD SHIP • SUMMER',             outfitName: 'Summer Swimsuit', charId: 'goldship',     charName: 'GOLD SHIP',      url: 'assets/models/gold_ship_summer.glb?v=anim1' },
+      goldshipLarc:      { label: 'GOLD SHIP • PROJECT L\'ARC',     outfitName: 'Project L\'Arc',  charId: 'goldship',     charName: 'GOLD SHIP',      url: 'assets/models/gold_ship_larc.glb?v=anim1' },
+      foreveryoungRace:  { label: 'FOREVER YOUNG • RACEWEAR',       outfitName: 'Racewear',        charId: 'foreveryoung', charName: 'FOREVER YOUNG',  url: 'assets/models/forever_young_race.glb?v=anim1' }
     };
     const GALLERY_3D_CHAR_OUTFITS = {
       cheval:       ['chevalRace', 'chevalCasual', 'chevalSummer'],
@@ -14512,10 +14612,43 @@ data-color="#e8b4d8"
 
     let active3dKey = 'chevalRace';
     let active3dChar = 'cheval';
+    let active3dAnim = 'Idle';
     const mvEl = document.getElementById('umaModelViewer');
     const mvBadge = document.getElementById('stage3dNowBadge');
     const mvViewport = document.getElementById('stage3dViewport');
+    const mvFloor = document.getElementById('stage3dFloor');
     const outfitRowEl = document.getElementById('stage3dOutfitRow');
+
+    function apply3dAnimation() {
+      if (!mvEl) return;
+      const avail = Array.isArray(mvEl.availableAnimations) ? mvEl.availableAnimations : [];
+      if (!active3dAnim) {
+        if (avail.includes('Idle')) mvEl.animationName = 'Idle';
+        else if (avail.length) mvEl.animationName = avail[0];
+        if (typeof mvEl.pause === 'function') mvEl.pause();
+        try { mvEl.currentTime = 0; } catch (_) {}
+        return;
+      }
+      const chosen = avail.includes(active3dAnim) ? active3dAnim : (avail[0] || '');
+      if (chosen) {
+        mvEl.animationName = chosen;
+        if (typeof mvEl.play === 'function') mvEl.play();
+      }
+    }
+
+    mvEl?.addEventListener('load', () => {
+      apply3dAnimation();
+    });
+
+    mvEl?.addEventListener('camera-change', () => {
+      if (!mvFloor || typeof mvEl.getCameraOrbit !== 'function') return;
+      try {
+        const orbit = mvEl.getCameraOrbit();
+        const phiDeg = (orbit.phi * 180) / Math.PI;
+        const tilt = Math.max(18, Math.min(84, phiDeg * 0.9));
+        mvFloor.style.transform = `perspective(650px) rotateX(${tilt.toFixed(1)}deg)`;
+      } catch (_) {}
+    });
 
     function render3dOutfits(charId) {
       if (!outfitRowEl) return;
@@ -14548,7 +14681,12 @@ data-color="#e8b4d8"
       if (!keys || !keys.length) return;
       const nextKey = keys.includes(active3dKey) ? active3dKey : keys[0];
       select3dModel(nextKey);
+      const activeBtn = document.querySelector(`#stage3dModelCards .stage3d-model-card[data-char-id="${charId}"]`);
+      if (activeBtn && typeof activeBtn.scrollIntoView === 'function') {
+        activeBtn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+      }
     }
+    window.select3dCharacterById = select3dCharacter;
 
     document.querySelectorAll('#stage3dModelCards .stage3d-model-card').forEach((btn) => {
       btn.addEventListener('click', () => select3dCharacter(btn.getAttribute('data-char-id')));
@@ -14556,11 +14694,102 @@ data-color="#e8b4d8"
 
     render3dOutfits(active3dChar);
 
+    document.getElementById('stage3dCharSearch')?.addEventListener('input', (e) => {
+      const q = (e.target.value || '').trim().toLowerCase();
+      let shown = 0;
+      document.querySelectorAll('#stage3dModelCards .stage3d-model-card').forEach((btn) => {
+        const title = (btn.querySelector('strong')?.textContent || '').toLowerCase();
+        const ok = !q || title.includes(q);
+        btn.style.display = ok ? '' : 'none';
+        if (ok) shown++;
+      });
+      const emptyEl = document.getElementById('stage3dEmptySearch');
+      if (emptyEl) emptyEl.style.display = shown === 0 ? 'block' : 'none';
+    });
+
+    document.querySelectorAll('#stage3dAnimBtns .stage3d-pill').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#stage3dAnimBtns .stage3d-pill').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        active3dAnim = btn.getAttribute('data-anim') || '';
+        apply3dAnimation();
+      });
+    });
+
+    document.querySelectorAll('#stage3dFloorBtns .stage3d-pill').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#stage3dFloorBtns .stage3d-pill').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        if (!mvFloor) return;
+        mvFloor.classList.remove('stage-holo', 'stage-turf', 'stage-podium', 'stage-none');
+        const cls = btn.getAttribute('data-floor') || 'stage-holo';
+        mvFloor.classList.add(cls);
+      });
+    });
+
     document.getElementById('stage3dResetCamBtn')?.addEventListener('click', () => {
       if (!mvEl) return;
       mvEl.setAttribute('camera-orbit', '0deg 82deg 105%');
       mvEl.setAttribute('camera-target', 'auto auto auto');
       document.querySelectorAll('#stage3dCamBtns .stage3d-pill').forEach((b, idx) => b.classList.toggle('active', idx === 0));
+    });
+
+    document.getElementById('stage3dSnapBtn')?.addEventListener('click', async () => {
+      if (!mvEl) return;
+      try {
+        const blob = typeof mvEl.toBlob === 'function'
+          ? await mvEl.toBlob({ mimeType: 'image/png', idealAspect: true })
+          : null;
+        if (!blob) {
+          if (typeof showToast === 'function') showToast('Snapshot not supported on this browser.');
+          return;
+        }
+        const imgUrl = URL.createObjectURL(blob);
+        const img = new Image();
+        img.onload = () => {
+          const w = img.naturalWidth || mvEl.clientWidth || 960;
+          const h = img.naturalHeight || mvEl.clientHeight || 720;
+          const cvs = document.createElement('canvas');
+          cvs.width = w;
+          cvs.height = h;
+          const ctx = cvs.getContext('2d');
+          const bgStops = mvViewport?.classList.contains('bg-studio')
+            ? ['#ffffff', '#dce6f7']
+            : mvViewport?.classList.contains('bg-sunset')
+              ? ['#3d2148', '#16102b']
+              : mvViewport?.classList.contains('bg-oshi')
+                ? ['#2a5dfa', '#0e1736']
+                : ['#1d2d66', '#0b1126'];
+          const grad = ctx.createRadialGradient(w * 0.5, h * 0.35, 10, w * 0.5, h * 0.45, Math.max(w, h) * 0.72);
+          grad.addColorStop(0, bgStops[0]);
+          grad.addColorStop(1, bgStops[1]);
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, w, h);
+          ctx.drawImage(img, 0, 0, w, h);
+          URL.revokeObjectURL(imgUrl);
+
+          const m = GALLERY_3D_MODELS[active3dKey];
+          const label = m ? m.label : 'UMA STAGE 3D';
+          ctx.fillStyle = 'rgba(12, 18, 40, 0.72)';
+          const tagW = Math.min(w - 32, Math.max(220, label.length * 10 + 38));
+          ctx.fillRect(16, h - 46, tagW, 30);
+          ctx.fillStyle = '#ffffff';
+          ctx.font = 'italic 900 13px sans-serif';
+          ctx.fillText(`★ ${label}`, 28, h - 26);
+
+          const outUrl = cvs.toDataURL('image/png');
+          const a = document.createElement('a');
+          a.href = outUrl;
+          a.download = `${(active3dKey || 'uma_stage3d')}.png`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          if (typeof showToast === 'function') showToast('📸 Snapshot saved as PNG!');
+        };
+        img.src = imgUrl;
+      } catch (err) {
+        if (typeof showToast === 'function') showToast('Unable to capture 3D snapshot.');
+      }
     });
 
     document.getElementById('stage3dFullscreenBtn')?.addEventListener('click', () => {
