@@ -14787,6 +14787,9 @@ data-color="#e8b4d8"
     let stage3dConcertMode = false;
     let stage3dFloorTheme = 'stage-holo';
     let stage3dFloorMesh = null;
+    let stage3dFloorBaseQuat = null;
+    let stage3dFloorSpin = 0;
+    let stage3dFloorUpAxis = null;
     let stage3dFloorCanvas = null;
     let stage3dFloorTex = null;
     let stage3dFrameStyle = 'card';
@@ -14965,18 +14968,19 @@ data-color="#e8b4d8"
       else if (mvNeedsRenderFn) mvNeedsRenderFn();
     }
 
-    function init3dStageFloorMesh(scene, sampleMesh, hipBone, ankleL, ankleR) {
+    function init3dStageFloorMesh(scene, sampleMesh, hipBone, ankleL, ankleR, toeL, toeR) {
       if (stage3dFloorMesh && stage3dFloorMesh.parent) {
         try { stage3dFloorMesh.parent.remove(stage3dFloorMesh); } catch (_) {}
       }
       stage3dFloorMesh = null;
+      stage3dFloorBaseQuat = null;
+      stage3dFloorSpin = 0;
       if (!scene || !sampleMesh || !sampleMesh.geometry || !sampleMesh.material) {
         if (mvFloor) mvFloor.classList.remove('is-3d-active');
         return;
       }
       try {
         // CRITICAL: Never instantiate THREE.SkinnedMesh for the static floor disc!
-        // Use a non-skinned Mesh constructor if present, or unwrap SkinnedMesh's ES6 superclass (THREE.Mesh).
         let plainMeshCtor = null;
         let TexCtor = null;
         scene.traverse((o) => {
@@ -14995,21 +14999,16 @@ data-color="#e8b4d8"
           if (mvFloor) mvFloor.classList.remove('is-3d-active');
           return;
         }
-        // Attach to Blender glTF root ('Scene') so the disc moves rigidly with the model!
+        // Attach to model-viewer's pivot (world Y-up, rotates with auto-rotate) or highest root inside scene!
         let floorHost = null;
-        let cur = hipBone || sampleMesh;
-        while (cur && cur !== scene) {
-          if (cur.name === 'Scene' || cur.name === 'AuxScene') {
-            floorHost = cur;
-            break;
-          }
-          cur = cur.parent;
-        }
-        if (!floorHost) {
-          cur = sampleMesh;
+        if (scene.pivot && typeof scene.pivot.add === 'function') {
+          floorHost = scene.pivot;
+        } else {
+          let cur = sampleMesh;
           while (cur && cur.parent && cur.parent !== scene) cur = cur.parent;
           floorHost = cur || scene;
         }
+        if (typeof floorHost.updateMatrixWorld === 'function') floorHost.updateMatrixWorld(true);
 
         if (!stage3dFloorCanvas) {
           stage3dFloorCanvas = document.createElement('canvas');
@@ -15024,7 +15023,7 @@ data-color="#e8b4d8"
         tex.needsUpdate = true;
         stage3dFloorTex = tex;
 
-        const R = 0.64; // 1.28m diameter real 3D stage podium right beneath her planted soles
+        const R = 0.62; // 1.24m diameter flat horizontal stage ring right beneath her soles
         const geom = new GeomCtor();
         const posArr = new Float32Array([
           -R, 0, -R,   R, 0, -R,   R, 0,  R,
@@ -15061,19 +15060,52 @@ data-color="#e8b4d8"
 
         const disc = new MeshCtor(geom, mat);
         disc.name = 'UmaStage3dFloorMesh';
-        // Center disc directly under midpoint of her two planted ankles in floorHost local space!
-        let fx = 0, fz = 0;
-        if (ankleL && ankleR && typeof floorHost.worldToLocal === 'function' && _tmpV1) {
-          const pL = _tmpV1.clone().setFromMatrixPosition(ankleL.matrixWorld);
-          const pR = _tmpV1.clone().setFromMatrixPosition(ankleR.matrixWorld);
-          const midW = pL.add(pR).multiplyScalar(0.5);
-          floorHost.worldToLocal(midW);
-          if (Number.isFinite(midW.x) && Number.isFinite(midW.z)) {
-            fx = midW.x;
-            fz = midW.z;
+
+        // CRITICAL: Counter-rotate by floorHost's world quaternion so disc is ALWAYS 100% FLAT HORIZONTAL
+        // in world space (even if host has a -90 deg X Blender/Sketchfab Z-up rotation!).
+        const QuatCtor = disc.quaternion.constructor;
+        const Vec3Ctor = disc.position.constructor;
+        const hostWorldQ = new QuatCtor();
+        if (typeof floorHost.getWorldQuaternion === 'function') {
+          floorHost.getWorldQuaternion(hostWorldQ);
+          disc.quaternion.copy(hostWorldQ).invert();
+        }
+        stage3dFloorBaseQuat = disc.quaternion.clone();
+        stage3dFloorUpAxis = new Vec3Ctor(0, 1, 0);
+
+        // Compensate non-unit world scale on floorHost so ring is always exact 1.24m diameter!
+        if (typeof floorHost.getWorldScale === 'function') {
+          const hs = new Vec3Ctor(1, 1, 1);
+          floorHost.getWorldScale(hs);
+          if (Math.abs(hs.x) > 1e-4 && Math.abs(hs.y) > 1e-4 && Math.abs(hs.z) > 1e-4) {
+            disc.scale.set(1 / hs.x, 1 / hs.y, 1 / hs.z);
           }
         }
-        disc.position.set(fx, 0.002, fz);
+
+        // Exact world-space floor center: X/Z = midpoint of Ankle_L & Ankle_R, Y = true shoe sole plane!
+        const floorW = new Vec3Ctor(0, 0.002, 0);
+        if (ankleL && ankleR) {
+          const pL = new Vec3Ctor().setFromMatrixPosition(ankleL.matrixWorld);
+          const pR = new Vec3Ctor().setFromMatrixPosition(ankleR.matrixWorld);
+          floorW.x = 0.5 * (pL.x + pR.x);
+          floorW.z = 0.5 * (pL.z + pR.z);
+          // True floor Y: prefer model-viewer's exact contact shadow plane Y, else Toe/Ankle estimate!
+          let soleY = Math.min(pL.y, pR.y) - 0.105;
+          if (scene.shadow && typeof scene.shadow.getWorldPosition === 'function') {
+            const sp = new Vec3Ctor();
+            scene.shadow.getWorldPosition(sp);
+            if (Number.isFinite(sp.y)) soleY = sp.y;
+          } else if (toeL && toeR) {
+            const tL = new Vec3Ctor().setFromMatrixPosition(toeL.matrixWorld);
+            const tR = new Vec3Ctor().setFromMatrixPosition(toeR.matrixWorld);
+            soleY = Math.min(tL.y, tR.y) - 0.026;
+          }
+          floorW.y = soleY + 0.002;
+        }
+        if (typeof floorHost.worldToLocal === 'function') {
+          floorHost.worldToLocal(floorW);
+        }
+        disc.position.copy(floorW);
         disc.renderOrder = 1;
         disc.visible = (stage3dFloorTheme !== 'stage-none');
         floorHost.add(disc);
@@ -15248,7 +15280,7 @@ data-color="#e8b4d8"
 
       try { mvThreeScene.updateMatrixWorld(true); } catch (_) {}
 
-      let Vec3 = null, Quat = null, sampleMesh = null, ankleL = null, ankleR = null;
+      let Vec3 = null, Quat = null, sampleMesh = null, ankleL = null, ankleR = null, toeL = null, toeR = null;
       const rawBones = [];
       mvThreeScene.traverse((obj) => {
         if (!sampleMesh && obj && obj.isMesh && obj.name !== 'UmaStage3dFloorMesh' && obj.geometry && obj.material) {
@@ -15264,16 +15296,18 @@ data-color="#e8b4d8"
           if (!springChestBone && /^Chest_/i.test(n) && !/Handle|_end_/i.test(n)) springChestBone = obj;
           if (!ankleL && /^Ankle_L_/i.test(n) && !/Handle|_end_/i.test(n)) ankleL = obj;
           if (!ankleR && /^Ankle_R_/i.test(n) && !/Handle|_end_/i.test(n)) ankleR = obj;
+          if (!toeL && /^Toe_L_/i.test(n) && !/Handle|_end_/i.test(n)) toeL = obj;
+          if (!toeR && /^Toe_R_/i.test(n) && !/Handle|_end_/i.test(n)) toeR = obj;
         }
       });
       if (!Vec3 || !Quat || !rawBones.length) {
-        init3dStageFloorMesh(mvThreeScene, sampleMesh, springHipBone, ankleL, ankleR);
+        init3dStageFloorMesh(mvThreeScene, sampleMesh, springHipBone, ankleL, ankleR, toeL, toeR);
         return;
       }
       _tmpQ1 = new Quat();
       _tmpQ2 = new Quat();
       _tmpV1 = new Vec3();
-      init3dStageFloorMesh(mvThreeScene, sampleMesh, springHipBone, ankleL, ankleR);
+      init3dStageFloorMesh(mvThreeScene, sampleMesh, springHipBone, ankleL, ankleR, toeL, toeR);
 
       const centerW = new Vec3(0, 0.85, 0);
       if (springHipBone) centerW.setFromMatrixPosition(springHipBone.matrixWorld);
@@ -15522,8 +15556,10 @@ data-color="#e8b4d8"
         }
       }
 
-      if (stage3dFloorMesh && stage3dFloorMesh.visible && (stage3dFloorTheme === 'stage-holo' || stage3dConcertMode)) {
-        stage3dFloorMesh.rotation.y += dt * (stage3dConcertMode ? 0.36 : 0.12);
+      if (stage3dFloorMesh && stage3dFloorMesh.visible && stage3dFloorBaseQuat && stage3dFloorUpAxis && _tmpQ1 && (stage3dFloorTheme === 'stage-holo' || stage3dConcertMode)) {
+        stage3dFloorSpin += dt * (stage3dConcertMode ? 0.36 : 0.12);
+        _tmpQ1.setFromAxisAngle(stage3dFloorUpAxis, stage3dFloorSpin);
+        stage3dFloorMesh.quaternion.copy(stage3dFloorBaseQuat).multiply(_tmpQ1);
         anyMoved = true;
       }
 
