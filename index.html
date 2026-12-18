@@ -2335,6 +2335,7 @@
       pointer-events: none; transform: perspective(650px) rotateX(74deg); transform-origin: center center;
       transition: background 0.3s ease, box-shadow 0.3s ease, opacity 0.25s ease;
     }
+    .stage3d-floor.is-3d-active { opacity: 0 !important; visibility: hidden; }
     .stage3d-floor.stage-none { opacity: 0; }
     .stage3d-floor.stage-holo {
       background: radial-gradient(circle, rgba(56, 189, 248, 0.38) 0%, rgba(42, 93, 250, 0.22) 52%, transparent 74%);
@@ -11025,7 +11026,7 @@ data-color="#e8b4d8"
             </div>
             <model-viewer
               id="umaModelViewer"
-              src="assets/models/cheval_grand_race.glb?v=anim6"
+              src="assets/models/cheval_grand_race.glb?v=anim7"
               alt="Cheval Grand 3D Model"
               camera-controls
               autoplay
@@ -11039,9 +11040,10 @@ data-color="#e8b4d8"
               tone-mapping="neutral"
               exposure="1.05"
               environment-image="neutral"
-              camera-orbit="0deg 82deg 105%"
-              min-camera-orbit="auto 15deg auto"
-              max-camera-orbit="auto 110deg auto"
+              camera-orbit="0deg 82deg 108%"
+              camera-target="0m 0.78m 0m"
+              min-camera-orbit="auto 18deg auto"
+              max-camera-orbit="auto 94deg auto"
               interaction-prompt="none"
             ></model-viewer>
           </div>
@@ -11169,10 +11171,10 @@ data-color="#e8b4d8"
             <div class="stage3d-ctrl-group">
               <span class="stage3d-ctrl-label">📷 Camera Presets</span>
               <div class="stage3d-btn-row" id="stage3dCamBtns">
-                <button type="button" class="stage3d-pill active" data-orbit="0deg 82deg 105%" data-target="auto auto auto">🎯 Front</button>
-                <button type="button" class="stage3d-pill" data-orbit="12deg 76deg 52%" data-target="face">🔍 Face</button>
-                <button type="button" class="stage3d-pill" data-orbit="180deg 80deg 105%" data-target="auto auto auto">🔄 Back</button>
-                <button type="button" class="stage3d-pill" data-orbit="-35deg 72deg 115%" data-target="auto auto auto">✨ 3/4 View</button>
+                <button type="button" class="stage3d-pill active" data-orbit="0deg 82deg 108%" data-target="0m 0.78m 0m">🎯 Front</button>
+                <button type="button" class="stage3d-pill" data-orbit="10deg 78deg 48%" data-target="face">🔍 Face</button>
+                <button type="button" class="stage3d-pill" data-orbit="180deg 80deg 108%" data-target="0m 0.78m 0m">🔄 Back</button>
+                <button type="button" class="stage3d-pill" data-orbit="-35deg 74deg 115%" data-target="0m 0.78m 0m">✨ 3/4 View</button>
               </div>
             </div>
 
@@ -14680,33 +14682,33 @@ data-color="#e8b4d8"
 
     /* ── 21. 3D UMA MUSUME MODEL VIEWER (GOOGLE MODEL-VIEWER) ── */
     const GALLERY_3D_MODELS = {
-      chevalRace:        { label: 'CHEVAL GRAND • RACEWEAR',        outfitName: 'Racewear',        charId: 'cheval',       charName: 'CHEVAL GRAND',   url: 'assets/models/cheval_grand_race.glb?v=anim6' },
-      chevalCasual:      { label: 'CHEVAL GRAND • CASUAL',          outfitName: 'Casual',          charId: 'cheval',       charName: 'CHEVAL GRAND',   url: 'assets/models/cheval_grand_casual.glb?v=anim6' },
-      chevalSummer:      { label: 'CHEVAL GRAND • SUMMER',          outfitName: 'Summer Swimsuit', charId: 'cheval',       charName: 'CHEVAL GRAND',   url: 'assets/models/cheval_grand_summer.glb?v=anim6' },
-      tachyonRace:       { label: 'AGNES TACHYON • RACEWEAR',       outfitName: 'Racewear',        charId: 'tachyon',      charName: 'AGNES TACHYON',  url: 'assets/models/tachyon_race.glb?v=anim6' },
-      tachyonSigma:      { label: 'AGNES TACHYON • SIGMA',          outfitName: 'Alt • Sigma',     charId: 'tachyon',      charName: 'AGNES TACHYON',  url: 'assets/models/tachyon_sigma.glb?v=anim6' },
-      tachyonSummer:     { label: 'AGNES TACHYON • SUMMER',         outfitName: 'Summer Lab',      charId: 'tachyon',      charName: 'AGNES TACHYON',  url: 'assets/models/tachyon_summer.glb?v=anim6' },
-      tachyonCasual:     { label: 'AGNES TACHYON • CASUAL',         outfitName: 'Casual',          charId: 'tachyon',      charName: 'AGNES TACHYON',  url: 'assets/models/tachyon_casual.glb?v=anim6' },
-      cafeRace:          { label: 'MANHATTAN CAFE • RACEWEAR',      outfitName: 'Racewear',        charId: 'cafe',         charName: 'MANHATTAN CAFE', url: 'assets/models/cafe_race.glb?v=anim6' },
-      cafeWedding:       { label: 'MANHATTAN CAFE • WEDDING',       outfitName: 'Wedding Dress',   charId: 'cafe',         charName: 'MANHATTAN CAFE', url: 'assets/models/cafe_wedding.glb?v=anim6' },
-      almondRace:        { label: 'ALMOND EYE • RACEWEAR',          outfitName: 'Racewear',        charId: 'almond',       charName: 'ALMOND EYE',     url: 'assets/models/almond_eye_race.glb?v=anim6' },
-      almondCasual:      { label: 'ALMOND EYE • CASUAL',            outfitName: 'Casual',          charId: 'almond',       charName: 'ALMOND EYE',     url: 'assets/models/almond_eye_casual.glb?v=anim6' },
-      dreamRace:         { label: 'DREAM JOURNEY • RACEWEAR',       outfitName: 'Racewear',        charId: 'dream',        charName: 'DREAM JOURNEY',  url: 'assets/models/dream_journey_race.glb?v=anim6' },
-      dreamCasual:       { label: 'DREAM JOURNEY • CASUAL',         outfitName: 'Casual',          charId: 'dream',        charName: 'DREAM JOURNEY',  url: 'assets/models/dream_journey_casual.glb?v=anim6' },
-      dreamXmas:         { label: 'DREAM JOURNEY • CHRISTMAS',      outfitName: 'Christmas',       charId: 'dream',        charName: 'DREAM JOURNEY',  url: 'assets/models/dream_journey_xmas.glb?v=anim6' },
-      oguriRace:         { label: 'OGURI CAP • RACEWEAR',           outfitName: 'Racewear',        charId: 'oguri',        charName: 'OGURI CAP',      url: 'assets/models/oguri_cap_race.glb?v=anim6' },
-      oguriAnime:        { label: 'OGURI CAP • ANIME',              outfitName: 'Anime Collab',    charId: 'oguri',        charName: 'OGURI CAP',      url: 'assets/models/oguri_cap_anime.glb?v=anim6' },
-      teioRace:          { label: 'TOKAI TEIO • RACEWEAR',          outfitName: 'Racewear',        charId: 'teio',         charName: 'TOKAI TEIO',     url: 'assets/models/tokai_teio_race.glb?v=anim6' },
-      teioAnime:         { label: 'TOKAI TEIO • ANIME',             outfitName: 'Anime Collab',    charId: 'teio',         charName: 'TOKAI TEIO',     url: 'assets/models/tokai_teio_anime.glb?v=anim6' },
-      teioCasual:        { label: 'TOKAI TEIO • CASUAL',            outfitName: 'Casual',          charId: 'teio',         charName: 'TOKAI TEIO',     url: 'assets/models/tokai_teio_casual.glb?v=anim6' },
-      teioFestival:      { label: 'TOKAI TEIO • FESTIVAL',          outfitName: 'Festival',        charId: 'teio',         charName: 'TOKAI TEIO',     url: 'assets/models/tokai_teio_festival.glb?v=anim6' },
-      suzukaRace:        { label: 'SILENCE SUZUKA • RACEWEAR',      outfitName: 'Racewear',        charId: 'suzuka',       charName: 'SILENCE SUZUKA', url: 'assets/models/silence_suzuka_race.glb?v=anim6' },
-      suzukaCasual:      { label: 'SILENCE SUZUKA • CASUAL',        outfitName: 'Casual',          charId: 'suzuka',       charName: 'SILENCE SUZUKA', url: 'assets/models/silence_suzuka_casual.glb?v=anim6' },
-      suzukaSummer:      { label: 'SILENCE SUZUKA • SUMMER',        outfitName: 'Summer Swimsuit', charId: 'suzuka',       charName: 'SILENCE SUZUKA', url: 'assets/models/silence_suzuka_summer.glb?v=anim6' },
-      goldshipRace:      { label: 'GOLD SHIP • RACEWEAR',           outfitName: 'Racewear',        charId: 'goldship',     charName: 'GOLD SHIP',      url: 'assets/models/gold_ship_race.glb?v=anim6' },
-      goldshipSummer:    { label: 'GOLD SHIP • SUMMER',             outfitName: 'Summer Swimsuit', charId: 'goldship',     charName: 'GOLD SHIP',      url: 'assets/models/gold_ship_summer.glb?v=anim6' },
-      goldshipLarc:      { label: 'GOLD SHIP • PROJECT L\'ARC',     outfitName: 'Project L\'Arc',  charId: 'goldship',     charName: 'GOLD SHIP',      url: 'assets/models/gold_ship_larc.glb?v=anim6' },
-      foreveryoungRace:  { label: 'FOREVER YOUNG • RACEWEAR',       outfitName: 'Racewear',        charId: 'foreveryoung', charName: 'FOREVER YOUNG',  url: 'assets/models/forever_young_race.glb?v=anim6' }
+      chevalRace:        { label: 'CHEVAL GRAND • RACEWEAR',        outfitName: 'Racewear',        charId: 'cheval',       charName: 'CHEVAL GRAND',   url: 'assets/models/cheval_grand_race.glb?v=anim7' },
+      chevalCasual:      { label: 'CHEVAL GRAND • CASUAL',          outfitName: 'Casual',          charId: 'cheval',       charName: 'CHEVAL GRAND',   url: 'assets/models/cheval_grand_casual.glb?v=anim7' },
+      chevalSummer:      { label: 'CHEVAL GRAND • SUMMER',          outfitName: 'Summer Swimsuit', charId: 'cheval',       charName: 'CHEVAL GRAND',   url: 'assets/models/cheval_grand_summer.glb?v=anim7' },
+      tachyonRace:       { label: 'AGNES TACHYON • RACEWEAR',       outfitName: 'Racewear',        charId: 'tachyon',      charName: 'AGNES TACHYON',  url: 'assets/models/tachyon_race.glb?v=anim7' },
+      tachyonSigma:      { label: 'AGNES TACHYON • SIGMA',          outfitName: 'Alt • Sigma',     charId: 'tachyon',      charName: 'AGNES TACHYON',  url: 'assets/models/tachyon_sigma.glb?v=anim7' },
+      tachyonSummer:     { label: 'AGNES TACHYON • SUMMER',         outfitName: 'Summer Lab',      charId: 'tachyon',      charName: 'AGNES TACHYON',  url: 'assets/models/tachyon_summer.glb?v=anim7' },
+      tachyonCasual:     { label: 'AGNES TACHYON • CASUAL',         outfitName: 'Casual',          charId: 'tachyon',      charName: 'AGNES TACHYON',  url: 'assets/models/tachyon_casual.glb?v=anim7' },
+      cafeRace:          { label: 'MANHATTAN CAFE • RACEWEAR',      outfitName: 'Racewear',        charId: 'cafe',         charName: 'MANHATTAN CAFE', url: 'assets/models/cafe_race.glb?v=anim7' },
+      cafeWedding:       { label: 'MANHATTAN CAFE • WEDDING',       outfitName: 'Wedding Dress',   charId: 'cafe',         charName: 'MANHATTAN CAFE', url: 'assets/models/cafe_wedding.glb?v=anim7' },
+      almondRace:        { label: 'ALMOND EYE • RACEWEAR',          outfitName: 'Racewear',        charId: 'almond',       charName: 'ALMOND EYE',     url: 'assets/models/almond_eye_race.glb?v=anim7' },
+      almondCasual:      { label: 'ALMOND EYE • CASUAL',            outfitName: 'Casual',          charId: 'almond',       charName: 'ALMOND EYE',     url: 'assets/models/almond_eye_casual.glb?v=anim7' },
+      dreamRace:         { label: 'DREAM JOURNEY • RACEWEAR',       outfitName: 'Racewear',        charId: 'dream',        charName: 'DREAM JOURNEY',  url: 'assets/models/dream_journey_race.glb?v=anim7' },
+      dreamCasual:       { label: 'DREAM JOURNEY • CASUAL',         outfitName: 'Casual',          charId: 'dream',        charName: 'DREAM JOURNEY',  url: 'assets/models/dream_journey_casual.glb?v=anim7' },
+      dreamXmas:         { label: 'DREAM JOURNEY • CHRISTMAS',      outfitName: 'Christmas',       charId: 'dream',        charName: 'DREAM JOURNEY',  url: 'assets/models/dream_journey_xmas.glb?v=anim7' },
+      oguriRace:         { label: 'OGURI CAP • RACEWEAR',           outfitName: 'Racewear',        charId: 'oguri',        charName: 'OGURI CAP',      url: 'assets/models/oguri_cap_race.glb?v=anim7' },
+      oguriAnime:        { label: 'OGURI CAP • ANIME',              outfitName: 'Anime Collab',    charId: 'oguri',        charName: 'OGURI CAP',      url: 'assets/models/oguri_cap_anime.glb?v=anim7' },
+      teioRace:          { label: 'TOKAI TEIO • RACEWEAR',          outfitName: 'Racewear',        charId: 'teio',         charName: 'TOKAI TEIO',     url: 'assets/models/tokai_teio_race.glb?v=anim7' },
+      teioAnime:         { label: 'TOKAI TEIO • ANIME',             outfitName: 'Anime Collab',    charId: 'teio',         charName: 'TOKAI TEIO',     url: 'assets/models/tokai_teio_anime.glb?v=anim7' },
+      teioCasual:        { label: 'TOKAI TEIO • CASUAL',            outfitName: 'Casual',          charId: 'teio',         charName: 'TOKAI TEIO',     url: 'assets/models/tokai_teio_casual.glb?v=anim7' },
+      teioFestival:      { label: 'TOKAI TEIO • FESTIVAL',          outfitName: 'Festival',        charId: 'teio',         charName: 'TOKAI TEIO',     url: 'assets/models/tokai_teio_festival.glb?v=anim7' },
+      suzukaRace:        { label: 'SILENCE SUZUKA • RACEWEAR',      outfitName: 'Racewear',        charId: 'suzuka',       charName: 'SILENCE SUZUKA', url: 'assets/models/silence_suzuka_race.glb?v=anim7' },
+      suzukaCasual:      { label: 'SILENCE SUZUKA • CASUAL',        outfitName: 'Casual',          charId: 'suzuka',       charName: 'SILENCE SUZUKA', url: 'assets/models/silence_suzuka_casual.glb?v=anim7' },
+      suzukaSummer:      { label: 'SILENCE SUZUKA • SUMMER',        outfitName: 'Summer Swimsuit', charId: 'suzuka',       charName: 'SILENCE SUZUKA', url: 'assets/models/silence_suzuka_summer.glb?v=anim7' },
+      goldshipRace:      { label: 'GOLD SHIP • RACEWEAR',           outfitName: 'Racewear',        charId: 'goldship',     charName: 'GOLD SHIP',      url: 'assets/models/gold_ship_race.glb?v=anim7' },
+      goldshipSummer:    { label: 'GOLD SHIP • SUMMER',             outfitName: 'Summer Swimsuit', charId: 'goldship',     charName: 'GOLD SHIP',      url: 'assets/models/gold_ship_summer.glb?v=anim7' },
+      goldshipLarc:      { label: 'GOLD SHIP • PROJECT L\'ARC',     outfitName: 'Project L\'Arc',  charId: 'goldship',     charName: 'GOLD SHIP',      url: 'assets/models/gold_ship_larc.glb?v=anim7' },
+      foreveryoungRace:  { label: 'FOREVER YOUNG • RACEWEAR',       outfitName: 'Racewear',        charId: 'foreveryoung', charName: 'FOREVER YOUNG',  url: 'assets/models/forever_young_race.glb?v=anim7' }
     };
     const GALLERY_3D_CHAR_OUTFITS = {
       cheval:       ['chevalRace', 'chevalCasual', 'chevalSummer'],
@@ -14783,6 +14785,10 @@ data-color="#e8b4d8"
     let stage3dWindBurst = 0;
     let stage3dHeadpatPulse = 0;
     let stage3dConcertMode = false;
+    let stage3dFloorTheme = 'stage-holo';
+    let stage3dFloorMesh = null;
+    let stage3dFloorCanvas = null;
+    let stage3dFloorTex = null;
     let stage3dFrameStyle = 'card';
     let stage3dBokehEnabled = true;
     let tapRevertTimer = 0;
@@ -14817,6 +14823,266 @@ data-color="#e8b4d8"
     function updateStage3dOshiColor() {
       const col = STAGE3D_OSHI_COLORS[active3dChar] || '#38bdf8';
       if (mvViewport) mvViewport.style.setProperty('--oshi-color', col);
+      update3dStageFloorStyle();
+    }
+
+    function paint3dStageFloorCanvas(cvs, theme, oshiCol, isConcert) {
+      const ctx = cvs.getContext('2d');
+      if (!ctx) return;
+      const S = cvs.width;
+      const C = S * 0.5;
+      ctx.clearRect(0, 0, S, S);
+      if (theme === 'stage-none') return;
+
+      const R = S * 0.455;
+      ctx.save();
+      if (theme === 'stage-turf') {
+        // Racecourse lush striped green turf circle with crisp white inner track line
+        ctx.beginPath();
+        ctx.arc(C, C, R, 0, Math.PI * 2);
+        ctx.clip();
+        const stripeW = S / 10;
+        for (let i = 0; i < 12; i++) {
+          ctx.fillStyle = i % 2 === 0 ? '#278c47' : '#32a858';
+          ctx.fillRect(i * stripeW - stripeW, 0, stripeW, S);
+        }
+        const vig = ctx.createRadialGradient(C, C, R * 0.35, C, C, R);
+        vig.addColorStop(0, 'rgba(255,255,255,0.08)');
+        vig.addColorStop(0.82, 'rgba(10,48,22,0.22)');
+        vig.addColorStop(1, 'rgba(5,28,14,0.62)');
+        ctx.fillStyle = vig;
+        ctx.fillRect(0, 0, S, S);
+        ctx.restore();
+        ctx.save();
+        ctx.strokeStyle = 'rgba(255,255,255,0.92)';
+        ctx.lineWidth = 8;
+        ctx.beginPath();
+        ctx.arc(C, C, R - 4, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.strokeStyle = 'rgba(255,255,255,0.45)';
+        ctx.lineWidth = 2.5;
+        ctx.setLineDash([14, 10]);
+        ctx.beginPath();
+        ctx.arc(C, C, R * 0.72, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+        return;
+      }
+
+      if (theme === 'stage-podium') {
+        // Championship golden podium disc with navy inlay & metallic gold rings
+        const bg = ctx.createRadialGradient(C, C, 12, C, C, R);
+        bg.addColorStop(0, 'rgba(254, 240, 138, 0.92)');
+        bg.addColorStop(0.36, 'rgba(245, 158, 11, 0.85)');
+        bg.addColorStop(0.42, 'rgba(30, 41, 59, 0.94)');
+        bg.addColorStop(0.86, 'rgba(15, 23, 42, 0.92)');
+        bg.addColorStop(1, 'rgba(15, 23, 42, 0)');
+        ctx.fillStyle = bg;
+        ctx.beginPath();
+        ctx.arc(C, C, R, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#facc15';
+        ctx.lineWidth = 10;
+        ctx.beginPath();
+        ctx.arc(C, C, R * 0.92, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.strokeStyle = 'rgba(254, 240, 138, 0.78)';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.arc(C, C, R * 0.76, 0, Math.PI * 2);
+        ctx.stroke();
+        // 8 subtle radial gold tick accents
+        for (let i = 0; i < 8; i++) {
+          const a = (i * Math.PI) / 4;
+          ctx.beginPath();
+          ctx.moveTo(C + Math.cos(a) * R * 0.79, C + Math.sin(a) * R * 0.79);
+          ctx.lineTo(C + Math.cos(a) * R * 0.89, C + Math.sin(a) * R * 0.89);
+          ctx.stroke();
+        }
+        ctx.restore();
+        return;
+      }
+
+      // Default: stage-holo (Oshi-tinted luminous holographic 3D stage ring!)
+      const col = oshiCol || '#38bdf8';
+      const glow = ctx.createRadialGradient(C, C, 10, C, C, R * 1.06);
+      glow.addColorStop(0, isConcert ? 'rgba(255,255,255,0.28)' : 'rgba(186,230,253,0.22)');
+      glow.addColorStop(0.35, `${col}${isConcert ? '55' : '38'}`);
+      glow.addColorStop(0.76, `${col}${isConcert ? '38' : '22'}`);
+      glow.addColorStop(0.92, `${col}0c`);
+      glow.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = glow;
+      ctx.beginPath();
+      ctx.arc(C, C, R * 1.06, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Outer luminous ring
+      ctx.shadowColor = col;
+      ctx.shadowBlur = isConcert ? 22 : 14;
+      ctx.strokeStyle = isConcert ? '#ffffff' : col;
+      ctx.lineWidth = isConcert ? 7 : 5.5;
+      ctx.beginPath();
+      ctx.arc(C, C, R * 0.90, 0, Math.PI * 2);
+      ctx.stroke();
+
+      // Inner accent ring & rotating tech arc segments
+      ctx.shadowBlur = 8;
+      ctx.strokeStyle = col;
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.arc(C, C, R * 0.77, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.strokeStyle = 'rgba(224, 242, 254, 0.78)';
+      ctx.lineWidth = 4;
+      for (let i = 0; i < 4; i++) {
+        const a0 = i * (Math.PI * 0.5) + 0.18;
+        ctx.beginPath();
+        ctx.arc(C, C, R * 0.835, a0, a0 + 0.65);
+        ctx.stroke();
+      }
+
+      // Soft inner center stance guide ring
+      ctx.shadowBlur = 0;
+      ctx.strokeStyle = 'rgba(255,255,255,0.26)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(C, C, R * 0.44, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function update3dStageFloorStyle() {
+      if (!stage3dFloorMesh || !stage3dFloorCanvas) return;
+      const isNone = stage3dFloorTheme === 'stage-none';
+      stage3dFloorMesh.visible = !isNone;
+      if (!isNone) {
+        const col = STAGE3D_OSHI_COLORS[active3dChar] || '#38bdf8';
+        paint3dStageFloorCanvas(stage3dFloorCanvas, stage3dFloorTheme, col, stage3dConcertMode);
+        if (stage3dFloorTex) stage3dFloorTex.needsUpdate = true;
+      }
+      if (mvThreeScene && typeof mvThreeScene.queueRender === 'function') mvThreeScene.queueRender();
+      else if (mvNeedsRenderFn) mvNeedsRenderFn();
+    }
+
+    function init3dStageFloorMesh(scene, sampleMesh, hipBone, ankleL, ankleR) {
+      if (stage3dFloorMesh && stage3dFloorMesh.parent) {
+        try { stage3dFloorMesh.parent.remove(stage3dFloorMesh); } catch (_) {}
+      }
+      stage3dFloorMesh = null;
+      if (!scene || !sampleMesh || !sampleMesh.geometry || !sampleMesh.material) {
+        if (mvFloor) mvFloor.classList.remove('is-3d-active');
+        return;
+      }
+      try {
+        // CRITICAL: Never instantiate THREE.SkinnedMesh for the static floor disc!
+        // Use a non-skinned Mesh constructor if present, or unwrap SkinnedMesh's ES6 superclass (THREE.Mesh).
+        let plainMeshCtor = null;
+        let TexCtor = null;
+        scene.traverse((o) => {
+          if (!o || !o.isMesh || o.name === 'UmaStage3dFloorMesh') return;
+          if (!plainMeshCtor && !o.isSkinnedMesh) plainMeshCtor = o.constructor;
+          if (!TexCtor && o.material) {
+            const m = Array.isArray(o.material) ? o.material[0] : o.material;
+            if (m && m.map && m.map.constructor) TexCtor = m.map.constructor;
+          }
+        });
+        const MeshCtor = plainMeshCtor || (sampleMesh.isSkinnedMesh ? Object.getPrototypeOf(sampleMesh.constructor) : sampleMesh.constructor);
+        const GeomCtor = sampleMesh.geometry.constructor;
+        const AttrCtor = sampleMesh.geometry.attributes && sampleMesh.geometry.attributes.position
+          ? sampleMesh.geometry.attributes.position.constructor : null;
+        if (!MeshCtor || !GeomCtor || !AttrCtor || !TexCtor) {
+          if (mvFloor) mvFloor.classList.remove('is-3d-active');
+          return;
+        }
+        // Attach to Blender glTF root ('Scene') so the disc moves rigidly with the model!
+        let floorHost = null;
+        let cur = hipBone || sampleMesh;
+        while (cur && cur !== scene) {
+          if (cur.name === 'Scene' || cur.name === 'AuxScene') {
+            floorHost = cur;
+            break;
+          }
+          cur = cur.parent;
+        }
+        if (!floorHost) {
+          cur = sampleMesh;
+          while (cur && cur.parent && cur.parent !== scene) cur = cur.parent;
+          floorHost = cur || scene;
+        }
+
+        if (!stage3dFloorCanvas) {
+          stage3dFloorCanvas = document.createElement('canvas');
+          stage3dFloorCanvas.width = 512;
+          stage3dFloorCanvas.height = 512;
+        }
+        const col = STAGE3D_OSHI_COLORS[active3dChar] || '#38bdf8';
+        paint3dStageFloorCanvas(stage3dFloorCanvas, stage3dFloorTheme, col, stage3dConcertMode);
+
+        const tex = new TexCtor(stage3dFloorCanvas);
+        if ('colorSpace' in tex) tex.colorSpace = 'srgb';
+        tex.needsUpdate = true;
+        stage3dFloorTex = tex;
+
+        const R = 0.64; // 1.28m diameter real 3D stage podium right beneath her planted soles
+        const geom = new GeomCtor();
+        const posArr = new Float32Array([
+          -R, 0, -R,   R, 0, -R,   R, 0,  R,
+          -R, 0, -R,   R, 0,  R,  -R, 0,  R
+        ]);
+        const normArr = new Float32Array([
+          0, 1, 0,  0, 1, 0,  0, 1, 0,
+          0, 1, 0,  0, 1, 0,  0, 1, 0
+        ]);
+        const uvArr = new Float32Array([
+          0, 0,  1, 0,  1, 1,
+          0, 0,  1, 1,  0, 1
+        ]);
+        geom.setAttribute('position', new AttrCtor(posArr, 3));
+        geom.setAttribute('normal', new AttrCtor(normArr, 3));
+        geom.setAttribute('uv', new AttrCtor(uvArr, 2));
+
+        const baseMat = Array.isArray(sampleMesh.material) ? sampleMesh.material[0] : sampleMesh.material;
+        const MatCtor = baseMat.constructor;
+        const mat = new MatCtor({
+          map: tex,
+          transparent: true,
+          depthWrite: false,
+          side: 2
+        });
+        if ('toneMapped' in mat) mat.toneMapped = false;
+        if ('roughness' in mat) mat.roughness = 1;
+        if ('metalness' in mat) mat.metalness = 0;
+        if ('emissiveMap' in mat) {
+          mat.emissiveMap = tex;
+          if (mat.emissive && typeof mat.emissive.setHex === 'function') mat.emissive.setHex(0xffffff);
+          if ('emissiveIntensity' in mat) mat.emissiveIntensity = 1.0;
+        }
+
+        const disc = new MeshCtor(geom, mat);
+        disc.name = 'UmaStage3dFloorMesh';
+        // Center disc directly under midpoint of her two planted ankles in floorHost local space!
+        let fx = 0, fz = 0;
+        if (ankleL && ankleR && typeof floorHost.worldToLocal === 'function' && _tmpV1) {
+          const pL = _tmpV1.clone().setFromMatrixPosition(ankleL.matrixWorld);
+          const pR = _tmpV1.clone().setFromMatrixPosition(ankleR.matrixWorld);
+          const midW = pL.add(pR).multiplyScalar(0.5);
+          floorHost.worldToLocal(midW);
+          if (Number.isFinite(midW.x) && Number.isFinite(midW.z)) {
+            fx = midW.x;
+            fz = midW.z;
+          }
+        }
+        disc.position.set(fx, 0.002, fz);
+        disc.renderOrder = 1;
+        disc.visible = (stage3dFloorTheme !== 'stage-none');
+        floorHost.add(disc);
+        stage3dFloorMesh = disc;
+        if (mvFloor) mvFloor.classList.add('is-3d-active');
+        window.__stage3dHasRealFloor = true;
+      } catch (_) {
+        if (mvFloor) mvFloor.classList.remove('is-3d-active');
+      }
     }
 
     function playActive3dVoice() {
@@ -14982,9 +15248,12 @@ data-color="#e8b4d8"
 
       try { mvThreeScene.updateMatrixWorld(true); } catch (_) {}
 
-      let Vec3 = null, Quat = null;
+      let Vec3 = null, Quat = null, sampleMesh = null, ankleL = null, ankleR = null;
       const rawBones = [];
       mvThreeScene.traverse((obj) => {
+        if (!sampleMesh && obj && obj.isMesh && obj.name !== 'UmaStage3dFloorMesh' && obj.geometry && obj.material) {
+          sampleMesh = obj;
+        }
         if (obj && obj.isBone) {
           if (!Vec3 && obj.position) Vec3 = obj.position.constructor;
           if (!Quat && obj.quaternion) Quat = obj.quaternion.constructor;
@@ -14993,12 +15262,18 @@ data-color="#e8b4d8"
           if (!springHipBone && /^Hip_/i.test(n) && !/Handle|_end_/i.test(n)) springHipBone = obj;
           if (!springHeadBone && /^Head_/i.test(n) && !/Handle|_end_/i.test(n)) springHeadBone = obj;
           if (!springChestBone && /^Chest_/i.test(n) && !/Handle|_end_/i.test(n)) springChestBone = obj;
+          if (!ankleL && /^Ankle_L_/i.test(n) && !/Handle|_end_/i.test(n)) ankleL = obj;
+          if (!ankleR && /^Ankle_R_/i.test(n) && !/Handle|_end_/i.test(n)) ankleR = obj;
         }
       });
-      if (!Vec3 || !Quat || !rawBones.length) return;
+      if (!Vec3 || !Quat || !rawBones.length) {
+        init3dStageFloorMesh(mvThreeScene, sampleMesh, springHipBone, ankleL, ankleR);
+        return;
+      }
       _tmpQ1 = new Quat();
       _tmpQ2 = new Quat();
       _tmpV1 = new Vec3();
+      init3dStageFloorMesh(mvThreeScene, sampleMesh, springHipBone, ankleL, ankleR);
 
       const centerW = new Vec3(0, 0.85, 0);
       if (springHipBone) centerW.setFromMatrixPosition(springHipBone.matrixWorld);
@@ -15247,6 +15522,11 @@ data-color="#e8b4d8"
         }
       }
 
+      if (stage3dFloorMesh && stage3dFloorMesh.visible && (stage3dFloorTheme === 'stage-holo' || stage3dConcertMode)) {
+        stage3dFloorMesh.rotation.y += dt * (stage3dConcertMode ? 0.36 : 0.12);
+        anyMoved = true;
+      }
+
       if (anyMoved) {
         if (typeof mvThreeScene.queueRender === 'function') mvThreeScene.queueRender();
         else if (mvNeedsRenderFn) mvNeedsRenderFn();
@@ -15410,17 +15690,20 @@ data-color="#e8b4d8"
       btn.addEventListener('click', () => {
         document.querySelectorAll('#stage3dFloorBtns .stage3d-pill').forEach((b) => b.classList.remove('active'));
         btn.classList.add('active');
-        if (!mvFloor) return;
-        mvFloor.classList.remove('stage-holo', 'stage-turf', 'stage-podium', 'stage-none');
         const cls = btn.getAttribute('data-floor') || 'stage-holo';
-        mvFloor.classList.add(cls);
+        stage3dFloorTheme = cls;
+        if (mvFloor) {
+          mvFloor.classList.remove('stage-holo', 'stage-turf', 'stage-podium', 'stage-none');
+          mvFloor.classList.add(cls);
+        }
+        update3dStageFloorStyle();
       });
     });
 
     document.getElementById('stage3dResetCamBtn')?.addEventListener('click', () => {
       if (!mvEl) return;
-      mvEl.setAttribute('camera-orbit', '0deg 82deg 105%');
-      mvEl.setAttribute('camera-target', 'auto auto auto');
+      mvEl.setAttribute('camera-orbit', '0deg 82deg 108%');
+      mvEl.setAttribute('camera-target', '0m 0.78m 0m');
       document.querySelectorAll('#stage3dCamBtns .stage3d-pill').forEach((b, idx) => b.classList.toggle('active', idx === 0));
     });
 
@@ -15617,14 +15900,10 @@ data-color="#e8b4d8"
         document.querySelectorAll('#stage3dCamBtns .stage3d-pill').forEach((b) => b.classList.remove('active'));
         btn.classList.add('active');
         if (!mvEl) return;
-        const orb = btn.getAttribute('data-orbit') || '0deg 82deg 105%';
-        let tgt = btn.getAttribute('data-target') || 'auto auto auto';
-        if (tgt === 'face' && typeof mvEl.getBoundingBoxCenter === 'function' && typeof mvEl.getDimensions === 'function') {
-          const c = mvEl.getBoundingBoxCenter();
-          const d = mvEl.getDimensions();
-          tgt = `${c.x.toFixed(3)}m ${(c.y + d.y * 0.34).toFixed(3)}m ${c.z.toFixed(3)}m`;
-        } else if (tgt === 'face') {
-          tgt = 'auto auto auto';
+        const orb = btn.getAttribute('data-orbit') || '0deg 82deg 108%';
+        let tgt = btn.getAttribute('data-target') || '0m 0.78m 0m';
+        if (tgt === 'face') {
+          tgt = '0m 1.36m 0m';
         }
         mvEl.setAttribute('camera-orbit', orb);
         mvEl.setAttribute('camera-target', tgt);
