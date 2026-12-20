@@ -11050,7 +11050,7 @@ data-color="#e8b4d8"
 
           <div class="stage3d-controls">
             <div class="stage3d-ctrl-group">
-              <span class="stage3d-ctrl-label">⭐ Select Character (<span id="stage3dModelCount">10</span>)</span>
+              <span class="stage3d-ctrl-label">⭐ Select Character (<span id="stage3dModelCount">16</span>)</span>
               <input type="search" id="stage3dCharSearch" class="stage3d-search-input" placeholder="🔍 Search 3D character..." autocomplete="off" />
               <div id="stage3dEmptySearch" style="display:none;font-size:12px;font-weight:700;color:var(--uma-muted);padding:8px 4px;text-align:center;">No matching 3D character found.</div>
               <div class="stage3d-model-cards" id="stage3dModelCards">
@@ -11122,6 +11122,48 @@ data-color="#e8b4d8"
                   <div>
                     <strong>FOREVER YOUNG</strong>
                     <small>1 Outfit Available</small>
+                  </div>
+                </button>
+                <button type="button" class="stage3d-model-card" data-char-id="fujikiseki">
+                  <img src="https://i.pinimg.com/1200x/13/57/18/135718a1205d99c446d4433bfe23466e.jpg" alt="Fuji Kiseki" onerror="this.src='1.png'" />
+                  <div>
+                    <strong>FUJI KISEKI</strong>
+                    <small>4 Outfits Available</small>
+                  </div>
+                </button>
+                <button type="button" class="stage3d-model-card" data-char-id="kitasan">
+                  <img src="https://umamusu.wiki/w/images/f/fd/Kitasan_Black_%28Main%29.png" alt="Kitasan Black" onerror="this.src='1.png'" />
+                  <div>
+                    <strong>KITASAN BLACK</strong>
+                    <small>4 Outfits Available</small>
+                  </div>
+                </button>
+                <button type="button" class="stage3d-model-card" data-char-id="riceshower">
+                  <img src="https://umamusu.wiki/w/images/2/26/Rice_Shower_%28Main%29.png" alt="Rice Shower" onerror="this.src='1.png'" />
+                  <div>
+                    <strong>RICE SHOWER</strong>
+                    <small>4 Outfits Available</small>
+                  </div>
+                </button>
+                <button type="button" class="stage3d-model-card" data-char-id="satono">
+                  <img src="https://umamusu.wiki/w/images/d/dc/Satono_Diamond_%28Main%29.png" alt="Satono Diamond" onerror="this.src='1.png'" />
+                  <div>
+                    <strong>SATONO DIAMOND</strong>
+                    <small>4 Outfits Available</small>
+                  </div>
+                </button>
+                <button type="button" class="stage3d-model-card" data-char-id="staygold">
+                  <img src="https://umamusu.wiki/w/images/4/44/Stay_Gold_%28Main%29.png" alt="Stay Gold" onerror="this.src='1.png'" />
+                  <div>
+                    <strong>STAY GOLD</strong>
+                    <small>2 Outfits Available</small>
+                  </div>
+                </button>
+                <button type="button" class="stage3d-model-card" data-char-id="rudolf">
+                  <img src="https://i.pinimg.com/736x/7a/e5/00/7ae5000683f95e8b0716bd28e3ee4f81.jpg" alt="Symboli Rudolf" onerror="this.src='1.png'" />
+                  <div>
+                    <strong>SYMBOLI RUDOLF</strong>
+                    <small>4 Outfits Available</small>
                   </div>
                 </button>
               </div>
@@ -11536,7 +11578,14 @@ data-color="#e8b4d8"
       'SILENT SUZUKA': 'suzuka',
       'SILENCE SUZUKA': 'suzuka',
       'GOLD SHIP': 'goldship',
-      'FOREVER YOUNG': 'foreveryoung'
+      'FOREVER YOUNG': 'foreveryoung',
+      'FUJI KISEKI': 'fujikiseki',
+      'KITASAN BLACK': 'kitasan',
+      'RICE SHOWER': 'riceshower',
+      'SATONO DIAMOND': 'satono',
+      'STAY GOLD': 'staygold',
+      'SYMBOLY RUDOLF': 'rudolf',
+      'SYMBOLI RUDOLF': 'rudolf'
     };
 
     let currentPage = 1;
@@ -14708,7 +14757,29 @@ data-color="#e8b4d8"
       goldshipRace:      { label: 'GOLD SHIP • RACEWEAR',           outfitName: 'Racewear',        charId: 'goldship',     charName: 'GOLD SHIP',      url: 'assets/models/gold_ship_race.glb?v=anim9' },
       goldshipSummer:    { label: 'GOLD SHIP • SUMMER',             outfitName: 'Summer Swimsuit', charId: 'goldship',     charName: 'GOLD SHIP',      url: 'assets/models/gold_ship_summer.glb?v=anim9' },
       goldshipLarc:      { label: 'GOLD SHIP • PROJECT L\'ARC',     outfitName: 'Project L\'Arc',  charId: 'goldship',     charName: 'GOLD SHIP',      url: 'assets/models/gold_ship_larc.glb?v=anim9' },
-      foreveryoungRace:  { label: 'FOREVER YOUNG • RACEWEAR',       outfitName: 'Racewear',        charId: 'foreveryoung', charName: 'FOREVER YOUNG',  url: 'assets/models/forever_young_race.glb?v=anim9' }
+      foreveryoungRace:  { label: 'FOREVER YOUNG • RACEWEAR',       outfitName: 'Racewear',        charId: 'foreveryoung', charName: 'FOREVER YOUNG',  url: 'assets/models/forever_young_race.glb?v=anim9' },
+      fujiRace:          { label: 'FUJI KISEKI • RACEWEAR',         outfitName: 'Racewear',        charId: 'fujikiseki',   charName: 'FUJI KISEKI',    url: 'assets/models/fuji_kiseki_race.glb?v=anim9' },
+      fujiCasual:        { label: 'FUJI KISEKI • CASUAL',           outfitName: 'Casual',          charId: 'fujikiseki',   charName: 'FUJI KISEKI',    url: 'assets/models/fuji_kiseki_casual.glb?v=anim9' },
+      fujiBallroom:      { label: 'FUJI KISEKI • BALLROOM',         outfitName: 'Ballroom',        charId: 'fujikiseki',   charName: 'FUJI KISEKI',    url: 'assets/models/fuji_kiseki_ballroom.glb?v=anim9' },
+      fujiCheer:         { label: 'FUJI KISEKI • CHEERLEADER',      outfitName: 'Cheerleader',     charId: 'fujikiseki',   charName: 'FUJI KISEKI',    url: 'assets/models/fuji_kiseki_cheerleader.glb?v=anim9' },
+      kitasanRace:       { label: 'KITASAN BLACK • RACEWEAR',       outfitName: 'Racewear',        charId: 'kitasan',      charName: 'KITASAN BLACK',  url: 'assets/models/kitasan_black_race.glb?v=anim9' },
+      kitasanAnime:      { label: 'KITASAN BLACK • ANIME',          outfitName: 'Anime Collab',    charId: 'kitasan',      charName: 'KITASAN BLACK',  url: 'assets/models/kitasan_black_anime.glb?v=anim9' },
+      kitasanCasual:     { label: 'KITASAN BLACK • CASUAL',         outfitName: 'Casual',          charId: 'kitasan',      charName: 'KITASAN BLACK',  url: 'assets/models/kitasan_black_casual.glb?v=anim9' },
+      kitasanNewYear:    { label: 'KITASAN BLACK • NEW YEAR',       outfitName: 'New Year',        charId: 'kitasan',      charName: 'KITASAN BLACK',  url: 'assets/models/kitasan_black_new_year.glb?v=anim9' },
+      riceRace:          { label: 'RICE SHOWER • RACEWEAR',         outfitName: 'Racewear',        charId: 'riceshower',   charName: 'RICE SHOWER',    url: 'assets/models/rice_shower_race.glb?v=anim9' },
+      riceCasual:        { label: 'RICE SHOWER • CASUAL',           outfitName: 'Casual',          charId: 'riceshower',   charName: 'RICE SHOWER',    url: 'assets/models/rice_shower_casual.glb?v=anim9' },
+      riceHalloween:     { label: 'RICE SHOWER • HALLOWEEN',        outfitName: 'Halloween',       charId: 'riceshower',   charName: 'RICE SHOWER',    url: 'assets/models/rice_shower_halloween.glb?v=anim9' },
+      riceFestival:      { label: 'RICE SHOWER • FOOD FESTIVAL',    outfitName: 'Food Festival',   charId: 'riceshower',   charName: 'RICE SHOWER',    url: 'assets/models/rice_shower_festival.glb?v=anim9' },
+      satonoRace:        { label: 'SATONO DIAMOND • RACEWEAR',      outfitName: 'Racewear',        charId: 'satono',       charName: 'SATONO DIAMOND', url: 'assets/models/satono_diamond_race.glb?v=anim9' },
+      satonoCasual:      { label: 'SATONO DIAMOND • CASUAL',        outfitName: 'Casual',          charId: 'satono',       charName: 'SATONO DIAMOND', url: 'assets/models/satono_diamond_casual.glb?v=anim9' },
+      satonoNewYear:     { label: 'SATONO DIAMOND • NEW YEAR',      outfitName: 'New Year',        charId: 'satono',       charName: 'SATONO DIAMOND', url: 'assets/models/satono_diamond_new_year.glb?v=anim9' },
+      satonoLarc:        { label: 'SATONO DIAMOND • PROJECT L\'ARC', outfitName: 'Project L\'Arc', charId: 'satono',       charName: 'SATONO DIAMOND', url: 'assets/models/satono_diamond_larc.glb?v=anim9' },
+      staygoldRace:      { label: 'STAY GOLD • RACEWEAR',           outfitName: 'Racewear',        charId: 'staygold',     charName: 'STAY GOLD',      url: 'assets/models/stay_gold_race.glb?v=anim9' },
+      staygoldCasual:    { label: 'STAY GOLD • CASUAL',             outfitName: 'Casual',          charId: 'staygold',     charName: 'STAY GOLD',      url: 'assets/models/stay_gold_casual.glb?v=anim9' },
+      rudolfRace:        { label: 'SYMBOLI RUDOLF • RACEWEAR',      outfitName: 'Racewear',        charId: 'rudolf',       charName: 'SYMBOLI RUDOLF', url: 'assets/models/symboli_rudolf_race.glb?v=anim9' },
+      rudolfCasual:      { label: 'SYMBOLI RUDOLF • CASUAL',        outfitName: 'Casual',          charId: 'rudolf',       charName: 'SYMBOLI RUDOLF', url: 'assets/models/symboli_rudolf_casual.glb?v=anim9' },
+      rudolfFestival:    { label: 'SYMBOLI RUDOLF • FESTIVAL',      outfitName: 'Festival',        charId: 'rudolf',       charName: 'SYMBOLI RUDOLF', url: 'assets/models/symboli_rudolf_festival.glb?v=anim9' },
+      rudolfHalloween:   { label: 'SYMBOLI RUDOLF • HALLOWEEN',     outfitName: 'Halloween',       charId: 'rudolf',       charName: 'SYMBOLI RUDOLF', url: 'assets/models/symboli_rudolf_halloween.glb?v=anim9' }
     };
     const GALLERY_3D_CHAR_OUTFITS = {
       cheval:       ['chevalRace', 'chevalCasual', 'chevalSummer'],
@@ -14720,7 +14791,13 @@ data-color="#e8b4d8"
       teio:         ['teioRace', 'teioAnime', 'teioCasual', 'teioFestival'],
       suzuka:       ['suzukaRace', 'suzukaCasual', 'suzukaSummer'],
       goldship:     ['goldshipRace', 'goldshipSummer', 'goldshipLarc'],
-      foreveryoung: ['foreveryoungRace']
+      foreveryoung: ['foreveryoungRace'],
+      fujikiseki:   ['fujiRace', 'fujiCasual', 'fujiBallroom', 'fujiCheer'],
+      kitasan:      ['kitasanRace', 'kitasanAnime', 'kitasanCasual', 'kitasanNewYear'],
+      riceshower:   ['riceRace', 'riceCasual', 'riceHalloween', 'riceFestival'],
+      satono:       ['satonoRace', 'satonoCasual', 'satonoNewYear', 'satonoLarc'],
+      staygold:     ['staygoldRace', 'staygoldCasual'],
+      rudolf:       ['rudolfRace', 'rudolfCasual', 'rudolfFestival', 'rudolfHalloween']
     };
 
     let active3dKey = 'chevalRace';
@@ -14777,7 +14854,13 @@ data-color="#e8b4d8"
       teio: '#2563eb',
       suzuka: '#22c55e',
       goldship: '#ef4444',
-      foreveryoung: '#f59e0b'
+      foreveryoung: '#f59e0b',
+      fujikiseki: '#00cfff',
+      kitasan: '#ff5a2c',
+      riceshower: '#5b5bff',
+      satono: '#00d084',
+      staygold: '#ffbf00',
+      rudolf: '#16a34a'
     };
 
     let stage3dPhysicsEnabled = true;
