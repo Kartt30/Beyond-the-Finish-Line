@@ -2683,6 +2683,808 @@
       .home-bday-actions button { flex: 1; text-align: center; }
       .uma-footer { padding-bottom: 94px; }
     }
+
+    /* ================================================================
+       PRO SUITE v12: 3D DUO/TRIO STAGE, STUDIO LIGHTING & RIM GLOW,
+       HEIGHT COMPARISON LAB, H2H RADAR & LINEAGE, TRAINER ID CARD
+       ================================================================ */
+
+    /* 1. 3D DUO / TRIO STAGE & STUDIO LIGHTING */
+    .stage3d-rim-aura {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      opacity: var(--rim-opacity, 0.35);
+      background:
+        radial-gradient(ellipse 46% 58% at 50% 44%, color-mix(in srgb, var(--rim-color, #38bdf8) 58%, transparent) 0%, transparent 72%),
+        radial-gradient(circle at 18% 22%, color-mix(in srgb, var(--rim-color, #38bdf8) 26%, transparent) 0%, transparent 45%),
+        radial-gradient(circle at 82% 24%, color-mix(in srgb, var(--rim-color, #38bdf8) 24%, transparent) 0%, transparent 45%);
+      mix-blend-mode: screen;
+      transition: opacity 0.25s ease, background 0.3s ease;
+    }
+    .stage3d-viewport.light-golden {
+      background: radial-gradient(circle at 50% 24%, #ffb347 0%, #7c2d12 48%, #1e0b16 92%) !important;
+    }
+    .stage3d-viewport.light-neon {
+      background: radial-gradient(circle at 28% 22%, #ec4899 0%, #312e81 48%, #070b1a 92%) !important;
+    }
+    .stage3d-viewport.light-cyber {
+      background: radial-gradient(circle at 50% 25%, #06b6d4 0%, #0f172a 52%, #020617 95%) !important;
+    }
+    .stage3d-viewport.light-pastel {
+      background: radial-gradient(circle at 50% 28%, #fce7f3 0%, #ddd6fe 52%, #bae6fd 100%) !important;
+    }
+    .stage3d-viewport.light-pastel .stage3d-rim-aura {
+      mix-blend-mode: soft-light;
+    }
+    .stage3d-viewers-wrap {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      height: 100%;
+      display: grid;
+      grid-template-columns: 1fr;
+      align-items: stretch;
+    }
+    .stage3d-viewers-wrap.mode-duo {
+      grid-template-columns: 1fr 1fr;
+    }
+    .stage3d-viewers-wrap.mode-trio {
+      grid-template-columns: 1fr 1fr 1fr;
+    }
+    .stage3d-viewer-slot {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-width: 0;
+      display: flex;
+      align-items: stretch;
+    }
+    .stage3d-viewer-slot.slot-hidden {
+      display: none !important;
+    }
+    .stage3d-viewer-slot model-viewer {
+      width: 100%;
+      height: 100%;
+      --poster-color: transparent;
+      background: transparent;
+    }
+    .stage3d-slot-tag {
+      display: none;
+      position: absolute;
+      bottom: 56px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 6;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      color: #fff;
+      background: rgba(10, 16, 40, 0.78);
+      border: 1.5px solid rgba(255, 255, 255, 0.25);
+      backdrop-filter: blur(8px);
+      white-space: nowrap;
+      cursor: pointer;
+      transition: transform 0.18s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .stage3d-viewers-wrap.mode-duo .stage3d-slot-tag,
+    .stage3d-viewers-wrap.mode-trio .stage3d-slot-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .stage3d-viewer-slot.active-slot .stage3d-slot-tag {
+      border-color: var(--rim-color, #38bdf8);
+      box-shadow: 0 0 12px color-mix(in srgb, var(--rim-color, #38bdf8) 55%, transparent);
+    }
+    .stage3d-slot-tabs {
+      display: none;
+      gap: 6px;
+      margin-top: 6px;
+    }
+    .stage3d-slot-tabs.show {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(84px, 1fr));
+    }
+    .stage3d-preset-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 6px;
+    }
+    .stage3d-preset-chip {
+      border: 1.5px solid #cbd8f7;
+      background: #f4f7ff;
+      color: var(--uma-blue-deep);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .stage3d-preset-chip:hover {
+      background: var(--uma-blue);
+      color: #fff;
+      border-color: var(--uma-blue);
+      transform: translateY(-1px);
+    }
+    .stage3d-rim-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+    }
+    .stage3d-color-swatch {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid rgba(255,255,255,0.85);
+      box-shadow: 0 0 0 1.5px rgba(15,23,42,0.18);
+      cursor: pointer;
+      padding: 0;
+      transition: transform 0.15s ease;
+    }
+    .stage3d-color-swatch:hover { transform: scale(1.16); }
+    .stage3d-color-input {
+      width: 30px;
+      height: 24px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    /* 2. COMPARE HUB TABS, H2H RADAR, APTITUDE & LINEAGE + HEIGHT LAB */
+    .compare-subtabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+    .compare-subtab-btn {
+      flex: 1 1 200px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 18px;
+      border-radius: 14px;
+      border: 2px solid #d7e2fb;
+      background: #fff;
+      color: var(--uma-blue-deep);
+      font-family: var(--font-display);
+      font-style: italic;
+      font-weight: 900;
+      font-size: 14.5px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .compare-subtab-btn.active {
+      background: linear-gradient(135deg, var(--uma-orange), #fb923c);
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 8px 20px rgba(249, 115, 22, 0.28);
+    }
+    .cmp-presets-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .cmp-preset-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1.5px solid #fed7aa;
+      background: #fff7ed;
+      color: #c2410c;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .cmp-preset-pill:hover {
+      background: #f97316;
+      color: #fff;
+      border-color: #f97316;
+    }
+    .cmp-analytics-grid {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 18px;
+      margin-top: 18px;
+      align-items: stretch;
+    }
+    .cmp-radar-card,
+    .cmp-lineage-card,
+    .cmp-aptitude-card {
+      background: #fff;
+      border: 2px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    }
+    .cmp-radar-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .cmp-radar-svg {
+      width: 100%;
+      max-width: 310px;
+      height: auto;
+      overflow: visible;
+    }
+    .cmp-radar-legend {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 10px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .cmp-legend-dot {
+      display: inline-block;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      margin-right: 5px;
+      vertical-align: middle;
+    }
+    .cmp-lineage-banner {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 15px 18px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.13), rgba(59, 130, 246, 0.10));
+      border: 2px solid rgba(245, 158, 11, 0.36);
+      margin-top: 16px;
+    }
+    .cmp-lineage-icon {
+      font-size: 28px;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    .cmp-apt-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 12.5px;
+    }
+    .cmp-apt-table th,
+    .cmp-apt-table td {
+      padding: 7px 6px;
+      text-align: center;
+      border-bottom: 1px solid #edf2f7;
+      font-weight: 800;
+    }
+    .cmp-apt-table th {
+      font-size: 10.5px;
+      letter-spacing: 0.05em;
+      color: var(--uma-muted);
+      text-transform: uppercase;
+    }
+    .apt-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 24px;
+      border-radius: 7px;
+      font-weight: 900;
+      font-size: 12px;
+      color: #fff;
+    }
+    .apt-S { background: linear-gradient(135deg, #f59e0b, #eab308); }
+    .apt-A { background: linear-gradient(135deg, #ef4444, #f97316); }
+    .apt-B { background: linear-gradient(135deg, #ec4899, #f472b6); }
+    .apt-C { background: linear-gradient(135deg, #22c55e, #10b981); }
+    .apt-D { background: linear-gradient(135deg, #3b82f6, #60a5fa); }
+    .apt-E, .apt-F, .apt-G { background: #94a3b8; }
+
+    /* HEIGHT COMPARISON LAB */
+    .height-lab-toolbar {
+      background: #fff;
+      border: 2px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .height-add-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .height-add-row select {
+      flex: 1 1 220px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 2px solid #cbd8f7;
+      font-weight: 700;
+      font-size: 13px;
+      background: #f8faff;
+      color: var(--uma-blue-deep);
+    }
+    .height-delta-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 11px 16px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #eff6ff, #fef3c7);
+      border: 1.5px solid #bfdbfe;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--uma-blue-deep);
+      margin-bottom: 14px;
+    }
+    .height-stage-scroll {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border-radius: 20px;
+      border: 2px solid #cbd8f7;
+      background: linear-gradient(180deg, #0b1229 0%, #152147 68%, #1e2d5a 100%);
+      box-shadow: 0 14px 32px rgba(10, 18, 44, 0.22);
+    }
+    .height-stage-canvas {
+      position: relative;
+      min-width: 640px;
+      height: 450px;
+      padding: 28px 24px 58px 66px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-around;
+      gap: 14px;
+    }
+    .height-ruler-lines {
+      position: absolute;
+      inset: 28px 16px 58px 0;
+      pointer-events: none;
+    }
+    .height-ruler-line {
+      position: absolute;
+      left: 0;
+      right: 0;
+      border-top: 1px dashed rgba(148, 163, 184, 0.34);
+      display: flex;
+      align-items: center;
+    }
+    .height-ruler-line span {
+      position: sticky;
+      left: 6px;
+      background: rgba(11, 18, 41, 0.88);
+      color: #93c5fd;
+      font-size: 10.5px;
+      font-weight: 900;
+      padding: 2px 6px;
+      border-radius: 6px;
+      transform: translateY(-50%);
+    }
+    .height-figure-col {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      height: 100%;
+      flex: 1 1 110px;
+      max-width: 155px;
+    }
+    .height-bar-wrap {
+      position: relative;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      transition: height 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .height-top-marker {
+      width: 100%;
+      border-top: 2px solid var(--fig-col, #38bdf8);
+      position: relative;
+      margin-bottom: 4px;
+      display: flex;
+      justify-content: center;
+    }
+    .height-cm-pill {
+      transform: translateY(-100%);
+      margin-top: -4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--fig-col, #38bdf8);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 900;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.35);
+      white-space: nowrap;
+    }
+    .height-figure-body {
+      width: 100%;
+      height: 100%;
+      border-radius: 14px 14px 4px 4px;
+      background: linear-gradient(180deg, color-mix(in srgb, var(--fig-col, #38bdf8) 28%, rgba(255,255,255,0.08)) 0%, rgba(15,23,42,0.45) 100%);
+      border: 1.5px solid color-mix(in srgb, var(--fig-col, #38bdf8) 65%, transparent);
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      position: relative;
+    }
+    .height-figure-body img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      filter: drop-shadow(0 6px 14px rgba(0,0,0,0.35));
+    }
+    .height-remove-btn {
+      position: absolute;
+      top: 5px;
+      right: 5px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(15, 23, 42, 0.8);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 900;
+      cursor: pointer;
+      line-height: 1;
+      z-index: 4;
+    }
+    .height-remove-btn:hover { background: #ef4444; }
+    .height-name-foot {
+      position: absolute;
+      bottom: -46px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      color: #f8fafc;
+      font-size: 11px;
+      font-weight: 900;
+      line-height: 1.25;
+      padding: 0 2px;
+    }
+    .height-name-foot small {
+      display: block;
+      color: #93c5fd;
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    /* 3. SHAREABLE TRAINER ID CARD GENERATOR */
+    .tcard-shell {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 20px;
+      align-items: start;
+    }
+    .tcard-preview-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      position: sticky;
+      top: 84px;
+    }
+    .tcard-canvas-frame {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 3px solid var(--tc-accent, #38bdf8);
+      box-shadow: 0 18px 42px rgba(10, 18, 44, 0.28);
+      background: #0b1229;
+      position: relative;
+    }
+    .tcard-live-card {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      display: grid;
+      grid-template-columns: 38% 62%;
+      color: #fff;
+      font-family: var(--font-sans);
+      overflow: hidden;
+    }
+    .tcard-live-card.theme-gold {
+      background: linear-gradient(135deg, #0b132b 0%, #1b2848 52%, #2a1d06 100%);
+    }
+    .tcard-live-card.theme-cyber {
+      background: linear-gradient(135deg, #040817 0%, #12183a 52%, #1d0b36 100%);
+    }
+    .tcard-live-card.theme-velvet {
+      background: linear-gradient(135deg, #160a1e 0%, #3b0d2c 54%, #10162f 100%);
+    }
+    .tcard-live-card.theme-sakura {
+      background: linear-gradient(135deg, #2d1226 0%, #5b2149 52%, #1c1938 100%);
+    }
+    .tcard-stripe-bg {
+      position: absolute;
+      inset: 0;
+      opacity: 0.16;
+      background: repeating-linear-gradient(-28deg, var(--tc-accent, #38bdf8) 0 14px, transparent 14px 36px);
+      pointer-events: none;
+    }
+    .tcard-left-art {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 42%, color-mix(in srgb, var(--tc-accent, #38bdf8) 45%, transparent) 0%, transparent 72%);
+    }
+    .tcard-left-art img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+    }
+    .tcard-right-info {
+      position: relative;
+      z-index: 2;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-width: 0;
+      background: linear-gradient(90deg, rgba(8,14,34,0.45), rgba(8,14,34,0.88));
+    }
+    .tcard-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 1.5px solid rgba(255,255,255,0.16);
+      padding-bottom: 8px;
+    }
+    .tcard-org-tag {
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      color: var(--tc-accent, #38bdf8);
+    }
+    .tcard-rank-pill {
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--tc-accent, #38bdf8);
+      color: #0b1126;
+      font-size: 10px;
+      font-weight: 900;
+    }
+    .tcard-trainer-name {
+      margin: 6px 0 2px;
+      font-family: var(--font-display);
+      font-style: italic;
+      font-weight: 900;
+      font-size: clamp(18px, 2.3vw, 26px);
+      line-height: 1.1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .tcard-oshi-sub {
+      font-size: 12px;
+      font-weight: 800;
+      color: #fde047;
+    }
+    .tcard-quote-box {
+      margin: 6px 0;
+      padding: 7px 10px;
+      border-left: 3px solid var(--tc-accent, #38bdf8);
+      background: rgba(255,255,255,0.07);
+      border-radius: 0 10px 10px 0;
+      font-size: 11.5px;
+      font-style: italic;
+      color: #e2e8f0;
+      line-height: 1.35;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .tcard-dream-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .tcard-dream-chip {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255,255,255,0.09);
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 10px;
+      padding: 4px 6px;
+      min-width: 0;
+    }
+    .tcard-dream-chip img {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: top;
+      flex-shrink: 0;
+      border: 1.5px solid var(--tc-accent, #38bdf8);
+    }
+    .tcard-dream-chip span {
+      font-size: 9.5px;
+      font-weight: 800;
+      line-height: 1.15;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .tcard-controls-card {
+      background: #fff;
+      border: 2px solid #e2e8f0;
+      border-radius: 20px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.06);
+    }
+    .tcard-field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .tcard-field label {
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      color: var(--uma-muted);
+      text-transform: uppercase;
+    }
+    .tcard-field input[type="text"],
+    .tcard-field select,
+    .tcard-field textarea {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 11px;
+      border: 2px solid #d7e2fb;
+      background: #f8faff;
+      color: var(--uma-blue-deep);
+      font-weight: 700;
+      font-size: 13px;
+      font-family: inherit;
+    }
+    .tcard-dream-selects {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 7px;
+    }
+    .tcard-actions-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .tcard-export-btn {
+      flex: 1 1 200px;
+      padding: 13px 18px;
+      border-radius: 14px;
+      border: none;
+      background: linear-gradient(135deg, #2563eb, #ec4899);
+      color: #fff;
+      font-family: var(--font-display);
+      font-style: italic;
+      font-weight: 900;
+      font-size: 14.5px;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(37, 99, 235, 0.28);
+      transition: transform 0.16s ease, filter 0.16s ease;
+    }
+    .tcard-export-btn:hover { transform: translateY(-2px); filter: brightness(1.06); }
+
+    /* Dark Mode Parity for All 5 Pro Features */
+    body.dark-mode .compare-subtab-btn,
+    body.dark-mode .cmp-radar-card,
+    body.dark-mode .cmp-lineage-card,
+    body.dark-mode .cmp-aptitude-card,
+    body.dark-mode .height-lab-toolbar,
+    body.dark-mode .tcard-controls-card {
+      background: #111a34;
+      border-color: #243563;
+      color: #e2e8f0;
+    }
+    body.dark-mode .stage3d-preset-chip,
+    body.dark-mode .cmp-preset-pill {
+      background: #1a274d;
+      border-color: #334a85;
+      color: #e2e8f0;
+    }
+    body.dark-mode .height-add-row select,
+    body.dark-mode .tcard-field input[type="text"],
+    body.dark-mode .tcard-field select,
+    body.dark-mode .tcard-field textarea {
+      background: #0c142a;
+      border-color: #2b3f74;
+      color: #f8fafc;
+    }
+    body.dark-mode .height-delta-banner {
+      background: linear-gradient(135deg, #13224a, #2c2008);
+      border-color: #334e8c;
+      color: #f8fafc;
+    }
+    body.dark-mode .cmp-apt-table th,
+    body.dark-mode .cmp-apt-table td {
+      border-bottom-color: #1f2e57;
+    }
+
+    /* FULL MOBILE OPTIMIZATION FOR ALL 5 FEATURES */
+    @media (max-width: 960px) {
+      .cmp-analytics-grid { grid-template-columns: 1fr; }
+      .tcard-shell { grid-template-columns: 1fr; }
+      .tcard-preview-panel { position: static; }
+    }
+    @media (max-width: 780px) {
+      .stage3d-viewers-wrap.mode-trio {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .stage3d-slot-tag {
+        bottom: 46px;
+        font-size: 9px;
+        padding: 3px 7px;
+      }
+      .stage3d-preset-chips {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding-bottom: 4px;
+        -webkit-overflow-scrolling: touch;
+      }
+      .stage3d-preset-chip { flex: 0 0 auto; }
+      .cmp-presets-row {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding-bottom: 4px;
+        -webkit-overflow-scrolling: touch;
+      }
+      .cmp-preset-pill { flex: 0 0 auto; }
+      .height-stage-canvas { height: 390px; padding: 24px 16px 56px 56px; }
+      .tcard-canvas-frame { aspect-ratio: 16 / 10; }
+      .tcard-right-info { padding: 11px 12px; }
+      .tcard-trainer-name { font-size: 16px; }
+      .tcard-oshi-sub { font-size: 10.5px; }
+      .tcard-quote-box { font-size: 10px; padding: 5px 8px; }
+      .tcard-dream-row { gap: 5px; }
+      .tcard-dream-chip { padding: 3px 4px; gap: 4px; }
+      .tcard-dream-chip img { width: 22px; height: 22px; }
+      .tcard-dream-chip span { font-size: 8.5px; }
+    }
+    @media (max-width: 480px) {
+      .stage3d-viewport.mode-duo-vp,
+      .stage3d-viewport.mode-trio-vp { height: 340px; }
+      .stage3d-slot-tag { font-size: 8px; padding: 2px 6px; bottom: 44px; }
+      .compare-subtab-btn { font-size: 13px; padding: 10px 12px; }
+      .cmp-apt-table { font-size: 11px; }
+      .apt-badge { width: 22px; height: 21px; font-size: 10.5px; }
+      .tcard-canvas-frame { aspect-ratio: 4 / 3; }
+      .tcard-live-card { grid-template-columns: 36% 64%; }
+      .tcard-org-tag { font-size: 8px; letter-spacing: 0.08em; }
+      .tcard-rank-pill { font-size: 8.5px; padding: 2px 7px; }
+      .tcard-trainer-name { font-size: 14.5px; }
+      .tcard-dream-chip span { display: none; }
+      .tcard-dream-chip { justify-content: center; }
+    }
   </style>
 
 </head>
@@ -2765,6 +3567,10 @@
           <svg class="tab-shoe" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a8 8 0 0 0-8 8c0 4.5 2.5 8.5 5 10.5l1.5-2C8.7 17 7 13.8 7 10a5 5 0 0 1 10 0c0 3.8-1.7 7-3.5 8.5l1.5 2c2.5-2 5-6 5-10.5a8 8 0 0 0-8-8Z"/></svg>
           3D Models
         </button>
+        <button class="page-tab" data-page="trainercard" onclick="switchPage('trainercard')">
+          <svg class="tab-shoe" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a8 8 0 0 0-8 8c0 4.5 2.5 8.5 5 10.5l1.5-2C8.7 17 7 13.8 7 10a5 5 0 0 1 10 0c0 3.8-1.7 7-3.5 8.5l1.5 2c2.5-2 5-6 5-10.5a8 8 0 0 0-8-8Z"/></svg>
+          Trainer Card
+        </button>
         </nav>
         <button type="button" class="hdr-nav-arrow" id="hdrNavNext" aria-label="Scroll navigation right">&rsaquo;</button>
       </div>
@@ -2814,6 +3620,7 @@
         <button class="mobile-drawer__link" data-page="quiz" onclick="switchPage('quiz'); closeMobileMenu()">Uma Quiz <span>PLAY &raquo;</span></button>
         <button class="mobile-drawer__link" data-page="rankings" onclick="switchPage('rankings'); closeMobileMenu()">Hall of Fame <span>TOP &raquo;</span></button>
         <button class="mobile-drawer__link" data-page="stage3d" onclick="switchPage('stage3d'); closeMobileMenu()">3D Model Viewer <span>3D &raquo;</span></button>
+        <button class="mobile-drawer__link" data-page="trainercard" onclick="switchPage('trainercard'); closeMobileMenu()">My Trainer Card <span>ID &raquo;</span></button>
       </div>
       <div class="mobile-drawer__actions">
         <button class="hdr-pill" style="grid-column:1 / -1;justify-content:center;padding:10px;" onclick="openBirthdayCalendar(); closeMobileMenu()">🎂 Birthday Calendar</button>
@@ -2859,6 +3666,7 @@
             <li><button data-page="quiz" onclick="switchPage('quiz')"><svg class="teitetsu" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a8 8 0 0 0-8 8c0 4.5 2.5 8.5 5 10.5l1.5-2C8.7 17 7 13.8 7 10a5 5 0 0 1 10 0c0 3.8-1.7 7-3.5 8.5l1.5 2c2.5-2 5-6 5-10.5a8 8 0 0 0-8-8Z"/></svg>Uma Quiz</button></li>
             <li><button data-page="rankings" onclick="switchPage('rankings')"><svg class="teitetsu" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a8 8 0 0 0-8 8c0 4.5 2.5 8.5 5 10.5l1.5-2C8.7 17 7 13.8 7 10a5 5 0 0 1 10 0c0 3.8-1.7 7-3.5 8.5l1.5 2c2.5-2 5-6 5-10.5a8 8 0 0 0-8-8Z"/></svg>Rankings</button></li>
             <li><button data-page="stage3d" onclick="switchPage('stage3d')"><svg class="teitetsu" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a8 8 0 0 0-8 8c0 4.5 2.5 8.5 5 10.5l1.5-2C8.7 17 7 13.8 7 10a5 5 0 0 1 10 0c0 3.8-1.7 7-3.5 8.5l1.5 2c2.5-2 5-6 5-10.5a8 8 0 0 0-8-8Z"/></svg>3D Models</button></li>
+            <li><button data-page="trainercard" onclick="switchPage('trainercard')"><svg class="teitetsu" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a8 8 0 0 0-8 8c0 4.5 2.5 8.5 5 10.5l1.5-2C8.7 17 7 13.8 7 10a5 5 0 0 1 10 0c0 3.8-1.7 7-3.5 8.5l1.5 2c2.5-2 5-6 5-10.5a8 8 0 0 0-8-8Z"/></svg>Trainer Card</button></li>
           </ul>
           <div class="kv-sidebar__cta">
             <button class="sidebar-dark-btn oshi-reset-pill" style="width:100%;justify-content:space-between;border-radius:10px;padding:8px 12px;" onclick="resetOshiTheme()">
@@ -10882,32 +11690,81 @@ data-color="#e8b4d8"
       </div>
     </div>
 
-    <!-- COMPARE RUNNERS PAGE -->
+    <!-- COMPARE RUNNERS & HEIGHT LAB PAGE -->
     <div id="page-compare" class="page-section" style="display:none; --sec-color: var(--uma-orange);">
       <div class="subpage-wrap">
-        <div class="bread-crumb"><a onclick="switchPage('characters')">Top</a> &rsaquo; <span>Compare Runners</span></div>
+        <div class="bread-crumb"><a onclick="switchPage('characters')">Top</a> &rsaquo; <span>Compare &amp; Height Lab</span></div>
         <div class="uma-section-title" style="--sec-color: var(--uma-orange);">
-          <h2>Compare 2 Runners</h2>
-          <span class="sec-count">VS MODE</span>
+          <h2>Runner Comparator &amp; Height Lab</h2>
+          <span class="sec-count">VS &amp; HEIGHT</span>
         </div>
 
-        <div class="compare-controls">
-          <div class="compare-select-group">
-            <label for="compareSelectA">RUNNER A (LEFT)</label>
-            <select id="compareSelectA"></select>
-          </div>
-          <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
-            <button class="stat-filter-btn" id="compareSwapBtn" title="Swap Runners">&rlarr; Swap</button>
-            <button class="random-btn" id="compareRandomBtn">🎲 Random VS</button>
-          </div>
-          <div class="compare-select-group">
-            <label for="compareSelectB">RUNNER B (RIGHT)</label>
-            <select id="compareSelectB"></select>
-          </div>
+        <div class="compare-subtabs" id="compareSubtabs">
+          <button type="button" class="compare-subtab-btn active" data-cmptab="vs">⚔️ Head-to-Head Stats &amp; Lineage</button>
+          <button type="button" class="compare-subtab-btn" data-cmptab="height">📏 Interactive Height Comparison</button>
         </div>
 
-        <div class="compare-grid" id="compareCardsGrid"></div>
-        <div class="compare-bars-card" id="compareBarsCard"></div>
+        <!-- TAB 1: HEAD-TO-HEAD STAT RADAR, APTITUDE & LINEAGE -->
+        <div id="compareTabVs">
+          <div class="cmp-presets-row" id="comparePresetsRow">
+            <span style="font-size:11px;font-weight:900;color:var(--uma-muted);letter-spacing:0.05em;">🔥 ICONIC MATCHUPS:</span>
+            <button type="button" class="cmp-preset-pill" data-a="KITASAN BLACK" data-b="SATONO DIAMOND">Kitasan × Satono</button>
+            <button type="button" class="cmp-preset-pill" data-a="SYMBOLY RUDOLF" data-b="TOKAI TEIO">Rudolf × Teio</button>
+            <button type="button" class="cmp-preset-pill" data-a="AGNES TACHYON" data-b="MANHATTAN CAFE">Tachyon × Cafe</button>
+            <button type="button" class="cmp-preset-pill" data-a="STAY GOLD" data-b="GOLD SHIP">Stay Gold × Gold Ship</button>
+            <button type="button" class="cmp-preset-pill" data-a="OGURI CAP" data-b="TAMAMO CROSS">Oguri × Tamamo</button>
+            <button type="button" class="cmp-preset-pill" data-a="RICE SHOWER" data-b="MEJIRO MCQUEEN">Rice × McQueen</button>
+          </div>
+
+          <div class="compare-controls">
+            <div class="compare-select-group">
+              <label for="compareSelectA">RUNNER A (LEFT)</label>
+              <select id="compareSelectA"></select>
+            </div>
+            <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+              <button class="stat-filter-btn" id="compareSwapBtn" title="Swap Runners">&rlarr; Swap</button>
+              <button class="random-btn" id="compareRandomBtn">🎲 Random VS</button>
+            </div>
+            <div class="compare-select-group">
+              <label for="compareSelectB">RUNNER B (RIGHT)</label>
+              <select id="compareSelectB"></select>
+            </div>
+          </div>
+
+          <div id="compareLineageWrap"></div>
+          <div class="compare-grid" id="compareCardsGrid"></div>
+
+          <div class="cmp-analytics-grid">
+            <div class="cmp-radar-card" id="compareRadarCard"></div>
+            <div class="cmp-aptitude-card" id="compareAptitudeCard"></div>
+          </div>
+
+          <div class="compare-bars-card" id="compareBarsCard" style="margin-top:18px;"></div>
+        </div>
+
+        <!-- TAB 2: INTERACTIVE HEIGHT COMPARISON BAR -->
+        <div id="compareTabHeight" style="display:none;">
+          <div class="height-lab-toolbar">
+            <div class="height-add-row">
+              <select id="heightUmaSelect" aria-label="Select Uma to add to height comparison"></select>
+              <button type="button" class="random-btn" id="heightAddBtn">➕ Add Uma</button>
+              <button type="button" class="stat-filter-btn" id="heightSortBtn">↕️ Sort Height</button>
+              <button type="button" class="stat-filter-btn" id="heightClearBtn">🗑 Reset</button>
+            </div>
+            <div class="cmp-presets-row" style="margin-bottom:0;" id="heightPresetsRow">
+              <span style="font-size:11px;font-weight:900;color:var(--uma-muted);letter-spacing:0.05em;">📏 QUICK PRESETS:</span>
+              <button type="button" class="cmp-preset-pill" data-hpreset="contrast">Rice Shower vs Gold Ship vs Fuji Kiseki</button>
+              <button type="button" class="cmp-preset-pill" data-hpreset="staygold">Stay Gold Family</button>
+              <button type="button" class="cmp-preset-pill" data-hpreset="extremes">Shortest vs Tallest</button>
+              <button type="button" class="cmp-preset-pill" data-hpreset="rivals">Kitasan, Satono, Teio &amp; Rudolf</button>
+              <button type="button" class="cmp-preset-pill" data-hpreset="cast3d">3D Legends Mix</button>
+            </div>
+          </div>
+          <div class="height-delta-banner" id="heightDeltaBanner"></div>
+          <div class="height-stage-scroll">
+            <div class="height-stage-canvas" id="heightStageCanvas"></div>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -10998,13 +11855,14 @@ data-color="#e8b4d8"
         <p style="margin:0 0 16px;font-size:14px;color:var(--uma-muted);font-weight:600;">Inspect high-detail 3D Uma Musume figures in 360&deg;. Drag to rotate, scroll or pinch to zoom, switch camera angles, or preview your own local <code>.glb</code> model.</p>
 
         <div class="stage3d-shell">
-          <div class="stage3d-viewport" id="stage3dViewport" style="--oshi-color:#38bdf8;">
+          <div class="stage3d-viewport" id="stage3dViewport" style="--oshi-color:#38bdf8;--rim-color:#38bdf8;--rim-opacity:0.32;">
             <div class="stage3d-spotlights" id="stage3dSpotlights" aria-hidden="true">
               <div class="stage3d-spot-beam beam-l"></div>
               <div class="stage3d-spot-beam beam-c"></div>
               <div class="stage3d-spot-beam beam-r"></div>
               <div class="stage3d-concert-glitter"></div>
             </div>
+            <div class="stage3d-rim-aura" id="stage3dRimAura" aria-hidden="true"></div>
             <div class="stage3d-floor stage-holo" id="stage3dFloor"></div>
             <div class="stage3d-wind-fx" id="stage3dWindFx" aria-hidden="true">
               <span class="stage3d-wind-streak" style="top:22%;left:-10%;width:140px;animation-delay:0s;"></span>
@@ -11024,31 +11882,106 @@ data-color="#e8b4d8"
                 <button type="button" class="stage3d-hud-btn" id="stage3dFullscreenBtn">⛶ Fullscreen</button>
               </div>
             </div>
-            <model-viewer
-              id="umaModelViewer"
-              src="assets/models/cheval_grand_race.glb?v=anim12"
-              alt="Cheval Grand 3D Model"
-              camera-controls
-              autoplay
-              animation-name="Idle"
-              animation-crossfade-duration="350"
-              auto-rotate
-              auto-rotate-delay="0"
-              rotation-per-second="18deg"
-              shadow-intensity="0.45"
-              shadow-softness="1"
-              tone-mapping="neutral"
-              exposure="1.05"
-              environment-image="neutral"
-              camera-orbit="0deg 82deg 108%"
-              camera-target="0m 0.78m 0m"
-              min-camera-orbit="auto 18deg auto"
-              max-camera-orbit="auto 94deg auto"
-              interaction-prompt="none"
-            ></model-viewer>
+            <div class="stage3d-viewers-wrap" id="stage3dViewersWrap">
+              <div class="stage3d-viewer-slot active-slot" id="stage3dSlot0" data-slot="0">
+                <button type="button" class="stage3d-slot-tag" id="stage3dSlotTag0" data-slot="0">① CHEVAL GRAND</button>
+                <model-viewer
+                  id="umaModelViewer"
+                  src="assets/models/cheval_grand_race.glb?v=anim12"
+                  alt="Cheval Grand 3D Model"
+                  camera-controls
+                  autoplay
+                  animation-name="Idle"
+                  animation-crossfade-duration="350"
+                  auto-rotate
+                  auto-rotate-delay="0"
+                  rotation-per-second="18deg"
+                  shadow-intensity="0.45"
+                  shadow-softness="1"
+                  tone-mapping="neutral"
+                  exposure="1.05"
+                  environment-image="neutral"
+                  camera-orbit="0deg 82deg 108%"
+                  camera-target="0m 0.78m 0m"
+                  min-camera-orbit="auto 18deg auto"
+                  max-camera-orbit="auto 94deg auto"
+                  interaction-prompt="none"
+                ></model-viewer>
+              </div>
+              <div class="stage3d-viewer-slot slot-hidden" id="stage3dSlot1" data-slot="1">
+                <button type="button" class="stage3d-slot-tag" id="stage3dSlotTag1" data-slot="1">② SATONO DIAMOND</button>
+                <model-viewer
+                  id="umaModelViewer2"
+                  alt="Duo Partner 3D Model"
+                  camera-controls
+                  autoplay
+                  animation-name="Idle"
+                  animation-crossfade-duration="350"
+                  auto-rotate
+                  auto-rotate-delay="0"
+                  rotation-per-second="18deg"
+                  shadow-intensity="0.45"
+                  shadow-softness="1"
+                  tone-mapping="neutral"
+                  exposure="1.05"
+                  environment-image="neutral"
+                  camera-orbit="8deg 82deg 112%"
+                  camera-target="0m 0.78m 0m"
+                  min-camera-orbit="auto 18deg auto"
+                  max-camera-orbit="auto 94deg auto"
+                  interaction-prompt="none"
+                ></model-viewer>
+              </div>
+              <div class="stage3d-viewer-slot slot-hidden" id="stage3dSlot2" data-slot="2">
+                <button type="button" class="stage3d-slot-tag" id="stage3dSlotTag2" data-slot="2">③ DREAM JOURNEY</button>
+                <model-viewer
+                  id="umaModelViewer3"
+                  alt="Trio Partner 3D Model"
+                  camera-controls
+                  autoplay
+                  animation-name="Idle"
+                  animation-crossfade-duration="350"
+                  auto-rotate
+                  auto-rotate-delay="0"
+                  rotation-per-second="18deg"
+                  shadow-intensity="0.45"
+                  shadow-softness="1"
+                  tone-mapping="neutral"
+                  exposure="1.05"
+                  environment-image="neutral"
+                  camera-orbit="-8deg 82deg 112%"
+                  camera-target="0m 0.78m 0m"
+                  min-camera-orbit="auto 18deg auto"
+                  max-camera-orbit="auto 94deg auto"
+                  interaction-prompt="none"
+                ></model-viewer>
+              </div>
+            </div>
           </div>
 
           <div class="stage3d-controls">
+            <div class="stage3d-ctrl-group">
+              <span class="stage3d-ctrl-label">👥 Stage Group Mode (Single / Duo / Trio)</span>
+              <div class="stage3d-btn-row" id="stage3dGroupBtns">
+                <button type="button" class="stage3d-pill active" data-gmode="single">👤 Single</button>
+                <button type="button" class="stage3d-pill" data-gmode="duo">👥 Duo (2)</button>
+                <button type="button" class="stage3d-pill" data-gmode="trio">⭐ Trio (3)</button>
+              </div>
+              <div class="stage3d-slot-tabs" id="stage3dSlotTabs">
+                <button type="button" class="stage3d-pill active" data-slot="0">① Slot 1</button>
+                <button type="button" class="stage3d-pill" data-slot="1">② Slot 2</button>
+                <button type="button" class="stage3d-pill" data-slot="2" id="stage3dSlotTab2" style="display:none;">③ Slot 3</button>
+              </div>
+              <div class="stage3d-preset-chips" id="stage3dGroupPresets">
+                <button type="button" class="stage3d-preset-chip" data-preset="kitasato">Kitasan × Satono</button>
+                <button type="button" class="stage3d-preset-chip" data-preset="rudolfteio">Rudolf × Teio</button>
+                <button type="button" class="stage3d-preset-chip" data-preset="tachycafe">Tachyon × Cafe</button>
+                <button type="button" class="stage3d-preset-chip" data-preset="stayfam">Stay Gold × Golshi × Dream</button>
+                <button type="button" class="stage3d-preset-chip" data-preset="ogurisuzuka">Oguri × Suzuka</button>
+                <button type="button" class="stage3d-preset-chip" data-preset="triolegends">Almond × Cheval × FY</button>
+              </div>
+            </div>
+
             <div class="stage3d-ctrl-group">
               <span class="stage3d-ctrl-label">⭐ Select Character (<span id="stage3dModelCount">16</span>)</span>
               <input type="search" id="stage3dCharSearch" class="stage3d-search-input" placeholder="🔍 Search 3D character..." autocomplete="off" />
@@ -11234,8 +12167,28 @@ data-color="#e8b4d8"
                 <button type="button" class="stage3d-pill" data-floor="stage-podium">🏆 Podium</button>
                 <button type="button" class="stage3d-pill" data-floor="stage-none">🚫 None</button>
               </div>
+              <span class="stage3d-ctrl-label" style="margin-top:6px;">✨ Studio Lighting Presets</span>
+              <div class="stage3d-btn-row" id="stage3dLightPresetBtns">
+                <button type="button" class="stage3d-pill active" data-lpreset="default">🌙 Default</button>
+                <button type="button" class="stage3d-pill" data-lpreset="golden">🌅 Golden Hr</button>
+                <button type="button" class="stage3d-pill" data-lpreset="neon">🎤 Neon Live</button>
+                <button type="button" class="stage3d-pill" data-lpreset="cyber">⚡ Cyber Rim</button>
+                <button type="button" class="stage3d-pill" data-lpreset="pastel">🌸 Pastel</button>
+              </div>
+              <span class="stage3d-ctrl-label" style="margin-top:6px;">🌈 Rim-Light Color &amp; Glow: <strong id="stage3dRimVal">32%</strong></span>
+              <div class="stage3d-rim-row">
+                <button type="button" class="stage3d-color-swatch" data-rim="#38bdf8" style="background:#38bdf8;" title="Sky Cyan"></button>
+                <button type="button" class="stage3d-color-swatch" data-rim="#f59e0b" style="background:#f59e0b;" title="Golden Hour"></button>
+                <button type="button" class="stage3d-color-swatch" data-rim="#ec4899" style="background:#ec4899;" title="Neon Pink"></button>
+                <button type="button" class="stage3d-color-swatch" data-rim="#a855f7" style="background:#a855f7;" title="Royal Violet"></button>
+                <button type="button" class="stage3d-color-swatch" data-rim="#10b981" style="background:#10b981;" title="Emerald Turf"></button>
+                <input type="color" id="stage3dRimColor" class="stage3d-color-input" value="#38bdf8" title="Custom Rim Color" />
+              </div>
+              <input type="range" id="stage3dRimRange" min="0" max="100" step="2" value="32" class="music-range" style="background:#cbd8f7;margin-top:4px;" />
               <span class="stage3d-ctrl-label" style="margin-top:4px;">💡 Brightness: <strong id="stage3dExpVal">1.05</strong></span>
               <input type="range" id="stage3dExpRange" min="0.5" max="1.8" step="0.05" value="1.05" class="music-range" style="background:#cbd8f7;" />
+              <span class="stage3d-ctrl-label" style="margin-top:4px;">🔄 Auto-Turntable Speed: <strong id="stage3dSpinVal">18&deg;/s</strong></span>
+              <input type="range" id="stage3dSpinRange" min="0" max="60" step="2" value="18" class="music-range" style="background:#cbd8f7;" />
               <div class="stage3d-btn-row">
                 <button type="button" class="stage3d-pill active" id="stage3dOrbitBtn">🔄 Auto-Rotate</button>
                 <button type="button" class="stage3d-pill" id="stage3dOpenProfileBtn">📖 View Profile &raquo;</button>
@@ -11248,6 +12201,104 @@ data-color="#e8b4d8"
                 📂 Load Local .GLB / .GLTF Model
                 <input type="file" id="stage3dGlbInput" accept=".glb,.gltf" style="display:none;" />
               </label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MY TRAINER ID CARD / OSHI PROFILE GENERATOR PAGE -->
+    <div id="page-trainercard" class="page-section" style="display:none; --sec-color: var(--uma-purple);">
+      <div class="subpage-wrap">
+        <div class="bread-crumb"><a onclick="switchPage('characters')">Top</a> &rsaquo; <span>My Trainer Card</span></div>
+        <div class="uma-section-title" style="--sec-color: var(--uma-purple);">
+          <h2>My Trainer ID Card &amp; Oshi Profile</h2>
+          <span class="sec-count">PNG GENERATOR</span>
+        </div>
+        <p style="margin:0 0 18px;font-size:14px;color:var(--uma-muted);font-weight:600;">Customize your official Tracen Academy Trainer License with your Main Oshi (art or live 3D Stage Snapshot), signature quote, theme palette, and 3-Uma Dream Team — then export as a high-res PNG for Discord or bio!</p>
+
+        <div class="tcard-shell">
+          <div class="tcard-preview-panel">
+            <div class="tcard-canvas-frame" id="tcardPreviewFrame" style="--tc-accent:#38bdf8;">
+              <div class="tcard-live-card theme-gold" id="tcardLiveCard">
+                <div class="tcard-stripe-bg"></div>
+                <div class="tcard-left-art">
+                  <img id="tcardOshiImg" src="https://i.pinimg.com/736x/58/9b/a1/589ba14665b14d37af179f438a9abc2f.jpg" alt="Oshi" onerror="this.src='1.png'" />
+                </div>
+                <div class="tcard-right-info">
+                  <div class="tcard-top-bar">
+                    <span class="tcard-org-tag">TRACEN ACADEMY &bull; TRAINER ID</span>
+                    <span class="tcard-rank-pill" id="tcardRankOut">S+ CLASS</span>
+                  </div>
+                  <div>
+                    <h3 class="tcard-trainer-name" id="tcardNameOut">TRAINER ACE</h3>
+                    <div class="tcard-oshi-sub" id="tcardOshiOut">★ MAIN OSHI: CHEVAL GRAND</div>
+                  </div>
+                  <div class="tcard-quote-box" id="tcardQuoteOut">"I'll keep pushing beyond the finish line with my Oshi!"</div>
+                  <div>
+                    <div style="font-size:9px;font-weight:900;letter-spacing:0.12em;color:#93c5fd;margin-bottom:4px;">DREAM TEAM TRIO</div>
+                    <div class="tcard-dream-row" id="tcardDreamPreview"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="tcard-actions-bar">
+              <button type="button" class="tcard-export-btn" id="tcardDownloadBtn">💾 Download Trainer Card PNG (1200×675)</button>
+              <button type="button" class="stat-filter-btn" id="tcardUse3dBtn" title="Capture your current 3D Stage figure into this card">📸 Use 3D Stage Photo</button>
+            </div>
+          </div>
+
+          <div class="tcard-controls-card">
+            <div class="tcard-field">
+              <label for="tcardTrainerInput">Trainer Name</label>
+              <input type="text" id="tcardTrainerInput" maxlength="28" value="TRAINER ACE" placeholder="Enter your Trainer name..." />
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+              <div class="tcard-field">
+                <label for="tcardRankSelect">Trainer Rank</label>
+                <select id="tcardRankSelect">
+                  <option value="S+ CLASS">S+ CLASS</option>
+                  <option value="UG LEGEND">UG LEGEND</option>
+                  <option value="UF EMPEROR">UF EMPEROR</option>
+                  <option value="SS CHAMPION">SS CHAMPION</option>
+                  <option value="A+ ACE">A+ ACE</option>
+                  <option value="ROOKIE">ROOKIE</option>
+                </select>
+              </div>
+              <div class="tcard-field">
+                <label for="tcardThemeSelect">Card Theme</label>
+                <select id="tcardThemeSelect">
+                  <option value="theme-gold">🏆 Tracen Gold</option>
+                  <option value="theme-cyber">⚡ Cyber Neon</option>
+                  <option value="theme-velvet">👑 Royal Velvet</option>
+                  <option value="theme-sakura">🌸 Sakura Blossom</option>
+                </select>
+              </div>
+            </div>
+            <div class="tcard-field">
+              <label for="tcardOshiSelect">⭐ Main Oshi Character</label>
+              <select id="tcardOshiSelect"></select>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;">
+              <label for="tcardAccentInput" style="font-size:11px;font-weight:900;color:var(--uma-muted);text-transform:uppercase;">Accent Theme Color</label>
+              <input type="color" id="tcardAccentInput" value="#38bdf8" class="stage3d-color-input" />
+              <button type="button" class="stage3d-preset-chip" id="tcardResetArtBtn" style="margin-left:auto;">🖼 Official Art</button>
+            </div>
+            <div class="tcard-field">
+              <label for="tcardQuoteInput">💬 Trainer Quote / Oshi Motto</label>
+              <textarea id="tcardQuoteInput" rows="2" maxlength="110" placeholder="Write your motto or use Oshi quote..."></textarea>
+            </div>
+            <div class="tcard-field">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <label>🏁 Dream Team (3 Slots)</label>
+                <button type="button" class="stage3d-preset-chip" id="tcardSyncTeamBtn">⚡ Sync Dream Team</button>
+              </div>
+              <div class="tcard-dream-selects">
+                <select id="tcardDream1" aria-label="Dream Team Slot 1"></select>
+                <select id="tcardDream2" aria-label="Dream Team Slot 2"></select>
+                <select id="tcardDream3" aria-label="Dream Team Slot 3"></select>
+              </div>
             </div>
           </div>
         </div>
@@ -11271,6 +12322,7 @@ data-color="#e8b4d8"
           <button onclick="switchPage('quiz')">Uma Quiz</button>
           <button onclick="switchPage('rankings')">Rankings</button>
           <button onclick="switchPage('stage3d')">3D Models</button>
+          <button onclick="switchPage('trainercard')">Trainer Card</button>
           <button onclick="openBirthdayCalendar()">Birthdays</button>
         </div>
         <p class="uma-footer__disclaimer">
@@ -12887,7 +13939,205 @@ data-color="#e8b4d8"
       });
     }
 
-    /* ── 10C. COMPARE 2 RUNNERS PAGE ── */
+    /* ── 10C. COMPARE 2 RUNNERS (RADAR + APTITUDE + LINEAGE) & INTERACTIVE HEIGHT LAB ── */
+    const UMA_OFFICIAL_HEIGHTS = {
+      'NISHINO FLOWER': 135, 'SWEEP TOSHO': 139, 'TAMAMO CROSS': 140, 'HARU URARA': 140,
+      'INARI ONE': 139, 'STAY GOLD': 142, 'MAYANO TOP GUN': 143, 'DREAM JOURNEY': 144,
+      'RICE SHOWER': 145, 'CURREN CHAN': 155, 'TWIN TURBO': 146, 'MATIKANE TANHAUSER': 155,
+      'BIKO PEGASUS': 144, 'WONDER ACUTE': 159, 'KAWAKAMI PRINCESS': 154, 'HISHI MIRACLE': 157,
+      'TOKAI TEIO': 150, 'SILENT SUZUKA': 161, 'SILENCE SUZUKA': 161, 'MANHATTAN CAFE': 155,
+      'DAIWASCARLET': 163, 'DAIWA SCARLET': 163, 'VODKA': 165, 'SPECIAL WEEK': 158,
+      'SATONO DIAMOND': 158, 'AGNES TACHYON': 159, 'GRASS WONDER': 152, 'EL CONDOR PASA': 163,
+      'SEIUN SKY': 155, 'KING HALO': 159, 'MEJIRO MCQUEEN': 159, 'MIHONO BOURBON': 160,
+      'CHEVAL GRAND': 161, 'KITASAN BLACK': 162, 'ALMOND EYE': 163, 'AIR GROOVE': 165,
+      'SYMBOLY RUDOLF': 165, 'SYMBOLI RUDOLF': 165, 'MARUZENSKY': 164, 'OGURI CAP': 167,
+      'SUPER CREEK': 168, 'FUJI KISEKI': 168, 'BIWA HAYAHIDE': 171, 'NARITA BRIAN': 160,
+      'GOLD SHIP': 170, 'TAIKI SHUTTLE': 172, 'MEJIRO RYAN': 163, 'MEJIRO PALMER': 160,
+      'MEJIRO DOBER': 157, 'MEJIRO ARDAN': 162, 'MEJIRO BRIGHT': 157, 'ORFEVRE': 165,
+      'GENTILDONNA': 167, 'VERXINA': 161, 'VIVLOS': 156, 'JUNGLE POCKET': 158,
+      'DANTSU FLAME': 162, 'FOREVER YOUNG': 164, 'NARITA TOP ROAD': 166, 'ADMIRE VEGA': 157,
+      'T.M. OPERA O': 156, 'TM OPERA O': 156, 'MEISHO DOTO': 164, 'KATSURAGI ACE': 172,
+      'MR. C.B.': 166, 'SAKURA CHIYONO O': 156, 'SAKURA BAKUSHIN O': 158, 'SAKURA LAUREL': 162,
+      'GOLD CITY': 158, 'NICE NATURE': 157, 'WIN VARIATION': 159, 'SOUNDS OF EARTH': 163,
+      'DURAMENTE': 166, 'NEOUNIVERSE': 158, 'NEO UNIVERSE': 158, 'HISHI AMAZON': 160,
+      'HISHI AKEBONO': 180, 'MICHELLE MY BABY': 195, 'STILL IN LOVE': 156, 'CALSTONE LIGHT O': 169,
+      'CHRONO GENESIS': 160, 'LOVES ONLY YOU': 159, 'LUCKY LILAC': 162, 'GRAN ALEGRIA': 161,
+      'DON QUIXOTE': 158, 'ASTON MACHAN': 152, 'SMART FALCON': 156, 'COPANO RICKEY': 165,
+      'HOKKO TARUMAE': 162, 'SHINKO WINDY': 163, 'AGNES DIGITAL': 143, 'EISHIN FLASH': 160
+    };
+
+    function getUmaHeightCm(card) {
+      const nm = (card?.dataset?.name || '').trim().toUpperCase();
+      if (UMA_OFFICIAL_HEIGHTS[nm]) return UMA_OFFICIAL_HEIGHTS[nm];
+      // Deterministic realistic height fallback (153-167 cm)
+      let h = 0;
+      for (let i = 0; i < nm.length; i++) h = (h * 31 + nm.charCodeAt(i)) % 15;
+      return 153 + h;
+    }
+
+    function getUmaGutsRank(card) {
+      const sp = getRankScore(card?.dataset?.speed || 'B');
+      const st = getRankScore(card?.dataset?.stamina || 'B');
+      const pw = getRankScore(card?.dataset?.power || 'B');
+      const wt = getRankScore(card?.dataset?.wit || 'B');
+      const nm = (card?.dataset?.name || '').toUpperCase();
+      let bonus = 0;
+      if (/(GOLD SHIP|STAY GOLD|ORFEVRE|OGURI|TEIO|RICE|KITASAN|HARU|FOREVER|RUDOLF)/.test(nm)) bonus = 1;
+      const avg = Math.round((st * 0.45 + pw * 0.35 + sp * 0.1 + wt * 0.1)) + bonus;
+      const ranks = ['C', 'B', 'A', 'S', 'SS', 'SSS'];
+      return ranks[Math.max(0, Math.min(ranks.length - 1, avg - 2))] || 'A';
+    }
+
+    function getUmaAptitudes(card) {
+      const cat = (card?.dataset?.category || 'medium').toLowerCase();
+      const nm = (card?.dataset?.name || '').toUpperCase();
+      const isDirt = cat === 'dirt' || /(FOREVER YOUNG|HARU URARA|SMART FALCON|COPANO|HOKKO|INARI ONE|AGNES DIGITAL)/.test(nm);
+      const isTurf = !isDirt || /(OGURI CAP|EL CONDOR PASA|AGNES DIGITAL)/.test(nm);
+      const dist = {
+        sprint: cat === 'sprint' ? 'A' : (cat === 'mile' ? 'B' : 'E'),
+        mile:   cat === 'mile' ? 'A' : (cat === 'sprint' || cat === 'medium' ? 'B' : 'D'),
+        medium: cat === 'medium' ? 'A' : (cat === 'mile' || cat === 'long' ? 'B' : 'C'),
+        long:   cat === 'long' ? 'A' : (cat === 'medium' ? 'B' : 'E')
+      };
+      if (/(SYMBOLY RUDOLF|ALMOND EYE|OGURI CAP|GENTILDONNA|ORFEVRE|KITASAN BLACK)/.test(nm)) {
+        dist.mile = 'A'; dist.medium = 'A'; dist.long = 'A';
+      }
+      // Running Style inference from lore & stats
+      let front = 'C', pace = 'A', late = 'B', end = 'D';
+      if (/(SILENT SUZUKA|SILENCE SUZUKA|MARUZENSKY|MIHONO BOURBON|SEIUN SKY|KITASAN BLACK|TWIN TURBO|SMART FALCON|DAIWA SCARLET)/.test(nm)) {
+        front = 'A'; pace = 'B'; late = 'D'; end = 'G';
+      } else if (/(GOLD SHIP|DREAM JOURNEY|STAY GOLD|ORFEVRE|SWEEP TOSHO|MANHATTAN CAFE|HISHI AMAZON|NARITA TAISHIN|ADMIRE VEGA)/.test(nm)) {
+        front = 'E'; pace = 'C'; late = 'B'; end = 'A';
+      } else if (/(VODKA|SPECIAL WEEK|GRASS WONDER|CHEVAL GRAND|JUNGLE POCKET|WIN VARIATION|MEISHO DOTO|AGNES DIGITAL)/.test(nm)) {
+        front = 'D'; pace = 'B'; late = 'A'; end = 'C';
+      }
+      return {
+        turf: isTurf ? 'A' : 'D',
+        dirt: isDirt ? 'A' : (/(OGURI CAP|EL CONDOR PASA|TAIKI SHUTTLE)/.test(nm) ? 'B' : 'F'),
+        ...dist, front, pace, late, end
+      };
+    }
+
+    const UMA_KNOWN_BONDS = [
+      { pair: ['SYMBOLY RUDOLF', 'TOKAI TEIO'], type: 'lineage', icon: '👑', title: 'IMPERIAL SIRE & PRODIGY LINEAGE', desc: 'Real-world Sire → Progeny bond! The undefeated Triple Crown Emperor Symboli Rudolf is the sire of Tokai Teio, who idolizes the Emperor and chases the invincible legacy.' },
+      { pair: ['STAY GOLD', 'GOLD SHIP'], type: 'lineage', icon: '⚡', title: 'STAY GOLD CLAN (SIRE & PROGENY)', desc: 'Real-world Sire → Progeny bloodline! Stay Gold sired the eccentric 6× G1 champion Gold Ship — passing down raw stamina, fierce late kicks, and legendary chaos.' },
+      { pair: ['STAY GOLD', 'DREAM JOURNEY'], type: 'lineage', icon: '🩸', title: 'STAY GOLD CLAN (SIRE & ELDEST PROGENY)', desc: 'Real-world Sire → Progeny bond! Dream Journey was Stay Gold’s first major G1 Grand Prix champion, inheriting her sharp instincts and compact powerful frame.' },
+      { pair: ['STAY GOLD', 'ORFEVRE'], type: 'lineage', icon: '👑', title: 'STAY GOLD CLAN (SIRE & TRIPLE CROWN)', desc: 'Real-world Sire → Progeny bloodline! Stay Gold sired the Golden Tyrant Orfevre, 7th Japanese Triple Crown winner.' },
+      { pair: ['GOLD SHIP', 'DREAM JOURNEY'], type: 'lineage', icon: '✨', title: 'STAY GOLD HALF-SISTERS (SAME SIRE)', desc: 'Paternal half-siblings both sired by Stay Gold and carrying the famed Mejiro McQueen maternal cross!' },
+      { pair: ['GOLD SHIP', 'ORFEVRE'], type: 'lineage', icon: '🔥', title: 'STAY GOLD HALF-SISTERS & GRAND PRIX RIVALS', desc: 'Both sired by Stay Gold with Mejiro McQueen as damsire — icons of the chaotic golden dynasty!' },
+      { pair: ['DREAM JOURNEY', 'ORFEVRE'], type: 'lineage', icon: '💎', title: 'FULL SISTERS (STAY GOLD × ORIENTAL ART)', desc: 'Real-world full siblings! Both won the Takarazuka Kinen and Arima Kinen Grand Prix double.' },
+      { pair: ['KITASAN BLACK', 'SATONO DIAMOND'], type: 'rival', icon: '⚔️', title: 'ICONIC CLASSIC RIVALS & BEST FRIENDS', desc: 'The defining rivalry of Season 3! Born in the same era, Kitasan Black (Front-running festival hero) and Satono Diamond (graceful Long-distance tactician) pushed each other across the Classics and Arima Kinen.' },
+      { pair: ['AGNES TACHYON', 'MANHATTAN CAFE'], type: 'rival', icon: '🧪', title: '2001 CLASSIC GENERATION & LAB PARTNERS', desc: 'Same real-world 2001 Classic crop and both sired by the legendary Sunday Silence! Tachyon blazed the Satsuki Sho before retiring; Cafe inherited the stage to conquer the Kikuka Sho & Arima Kinen.' },
+      { pair: ['OGURI CAP', 'TAMAMO CROSS'], type: 'rival', icon: '⚡', title: 'GRAY MONSTER vs WHITE LIGHTNING (1988 RIVALS)', desc: 'One of the greatest rivalries in Japanese racing history (Cinderella Gray centerpiece): three epic clashes across the Tenno Sho Autumn, Japan Cup, and Arima Kinen!' },
+      { pair: ['RICE SHOWER', 'MEJIRO MCQUEEN'], type: 'rival', icon: '🌹', title: '1993 TENNO SHO SPRING LEGENDARY CLASH', desc: 'Rice Shower shattered Mejiro McQueen’s bid for a historic 3-peat at the 1993 Tenno Sho (Spring) in record time — an unforgettable turning point in Season 2.' },
+      { pair: ['RICE SHOWER', 'MIHONO BOURBON'], type: 'rival', icon: '🌹', title: '1992 KIKUKA SHO TRIPLE CROWN SHOWDOWN', desc: 'The Black Assassin halted Mihono Bourbon’s undefeated Triple Crown run at Kyoto — forging a deep bond of respect.' },
+      { pair: ['TOKAI TEIO', 'MEJIRO MCQUEEN'], type: 'rival', icon: '🏆', title: '1992 TENNO SHO SPRING DREAM MATCH & BEST RIVALS', desc: 'The heart of Season 2: the undefeated spry prodigy Tokai Teio versus the stoic Stayer Mejiro McQueen.' },
+      { pair: ['SPECIAL WEEK', 'SILENT SUZUKA'], type: 'rival', icon: '💚', title: 'TEAM SPICA MENTOR & IDOL BOND', desc: 'Roommates and inspirations in Season 1 — Special Week chased Silence Suzuka’s otherworldly front-running silhouette.' },
+      { pair: ['SPECIAL WEEK', 'GRASS WONDER'], type: 'rival', icon: '⚔️', title: '1998 GOLDEN GENERATION GRAND PRIX RIVALS', desc: 'Clashed in the legendary photo-finish of the 1999 Arima Kinen (decided by 4 centimeters!).' },
+      { pair: ['VODKA', 'DAIWA SCARLET'], type: 'rival', icon: '🔥', title: 'ETERNAL 2008 TENNO SHO AUTUMN RIVALS', desc: 'The fiercest neck-and-neck rivalry in Uma Musume — settled by a famous 2-centimeter nose photo finish!' },
+      { pair: ['CHEVAL GRAND', 'KITASAN BLACK'], type: 'rival', icon: '🌊', title: '2017 JAPAN CUP CLASSIC SHOWDOWN', desc: 'Cheval Grand toppled Kitasan Black in the 2017 Japan Cup, cementing her place among Japan’s elite stayers.' },
+      { pair: ['ALMOND EYE', 'CHRONO GENESIS'], type: 'rival', icon: '👑', title: 'TRIPLE TIARA RECORD HOLDER vs GRAND PRIX QUEEN', desc: 'Two modern legends of Turf racing — 9× G1 record queen Almond Eye versus 3× Grand Prix champion Chrono Genesis.' }
+    ];
+
+    function detectLineageOrRivalry(cardA, cardB) {
+      const nA = (cardA.dataset.name || '').trim().toUpperCase();
+      const nB = (cardB.dataset.name || '').trim().toUpperCase();
+      if (nA === nB) {
+        return { icon: '🪞', title: 'MIRROR MATCHUP', desc: 'Same runner selected in both slots — pick another Uma to inspect bloodline connections or classic rivalries!' };
+      }
+      const exact = UMA_KNOWN_BONDS.find((b) =>
+        (b.pair[0] === nA && b.pair[1] === nB) || (b.pair[0] === nB && b.pair[1] === nA)
+      );
+      if (exact) return exact;
+
+      // Scan live #page-pedigree cards to detect ANY shared lineage automatically!
+      const sharedPedigrees = [];
+      document.querySelectorAll('.pedigree-trigger').forEach((pc) => {
+        const title = pc.getAttribute('data-title') || pc.querySelector('h3')?.textContent || '';
+        const desc = pc.querySelector('.support-info p')?.textContent || '';
+        const rel = findRelatedCharactersForPedigree(title + ' ' + desc);
+        const names = rel.map((c) => (c.dataset.name || '').toUpperCase());
+        if (names.includes(nA) && names.includes(nB)) {
+          sharedPedigrees.push({ title, desc });
+        }
+      });
+      if (sharedPedigrees.length) {
+        return {
+          icon: '🧬',
+          title: `SHARED PEDIGREE LINEAGE: ${sharedPedigrees[0].title}`,
+          desc: sharedPedigrees[0].desc,
+          jumpPedigree: true
+        };
+      }
+      if (nA.startsWith('MEJIRO ') && nB.startsWith('MEJIRO ')) {
+        return { icon: '🏛️', title: 'MEJIRO NOBLE FAMILY LINEAGE', desc: 'Both runners carry the prestigious Mejiro Clan crest — renowned for refined staying power and classic Turf pedigree.', jumpPedigree: true };
+      }
+      if (cardA.dataset.category && cardA.dataset.category === cardB.dataset.category) {
+        return {
+          icon: '🏁',
+          title: `SAME DISTANCE SPECIALISTS (${cardA.dataset.category.toUpperCase()})`,
+          desc: `No direct sire/progeny bloodline detected, but both excel on ${cardA.dataset.category.toUpperCase()} tracks — making this a prime head-to-head race simulation!`
+        };
+      }
+      return {
+        icon: '✨',
+        title: 'CROSS-CATEGORY DREAM EXHIBITION',
+        desc: `${cardA.dataset.name} (${(cardA.dataset.category || 'turf').toUpperCase()}) vs ${cardB.dataset.name} (${(cardB.dataset.category || 'turf').toUpperCase()}) — a fantasy matchup across different eras & track specialties!`
+      };
+    }
+
+    function buildRadarSvg(cardA, cardB, gutsA, gutsB) {
+      const labels = ['SPEED', 'STAMINA', 'POWER', 'GUTS', 'WIT'];
+      const valsA = [
+        getRankScore(cardA.dataset.speed), getRankScore(cardA.dataset.stamina),
+        getRankScore(cardA.dataset.power), getRankScore(gutsA), getRankScore(cardA.dataset.wit)
+      ];
+      const valsB = [
+        getRankScore(cardB.dataset.speed), getRankScore(cardB.dataset.stamina),
+        getRankScore(cardB.dataset.power), getRankScore(gutsB), getRankScore(cardB.dataset.wit)
+      ];
+      const colA = cardA.dataset.color || '#2a5dfa';
+      const colB = (cardB.dataset.color && cardB.dataset.color.toLowerCase() !== colA.toLowerCase()) ? cardB.dataset.color : '#ec4899';
+      const cx = 150, cy = 148, R = 98, maxS = 9;
+      const pt = (i, r) => {
+        const ang = -Math.PI / 2 + (i * 2 * Math.PI) / 5;
+        return [cx + r * Math.cos(ang), cy + r * Math.sin(ang)];
+      };
+      let gridSvg = '';
+      [0.25, 0.5, 0.75, 1.0].forEach((lv) => {
+        const pts = labels.map((_, i) => pt(i, R * lv).map((v) => v.toFixed(1)).join(',')).join(' ');
+        gridSvg += `<polygon points="${pts}" fill="none" stroke="rgba(148,163,184,0.34)" stroke-width="1.2" />`;
+      });
+      labels.forEach((lbl, i) => {
+        const [x2, y2] = pt(i, R);
+        const [lx, ly] = pt(i, R + 24);
+        gridSvg += `<line x1="${cx}" y1="${cy}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="rgba(148,163,184,0.3)" stroke-width="1" />`;
+        gridSvg += `<text x="${lx.toFixed(1)}" y="${(ly + 4).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="900" fill="currentColor">${lbl}</text>`;
+      });
+      const poly = (vals) => vals.map((v, i) => pt(i, R * Math.max(0.18, Math.min(1, v / maxS))).map((n) => n.toFixed(1)).join(',')).join(' ');
+      const dots = (vals, col) => vals.map((v, i) => {
+        const [x, y] = pt(i, R * Math.max(0.18, Math.min(1, v / maxS)));
+        return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4" fill="${col}" stroke="#fff" stroke-width="1.5" />`;
+      }).join('');
+
+      return `
+        <h3 style="margin:0 0 8px;font-family:var(--font-display);font-style:italic;font-weight:900;font-size:16px;text-align:center;">5-STAT RADAR OVERLAY</h3>
+        <div class="cmp-radar-wrap">
+          <svg class="cmp-radar-svg" viewBox="0 0 300 296" role="img" aria-label="5-Stat Radar Chart">
+            ${gridSvg}
+            <polygon points="${poly(valsA)}" fill="${colA}" fill-opacity="0.28" stroke="${colA}" stroke-width="2.6" stroke-linejoin="round" />
+            <polygon points="${poly(valsB)}" fill="${colB}" fill-opacity="0.24" stroke="${colB}" stroke-width="2.6" stroke-dasharray="6 3" stroke-linejoin="round" />
+            ${dots(valsA, colA)}
+            ${dots(valsB, colB)}
+          </svg>
+          <div class="cmp-radar-legend">
+            <span><i class="cmp-legend-dot" style="background:${colA};"></i>${cardA.dataset.name}</span>
+            <span><i class="cmp-legend-dot" style="background:${colB};"></i>${cardB.dataset.name}</span>
+          </div>
+        </div>
+      `;
+    }
+
     const selA = document.getElementById('compareSelectA');
     const selB = document.getElementById('compareSelectB');
 
@@ -12900,15 +14150,36 @@ data-color="#e8b4d8"
     function renderCompare() {
       const cardsGrid = document.getElementById('compareCardsGrid');
       const barsCard = document.getElementById('compareBarsCard');
+      const radarCard = document.getElementById('compareRadarCard');
+      const aptCard = document.getElementById('compareAptitudeCard');
+      const lineageWrap = document.getElementById('compareLineageWrap');
       if (!selA || !selB || !cardsGrid || !barsCard) return;
 
       const cardA = allCards[Number(selA.value)] || allCards[0];
       const cardB = allCards[Number(selB.value)] || allCards[1] || allCards[0];
+      const gutsA = getUmaGutsRank(cardA);
+      const gutsB = getUmaGutsRank(cardB);
+      const hA = getUmaHeightCm(cardA);
+      const hB = getUmaHeightCm(cardB);
 
-      function buildCardHTML(c, label) {
+      if (lineageWrap) {
+        const bond = detectLineageOrRivalry(cardA, cardB);
+        lineageWrap.innerHTML = `
+          <div class="cmp-lineage-banner">
+            <div class="cmp-lineage-icon">${bond.icon}</div>
+            <div style="flex:1;min-width:0;">
+              <div style="font-family:var(--font-display);font-style:italic;font-weight:900;font-size:15px;margin-bottom:3px;">${bond.title}</div>
+              <p style="margin:0;font-size:12.5px;line-height:1.45;opacity:0.9;">${bond.desc}</p>
+            </div>
+            ${bond.jumpPedigree ? '<button type="button" class="stage3d-preset-chip" onclick="switchPage(\'pedigree\')">View Pedigree &raquo;</button>' : ''}
+          </div>
+        `;
+      }
+
+      function buildCardHTML(c, label, hCm, gutsR) {
         const img = c.dataset.img || c.dataset.thumbImg || '1.png';
         const color = c.dataset.color || '#2a5dfa';
-        const total = ['speed', 'stamina', 'power', 'wit'].reduce((s, k) => s + Math.max(0, getRankScore(c.dataset[k])), 0);
+        const total = ['speed', 'stamina', 'power', 'wit'].reduce((s, k) => s + Math.max(0, getRankScore(c.dataset[k])), 0) + Math.max(0, getRankScore(gutsR));
         return `
           <div class="compare-card" style="--cmp-color:${color}">
             <div class="compare-card-head">
@@ -12916,7 +14187,7 @@ data-color="#e8b4d8"
               <div style="min-width:0;flex:1;">
                 <span class="modal-cat-pill" style="background:${color};font-size:10px;">${label} &bull; ${(c.dataset.category || '').toUpperCase()}</span>
                 <h3 style="margin:6px 0 4px;font-family:var(--font-display);font-style:italic;font-weight:900;font-size:20px;">${c.dataset.name}</h3>
-                <div style="font-size:12px;color:var(--uma-muted);font-weight:700;">🎂 ${c.dataset.date || '-'} &bull; Stat Score: <strong>${total}</strong></div>
+                <div style="font-size:12px;color:var(--uma-muted);font-weight:700;">🎂 ${c.dataset.date || '-'} &bull; 📏 ${hCm} cm &bull; Score: <strong>${total}</strong></div>
               </div>
             </div>
             <div class="compare-card-body">
@@ -12927,30 +14198,54 @@ data-color="#e8b4d8"
         `;
       }
 
-      cardsGrid.innerHTML = buildCardHTML(cardA, 'RUNNER A') + buildCardHTML(cardB, 'RUNNER B');
+      cardsGrid.innerHTML = buildCardHTML(cardA, 'RUNNER A', hA, gutsA) + buildCardHTML(cardB, 'RUNNER B', hB, gutsB);
       cardsGrid.querySelectorAll('.cmp-open-btn').forEach((btn) => {
         btn.addEventListener('click', () => openCharacterModal(allCards[Number(btn.dataset.idx)]));
       });
 
+      if (radarCard) {
+        radarCard.innerHTML = buildRadarSvg(cardA, cardB, gutsA, gutsB);
+      }
+
+      if (aptCard) {
+        const aA = getUmaAptitudes(cardA);
+        const aB = getUmaAptitudes(cardB);
+        const pill = (r) => `<span class="apt-badge apt-${r}">${r}</span>`;
+        aptCard.innerHTML = `
+          <h3 style="margin:0 0 8px;font-family:var(--font-display);font-style:italic;font-weight:900;font-size:16px;">APTITUDE &amp; STRATEGY MATRIX</h3>
+          <div style="overflow-x:auto;">
+            <table class="cmp-apt-table">
+              <thead><tr><th style="text-align:left;">Track / Style</th><th>${cardA.dataset.name.split(' ')[0]}</th><th>${cardB.dataset.name.split(' ')[0]}</th></tr></thead>
+              <tbody>
+                <tr><td style="text-align:left;">🌱 Turf / 🏜 Dirt</td><td>${pill(aA.turf)} ${pill(aA.dirt)}</td><td>${pill(aB.turf)} ${pill(aB.dirt)}</td></tr>
+                <tr><td style="text-align:left;">⚡ Sprint / Mile</td><td>${pill(aA.sprint)} ${pill(aA.mile)}</td><td>${pill(aB.sprint)} ${pill(aB.mile)}</td></tr>
+                <tr><td style="text-align:left;">🏁 Medium / Long</td><td>${pill(aA.medium)} ${pill(aA.long)}</td><td>${pill(aB.medium)} ${pill(aB.long)}</td></tr>
+                <tr><td style="text-align:left;">🔥 Front / Pace</td><td>${pill(aA.front)} ${pill(aA.pace)}</td><td>${pill(aB.front)} ${pill(aB.pace)}</td></tr>
+                <tr><td style="text-align:left;">💨 Late / End</td><td>${pill(aA.late)} ${pill(aA.end)}</td><td>${pill(aB.late)} ${pill(aB.end)}</td></tr>
+                <tr><td style="text-align:left;">📏 Real Height</td><td><strong>${hA} cm</strong></td><td><strong>${hB} cm</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+        `;
+      }
+
       const stats = [
-        { key: 'speed', label: 'SPEED' },
-        { key: 'stamina', label: 'STAMINA' },
-        { key: 'power', label: 'POWER' },
-        { key: 'wit', label: 'WIT' }
+        { key: 'speed', label: 'SPEED', rA: cardA.dataset.speed || '-', rB: cardB.dataset.speed || '-' },
+        { key: 'stamina', label: 'STAMINA', rA: cardA.dataset.stamina || '-', rB: cardB.dataset.stamina || '-' },
+        { key: 'power', label: 'POWER', rA: cardA.dataset.power || '-', rB: cardB.dataset.power || '-' },
+        { key: 'guts', label: 'GUTS', rA: gutsA, rB: gutsB },
+        { key: 'wit', label: 'WIT', rA: cardA.dataset.wit || '-', rB: cardB.dataset.wit || '-' }
       ];
 
-      let rowsHTML = '<h3 style="margin:0 0 12px;font-family:var(--font-display);font-style:italic;font-weight:900;color:var(--uma-blue-deep);">HEAD-TO-HEAD STAT COMPARISON</h3>';
-      stats.forEach(({ key, label }) => {
-        const rA = cardA.dataset[key] || '-';
-        const rB = cardB.dataset[key] || '-';
+      let rowsHTML = '<h3 style="margin:0 0 12px;font-family:var(--font-display);font-style:italic;font-weight:900;color:var(--uma-blue-deep);">HEAD-TO-HEAD 5-STAT BREAKDOWN</h3>';
+      stats.forEach(({ label, rA, rB }) => {
         const sA = getRankScore(rA);
         const sB = getRankScore(rB);
         const wA = getStatWidth(rA);
         const wB = getStatWidth(rB);
-        let badge = '<span class="cmp-win-tag">TIE</span>';
+        let badge = `<span class="cmp-win-tag">TIE (${rA})</span>`;
         if (sA > sB) badge = `<span class="cmp-win-tag a">&laquo; A (${rA} vs ${rB})</span>`;
         else if (sB > sA) badge = `<span class="cmp-win-tag b">(${rA} vs ${rB}) B &raquo;</span>`;
-        else badge = `<span class="cmp-win-tag">TIE (${rA})</span>`;
 
         rowsHTML += `
           <div class="cmp-stat-row">
@@ -12974,23 +14269,109 @@ data-color="#e8b4d8"
       barsCard.innerHTML = rowsHTML;
     }
 
+    // === INTERACTIVE HEIGHT COMPARISON LAB ===
+    let heightCompareIds = [];
+    let heightSortAsc = true;
+
+    function renderHeightLab() {
+      const stage = document.getElementById('heightStageCanvas');
+      const deltaEl = document.getElementById('heightDeltaBanner');
+      if (!stage) return;
+
+      const items = heightCompareIds
+        .map((idx) => allCards[idx])
+        .filter(Boolean)
+        .map((c) => ({ card: c, cm: getUmaHeightCm(c) }));
+
+      if (!items.length) {
+        stage.innerHTML = '<div style="margin:auto;color:#cbd5e1;font-weight:800;font-size:14px;">Select an Uma above and click ➕ Add Uma to start comparing heights!</div>';
+        if (deltaEl) deltaEl.textContent = 'Add at least 2 Uma Musume to compare height difference.';
+        return;
+      }
+
+      const maxCm = Math.max(185, ...items.map((x) => x.cm + 10));
+      const scaleTop = Math.ceil(maxCm / 10) * 10;
+      const tallest = items.reduce((a, b) => (b.cm > a.cm ? b : a), items[0]);
+      const shortest = items.reduce((a, b) => (b.cm < a.cm ? b : a), items[0]);
+      const diff = tallest.cm - shortest.cm;
+
+      if (deltaEl) {
+        deltaEl.innerHTML = `
+          <span>📏 Comparing <strong>${items.length}</strong> Umas &bull; Tallest: <strong>${tallest.card.dataset.name} (${tallest.cm} cm)</strong> &bull; Shortest: <strong>${shortest.card.dataset.name} (${shortest.cm} cm)</strong></span>
+          <span style="padding:4px 11px;border-radius:999px;background:var(--uma-orange);color:#fff;font-size:12px;">Δ ${diff} cm Difference</span>
+        `;
+      }
+
+      let rulerHtml = '<div class="height-ruler-lines">';
+      for (let cm = 40; cm <= scaleTop; cm += 20) {
+        const pct = (cm / scaleTop) * 100;
+        rulerHtml += `<div class="height-ruler-line" style="bottom:${pct.toFixed(2)}%;"><span>${cm} cm</span></div>`;
+      }
+      rulerHtml += '</div>';
+
+      const colsHtml = items.map(({ card, cm }) => {
+        const pct = Math.max(18, Math.min(98, (cm / scaleTop) * 100));
+        const col = card.dataset.color || '#38bdf8';
+        const img = card.dataset.img || card.dataset.thumbImg || '1.png';
+        return `
+          <div class="height-figure-col" style="--fig-col:${col};">
+            <div class="height-bar-wrap" style="height:${pct.toFixed(2)}%;">
+              <div class="height-top-marker"><span class="height-cm-pill">${cm} cm</span></div>
+              <div class="height-figure-body">
+                <button type="button" class="height-remove-btn" data-hrm="${card.dataset.origIndex}" title="Remove">&times;</button>
+                <img src="${img}" alt="${card.dataset.name}" onerror="this.src='1.png'" />
+              </div>
+            </div>
+            <div class="height-name-foot">${card.dataset.name}<small>${(card.dataset.category || '').toUpperCase()}</small></div>
+          </div>
+        `;
+      }).join('');
+
+      stage.style.minWidth = `${Math.max(580, items.length * 138 + 90)}px`;
+      stage.innerHTML = rulerHtml + colsHtml;
+
+      stage.querySelectorAll('.height-remove-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const rmIdx = Number(btn.getAttribute('data-hrm'));
+          heightCompareIds = heightCompareIds.filter((i) => i !== rmIdx);
+          renderHeightLab();
+        });
+      });
+    }
+
+    function applyHeightPreset(key) {
+      const map = {
+        contrast: ['RICE SHOWER', 'TOKAI TEIO', 'KITASAN BLACK', 'FUJI KISEKI', 'GOLD SHIP'],
+        staygold: ['STAY GOLD', 'DREAM JOURNEY', 'ORFEVRE', 'GOLD SHIP'],
+        extremes: ['NISHINO FLOWER', 'HARU URARA', 'RICE SHOWER', 'GOLD SHIP', 'HISHI AKEBONO'],
+        rivals:   ['TOKAI TEIO', 'SATONO DIAMOND', 'KITASAN BLACK', 'SYMBOLY RUDOLF'],
+        cast3d:   ['DREAM JOURNEY', 'MANHATTAN CAFE', 'AGNES TACHYON', 'CHEVAL GRAND', 'OGURI CAP', 'GOLD SHIP']
+      };
+      const names = map[key] || map.contrast;
+      heightCompareIds = names.map((nm) => getCardByName(nm)).filter(Boolean).map((c) => Number(c.dataset.origIndex));
+      if (!heightCompareIds.length) heightCompareIds = [0, 1, 2, 3].filter((i) => i < allCards.length);
+      renderHeightLab();
+    }
+
     function initComparePage() {
       if (!selA || !selB) return;
       const sorted = allCards.slice().sort((a, b) => (a.dataset.name || '').localeCompare(b.dataset.name || ''));
-      [selA, selB].forEach((sel) => {
+      const heightSel = document.getElementById('heightUmaSelect');
+
+      [selA, selB, heightSel].filter(Boolean).forEach((sel) => {
         sel.innerHTML = '';
         sorted.forEach((c) => {
           const opt = document.createElement('option');
           opt.value = c.dataset.origIndex;
-          opt.textContent = `${c.dataset.name} (${(c.dataset.category || '').toUpperCase()})`;
+          opt.textContent = `${c.dataset.name} (${getUmaHeightCm(c)} cm • ${(c.dataset.category || '').toUpperCase()})`;
           sel.appendChild(opt);
         });
       });
 
-      const oguri = getCardByName('OGURI CAP');
-      const tachyon = getCardByName('AGNES TACHYON');
-      selA.value = oguri ? oguri.dataset.origIndex : '0';
-      selB.value = tachyon ? tachyon.dataset.origIndex : '1';
+      const kitasan = getCardByName('KITASAN BLACK') || getCardByName('OGURI CAP');
+      const satono = getCardByName('SATONO DIAMOND') || getCardByName('AGNES TACHYON');
+      selA.value = kitasan ? kitasan.dataset.origIndex : '0';
+      selB.value = satono ? satono.dataset.origIndex : '1';
 
       selA.addEventListener('change', renderCompare);
       selB.addEventListener('change', renderCompare);
@@ -13008,7 +14389,401 @@ data-color="#e8b4d8"
         selB.value = String(iB);
         renderCompare();
       });
+
+      document.querySelectorAll('#comparePresetsRow .cmp-preset-pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const cA = getCardByName(btn.getAttribute('data-a') || '');
+          const cB = getCardByName(btn.getAttribute('data-b') || '');
+          if (cA) selA.value = cA.dataset.origIndex;
+          if (cB) selB.value = cB.dataset.origIndex;
+          renderCompare();
+        });
+      });
+
+      // Sub-tab switcher (VS & Lineage vs Height Comparison Lab)
+      document.querySelectorAll('#compareSubtabs .compare-subtab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const tab = btn.getAttribute('data-cmptab') || 'vs';
+          document.querySelectorAll('#compareSubtabs .compare-subtab-btn').forEach((b) => b.classList.toggle('active', b === btn));
+          const vsEl = document.getElementById('compareTabVs');
+          const htEl = document.getElementById('compareTabHeight');
+          if (vsEl) vsEl.style.display = tab === 'vs' ? '' : 'none';
+          if (htEl) htEl.style.display = tab === 'height' ? '' : 'none';
+          if (tab === 'height') renderHeightLab();
+        });
+      });
+
+      document.getElementById('heightAddBtn')?.addEventListener('click', () => {
+        if (!heightSel) return;
+        const idx = Number(heightSel.value);
+        if (heightCompareIds.includes(idx)) {
+          if (typeof showToast === 'function') showToast('Already in height comparison!');
+          return;
+        }
+        if (heightCompareIds.length >= 6) {
+          if (typeof showToast === 'function') showToast('Max 6 Umas at once — remove one first!');
+          return;
+        }
+        heightCompareIds.push(idx);
+        renderHeightLab();
+      });
+      document.getElementById('heightSortBtn')?.addEventListener('click', () => {
+        heightCompareIds.sort((a, b) => {
+          const d = getUmaHeightCm(allCards[a]) - getUmaHeightCm(allCards[b]);
+          return heightSortAsc ? d : -d;
+        });
+        heightSortAsc = !heightSortAsc;
+        renderHeightLab();
+      });
+      document.getElementById('heightClearBtn')?.addEventListener('click', () => applyHeightPreset('contrast'));
+      document.querySelectorAll('#heightPresetsRow .cmp-preset-pill').forEach((btn) => {
+        btn.addEventListener('click', () => applyHeightPreset(btn.getAttribute('data-hpreset') || 'contrast'));
+      });
+
       renderCompare();
+      applyHeightPreset('contrast');
+    }
+
+    /* ── 10D. SHAREABLE MY TRAINER ID CARD / OSHI PROFILE GENERATOR ── */
+    let tcardCustom3dArt = null;
+
+    function initTrainerCardPage() {
+      const oshiSel = document.getElementById('tcardOshiSelect');
+      const d1 = document.getElementById('tcardDream1');
+      const d2 = document.getElementById('tcardDream2');
+      const d3 = document.getElementById('tcardDream3');
+      if (!oshiSel || !d1 || !d2 || !d3) return;
+
+      const sorted = allCards.slice().sort((a, b) => (a.dataset.name || '').localeCompare(b.dataset.name || ''));
+      [oshiSel, d1, d2, d3].forEach((sel) => {
+        sel.innerHTML = '';
+        sorted.forEach((c) => {
+          const opt = document.createElement('option');
+          opt.value = c.dataset.origIndex;
+          opt.textContent = `${c.dataset.name} (${(c.dataset.category || '').toUpperCase()})`;
+          sel.appendChild(opt);
+        });
+      });
+
+      const defOshi = getCardByName('CHEVAL GRAND') || allCards[0];
+      const defD1 = getCardByName('KITASAN BLACK') || allCards[1] || allCards[0];
+      const defD2 = getCardByName('SATONO DIAMOND') || allCards[2] || allCards[0];
+      const defD3 = getCardByName('TOKAI TEIO') || allCards[3] || allCards[0];
+      oshiSel.value = defOshi.dataset.origIndex;
+      d1.value = defD1.dataset.origIndex;
+      d2.value = defD2.dataset.origIndex;
+      d3.value = defD3.dataset.origIndex;
+
+      const nameInp = document.getElementById('tcardTrainerInput');
+      const rankSel = document.getElementById('tcardRankSelect');
+      const themeSel = document.getElementById('tcardThemeSelect');
+      const accentInp = document.getElementById('tcardAccentInput');
+      const quoteInp = document.getElementById('tcardQuoteInput');
+
+      if (quoteInp && defOshi?.dataset?.quote) quoteInp.value = defOshi.dataset.quote;
+      if (accentInp && defOshi?.dataset?.color) accentInp.value = defOshi.dataset.color;
+
+      function updateTrainerCardPreview() {
+        const oshi = allCards[Number(oshiSel.value)] || allCards[0];
+        const teamCards = [d1, d2, d3].map((s) => allCards[Number(s.value)] || allCards[0]);
+        const accent = accentInp?.value || oshi.dataset.color || '#38bdf8';
+        const frame = document.getElementById('tcardPreviewFrame');
+        const liveCard = document.getElementById('tcardLiveCard');
+        const imgEl = document.getElementById('tcardOshiImg');
+        const nameOut = document.getElementById('tcardNameOut');
+        const rankOut = document.getElementById('tcardRankOut');
+        const oshiOut = document.getElementById('tcardOshiOut');
+        const quoteOut = document.getElementById('tcardQuoteOut');
+        const dreamOut = document.getElementById('tcardDreamPreview');
+
+        if (frame) frame.style.setProperty('--tc-accent', accent);
+        if (liveCard) {
+          liveCard.classList.remove('theme-gold', 'theme-cyber', 'theme-velvet', 'theme-sakura');
+          liveCard.classList.add(themeSel?.value || 'theme-gold');
+        }
+        if (imgEl) imgEl.src = tcardCustom3dArt || oshi.dataset.thumbImg || oshi.dataset.img || '1.png';
+        if (nameOut) nameOut.textContent = (nameInp?.value || 'TRAINER ACE').trim().toUpperCase();
+        if (rankOut) rankOut.textContent = rankSel?.value || 'S+ CLASS';
+        if (oshiOut) oshiOut.textContent = `★ MAIN OSHI: ${oshi.dataset.name} • ${getUmaHeightCm(oshi)} CM`;
+        if (quoteOut) quoteOut.textContent = `"${(quoteInp?.value || oshi.dataset.quote || 'Beyond the finish line!').trim()}"`;
+        if (dreamOut) {
+          dreamOut.innerHTML = teamCards.map((c) => {
+            const p = c.dataset.thumbImg || c.dataset.img || '1.png';
+            return `<div class="tcard-dream-chip"><img src="${p}" alt="${c.dataset.name}" onerror="this.src='1.png'" /><span>${c.dataset.name}</span></div>`;
+          }).join('');
+        }
+      }
+
+      oshiSel.addEventListener('change', () => {
+        tcardCustom3dArt = null;
+        const oshi = allCards[Number(oshiSel.value)];
+        if (oshi) {
+          if (quoteInp) quoteInp.value = oshi.dataset.quote || '';
+          if (accentInp && /^#[0-9a-f]{6}$/i.test(oshi.dataset.color || '')) accentInp.value = oshi.dataset.color;
+        }
+        updateTrainerCardPreview();
+      });
+      [nameInp, rankSel, themeSel, accentInp, quoteInp, d1, d2, d3].forEach((el) => {
+        el?.addEventListener('input', updateTrainerCardPreview);
+        el?.addEventListener('change', updateTrainerCardPreview);
+      });
+
+      document.getElementById('tcardResetArtBtn')?.addEventListener('click', () => {
+        tcardCustom3dArt = null;
+        updateTrainerCardPreview();
+      });
+
+      document.getElementById('tcardSyncTeamBtn')?.addEventListener('click', () => {
+        const selects = document.querySelectorAll('#dreamTeamGrid select');
+        if (selects.length >= 3) {
+          if (selects[0].value) d1.value = selects[0].value;
+          if (selects[1].value) d2.value = selects[1].value;
+          if (selects[2].value) d3.value = selects[2].value;
+          updateTrainerCardPreview();
+          if (typeof showToast === 'function') showToast('⚡ Synced 3 runners from Dream Team!');
+        }
+      });
+
+      document.getElementById('tcardUse3dBtn')?.addEventListener('click', async () => {
+        if (typeof window.captureStage3dDataUrl !== 'function') return;
+        try {
+          const dataUrl = await window.captureStage3dDataUrl();
+          if (dataUrl) {
+            tcardCustom3dArt = dataUrl;
+            updateTrainerCardPreview();
+            if (typeof showToast === 'function') showToast('📸 Applied live 3D Stage photo to Trainer Card!');
+          } else if (typeof showToast === 'function') {
+            showToast('Open 3D Models first so your figure loads, then click again!');
+          }
+        } catch (_) {
+          if (typeof showToast === 'function') showToast('Open 3D Models first to capture a 3D snapshot!');
+        }
+      });
+
+      async function loadImageCorsSafe(src) {
+        return new Promise((resolve) => {
+          if (!src) return resolve(null);
+          const img = new Image();
+          if (!src.startsWith('data:')) img.crossOrigin = 'anonymous';
+          img.onload = () => resolve(img);
+          img.onerror = () => resolve(null);
+          img.src = src;
+        });
+      }
+
+      document.getElementById('tcardDownloadBtn')?.addEventListener('click', async () => {
+        const oshi = allCards[Number(oshiSel.value)] || allCards[0];
+        const teamCards = [d1, d2, d3].map((s) => allCards[Number(s.value)] || allCards[0]);
+        const accent = accentInp?.value || oshi.dataset.color || '#38bdf8';
+        const themeKey = themeSel?.value || 'theme-gold';
+        const trainerName = (nameInp?.value || 'TRAINER ACE').trim().toUpperCase();
+        const rankText = rankSel?.value || 'S+ CLASS';
+        const quoteText = `"${(quoteInp?.value || oshi.dataset.quote || 'Beyond the finish line!').trim()}"`;
+
+        const W = 1200, H = 675;
+        const cvs = document.createElement('canvas');
+        cvs.width = W; cvs.height = H;
+        const ctx = cvs.getContext('2d');
+
+        // Background gradient by theme
+        const themeStops = {
+          'theme-gold':   ['#0b132b', '#1b2848', '#2a1d06'],
+          'theme-cyber':  ['#040817', '#12183a', '#1d0b36'],
+          'theme-velvet': ['#160a1e', '#3b0d2c', '#10162f'],
+          'theme-sakura': ['#2d1226', '#5b2149', '#1c1938']
+        }[themeKey] || ['#0b132b', '#1b2848', '#2a1d06'];
+
+        const bgG = ctx.createLinearGradient(0, 0, W, H);
+        bgG.addColorStop(0, themeStops[0]);
+        bgG.addColorStop(0.55, themeStops[1]);
+        bgG.addColorStop(1, themeStops[2]);
+        ctx.fillStyle = bgG;
+        ctx.fillRect(0, 0, W, H);
+
+        // Diagonal racing stripes
+        ctx.save();
+        ctx.globalAlpha = 0.12;
+        ctx.fillStyle = accent;
+        for (let x = -H; x < W + H; x += 64) {
+          ctx.beginPath();
+          ctx.moveTo(x, 0); ctx.lineTo(x + 22, 0);
+          ctx.lineTo(x - H * 0.55 + 22, H); ctx.lineTo(x - H * 0.55, H);
+          ctx.closePath(); ctx.fill();
+        }
+        ctx.restore();
+
+        // Outer neon frame
+        ctx.strokeStyle = accent;
+        ctx.lineWidth = 8;
+        ctx.strokeRect(16, 16, W - 32, H - 32);
+        ctx.strokeStyle = 'rgba(255,255,255,0.22)';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(28, 28, W - 56, H - 56);
+
+        // Left Portrait Panel (440px wide)
+        const artX = 36, artY = 36, artW = 420, artH = H - 72;
+        const glowG = ctx.createRadialGradient(artX + artW * 0.5, artY + artH * 0.44, 20, artX + artW * 0.5, artY + artH * 0.44, 270);
+        glowG.addColorStop(0, accent);
+        glowG.addColorStop(1, 'rgba(11,17,38,0.85)');
+        ctx.fillStyle = glowG;
+        ctx.fillRect(artX, artY, artW, artH);
+
+        const oshiArt = await loadImageCorsSafe(tcardCustom3dArt || oshi.dataset.img || oshi.dataset.thumbImg)
+          || await loadImageCorsSafe('1.png');
+        if (oshiArt) {
+          ctx.save();
+          ctx.beginPath();
+          ctx.rect(artX, artY, artW, artH);
+          ctx.clip();
+          const scale = Math.max(artW / (oshiArt.naturalWidth || 1), artH / (oshiArt.naturalHeight || 1));
+          const dw = oshiArt.naturalWidth * scale;
+          const dh = oshiArt.naturalHeight * scale;
+          ctx.drawImage(oshiArt, artX + (artW - dw) * 0.5, artY, dw, dh);
+          ctx.restore();
+        }
+        ctx.strokeStyle = accent;
+        ctx.lineWidth = 3;
+        ctx.strokeRect(artX, artY, artW, artH);
+
+        // Right Info Panel
+        const rx = 492, rw = W - rx - 44;
+        ctx.fillStyle = accent;
+        ctx.font = '900 18px sans-serif';
+        ctx.fillText('TRACEN ACADEMY  •  OFFICIAL TRAINER LICENSE', rx, 82);
+
+        // Rank Badge
+        ctx.fillStyle = accent;
+        ctx.fillRect(W - 210, 54, 166, 38);
+        ctx.fillStyle = '#0b1126';
+        ctx.font = '900 18px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(rankText, W - 127, 79);
+        ctx.textAlign = 'left';
+
+        // Divider
+        ctx.fillStyle = 'rgba(255,255,255,0.18)';
+        ctx.fillRect(rx, 104, rw, 2);
+
+        // Trainer Name
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'italic 900 50px sans-serif';
+        ctx.fillText(trainerName.slice(0, 22), rx, 174);
+
+        // Main Oshi badge line
+        ctx.fillStyle = '#fde047';
+        ctx.font = '900 22px sans-serif';
+        ctx.fillText(`★ MAIN OSHI: ${oshi.dataset.name}  (${getUmaHeightCm(oshi)} CM • ${(oshi.dataset.category || '').toUpperCase()})`, rx, 218);
+
+        // Stat pills for Main Oshi
+        const statList = [
+          ['SPD', oshi.dataset.speed || 'A'],
+          ['STA', oshi.dataset.stamina || 'A'],
+          ['PWR', oshi.dataset.power || 'A'],
+          ['GUT', getUmaGutsRank(oshi)],
+          ['WIT', oshi.dataset.wit || 'A']
+        ];
+        statList.forEach(([k, v], idx) => {
+          const sx = rx + idx * 130;
+          ctx.fillStyle = 'rgba(255,255,255,0.09)';
+          ctx.fillRect(sx, 240, 118, 46);
+          ctx.fillStyle = '#93c5fd';
+          ctx.font = '900 13px sans-serif';
+          ctx.fillText(k, sx + 12, 260);
+          ctx.fillStyle = '#ffffff';
+          ctx.font = 'italic 900 22px sans-serif';
+          ctx.fillText(v, sx + 56, 272);
+        });
+
+        // Quote Box
+        ctx.fillStyle = 'rgba(255,255,255,0.07)';
+        ctx.fillRect(rx, 310, rw, 94);
+        ctx.fillStyle = accent;
+        ctx.fillRect(rx, 310, 6, 94);
+        ctx.fillStyle = '#e2e8f0';
+        ctx.font = 'italic 700 20px sans-serif';
+        // Word wrap quote up to 2 lines
+        const words = quoteText.split(' ');
+        let line = '', ly = 348, lineCount = 0;
+        for (const wd of words) {
+          const test = line ? line + ' ' + wd : wd;
+          if (ctx.measureText(test).width > rw - 38 && line) {
+            ctx.fillText(line, rx + 20, ly);
+            line = wd; ly += 30; lineCount++;
+            if (lineCount >= 2) break;
+          } else {
+            line = test;
+          }
+        }
+        if (line && lineCount < 2) ctx.fillText(line, rx + 20, ly);
+
+        // Dream Team Trio
+        ctx.fillStyle = '#93c5fd';
+        ctx.font = '900 15px sans-serif';
+        ctx.fillText('DREAM TEAM TRIO', rx, 444);
+
+        const dImgs = await Promise.all(teamCards.map((c) => loadImageCorsSafe(c.dataset.thumbImg || c.dataset.img)));
+        teamCards.forEach((c, idx) => {
+          const bx = rx + idx * 224;
+          const by = 460;
+          ctx.fillStyle = 'rgba(255,255,255,0.09)';
+          ctx.fillRect(bx, by, 212, 108);
+          ctx.strokeStyle = 'rgba(255,255,255,0.22)';
+          ctx.lineWidth = 1.5;
+          ctx.strokeRect(bx, by, 212, 108);
+
+          const im = dImgs[idx];
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(bx + 44, by + 54, 32, 0, Math.PI * 2);
+          ctx.closePath();
+          ctx.clip();
+          if (im) {
+            ctx.drawImage(im, bx + 12, by + 22, 64, 64);
+          } else {
+            ctx.fillStyle = c.dataset.color || accent;
+            ctx.fillRect(bx + 12, by + 22, 64, 64);
+            ctx.fillStyle = '#fff';
+            ctx.font = '900 24px sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText((c.dataset.name || '?')[0], bx + 44, by + 62);
+            ctx.textAlign = 'left';
+          }
+          ctx.restore();
+          ctx.strokeStyle = accent;
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.arc(bx + 44, by + 54, 32, 0, Math.PI * 2);
+          ctx.stroke();
+
+          ctx.fillStyle = '#ffffff';
+          ctx.font = '900 14px sans-serif';
+          const shortNm = (c.dataset.name || '').slice(0, 14);
+          ctx.fillText(shortNm, bx + 86, by + 50);
+          ctx.fillStyle = '#fde047';
+          ctx.font = '800 12px sans-serif';
+          ctx.fillText(`${(c.dataset.category || '').toUpperCase()} • ${getUmaHeightCm(c)}cm`, bx + 86, by + 72);
+        });
+
+        // Footer Watermark
+        ctx.fillStyle = 'rgba(255,255,255,0.55)';
+        ctx.font = '700 14px sans-serif';
+        ctx.fillText('BEYOND THE FINISH LINE  •  UMAMUSUME FAN ARCHIVE', rx, H - 50);
+
+        try {
+          const url = cvs.toDataURL('image/png');
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `trainer_card_${trainerName.toLowerCase().replace(/[^a-z0-9]+/g, '_')}.png`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          if (typeof showToast === 'function') showToast('🪪 Trainer ID Card PNG (1200×675) saved!');
+        } catch (err) {
+          if (typeof showToast === 'function') showToast('Unable to export PNG due to image security restriction.');
+        }
+      });
+
+      updateTrainerCardPreview();
     }
 
     const mobileDrawer = document.getElementById('mobileDrawer');
@@ -13157,6 +14932,7 @@ data-color="#e8b4d8"
     initSupportImgs();
     renderSoundRoom();
     initComparePage();
+    initTrainerCardPage();
     applyHashRoute();
     /* ── 15. WINNING LIVE & OFFICIAL PV THEATER (24 LOCAL + VERIFIED VIDEOS) ── */
     const WINNING_LIVE_VIDEOS = [
@@ -14804,44 +16580,85 @@ data-color="#e8b4d8"
     let active3dChar = 'cheval';
     let active3dAnim = 'Idle';
     const mvEl = document.getElementById('umaModelViewer');
+    const mvEl2 = document.getElementById('umaModelViewer2');
+    const mvEl3 = document.getElementById('umaModelViewer3');
+    const mvViewersWrap = document.getElementById('stage3dViewersWrap');
     const mvBadge = document.getElementById('stage3dNowBadge');
     const mvViewport = document.getElementById('stage3dViewport');
     const mvFloor = document.getElementById('stage3dFloor');
     const outfitRowEl = document.getElementById('stage3dOutfitRow');
 
-    function apply3dAnimation() {
-      if (!mvEl) return;
-      const avail = Array.isArray(mvEl.availableAnimations) ? mvEl.availableAnimations : [];
+    // === DUO / TRIO GROUP STAGE & STUDIO LIGHTING STATE ===
+    let stage3dGroupMode = 'single'; // 'single' | 'duo' | 'trio'
+    let stage3dActiveSlot = 0;       // 0, 1, or 2
+    const stage3dSlotKeys = ['chevalRace', 'satonoRace', 'dreamRace'];
+    let stage3dLightPreset = 'default';
+    let stage3dRimColor = '#38bdf8';
+    let stage3dRimGlow = 0.32;
+    let stage3dSpinSpeed = 18;
+
+    const STAGE3D_GROUP_PRESETS = {
+      kitasato:    { mode: 'duo',  keys: ['kitasanRace', 'satonoRace'], label: 'KITASAN BLACK × SATONO DIAMOND' },
+      rudolfteio:  { mode: 'duo',  keys: ['rudolfRace', 'teioRace'],    label: 'SYMBOLI RUDOLF × TOKAI TEIO' },
+      tachycafe:   { mode: 'duo',  keys: ['tachyonRace', 'cafeRace'],   label: 'AGNES TACHYON × MANHATTAN CAFE' },
+      stayfam:     { mode: 'trio', keys: ['staygoldRace', 'goldshipRace', 'dreamRace'], label: 'STAY GOLD × GOLD SHIP × DREAM JOURNEY' },
+      ogurisuzuka: { mode: 'duo',  keys: ['oguriRace', 'suzukaRace'],   label: 'OGURI CAP × SILENCE SUZUKA' },
+      triolegends: { mode: 'trio', keys: ['almondRace', 'chevalRace', 'foreveryoungRace'], label: 'ALMOND EYE × CHEVAL GRAND × FOREVER YOUNG' }
+    };
+
+    const STAGE3D_LIGHT_PRESETS = {
+      default: { cls: '',             exp: 1.05, shadow: 0.45, rim: null,      glow: 0.32 },
+      golden:  { cls: 'light-golden', exp: 1.22, shadow: 0.58, rim: '#f59e0b', glow: 0.56 },
+      neon:    { cls: 'light-neon',   exp: 1.12, shadow: 0.50, rim: '#ec4899', glow: 0.62 },
+      cyber:   { cls: 'light-cyber',  exp: 1.15, shadow: 0.48, rim: '#06b6d4', glow: 0.64 },
+      pastel:  { cls: 'light-pastel', exp: 1.24, shadow: 0.32, rim: '#f472b6', glow: 0.42 }
+    };
+
+    function getActive3dViewers() {
+      if (stage3dGroupMode === 'trio') return [mvEl, mvEl2, mvEl3].filter(Boolean);
+      if (stage3dGroupMode === 'duo') return [mvEl, mvEl2].filter(Boolean);
+      return [mvEl].filter(Boolean);
+    }
+
+    function apply3dAnimationToEl(el) {
+      if (!el) return;
+      const avail = Array.isArray(el.availableAnimations) ? el.availableAnimations : [];
       if (!active3dAnim || active3dAnim === 'Pose') {
         if (avail.includes('Pose')) {
-          mvEl.setAttribute('animation-name', 'Pose');
-          mvEl.animationName = 'Pose';
-          try { mvEl.currentTime = 0; } catch (_) {}
-          if (typeof mvEl.play === 'function') mvEl.play({ repetitions: Infinity });
+          el.setAttribute('animation-name', 'Pose');
+          el.animationName = 'Pose';
+          try { el.currentTime = 0; } catch (_) {}
+          if (typeof el.play === 'function') el.play({ repetitions: Infinity });
           return;
         }
         const stopName = avail.includes('Idle') ? 'Idle' : (avail[0] || '');
         if (stopName) {
-          mvEl.setAttribute('animation-name', stopName);
-          mvEl.animationName = stopName;
+          el.setAttribute('animation-name', stopName);
+          el.animationName = stopName;
         }
-        if (typeof mvEl.pause === 'function') mvEl.pause();
-        try { mvEl.currentTime = 0; } catch (_) {}
+        if (typeof el.pause === 'function') el.pause();
+        try { el.currentTime = 0; } catch (_) {}
         return;
       }
       const chosen = avail.includes(active3dAnim) ? active3dAnim : (avail[0] || '');
       if (chosen) {
-        mvEl.setAttribute('animation-name', chosen);
-        mvEl.animationName = chosen;
-        try { mvEl.currentTime = 0; } catch (_) {}
-        if (typeof mvEl.play === 'function') mvEl.play({ repetitions: Infinity });
+        el.setAttribute('animation-name', chosen);
+        el.animationName = chosen;
+        try { el.currentTime = 0; } catch (_) {}
+        if (typeof el.play === 'function') el.play({ repetitions: Infinity });
       }
     }
 
+    function apply3dAnimation() {
+      getActive3dViewers().forEach((el) => apply3dAnimationToEl(el));
+    }
+
     mvEl?.addEventListener('load', () => {
-      apply3dAnimation();
+      apply3dAnimationToEl(mvEl);
       init3dSpringPhysics();
     });
+    mvEl2?.addEventListener('load', () => apply3dAnimationToEl(mvEl2));
+    mvEl3?.addEventListener('load', () => apply3dAnimationToEl(mvEl3));
 
     // === OSHI COLORS & INTERACTIVE STAGE 3D FEATURES (Physics v2, Wind, Tap/Headpat Voice, Concert, Photo Booth Pro) ===
     const STAGE3D_OSHI_COLORS = {
@@ -15753,35 +17570,183 @@ data-color="#e8b4d8"
 
     function render3dOutfits(charId) {
       if (!outfitRowEl) return;
+      const curKey = stage3dGroupMode === 'single' ? active3dKey : (stage3dSlotKeys[stage3dActiveSlot] || active3dKey);
       const keys = GALLERY_3D_CHAR_OUTFITS[charId] || [];
       outfitRowEl.innerHTML = keys.map((k) => {
         const m = GALLERY_3D_MODELS[k];
-        return `<button type="button" class="stage3d-outfit-pill${k === active3dKey ? ' active' : ''}" data-model-key="${k}">${m.outfitName}</button>`;
+        return `<button type="button" class="stage3d-outfit-pill${k === curKey ? ' active' : ''}" data-model-key="${k}">${m.outfitName}</button>`;
       }).join('');
       outfitRowEl.querySelectorAll('.stage3d-outfit-pill').forEach((btn) => {
         btn.addEventListener('click', () => select3dModel(btn.getAttribute('data-model-key')));
       });
     }
 
-    function select3dModel(key) {
+    function updateGroupStageBadgeAndTags() {
+      const m0 = GALLERY_3D_MODELS[stage3dSlotKeys[0]] || GALLERY_3D_MODELS[active3dKey];
+      const m1 = GALLERY_3D_MODELS[stage3dSlotKeys[1]];
+      const m2 = GALLERY_3D_MODELS[stage3dSlotKeys[2]];
+      const t0 = document.getElementById('stage3dSlotTag0');
+      const t1 = document.getElementById('stage3dSlotTag1');
+      const t2 = document.getElementById('stage3dSlotTag2');
+      if (t0 && m0) t0.textContent = `① ${m0.charName}`;
+      if (t1 && m1) t1.textContent = `② ${m1.charName}`;
+      if (t2 && m2) t2.textContent = `③ ${m2.charName}`;
+      if (mvBadge) {
+        if (stage3dGroupMode === 'trio' && m0 && m1 && m2) {
+          mvBadge.textContent = `⭐ TRIO: ${m0.charName} × ${m1.charName} × ${m2.charName}`;
+        } else if (stage3dGroupMode === 'duo' && m0 && m1) {
+          mvBadge.textContent = `👥 DUO: ${m0.charName} × ${m1.charName}`;
+        } else if (m0) {
+          mvBadge.textContent = `⭐ ${m0.label}`;
+        }
+      }
+      document.querySelectorAll('#stage3dSlotTabs .stage3d-pill').forEach((b) => {
+        b.classList.toggle('active', Number(b.getAttribute('data-slot')) === stage3dActiveSlot);
+      });
+      [0, 1, 2].forEach((idx) => {
+        document.getElementById(`stage3dSlot${idx}`)?.classList.toggle('active-slot', idx === stage3dActiveSlot);
+      });
+    }
+
+    function applyStudioRimVisuals() {
+      if (!mvViewport) return;
+      mvViewport.style.setProperty('--rim-color', stage3dRimColor);
+      mvViewport.style.setProperty('--rim-opacity', String(stage3dRimGlow));
+      const cInp = document.getElementById('stage3dRimColor');
+      const rInp = document.getElementById('stage3dRimRange');
+      const rLbl = document.getElementById('stage3dRimVal');
+      if (cInp) cInp.value = stage3dRimColor;
+      if (rInp) rInp.value = String(Math.round(stage3dRimGlow * 100));
+      if (rLbl) rLbl.textContent = `${Math.round(stage3dRimGlow * 100)}%`;
+    }
+
+    function applySpinSpeedToAll() {
+      const val = `${stage3dSpinSpeed}deg`;
+      [mvEl, mvEl2, mvEl3].forEach((el) => {
+        if (!el) return;
+        el.setAttribute('rotation-per-second', val);
+        if (stage3dSpinSpeed <= 0) el.removeAttribute('auto-rotate');
+      });
+      const sLbl = document.getElementById('stage3dSpinVal');
+      if (sLbl) sLbl.textContent = stage3dSpinSpeed <= 0 ? 'OFF' : `${stage3dSpinSpeed}°/s`;
+    }
+
+    function applyLightingPreset(presetKey) {
+      const cfg = STAGE3D_LIGHT_PRESETS[presetKey] || STAGE3D_LIGHT_PRESETS.default;
+      stage3dLightPreset = presetKey;
+      if (mvViewport) {
+        mvViewport.classList.remove('light-golden', 'light-neon', 'light-cyber', 'light-pastel');
+        if (cfg.cls) mvViewport.classList.add(cfg.cls);
+      }
+      [mvEl, mvEl2, mvEl3].forEach((el) => {
+        if (!el) return;
+        el.setAttribute('exposure', String(cfg.exp));
+        el.setAttribute('shadow-intensity', String(cfg.shadow));
+      });
+      const expInp = document.getElementById('stage3dExpRange');
+      const expLbl = document.getElementById('stage3dExpVal');
+      if (expInp) expInp.value = String(cfg.exp);
+      if (expLbl) expLbl.textContent = cfg.exp.toFixed(2);
+      stage3dRimColor = cfg.rim || STAGE3D_OSHI_COLORS[active3dChar] || '#38bdf8';
+      stage3dRimGlow = cfg.glow;
+      applyStudioRimVisuals();
+      document.querySelectorAll('#stage3dLightPresetBtns .stage3d-pill').forEach((b) => {
+        b.classList.toggle('active', (b.getAttribute('data-lpreset') || 'default') === presetKey);
+      });
+    }
+
+    function setStage3dGroupMode(mode) {
+      stage3dGroupMode = (mode === 'duo' || mode === 'trio') ? mode : 'single';
+      if (stage3dGroupMode === 'single') stage3dActiveSlot = 0;
+      else if (stage3dGroupMode === 'duo' && stage3dActiveSlot > 1) stage3dActiveSlot = 0;
+
+      if (mvViewersWrap) {
+        mvViewersWrap.classList.toggle('mode-duo', stage3dGroupMode === 'duo');
+        mvViewersWrap.classList.toggle('mode-trio', stage3dGroupMode === 'trio');
+      }
+      if (mvViewport) {
+        mvViewport.classList.toggle('mode-duo-vp', stage3dGroupMode === 'duo');
+        mvViewport.classList.toggle('mode-trio-vp', stage3dGroupMode === 'trio');
+      }
+
+      const slot1El = document.getElementById('stage3dSlot1');
+      const slot2El = document.getElementById('stage3dSlot2');
+      const slotTabs = document.getElementById('stage3dSlotTabs');
+      const slotTab2 = document.getElementById('stage3dSlotTab2');
+
+      if (slot1El) slot1El.classList.toggle('slot-hidden', stage3dGroupMode === 'single');
+      if (slot2El) slot2El.classList.toggle('slot-hidden', stage3dGroupMode !== 'trio');
+      if (slotTabs) slotTabs.classList.toggle('show', stage3dGroupMode !== 'single');
+      if (slotTab2) slotTab2.style.display = stage3dGroupMode === 'trio' ? '' : 'none';
+
+      // Mount / release secondary GLB URLs so mobile GPU stays lightweight when back in Single mode
+      if (stage3dGroupMode === 'duo' || stage3dGroupMode === 'trio') {
+        const m1 = GALLERY_3D_MODELS[stage3dSlotKeys[1]] || GALLERY_3D_MODELS.satonoRace;
+        if (mvEl2 && m1) {
+          if (mvEl2.getAttribute('src') !== m1.url) mvEl2.setAttribute('src', m1.url);
+          mvEl2.setAttribute('alt', m1.label);
+        }
+      } else if (mvEl2) {
+        mvEl2.removeAttribute('src');
+      }
+
+      if (stage3dGroupMode === 'trio') {
+        const m2 = GALLERY_3D_MODELS[stage3dSlotKeys[2]] || GALLERY_3D_MODELS.dreamRace;
+        if (mvEl3 && m2) {
+          if (mvEl3.getAttribute('src') !== m2.url) mvEl3.setAttribute('src', m2.url);
+          mvEl3.setAttribute('alt', m2.label);
+        }
+      } else if (mvEl3) {
+        mvEl3.removeAttribute('src');
+      }
+
+      document.querySelectorAll('#stage3dGroupBtns .stage3d-pill').forEach((b) => {
+        b.classList.toggle('active', b.getAttribute('data-gmode') === stage3dGroupMode);
+      });
+      syncSlotSelectionUI();
+      updateGroupStageBadgeAndTags();
+      apply3dAnimation();
+      applySpinSpeedToAll();
+    }
+
+    function syncSlotSelectionUI() {
+      const slotKey = stage3dGroupMode === 'single' ? active3dKey : (stage3dSlotKeys[stage3dActiveSlot] || active3dKey);
+      const m = GALLERY_3D_MODELS[slotKey];
+      if (!m) return;
+      document.querySelectorAll('#stage3dModelCards .stage3d-model-card').forEach((btn) => {
+        btn.classList.toggle('active', btn.getAttribute('data-char-id') === m.charId);
+      });
+      render3dOutfits(m.charId);
+    }
+
+    function select3dModel(key, explicitSlot) {
       const m = GALLERY_3D_MODELS[key];
       if (!m || !mvEl) return;
-      active3dKey = key;
-      active3dChar = m.charId;
-      mvEl.setAttribute('src', m.url);
-      mvEl.setAttribute('alt', m.label);
-      if (mvBadge) mvBadge.textContent = `⭐ ${m.label}`;
-      document.querySelectorAll('#stage3dModelCards .stage3d-model-card').forEach((btn) => {
-        btn.classList.toggle('active', btn.getAttribute('data-char-id') === active3dChar);
-      });
-      updateStage3dOshiColor();
-      render3dOutfits(active3dChar);
+      const slot = typeof explicitSlot === 'number' ? explicitSlot : (stage3dGroupMode === 'single' ? 0 : stage3dActiveSlot);
+      stage3dSlotKeys[slot] = key;
+      const targetEl = slot === 2 ? mvEl3 : (slot === 1 ? mvEl2 : mvEl);
+      if (targetEl) {
+        targetEl.setAttribute('src', m.url);
+        targetEl.setAttribute('alt', m.label);
+      }
+      if (slot === 0) {
+        active3dKey = key;
+        active3dChar = m.charId;
+        updateStage3dOshiColor();
+        if (stage3dLightPreset === 'default') {
+          stage3dRimColor = STAGE3D_OSHI_COLORS[active3dChar] || '#38bdf8';
+          applyStudioRimVisuals();
+        }
+      }
+      updateGroupStageBadgeAndTags();
+      syncSlotSelectionUI();
     }
 
     function select3dCharacter(charId) {
       const keys = GALLERY_3D_CHAR_OUTFITS[charId];
       if (!keys || !keys.length) return;
-      const nextKey = keys.includes(active3dKey) ? active3dKey : keys[0];
+      const curKey = stage3dGroupMode === 'single' ? active3dKey : (stage3dSlotKeys[stage3dActiveSlot] || active3dKey);
+      const nextKey = keys.includes(curKey) ? curKey : keys[0];
       select3dModel(nextKey);
       const activeBtn = document.querySelector(`#stage3dModelCards .stage3d-model-card[data-char-id="${charId}"]`);
       if (activeBtn && typeof activeBtn.scrollIntoView === 'function') {
@@ -15790,11 +17755,70 @@ data-color="#e8b4d8"
     }
     window.select3dCharacterById = select3dCharacter;
 
+    document.querySelectorAll('#stage3dGroupBtns .stage3d-pill').forEach((btn) => {
+      btn.addEventListener('click', () => setStage3dGroupMode(btn.getAttribute('data-gmode') || 'single'));
+    });
+
+    function setActiveSlot(idx) {
+      stage3dActiveSlot = idx;
+      updateGroupStageBadgeAndTags();
+      syncSlotSelectionUI();
+    }
+    document.querySelectorAll('#stage3dSlotTabs .stage3d-pill, .stage3d-slot-tag').forEach((btn) => {
+      btn.addEventListener('click', () => setActiveSlot(Number(btn.getAttribute('data-slot')) || 0));
+    });
+
+    document.querySelectorAll('#stage3dGroupPresets .stage3d-preset-chip').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const p = STAGE3D_GROUP_PRESETS[btn.getAttribute('data-preset')];
+        if (!p) return;
+        p.keys.forEach((k, idx) => { stage3dSlotKeys[idx] = k; });
+        active3dKey = p.keys[0];
+        active3dChar = (GALLERY_3D_MODELS[p.keys[0]] || {}).charId || active3dChar;
+        setStage3dGroupMode(p.mode);
+        select3dModel(p.keys[0], 0);
+        if (p.keys[1]) select3dModel(p.keys[1], 1);
+        if (p.keys[2]) select3dModel(p.keys[2], 2);
+        if (typeof showToast === 'function') showToast(`✨ ${p.label} ready on 3D Stage!`);
+      });
+    });
+
+    document.querySelectorAll('#stage3dLightPresetBtns .stage3d-pill').forEach((btn) => {
+      btn.addEventListener('click', () => applyLightingPreset(btn.getAttribute('data-lpreset') || 'default'));
+    });
+
+    document.querySelectorAll('.stage3d-color-swatch').forEach((sw) => {
+      sw.addEventListener('click', () => {
+        stage3dRimColor = sw.getAttribute('data-rim') || '#38bdf8';
+        applyStudioRimVisuals();
+      });
+    });
+    document.getElementById('stage3dRimColor')?.addEventListener('input', (e) => {
+      stage3dRimColor = e.target.value || '#38bdf8';
+      applyStudioRimVisuals();
+    });
+    document.getElementById('stage3dRimRange')?.addEventListener('input', (e) => {
+      stage3dRimGlow = Math.max(0, Math.min(1, (Number(e.target.value) || 0) / 100));
+      applyStudioRimVisuals();
+    });
+    document.getElementById('stage3dSpinRange')?.addEventListener('input', (e) => {
+      stage3dSpinSpeed = Number(e.target.value) || 0;
+      const orbitBtn = document.getElementById('stage3dOrbitBtn');
+      if (stage3dSpinSpeed > 0) {
+        getActive3dViewers().forEach((el) => el.setAttribute('auto-rotate', ''));
+        orbitBtn?.classList.add('active');
+      } else {
+        orbitBtn?.classList.remove('active');
+      }
+      applySpinSpeedToAll();
+    });
+
     document.querySelectorAll('#stage3dModelCards .stage3d-model-card').forEach((btn) => {
       btn.addEventListener('click', () => select3dCharacter(btn.getAttribute('data-char-id')));
     });
 
     render3dOutfits(active3dChar);
+    applyStudioRimVisuals();
 
     document.getElementById('stage3dCharSearch')?.addEventListener('input', (e) => {
       const q = (e.target.value || '').trim().toLowerCase();
@@ -15833,189 +17857,245 @@ data-color="#e8b4d8"
     });
 
     document.getElementById('stage3dResetCamBtn')?.addEventListener('click', () => {
-      if (!mvEl) return;
-      mvEl.setAttribute('camera-orbit', '0deg 82deg 108%');
-      mvEl.setAttribute('camera-target', '0m 0.78m 0m');
+      getActive3dViewers().forEach((el, idx) => {
+        const yaw = stage3dGroupMode === 'single' ? '0deg' : (idx === 1 ? '8deg' : (idx === 2 ? '-8deg' : '0deg'));
+        const dist = stage3dGroupMode === 'single' ? '108%' : '112%';
+        el.setAttribute('camera-orbit', `${yaw} 82deg ${dist}`);
+        el.setAttribute('camera-target', '0m 0.78m 0m');
+      });
       document.querySelectorAll('#stage3dCamBtns .stage3d-pill').forEach((b, idx) => b.classList.toggle('active', idx === 0));
     });
 
+    async function composeStage3dSnapshotDataUrl(rawOnly) {
+      const viewers = getActive3dViewers();
+      if (!viewers.length) return null;
+      const imgs = [];
+      for (const el of viewers) {
+        if (typeof el.toBlob !== 'function') continue;
+        const blob = await el.toBlob({ mimeType: 'image/png', idealAspect: true });
+        if (!blob) continue;
+        const u = URL.createObjectURL(blob);
+        const im = await new Promise((resolve, reject) => {
+          const img = new Image();
+          img.onload = () => { URL.revokeObjectURL(u); resolve(img); };
+          img.onerror = (err) => { URL.revokeObjectURL(u); reject(err); };
+          img.src = u;
+        });
+        imgs.push(im);
+      }
+      if (!imgs.length) return null;
+
+      const count = imgs.length;
+      const cellW = Math.max(520, Math.min(960, imgs[0].naturalWidth || 720));
+      const h = Math.max(540, Math.min(960, imgs[0].naturalHeight || 720));
+      const w = count === 1 ? cellW : Math.round(cellW * (count === 2 ? 1.65 : 2.15));
+      const isPolaroid = !rawOnly && stage3dFrameStyle === 'polaroid';
+      const padTop = isPolaroid ? Math.round(w * 0.04) : 0;
+      const padSide = isPolaroid ? Math.round(w * 0.04) : 0;
+      const padBot = isPolaroid ? Math.round(h * 0.16) : 0;
+      const cvs = document.createElement('canvas');
+      cvs.width = w + padSide * 2;
+      cvs.height = h + padTop + padBot;
+      const ctx = cvs.getContext('2d');
+      const oshiCol = STAGE3D_OSHI_COLORS[active3dChar] || '#38bdf8';
+      const rimCol = stage3dRimColor || oshiCol;
+
+      if (isPolaroid) {
+        ctx.fillStyle = '#f8fafc';
+        ctx.fillRect(0, 0, cvs.width, cvs.height);
+      }
+
+      ctx.save();
+      ctx.translate(padSide, padTop);
+      const bgStops = stage3dLightPreset === 'golden'
+        ? ['#ffb347', '#1e0b16']
+        : stage3dLightPreset === 'neon'
+          ? ['#ec4899', '#070b1a']
+          : stage3dLightPreset === 'cyber'
+            ? ['#06b6d4', '#020617']
+            : stage3dLightPreset === 'pastel'
+              ? ['#fce7f3', '#bae6fd']
+              : stage3dConcertMode
+                ? [oshiCol, '#070b1a']
+                : mvViewport?.classList.contains('bg-studio')
+                  ? ['#ffffff', '#dce6f7']
+                  : mvViewport?.classList.contains('bg-sunset')
+                    ? ['#3d2148', '#16102b']
+                    : mvViewport?.classList.contains('bg-oshi')
+                      ? [oshiCol, '#0e1736']
+                      : ['#1d2d66', '#0b1126'];
+
+      const grad = ctx.createRadialGradient(w * 0.5, h * 0.32, 16, w * 0.5, h * 0.48, Math.max(w, h) * 0.78);
+      grad.addColorStop(0, bgStops[0]);
+      grad.addColorStop(1, bgStops[1]);
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, h);
+
+      // Studio Rim-Light Halo behind figure(s)
+      if (stage3dRimGlow > 0.02) {
+        ctx.save();
+        ctx.globalCompositeOperation = stage3dLightPreset === 'pastel' ? 'soft-light' : 'screen';
+        ctx.globalAlpha = Math.min(0.85, stage3dRimGlow * 0.9);
+        const rg = ctx.createRadialGradient(w * 0.5, h * 0.44, 10, w * 0.5, h * 0.44, Math.min(w, h) * 0.58);
+        rg.addColorStop(0, rimCol);
+        rg.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = rg;
+        ctx.fillRect(0, 0, w, h);
+        ctx.restore();
+      }
+
+      if (!rawOnly && (stage3dConcertMode || stage3dFrameStyle === 'poster' || stage3dLightPreset === 'neon')) {
+        ctx.save();
+        ctx.globalCompositeOperation = 'screen';
+        const beams = [[w * 0.12, -20, w * 0.42, h], [w * 0.88, -20, w * 0.58, h], [w * 0.5, -20, w * 0.5, h]];
+        beams.forEach(([x0, y0, x1, y1], bi) => {
+          const bg = ctx.createLinearGradient(x0, y0, x1, y1);
+          bg.addColorStop(0, rimCol);
+          bg.addColorStop(0.55, 'rgba(255,255,255,0.18)');
+          bg.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.fillStyle = bg;
+          ctx.globalAlpha = bi === 2 ? 0.28 : 0.38;
+          ctx.beginPath();
+          ctx.moveTo(x0 - 24, y0);
+          ctx.lineTo(x0 + 24, y0);
+          ctx.lineTo(x1 + w * 0.20, y1);
+          ctx.lineTo(x1 - w * 0.20, y1);
+          ctx.closePath();
+          ctx.fill();
+        });
+        ctx.restore();
+      }
+
+      if (!rawOnly && stage3dBokehEnabled && stage3dFrameStyle !== 'clean') {
+        ctx.save();
+        ctx.globalCompositeOperation = 'screen';
+        const orbs = [
+          [0.14, 0.22, 0.085, rimCol, 0.26], [0.86, 0.28, 0.10, '#fde047', 0.22],
+          [0.22, 0.76, 0.065, '#f472b6', 0.20], [0.80, 0.72, 0.075, rimCol, 0.24],
+          [0.52, 0.14, 0.055, '#ffffff', 0.22], [0.08, 0.52, 0.045, '#ffffff', 0.18]
+        ];
+        orbs.forEach(([rx, ry, rr, col, al]) => {
+          const rad = Math.min(w, h) * rr;
+          const og = ctx.createRadialGradient(w * rx, h * ry, 2, w * rx, h * ry, rad);
+          og.addColorStop(0, col);
+          og.addColorStop(1, 'rgba(255,255,255,0)');
+          ctx.globalAlpha = al;
+          ctx.fillStyle = og;
+          ctx.beginPath();
+          ctx.arc(w * rx, h * ry, rad, 0, Math.PI * 2);
+          ctx.fill();
+        });
+        ctx.restore();
+      }
+
+      // Composite Single, Duo, or Trio figures seamlessly side-by-side!
+      const sliceW = w / count;
+      imgs.forEach((im, idx) => {
+        const aspect = (im.naturalWidth || 1) / (im.naturalHeight || 1);
+        const drawH = h;
+        const drawW = drawH * aspect;
+        const cx = sliceW * (idx + 0.5);
+        ctx.drawImage(im, cx - drawW * 0.5, 0, drawW, drawH);
+      });
+
+      if (!rawOnly) {
+        const m0 = GALLERY_3D_MODELS[stage3dSlotKeys[0]] || GALLERY_3D_MODELS[active3dKey];
+        const m1 = GALLERY_3D_MODELS[stage3dSlotKeys[1]];
+        const m2 = GALLERY_3D_MODELS[stage3dSlotKeys[2]];
+        const charTitle = count === 3 && m0 && m1 && m2
+          ? `${m0.charName} × ${m1.charName} × ${m2.charName}`
+          : count === 2 && m0 && m1
+            ? `${m0.charName} × ${m1.charName}`
+            : (m0 ? m0.charName : 'UMA STAGE 3D');
+        const outfitSub = count > 1
+          ? `${stage3dGroupMode.toUpperCase()} STAGE • ${stage3dLightPreset.toUpperCase()} STUDIO`
+          : (m0 ? m0.outfitName.toUpperCase() : '3D SHOWCASE');
+        const label = count > 1 ? charTitle : (m0 ? m0.label : 'UMA STAGE 3D');
+
+        if (stage3dFrameStyle === 'card') {
+          ctx.strokeStyle = rimCol;
+          ctx.lineWidth = Math.max(6, Math.round(w * 0.008));
+          ctx.strokeRect(12, 12, w - 24, h - 24);
+          ctx.strokeStyle = 'rgba(255,255,255,0.45)';
+          ctx.lineWidth = 2;
+          ctx.strokeRect(22, 22, w - 44, h - 44);
+          ctx.fillStyle = 'rgba(10, 16, 38, 0.80)';
+          ctx.fillRect(28, 28, Math.min(w - 56, 320), 30);
+          ctx.fillStyle = rimCol;
+          ctx.font = '900 12px sans-serif';
+          ctx.fillText('BEYOND THE FINISH LINE  •  ARCHIVE 3D', 40, 47);
+          const barH = 62;
+          const fg = ctx.createLinearGradient(0, h - barH - 22, 0, h - 12);
+          fg.addColorStop(0, 'rgba(8, 14, 34, 0.15)');
+          fg.addColorStop(1, 'rgba(8, 14, 34, 0.90)');
+          ctx.fillStyle = fg;
+          ctx.fillRect(15, h - barH - 12, w - 30, barH);
+          ctx.fillStyle = '#fde047';
+          ctx.font = '900 13px sans-serif';
+          ctx.fillText('★★★  UMA MUSUME ARCHIVE', 32, h - 46);
+          ctx.fillStyle = '#ffffff';
+          ctx.font = `italic 900 ${Math.max(18, Math.min(28, Math.round(w * 0.025)))}px sans-serif`;
+          ctx.fillText(`${charTitle}  •  ${outfitSub}`, 32, h - 22);
+        } else if (stage3dFrameStyle === 'poster') {
+          const topG = ctx.createLinearGradient(0, 0, 0, 88);
+          topG.addColorStop(0, 'rgba(6, 10, 26, 0.88)');
+          topG.addColorStop(1, 'rgba(6, 10, 26, 0)');
+          ctx.fillStyle = topG;
+          ctx.fillRect(0, 0, w, 88);
+          ctx.fillStyle = '#fde047';
+          ctx.font = '900 13px sans-serif';
+          ctx.fillText('★ WINNING LIVE 3D STAGE  •  BEYOND THE FINISH LINE', 26, 34);
+          const botG = ctx.createLinearGradient(0, h - 104, 0, h);
+          botG.addColorStop(0, 'rgba(6, 10, 26, 0)');
+          botG.addColorStop(1, 'rgba(6, 10, 26, 0.94)');
+          ctx.fillStyle = botG;
+          ctx.fillRect(0, h - 104, w, 104);
+          ctx.fillStyle = rimCol;
+          ctx.fillRect(26, h - 76, 6, 52);
+          ctx.fillStyle = '#ffffff';
+          ctx.font = `italic 900 ${Math.max(22, Math.min(34, Math.round(w * 0.03)))}px sans-serif`;
+          ctx.fillText(charTitle, 44, h - 46);
+          ctx.fillStyle = '#cbd5e1';
+          ctx.font = '800 14px sans-serif';
+          ctx.fillText(`${outfitSub}  •  SPECIAL EDITION PHOTO`, 44, h - 24);
+        } else if (stage3dFrameStyle === 'polaroid') {
+          ctx.strokeStyle = 'rgba(15, 23, 42, 0.14)';
+          ctx.lineWidth = 2;
+          ctx.strokeRect(0, 0, w, h);
+        }
+        ctx.restore();
+
+        if (isPolaroid) {
+          ctx.fillStyle = '#0f172a';
+          ctx.font = `italic 900 ${Math.max(18, Math.min(28, Math.round(w * 0.025)))}px sans-serif`;
+          ctx.fillText(`★ ${label}`, padSide + 8, h + padTop + Math.round(padBot * 0.46));
+          ctx.fillStyle = '#64748b';
+          ctx.font = '700 13px sans-serif';
+          ctx.fillText('Beyond the Finish Line — Uma Musume 3D Archive', padSide + 8, h + padTop + Math.round(padBot * 0.76));
+        }
+      } else {
+        ctx.restore();
+      }
+      return cvs.toDataURL('image/png');
+    }
+
+    window.captureStage3dDataUrl = () => composeStage3dSnapshotDataUrl(true);
+
     document.getElementById('stage3dSnapBtn')?.addEventListener('click', async () => {
-      if (!mvEl) return;
       try {
-        const blob = typeof mvEl.toBlob === 'function'
-          ? await mvEl.toBlob({ mimeType: 'image/png', idealAspect: true })
-          : null;
-        if (!blob) {
+        const outUrl = await composeStage3dSnapshotDataUrl(false);
+        if (!outUrl) {
           if (typeof showToast === 'function') showToast('Snapshot not supported on this browser.');
           return;
         }
-        const imgUrl = URL.createObjectURL(blob);
-        const img = new Image();
-        img.onload = () => {
-          const w = img.naturalWidth || mvEl.clientWidth || 960;
-          const h = img.naturalHeight || mvEl.clientHeight || 720;
-          const isPolaroid = stage3dFrameStyle === 'polaroid';
-          const padTop = isPolaroid ? Math.round(w * 0.04) : 0;
-          const padSide = isPolaroid ? Math.round(w * 0.04) : 0;
-          const padBot = isPolaroid ? Math.round(h * 0.16) : 0;
-          const cvs = document.createElement('canvas');
-          cvs.width = w + padSide * 2;
-          cvs.height = h + padTop + padBot;
-          const ctx = cvs.getContext('2d');
-          const oshiCol = STAGE3D_OSHI_COLORS[active3dChar] || '#38bdf8';
-
-          if (isPolaroid) {
-            ctx.fillStyle = '#f8fafc';
-            ctx.fillRect(0, 0, cvs.width, cvs.height);
-          }
-
-          ctx.save();
-          ctx.translate(padSide, padTop);
-          const bgStops = stage3dConcertMode
-            ? [oshiCol, '#070b1a']
-            : mvViewport?.classList.contains('bg-studio')
-              ? ['#ffffff', '#dce6f7']
-              : mvViewport?.classList.contains('bg-sunset')
-                ? ['#3d2148', '#16102b']
-                : mvViewport?.classList.contains('bg-oshi')
-                  ? [oshiCol, '#0e1736']
-                  : ['#1d2d66', '#0b1126'];
-          const grad = ctx.createRadialGradient(w * 0.5, h * 0.34, 12, w * 0.5, h * 0.48, Math.max(w, h) * 0.78);
-          grad.addColorStop(0, bgStops[0]);
-          grad.addColorStop(1, bgStops[1]);
-          ctx.fillStyle = grad;
-          ctx.fillRect(0, 0, w, h);
-
-          // Concert Spotlight Beams in snapshot when Concert Mode or Poster style is active
-          if (stage3dConcertMode || stage3dFrameStyle === 'poster') {
-            ctx.save();
-            ctx.globalCompositeOperation = 'screen';
-            const beams = [[w * 0.12, -20, w * 0.42, h], [w * 0.88, -20, w * 0.58, h], [w * 0.5, -20, w * 0.5, h]];
-            beams.forEach(([x0, y0, x1, y1], bi) => {
-              const bg = ctx.createLinearGradient(x0, y0, x1, y1);
-              bg.addColorStop(0, oshiCol);
-              bg.addColorStop(0.55, 'rgba(255,255,255,0.18)');
-              bg.addColorStop(1, 'rgba(0,0,0,0)');
-              ctx.fillStyle = bg;
-              ctx.globalAlpha = bi === 2 ? 0.28 : 0.38;
-              ctx.beginPath();
-              ctx.moveTo(x0 - 24, y0);
-              ctx.lineTo(x0 + 24, y0);
-              ctx.lineTo(x1 + w * 0.20, y1);
-              ctx.lineTo(x1 - w * 0.20, y1);
-              ctx.closePath();
-              ctx.fill();
-            });
-            ctx.restore();
-          }
-
-          // Optional Bokeh & Glare Orbs behind character
-          if (stage3dBokehEnabled && stage3dFrameStyle !== 'clean') {
-            ctx.save();
-            ctx.globalCompositeOperation = 'screen';
-            const orbs = [
-              [0.14, 0.22, 0.085, oshiCol, 0.26], [0.86, 0.28, 0.10, '#fde047', 0.22],
-              [0.22, 0.76, 0.065, '#f472b6', 0.20], [0.80, 0.72, 0.075, oshiCol, 0.24],
-              [0.52, 0.14, 0.055, '#ffffff', 0.22], [0.08, 0.52, 0.045, '#ffffff', 0.18]
-            ];
-            orbs.forEach(([rx, ry, rr, col, al]) => {
-              const rad = Math.min(w, h) * rr;
-              const og = ctx.createRadialGradient(w * rx, h * ry, 2, w * rx, h * ry, rad);
-              og.addColorStop(0, col);
-              og.addColorStop(1, 'rgba(255,255,255,0)');
-              ctx.globalAlpha = al;
-              ctx.fillStyle = og;
-              ctx.beginPath();
-              ctx.arc(w * rx, h * ry, rad, 0, Math.PI * 2);
-              ctx.fill();
-            });
-            ctx.restore();
-          }
-
-          ctx.drawImage(img, 0, 0, w, h);
-          URL.revokeObjectURL(imgUrl);
-
-          const m = GALLERY_3D_MODELS[active3dKey];
-          const charTitle = m ? m.charName : 'UMA STAGE 3D';
-          const outfitSub = m ? m.outfitName.toUpperCase() : '3D SHOWCASE';
-          const label = m ? m.label : 'UMA STAGE 3D';
-
-          // Frame Overlays (Archive Card / Concert Poster / Polaroid / Clean)
-          if (stage3dFrameStyle === 'card') {
-            ctx.strokeStyle = oshiCol;
-            ctx.lineWidth = Math.max(6, Math.round(w * 0.008));
-            ctx.strokeRect(12, 12, w - 24, h - 24);
-            ctx.strokeStyle = 'rgba(255,255,255,0.45)';
-            ctx.lineWidth = 2;
-            ctx.strokeRect(22, 22, w - 44, h - 44);
-            // Header pill
-            ctx.fillStyle = 'rgba(10, 16, 38, 0.80)';
-            ctx.fillRect(28, 28, Math.min(w - 56, 280), 30);
-            ctx.fillStyle = oshiCol;
-            ctx.font = '900 12px sans-serif';
-            ctx.fillText('BEYOND THE FINISH LINE  •  ARCHIVE 3D', 40, 47);
-            // Footer nameplate
-            const barH = 62;
-            const fg = ctx.createLinearGradient(0, h - barH - 22, 0, h - 12);
-            fg.addColorStop(0, 'rgba(8, 14, 34, 0.15)');
-            fg.addColorStop(1, 'rgba(8, 14, 34, 0.90)');
-            ctx.fillStyle = fg;
-            ctx.fillRect(15, h - barH - 12, w - 30, barH);
-            ctx.fillStyle = '#fde047';
-            ctx.font = '900 13px sans-serif';
-            ctx.fillText('★★★  UMA MUSUME ARCHIVE', 32, h - 46);
-            ctx.fillStyle = '#ffffff';
-            ctx.font = `italic 900 ${Math.max(20, Math.round(w * 0.028))}px sans-serif`;
-            ctx.fillText(`${charTitle}  •  ${outfitSub}`, 32, h - 22);
-          } else if (stage3dFrameStyle === 'poster') {
-            // Bold Concert Live Poster style
-            const topG = ctx.createLinearGradient(0, 0, 0, 88);
-            topG.addColorStop(0, 'rgba(6, 10, 26, 0.88)');
-            topG.addColorStop(1, 'rgba(6, 10, 26, 0)');
-            ctx.fillStyle = topG;
-            ctx.fillRect(0, 0, w, 88);
-            ctx.fillStyle = '#fde047';
-            ctx.font = '900 13px sans-serif';
-            ctx.fillText('★ WINNING LIVE 3D STAGE  •  BEYOND THE FINISH LINE', 26, 34);
-            const botG = ctx.createLinearGradient(0, h - 104, 0, h);
-            botG.addColorStop(0, 'rgba(6, 10, 26, 0)');
-            botG.addColorStop(1, 'rgba(6, 10, 26, 0.94)');
-            ctx.fillStyle = botG;
-            ctx.fillRect(0, h - 104, w, 104);
-            ctx.fillStyle = oshiCol;
-            ctx.fillRect(26, h - 76, 6, 52);
-            ctx.fillStyle = '#ffffff';
-            ctx.font = `italic 900 ${Math.max(26, Math.round(w * 0.036))}px sans-serif`;
-            ctx.fillText(charTitle, 44, h - 46);
-            ctx.fillStyle = '#cbd5e1';
-            ctx.font = '800 14px sans-serif';
-            ctx.fillText(`${outfitSub}  •  SPECIAL EDITION PHOTO`, 44, h - 24);
-          } else if (stage3dFrameStyle === 'polaroid') {
-            ctx.strokeStyle = 'rgba(15, 23, 42, 0.14)';
-            ctx.lineWidth = 2;
-            ctx.strokeRect(0, 0, w, h);
-          }
-          ctx.restore();
-
-          if (isPolaroid) {
-            ctx.fillStyle = '#0f172a';
-            ctx.font = `italic 900 ${Math.max(20, Math.round(w * 0.028))}px sans-serif`;
-            ctx.fillText(`★ ${label}`, padSide + 8, h + padTop + Math.round(padBot * 0.46));
-            ctx.fillStyle = '#64748b';
-            ctx.font = '700 13px sans-serif';
-            ctx.fillText('Beyond the Finish Line — Uma Musume 3D Archive', padSide + 8, h + padTop + Math.round(padBot * 0.76));
-          }
-
-          const outUrl = cvs.toDataURL('image/png');
-          const a = document.createElement('a');
-          a.href = outUrl;
-          a.download = `${(active3dKey || 'uma_stage3d')}_${stage3dFrameStyle}.png`;
-          document.body.appendChild(a);
-          a.click();
-          a.remove();
-          if (typeof showToast === 'function') showToast(`📸 Photo Booth (${stage3dFrameStyle.toUpperCase()}) saved!`);
-        };
-        img.src = imgUrl;
+        const a = document.createElement('a');
+        a.href = outUrl;
+        const namePrefix = stage3dGroupMode === 'single' ? (active3dKey || 'uma_stage3d') : `uma_${stage3dGroupMode}_stage`;
+        a.download = `${namePrefix}_${stage3dFrameStyle}.png`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        if (typeof showToast === 'function') showToast(`📸 Photo Booth ${stage3dGroupMode.toUpperCase()} (${stage3dFrameStyle.toUpperCase()}) saved!`);
       } catch (err) {
         if (typeof showToast === 'function') showToast('Unable to capture 3D snapshot.');
       }
@@ -16031,14 +18111,15 @@ data-color="#e8b4d8"
       btn.addEventListener('click', () => {
         document.querySelectorAll('#stage3dCamBtns .stage3d-pill').forEach((b) => b.classList.remove('active'));
         btn.classList.add('active');
-        if (!mvEl) return;
         const orb = btn.getAttribute('data-orbit') || '0deg 82deg 108%';
         let tgt = btn.getAttribute('data-target') || '0m 0.78m 0m';
         if (tgt === 'face') {
           tgt = '0m 1.36m 0m';
         }
-        mvEl.setAttribute('camera-orbit', orb);
-        mvEl.setAttribute('camera-target', tgt);
+        getActive3dViewers().forEach((el) => {
+          el.setAttribute('camera-orbit', orb);
+          el.setAttribute('camera-target', tgt);
+        });
       });
     });
 
@@ -16047,7 +18128,9 @@ data-color="#e8b4d8"
         document.querySelectorAll('#stage3dBgBtns .stage3d-pill').forEach((b) => b.classList.remove('active'));
         btn.classList.add('active');
         if (!mvViewport) return;
-        mvViewport.classList.remove('bg-studio', 'bg-sunset', 'bg-oshi');
+        mvViewport.classList.remove('bg-studio', 'bg-sunset', 'bg-oshi', 'light-golden', 'light-neon', 'light-cyber', 'light-pastel');
+        stage3dLightPreset = 'default';
+        document.querySelectorAll('#stage3dLightPresetBtns .stage3d-pill').forEach((b, i) => b.classList.toggle('active', i === 0));
         const cls = btn.getAttribute('data-bg');
         if (cls) mvViewport.classList.add(cls);
       });
@@ -16055,7 +18138,7 @@ data-color="#e8b4d8"
 
     document.getElementById('stage3dExpRange')?.addEventListener('input', (e) => {
       const v = Number(e.target.value) || 1.05;
-      if (mvEl) mvEl.setAttribute('exposure', String(v));
+      getActive3dViewers().forEach((el) => el.setAttribute('exposure', String(v)));
       const lbl = document.getElementById('stage3dExpVal');
       if (lbl) lbl.textContent = v.toFixed(2);
     });
@@ -16063,13 +18146,16 @@ data-color="#e8b4d8"
     document.getElementById('stage3dOrbitBtn')?.addEventListener('click', (e) => {
       if (!mvEl) return;
       const isAuto = mvEl.hasAttribute('auto-rotate');
-      if (isAuto) mvEl.removeAttribute('auto-rotate');
-      else mvEl.setAttribute('auto-rotate', '');
+      getActive3dViewers().forEach((el) => {
+        if (isAuto) el.removeAttribute('auto-rotate');
+        else el.setAttribute('auto-rotate', '');
+      });
       e.currentTarget.classList.toggle('active', !isAuto);
     });
 
     document.getElementById('stage3dOpenProfileBtn')?.addEventListener('click', () => {
-      const m = GALLERY_3D_MODELS[active3dKey];
+      const curKey = stage3dGroupMode === 'single' ? active3dKey : (stage3dSlotKeys[stage3dActiveSlot] || active3dKey);
+      const m = GALLERY_3D_MODELS[curKey];
       const card = m ? getCardByName(m.charName) : null;
       if (card) openCharacterModal(card);
     });
@@ -16078,11 +18164,26 @@ data-color="#e8b4d8"
       const file = e.target.files?.[0];
       if (!file || !mvEl) return;
       const url = URL.createObjectURL(file);
-      mvEl.setAttribute('src', url);
+      const targetEl = stage3dActiveSlot === 2 ? mvEl3 : (stage3dActiveSlot === 1 ? mvEl2 : mvEl);
+      targetEl?.setAttribute('src', url);
       if (mvBadge) mvBadge.textContent = `🧊 ${file.name.replace(/\.[^.]+$/, '').toUpperCase()}`;
       document.querySelectorAll('#stage3dModelCards .stage3d-model-card').forEach((b) => b.classList.remove('active'));
       if (typeof showToast === 'function') showToast(`🧊 Previewing ${file.name}!`);
     });
+
+    window.pauseStage3D = function () {
+      [mvEl, mvEl2, mvEl3].forEach((el) => {
+        if (el && typeof el.pause === 'function') {
+          try { el.pause(); } catch (_) {}
+        }
+      });
+    };
+
+    window.initOrResumeStage3D = function () {
+      apply3dAnimation();
+      applySpinSpeedToAll();
+      applyStudioRimVisuals();
+    };
   })();
   </script>
 </body>
