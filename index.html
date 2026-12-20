@@ -11026,7 +11026,7 @@ data-color="#e8b4d8"
             </div>
             <model-viewer
               id="umaModelViewer"
-              src="assets/models/cheval_grand_race.glb?v=anim9"
+              src="assets/models/cheval_grand_race.glb?v=anim10"
               alt="Cheval Grand 3D Model"
               camera-controls
               autoplay
@@ -11189,8 +11189,8 @@ data-color="#e8b4d8"
             </div>
 
             <div class="stage3d-ctrl-group">
-              <span class="stage3d-ctrl-label">💨 Real-Time Physics &amp; Wind: <strong id="stage3dWindVal">0.25</strong></span>
-              <input type="range" id="stage3dWindRange" min="0" max="2" step="0.05" value="0.25" class="music-range" style="background:#cbd8f7;" />
+              <span class="stage3d-ctrl-label">💨 Real-Time Physics &amp; Wind: <strong id="stage3dWindVal">0.38</strong></span>
+              <input type="range" id="stage3dWindRange" min="0" max="2" step="0.05" value="0.38" class="music-range" style="background:#cbd8f7;" />
               <div class="stage3d-btn-row" style="margin-top:4px;">
                 <button type="button" class="stage3d-pill active" id="stage3dPhysicsBtn">💨 Physics: ON</button>
                 <button type="button" class="stage3d-pill" id="stage3dWindBurstBtn">🌬️ Wind Burst</button>
@@ -14731,55 +14731,55 @@ data-color="#e8b4d8"
 
     /* ── 21. 3D UMA MUSUME MODEL VIEWER (GOOGLE MODEL-VIEWER) ── */
     const GALLERY_3D_MODELS = {
-      chevalRace:        { label: 'CHEVAL GRAND • RACEWEAR',        outfitName: 'Racewear',        charId: 'cheval',       charName: 'CHEVAL GRAND',   url: 'assets/models/cheval_grand_race.glb?v=anim9' },
-      chevalCasual:      { label: 'CHEVAL GRAND • CASUAL',          outfitName: 'Casual',          charId: 'cheval',       charName: 'CHEVAL GRAND',   url: 'assets/models/cheval_grand_casual.glb?v=anim9' },
-      chevalSummer:      { label: 'CHEVAL GRAND • SUMMER',          outfitName: 'Summer Swimsuit', charId: 'cheval',       charName: 'CHEVAL GRAND',   url: 'assets/models/cheval_grand_summer.glb?v=anim9' },
-      tachyonRace:       { label: 'AGNES TACHYON • RACEWEAR',       outfitName: 'Racewear',        charId: 'tachyon',      charName: 'AGNES TACHYON',  url: 'assets/models/tachyon_race.glb?v=anim9' },
-      tachyonSigma:      { label: 'AGNES TACHYON • SIGMA',          outfitName: 'Alt • Sigma',     charId: 'tachyon',      charName: 'AGNES TACHYON',  url: 'assets/models/tachyon_sigma.glb?v=anim9' },
-      tachyonSummer:     { label: 'AGNES TACHYON • SUMMER',         outfitName: 'Summer Lab',      charId: 'tachyon',      charName: 'AGNES TACHYON',  url: 'assets/models/tachyon_summer.glb?v=anim9' },
-      tachyonCasual:     { label: 'AGNES TACHYON • CASUAL',         outfitName: 'Casual',          charId: 'tachyon',      charName: 'AGNES TACHYON',  url: 'assets/models/tachyon_casual.glb?v=anim9' },
-      cafeRace:          { label: 'MANHATTAN CAFE • RACEWEAR',      outfitName: 'Racewear',        charId: 'cafe',         charName: 'MANHATTAN CAFE', url: 'assets/models/cafe_race.glb?v=anim9' },
-      cafeWedding:       { label: 'MANHATTAN CAFE • WEDDING',       outfitName: 'Wedding Dress',   charId: 'cafe',         charName: 'MANHATTAN CAFE', url: 'assets/models/cafe_wedding.glb?v=anim9' },
-      almondRace:        { label: 'ALMOND EYE • RACEWEAR',          outfitName: 'Racewear',        charId: 'almond',       charName: 'ALMOND EYE',     url: 'assets/models/almond_eye_race.glb?v=anim9' },
-      almondCasual:      { label: 'ALMOND EYE • CASUAL',            outfitName: 'Casual',          charId: 'almond',       charName: 'ALMOND EYE',     url: 'assets/models/almond_eye_casual.glb?v=anim9' },
-      dreamRace:         { label: 'DREAM JOURNEY • RACEWEAR',       outfitName: 'Racewear',        charId: 'dream',        charName: 'DREAM JOURNEY',  url: 'assets/models/dream_journey_race.glb?v=anim9' },
-      dreamCasual:       { label: 'DREAM JOURNEY • CASUAL',         outfitName: 'Casual',          charId: 'dream',        charName: 'DREAM JOURNEY',  url: 'assets/models/dream_journey_casual.glb?v=anim9' },
-      dreamXmas:         { label: 'DREAM JOURNEY • CHRISTMAS',      outfitName: 'Christmas',       charId: 'dream',        charName: 'DREAM JOURNEY',  url: 'assets/models/dream_journey_xmas.glb?v=anim9' },
-      oguriRace:         { label: 'OGURI CAP • RACEWEAR',           outfitName: 'Racewear',        charId: 'oguri',        charName: 'OGURI CAP',      url: 'assets/models/oguri_cap_race.glb?v=anim9' },
-      oguriAnime:        { label: 'OGURI CAP • ANIME',              outfitName: 'Anime Collab',    charId: 'oguri',        charName: 'OGURI CAP',      url: 'assets/models/oguri_cap_anime.glb?v=anim9' },
-      teioRace:          { label: 'TOKAI TEIO • RACEWEAR',          outfitName: 'Racewear',        charId: 'teio',         charName: 'TOKAI TEIO',     url: 'assets/models/tokai_teio_race.glb?v=anim9' },
-      teioAnime:         { label: 'TOKAI TEIO • ANIME',             outfitName: 'Anime Collab',    charId: 'teio',         charName: 'TOKAI TEIO',     url: 'assets/models/tokai_teio_anime.glb?v=anim9' },
-      teioCasual:        { label: 'TOKAI TEIO • CASUAL',            outfitName: 'Casual',          charId: 'teio',         charName: 'TOKAI TEIO',     url: 'assets/models/tokai_teio_casual.glb?v=anim9' },
-      teioFestival:      { label: 'TOKAI TEIO • FESTIVAL',          outfitName: 'Festival',        charId: 'teio',         charName: 'TOKAI TEIO',     url: 'assets/models/tokai_teio_festival.glb?v=anim9' },
-      suzukaRace:        { label: 'SILENCE SUZUKA • RACEWEAR',      outfitName: 'Racewear',        charId: 'suzuka',       charName: 'SILENCE SUZUKA', url: 'assets/models/silence_suzuka_race.glb?v=anim9' },
-      suzukaCasual:      { label: 'SILENCE SUZUKA • CASUAL',        outfitName: 'Casual',          charId: 'suzuka',       charName: 'SILENCE SUZUKA', url: 'assets/models/silence_suzuka_casual.glb?v=anim9' },
-      suzukaSummer:      { label: 'SILENCE SUZUKA • SUMMER',        outfitName: 'Summer Swimsuit', charId: 'suzuka',       charName: 'SILENCE SUZUKA', url: 'assets/models/silence_suzuka_summer.glb?v=anim9' },
-      goldshipRace:      { label: 'GOLD SHIP • RACEWEAR',           outfitName: 'Racewear',        charId: 'goldship',     charName: 'GOLD SHIP',      url: 'assets/models/gold_ship_race.glb?v=anim9' },
-      goldshipSummer:    { label: 'GOLD SHIP • SUMMER',             outfitName: 'Summer Swimsuit', charId: 'goldship',     charName: 'GOLD SHIP',      url: 'assets/models/gold_ship_summer.glb?v=anim9' },
-      goldshipLarc:      { label: 'GOLD SHIP • PROJECT L\'ARC',     outfitName: 'Project L\'Arc',  charId: 'goldship',     charName: 'GOLD SHIP',      url: 'assets/models/gold_ship_larc.glb?v=anim9' },
-      foreveryoungRace:  { label: 'FOREVER YOUNG • RACEWEAR',       outfitName: 'Racewear',        charId: 'foreveryoung', charName: 'FOREVER YOUNG',  url: 'assets/models/forever_young_race.glb?v=anim9' },
-      fujiRace:          { label: 'FUJI KISEKI • RACEWEAR',         outfitName: 'Racewear',        charId: 'fujikiseki',   charName: 'FUJI KISEKI',    url: 'assets/models/fuji_kiseki_race.glb?v=anim9' },
-      fujiCasual:        { label: 'FUJI KISEKI • CASUAL',           outfitName: 'Casual',          charId: 'fujikiseki',   charName: 'FUJI KISEKI',    url: 'assets/models/fuji_kiseki_casual.glb?v=anim9' },
-      fujiBallroom:      { label: 'FUJI KISEKI • BALLROOM',         outfitName: 'Ballroom',        charId: 'fujikiseki',   charName: 'FUJI KISEKI',    url: 'assets/models/fuji_kiseki_ballroom.glb?v=anim9' },
-      fujiCheer:         { label: 'FUJI KISEKI • CHEERLEADER',      outfitName: 'Cheerleader',     charId: 'fujikiseki',   charName: 'FUJI KISEKI',    url: 'assets/models/fuji_kiseki_cheerleader.glb?v=anim9' },
-      kitasanRace:       { label: 'KITASAN BLACK • RACEWEAR',       outfitName: 'Racewear',        charId: 'kitasan',      charName: 'KITASAN BLACK',  url: 'assets/models/kitasan_black_race.glb?v=anim9' },
-      kitasanAnime:      { label: 'KITASAN BLACK • ANIME',          outfitName: 'Anime Collab',    charId: 'kitasan',      charName: 'KITASAN BLACK',  url: 'assets/models/kitasan_black_anime.glb?v=anim9' },
-      kitasanCasual:     { label: 'KITASAN BLACK • CASUAL',         outfitName: 'Casual',          charId: 'kitasan',      charName: 'KITASAN BLACK',  url: 'assets/models/kitasan_black_casual.glb?v=anim9' },
-      kitasanNewYear:    { label: 'KITASAN BLACK • NEW YEAR',       outfitName: 'New Year',        charId: 'kitasan',      charName: 'KITASAN BLACK',  url: 'assets/models/kitasan_black_new_year.glb?v=anim9' },
-      riceRace:          { label: 'RICE SHOWER • RACEWEAR',         outfitName: 'Racewear',        charId: 'riceshower',   charName: 'RICE SHOWER',    url: 'assets/models/rice_shower_race.glb?v=anim9' },
-      riceCasual:        { label: 'RICE SHOWER • CASUAL',           outfitName: 'Casual',          charId: 'riceshower',   charName: 'RICE SHOWER',    url: 'assets/models/rice_shower_casual.glb?v=anim9' },
-      riceHalloween:     { label: 'RICE SHOWER • HALLOWEEN',        outfitName: 'Halloween',       charId: 'riceshower',   charName: 'RICE SHOWER',    url: 'assets/models/rice_shower_halloween.glb?v=anim9' },
-      riceFestival:      { label: 'RICE SHOWER • FOOD FESTIVAL',    outfitName: 'Food Festival',   charId: 'riceshower',   charName: 'RICE SHOWER',    url: 'assets/models/rice_shower_festival.glb?v=anim9' },
-      satonoRace:        { label: 'SATONO DIAMOND • RACEWEAR',      outfitName: 'Racewear',        charId: 'satono',       charName: 'SATONO DIAMOND', url: 'assets/models/satono_diamond_race.glb?v=anim9' },
-      satonoCasual:      { label: 'SATONO DIAMOND • CASUAL',        outfitName: 'Casual',          charId: 'satono',       charName: 'SATONO DIAMOND', url: 'assets/models/satono_diamond_casual.glb?v=anim9' },
-      satonoNewYear:     { label: 'SATONO DIAMOND • NEW YEAR',      outfitName: 'New Year',        charId: 'satono',       charName: 'SATONO DIAMOND', url: 'assets/models/satono_diamond_new_year.glb?v=anim9' },
-      satonoLarc:        { label: 'SATONO DIAMOND • PROJECT L\'ARC', outfitName: 'Project L\'Arc', charId: 'satono',       charName: 'SATONO DIAMOND', url: 'assets/models/satono_diamond_larc.glb?v=anim9' },
-      staygoldRace:      { label: 'STAY GOLD • RACEWEAR',           outfitName: 'Racewear',        charId: 'staygold',     charName: 'STAY GOLD',      url: 'assets/models/stay_gold_race.glb?v=anim9' },
-      staygoldCasual:    { label: 'STAY GOLD • CASUAL',             outfitName: 'Casual',          charId: 'staygold',     charName: 'STAY GOLD',      url: 'assets/models/stay_gold_casual.glb?v=anim9' },
-      rudolfRace:        { label: 'SYMBOLI RUDOLF • RACEWEAR',      outfitName: 'Racewear',        charId: 'rudolf',       charName: 'SYMBOLI RUDOLF', url: 'assets/models/symboli_rudolf_race.glb?v=anim9' },
-      rudolfCasual:      { label: 'SYMBOLI RUDOLF • CASUAL',        outfitName: 'Casual',          charId: 'rudolf',       charName: 'SYMBOLI RUDOLF', url: 'assets/models/symboli_rudolf_casual.glb?v=anim9' },
-      rudolfFestival:    { label: 'SYMBOLI RUDOLF • FESTIVAL',      outfitName: 'Festival',        charId: 'rudolf',       charName: 'SYMBOLI RUDOLF', url: 'assets/models/symboli_rudolf_festival.glb?v=anim9' },
-      rudolfHalloween:   { label: 'SYMBOLI RUDOLF • HALLOWEEN',     outfitName: 'Halloween',       charId: 'rudolf',       charName: 'SYMBOLI RUDOLF', url: 'assets/models/symboli_rudolf_halloween.glb?v=anim9' }
+      chevalRace:        { label: 'CHEVAL GRAND • RACEWEAR',        outfitName: 'Racewear',        charId: 'cheval',       charName: 'CHEVAL GRAND',   url: 'assets/models/cheval_grand_race.glb?v=anim10' },
+      chevalCasual:      { label: 'CHEVAL GRAND • CASUAL',          outfitName: 'Casual',          charId: 'cheval',       charName: 'CHEVAL GRAND',   url: 'assets/models/cheval_grand_casual.glb?v=anim10' },
+      chevalSummer:      { label: 'CHEVAL GRAND • SUMMER',          outfitName: 'Summer Swimsuit', charId: 'cheval',       charName: 'CHEVAL GRAND',   url: 'assets/models/cheval_grand_summer.glb?v=anim10' },
+      tachyonRace:       { label: 'AGNES TACHYON • RACEWEAR',       outfitName: 'Racewear',        charId: 'tachyon',      charName: 'AGNES TACHYON',  url: 'assets/models/tachyon_race.glb?v=anim10' },
+      tachyonSigma:      { label: 'AGNES TACHYON • SIGMA',          outfitName: 'Alt • Sigma',     charId: 'tachyon',      charName: 'AGNES TACHYON',  url: 'assets/models/tachyon_sigma.glb?v=anim10' },
+      tachyonSummer:     { label: 'AGNES TACHYON • SUMMER',         outfitName: 'Summer Lab',      charId: 'tachyon',      charName: 'AGNES TACHYON',  url: 'assets/models/tachyon_summer.glb?v=anim10' },
+      tachyonCasual:     { label: 'AGNES TACHYON • CASUAL',         outfitName: 'Casual',          charId: 'tachyon',      charName: 'AGNES TACHYON',  url: 'assets/models/tachyon_casual.glb?v=anim10' },
+      cafeRace:          { label: 'MANHATTAN CAFE • RACEWEAR',      outfitName: 'Racewear',        charId: 'cafe',         charName: 'MANHATTAN CAFE', url: 'assets/models/cafe_race.glb?v=anim10' },
+      cafeWedding:       { label: 'MANHATTAN CAFE • WEDDING',       outfitName: 'Wedding Dress',   charId: 'cafe',         charName: 'MANHATTAN CAFE', url: 'assets/models/cafe_wedding.glb?v=anim10' },
+      almondRace:        { label: 'ALMOND EYE • RACEWEAR',          outfitName: 'Racewear',        charId: 'almond',       charName: 'ALMOND EYE',     url: 'assets/models/almond_eye_race.glb?v=anim10' },
+      almondCasual:      { label: 'ALMOND EYE • CASUAL',            outfitName: 'Casual',          charId: 'almond',       charName: 'ALMOND EYE',     url: 'assets/models/almond_eye_casual.glb?v=anim10' },
+      dreamRace:         { label: 'DREAM JOURNEY • RACEWEAR',       outfitName: 'Racewear',        charId: 'dream',        charName: 'DREAM JOURNEY',  url: 'assets/models/dream_journey_race.glb?v=anim10' },
+      dreamCasual:       { label: 'DREAM JOURNEY • CASUAL',         outfitName: 'Casual',          charId: 'dream',        charName: 'DREAM JOURNEY',  url: 'assets/models/dream_journey_casual.glb?v=anim10' },
+      dreamXmas:         { label: 'DREAM JOURNEY • CHRISTMAS',      outfitName: 'Christmas',       charId: 'dream',        charName: 'DREAM JOURNEY',  url: 'assets/models/dream_journey_xmas.glb?v=anim10' },
+      oguriRace:         { label: 'OGURI CAP • RACEWEAR',           outfitName: 'Racewear',        charId: 'oguri',        charName: 'OGURI CAP',      url: 'assets/models/oguri_cap_race.glb?v=anim10' },
+      oguriAnime:        { label: 'OGURI CAP • ANIME',              outfitName: 'Anime Collab',    charId: 'oguri',        charName: 'OGURI CAP',      url: 'assets/models/oguri_cap_anime.glb?v=anim10' },
+      teioRace:          { label: 'TOKAI TEIO • RACEWEAR',          outfitName: 'Racewear',        charId: 'teio',         charName: 'TOKAI TEIO',     url: 'assets/models/tokai_teio_race.glb?v=anim10' },
+      teioAnime:         { label: 'TOKAI TEIO • ANIME',             outfitName: 'Anime Collab',    charId: 'teio',         charName: 'TOKAI TEIO',     url: 'assets/models/tokai_teio_anime.glb?v=anim10' },
+      teioCasual:        { label: 'TOKAI TEIO • CASUAL',            outfitName: 'Casual',          charId: 'teio',         charName: 'TOKAI TEIO',     url: 'assets/models/tokai_teio_casual.glb?v=anim10' },
+      teioFestival:      { label: 'TOKAI TEIO • FESTIVAL',          outfitName: 'Festival',        charId: 'teio',         charName: 'TOKAI TEIO',     url: 'assets/models/tokai_teio_festival.glb?v=anim10' },
+      suzukaRace:        { label: 'SILENCE SUZUKA • RACEWEAR',      outfitName: 'Racewear',        charId: 'suzuka',       charName: 'SILENCE SUZUKA', url: 'assets/models/silence_suzuka_race.glb?v=anim10' },
+      suzukaCasual:      { label: 'SILENCE SUZUKA • CASUAL',        outfitName: 'Casual',          charId: 'suzuka',       charName: 'SILENCE SUZUKA', url: 'assets/models/silence_suzuka_casual.glb?v=anim10' },
+      suzukaSummer:      { label: 'SILENCE SUZUKA • SUMMER',        outfitName: 'Summer Swimsuit', charId: 'suzuka',       charName: 'SILENCE SUZUKA', url: 'assets/models/silence_suzuka_summer.glb?v=anim10' },
+      goldshipRace:      { label: 'GOLD SHIP • RACEWEAR',           outfitName: 'Racewear',        charId: 'goldship',     charName: 'GOLD SHIP',      url: 'assets/models/gold_ship_race.glb?v=anim10' },
+      goldshipSummer:    { label: 'GOLD SHIP • SUMMER',             outfitName: 'Summer Swimsuit', charId: 'goldship',     charName: 'GOLD SHIP',      url: 'assets/models/gold_ship_summer.glb?v=anim10' },
+      goldshipLarc:      { label: 'GOLD SHIP • PROJECT L\'ARC',     outfitName: 'Project L\'Arc',  charId: 'goldship',     charName: 'GOLD SHIP',      url: 'assets/models/gold_ship_larc.glb?v=anim10' },
+      foreveryoungRace:  { label: 'FOREVER YOUNG • RACEWEAR',       outfitName: 'Racewear',        charId: 'foreveryoung', charName: 'FOREVER YOUNG',  url: 'assets/models/forever_young_race.glb?v=anim10' },
+      fujiRace:          { label: 'FUJI KISEKI • RACEWEAR',         outfitName: 'Racewear',        charId: 'fujikiseki',   charName: 'FUJI KISEKI',    url: 'assets/models/fuji_kiseki_race.glb?v=anim10' },
+      fujiCasual:        { label: 'FUJI KISEKI • CASUAL',           outfitName: 'Casual',          charId: 'fujikiseki',   charName: 'FUJI KISEKI',    url: 'assets/models/fuji_kiseki_casual.glb?v=anim10' },
+      fujiBallroom:      { label: 'FUJI KISEKI • BALLROOM',         outfitName: 'Ballroom',        charId: 'fujikiseki',   charName: 'FUJI KISEKI',    url: 'assets/models/fuji_kiseki_ballroom.glb?v=anim10' },
+      fujiCheer:         { label: 'FUJI KISEKI • CHEERLEADER',      outfitName: 'Cheerleader',     charId: 'fujikiseki',   charName: 'FUJI KISEKI',    url: 'assets/models/fuji_kiseki_cheerleader.glb?v=anim10' },
+      kitasanRace:       { label: 'KITASAN BLACK • RACEWEAR',       outfitName: 'Racewear',        charId: 'kitasan',      charName: 'KITASAN BLACK',  url: 'assets/models/kitasan_black_race.glb?v=anim10' },
+      kitasanAnime:      { label: 'KITASAN BLACK • ANIME',          outfitName: 'Anime Collab',    charId: 'kitasan',      charName: 'KITASAN BLACK',  url: 'assets/models/kitasan_black_anime.glb?v=anim10' },
+      kitasanCasual:     { label: 'KITASAN BLACK • CASUAL',         outfitName: 'Casual',          charId: 'kitasan',      charName: 'KITASAN BLACK',  url: 'assets/models/kitasan_black_casual.glb?v=anim10' },
+      kitasanNewYear:    { label: 'KITASAN BLACK • NEW YEAR',       outfitName: 'New Year',        charId: 'kitasan',      charName: 'KITASAN BLACK',  url: 'assets/models/kitasan_black_new_year.glb?v=anim10' },
+      riceRace:          { label: 'RICE SHOWER • RACEWEAR',         outfitName: 'Racewear',        charId: 'riceshower',   charName: 'RICE SHOWER',    url: 'assets/models/rice_shower_race.glb?v=anim10' },
+      riceCasual:        { label: 'RICE SHOWER • CASUAL',           outfitName: 'Casual',          charId: 'riceshower',   charName: 'RICE SHOWER',    url: 'assets/models/rice_shower_casual.glb?v=anim10' },
+      riceHalloween:     { label: 'RICE SHOWER • HALLOWEEN',        outfitName: 'Halloween',       charId: 'riceshower',   charName: 'RICE SHOWER',    url: 'assets/models/rice_shower_halloween.glb?v=anim10' },
+      riceFestival:      { label: 'RICE SHOWER • FOOD FESTIVAL',    outfitName: 'Food Festival',   charId: 'riceshower',   charName: 'RICE SHOWER',    url: 'assets/models/rice_shower_festival.glb?v=anim10' },
+      satonoRace:        { label: 'SATONO DIAMOND • RACEWEAR',      outfitName: 'Racewear',        charId: 'satono',       charName: 'SATONO DIAMOND', url: 'assets/models/satono_diamond_race.glb?v=anim10' },
+      satonoCasual:      { label: 'SATONO DIAMOND • CASUAL',        outfitName: 'Casual',          charId: 'satono',       charName: 'SATONO DIAMOND', url: 'assets/models/satono_diamond_casual.glb?v=anim10' },
+      satonoNewYear:     { label: 'SATONO DIAMOND • NEW YEAR',      outfitName: 'New Year',        charId: 'satono',       charName: 'SATONO DIAMOND', url: 'assets/models/satono_diamond_new_year.glb?v=anim10' },
+      satonoLarc:        { label: 'SATONO DIAMOND • PROJECT L\'ARC', outfitName: 'Project L\'Arc', charId: 'satono',       charName: 'SATONO DIAMOND', url: 'assets/models/satono_diamond_larc.glb?v=anim10' },
+      staygoldRace:      { label: 'STAY GOLD • RACEWEAR',           outfitName: 'Racewear',        charId: 'staygold',     charName: 'STAY GOLD',      url: 'assets/models/stay_gold_race.glb?v=anim10' },
+      staygoldCasual:    { label: 'STAY GOLD • CASUAL',             outfitName: 'Casual',          charId: 'staygold',     charName: 'STAY GOLD',      url: 'assets/models/stay_gold_casual.glb?v=anim10' },
+      rudolfRace:        { label: 'SYMBOLI RUDOLF • RACEWEAR',      outfitName: 'Racewear',        charId: 'rudolf',       charName: 'SYMBOLI RUDOLF', url: 'assets/models/symboli_rudolf_race.glb?v=anim10' },
+      rudolfCasual:      { label: 'SYMBOLI RUDOLF • CASUAL',        outfitName: 'Casual',          charId: 'rudolf',       charName: 'SYMBOLI RUDOLF', url: 'assets/models/symboli_rudolf_casual.glb?v=anim10' },
+      rudolfFestival:    { label: 'SYMBOLI RUDOLF • FESTIVAL',      outfitName: 'Festival',        charId: 'rudolf',       charName: 'SYMBOLI RUDOLF', url: 'assets/models/symboli_rudolf_festival.glb?v=anim10' },
+      rudolfHalloween:   { label: 'SYMBOLI RUDOLF • HALLOWEEN',     outfitName: 'Halloween',       charId: 'rudolf',       charName: 'SYMBOLI RUDOLF', url: 'assets/models/symboli_rudolf_halloween.glb?v=anim10' }
     };
     const GALLERY_3D_CHAR_OUTFITS = {
       cheval:       ['chevalRace', 'chevalCasual', 'chevalSummer'],
@@ -14864,7 +14864,7 @@ data-color="#e8b4d8"
     };
 
     let stage3dPhysicsEnabled = true;
-    let stage3dWindStrength = 0.25;
+    let stage3dWindStrength = 0.38;
     let stage3dWindBurst = 0;
     let stage3dHeadpatPulse = 0;
     let stage3dConcertMode = false;
@@ -15396,18 +15396,18 @@ data-color="#e8b4d8"
       if (springHipBone) centerW.setFromMatrixPosition(springHipBone.matrixWorld);
       const upW = new Vec3(0, 1, 0);
 
-      // Step 1: Collect candidate spring bones and sort topologically (parent before child via chain depth)
+      // Step 1: Collect ALL secondary physics bones (hair, bust, capes, skirts, ribbons, obi, sleeves, sashes, coats!)
       const candidates = [];
       for (const bone of rawBones) {
         const name = bone.name || '';
-        if (/Handle|_end_|Tail/i.test(name)) continue;
+        if (/Handle|_end_|Tail|Eye|Mouth|Cheek|Eyebrow|Ear/i.test(name)) continue;
 
         let kind = '';
         if (/^Sp_Ch_Bust|Bust0|Mune/i.test(name)) {
           kind = 'bust';
         } else if (/^Sp_He_Hair/i.test(name)) {
           kind = 'hair';
-        } else if (/^Sp_(Hi_(C|M)?Skirt|Ch_Mantle|Sh_Mantle|Wa_Jacket|Ch_Tie|Ch_Ribbon|Ch_Coll|Sh_Collar|Hi_Belt|Wa_Belt|El_Sleeve|Ar_Acc|He_Acc)/i.test(name)) {
+        } else if (/^Sp_/i.test(name)) {
           kind = 'cloth';
         } else {
           continue;
@@ -15480,7 +15480,7 @@ data-color="#e8b4d8"
         const windDirW = new Vec3(0.92, 0.06, -0.38).normalize();
         const windSwirlDot = windDirW.dot(tangW);
         const windFlareDot = Math.max(-0.22, windDirW.dot(radialW));
-        // Calibrated per-segment limits: 4-bone capes/coats sweep gracefully (~35 deg total), NEVER sticking straight up!
+        // Studio-calibrated natural under-damped spring parameters (silky inertia, soft settle overshoot, zero stiff snap!)
         const entry = {
           bone,
           kind,
@@ -15491,13 +15491,13 @@ data-color="#e8b4d8"
           baseQuat: bone.quaternion.clone(),
           axis1L,
           axis2L,
-          stiff: isBust ? (seg === 0 ? 105 : 78) : (isHair ? Math.max(20, 52 - seg * 7.0) : Math.max(18, 44 - seg * 5.5)),
-          damp: isBust ? (seg === 0 ? 7.6 : 6.4) : (isHair ? Math.max(4.0, 6.2 - seg * 0.45) : Math.max(3.8, 5.8 - seg * 0.40)),
-          gain1: isBust ? (seg === 0 ? 0.15 : 0.05) : (isHair ? (0.14 + seg * 0.05) : (0.13 + seg * 0.045)),
-          gain2: isBust ? (seg === 0 ? 0.11 : 0.04) : (isHair ? (0.09 + seg * 0.035) : (0.08 + seg * 0.030)),
-          max1: isBust ? (seg === 0 ? 0.13 : 0.05) : (isHair ? (0.14 + seg * 0.035) : (0.11 + seg * 0.030)),
-          max2: isBust ? (seg === 0 ? 0.10 : 0.04) : (isHair ? (0.09 + seg * 0.025) : (0.075 + seg * 0.020)),
-          phase: (headW.x * 5.2 + headW.z * 4.1 + seg * 0.72),
+          stiff: isBust ? (seg === 0 ? 92 : 66) : (isHair ? Math.max(16, 46 - seg * 6.0) : Math.max(14, 36 - seg * 4.5)),
+          damp: isBust ? (seg === 0 ? 5.2 : 4.4) : (isHair ? Math.max(2.9, 4.9 - seg * 0.40) : Math.max(2.7, 4.5 - seg * 0.35)),
+          gain1: isBust ? (seg === 0 ? 0.22 : 0.08) : (isHair ? (0.20 + seg * 0.065) : (0.18 + seg * 0.055)),
+          gain2: isBust ? (seg === 0 ? 0.15 : 0.06) : (isHair ? (0.13 + seg * 0.045) : (0.11 + seg * 0.038)),
+          max1: isBust ? (seg === 0 ? 0.17 : 0.07) : (isHair ? (0.22 + seg * 0.045) : (0.18 + seg * 0.038)),
+          max2: isBust ? (seg === 0 ? 0.13 : 0.05) : (isHair ? (0.14 + seg * 0.032) : (0.12 + seg * 0.026)),
+          phase: (headW.x * 5.6 + headW.z * 4.3 + seg * 0.78),
           windSwirlDot,
           windFlareDot,
           a1: 0, v1: 0,
@@ -15544,33 +15544,41 @@ data-color="#e8b4d8"
         } catch (_) {}
       }
 
-      // Blend tactile pointer drag pulse & decay cleanly
-      omega = Math.max(-18, Math.min(18, omega - dragSpinPulse * 0.42));
-      vPhi = Math.max(-12, Math.min(12, vPhi + dragPitchPulse * 0.32));
-      dragSpinPulse *= Math.pow(0.08, dt);
-      dragPitchPulse *= Math.pow(0.08, dt);
+      // Blend tactile pointer drag pulse & decay smoothly (longer silky follow-through trail!)
+      omega = Math.max(-18, Math.min(18, omega - dragSpinPulse * 0.56));
+      vPhi = Math.max(-12, Math.min(12, vPhi + dragPitchPulse * 0.42));
+      dragSpinPulse *= Math.pow(0.16, dt);
+      dragPitchPulse *= Math.pow(0.16, dt);
 
       // Decay Wind Burst & Headpat impulse smoothly
-      stage3dWindBurst *= Math.pow(0.18, dt);
-      stage3dHeadpatPulse *= Math.pow(0.12, dt);
+      stage3dWindBurst *= Math.pow(0.24, dt);
+      stage3dHeadpatPulse *= Math.pow(0.18, dt);
 
-      // Live vertical body bounce acceleration + Head/Chest animation motion coupling!
+      // Live vertical & lateral body motion coupling (reacts to Idle breath, Cheer hip sway, AND user drag!)
       let bodyAccY = 0;
+      let hipSwayVel = 0;
       if (springHipBone) {
         const curHipY = springHipBone.position.y;
         if (prevHipY !== null) {
           const vy = (curHipY - prevHipY) / dt;
-          bodyAccY = Math.max(-18, Math.min(18, (vy - prevHipVy) / dt));
+          bodyAccY = Math.max(-20, Math.min(20, (vy - prevHipVy) / dt));
           prevHipVy = vy;
         }
         prevHipY = curHipY;
+        if (_tmpV1 && springHipBone.matrixWorld) {
+          _tmpV1.setFromMatrixPosition(springHipBone.matrixWorld);
+          if (prevChestX !== null) {
+            hipSwayVel = Math.max(-10, Math.min(10, (_tmpV1.x - prevChestX) / dt));
+          }
+          prevChestX = _tmpV1.x;
+        }
       }
       let headSwayVel = 0;
       if (springHeadBone && _tmpV1) {
         _tmpV1.setFromMatrixPosition(springHeadBone.matrixWorld);
         if (prevHeadX !== null) {
           const hvx = (_tmpV1.x - prevHeadX) / dt;
-          headSwayVel = Math.max(-8, Math.min(8, hvx - prevHeadVx * 0.3));
+          headSwayVel = Math.max(-10, Math.min(10, hvx - prevHeadVx * 0.25));
           prevHeadVx = hvx;
         }
         prevHeadX = _tmpV1.x;
@@ -15578,7 +15586,8 @@ data-color="#e8b4d8"
 
       const tSec = now * 0.001;
       const absOmega = Math.abs(omega);
-      const totalWind = stage3dWindStrength + stage3dWindBurst * 2.1;
+      const totalWind = stage3dWindStrength + stage3dWindBurst * 2.2;
+      const windShift = 0.22 * Math.sin(tSec * 0.42) + 0.12 * Math.cos(tSec * 0.88);
       const windFxEl = document.getElementById('stage3dWindFx');
       if (windFxEl) windFxEl.classList.toggle('active', totalWind > 0.65);
 
@@ -15591,34 +15600,38 @@ data-color="#e8b4d8"
         let target2 = 0;
 
         if (s.kind === 'bust') {
-          // Natural damped tissue response (reacts to Cheer/Idle vertical bounce, spin start/stop, tap, never jittery)
-          const rawVert = (-bodyAccY * 0.28 + vPhi * 0.26 + Math.abs(alphaSpin) * 0.032 + stage3dHeadpatPulse * 0.38 * Math.sin(tSec * 16));
-          const rawLat = (omega * 0.13 + alphaSpin * 0.03);
-          target1 = p ? (p.a1 * 0.52 + p.v1 * 0.04 + rawVert * s.gain1) : (rawVert * s.gain1);
-          target2 = p ? (p.a2 * 0.52 + p.v2 * 0.04 + rawLat * s.gain2) : (rawLat * s.gain2);
+          // Natural living tissue inertia (reacts to Cheer bounce, subtle Idle breath, spin/pitch & tap!)
+          const breathSubtle = 0.09 * Math.sin(tSec * 2.1);
+          const rawVert = (-bodyAccY * 0.36 + vPhi * 0.34 + Math.abs(alphaSpin) * 0.042 + stage3dHeadpatPulse * 0.46 * Math.sin(tSec * 15) + breathSubtle);
+          const rawLat = (omega * 0.18 + alphaSpin * 0.04 - hipSwayVel * 0.22);
+          target1 = p ? (p.a1 * 0.56 + p.v1 * 0.05 + rawVert * s.gain1) : (rawVert * s.gain1);
+          target2 = p ? (p.a2 * 0.56 + p.v2 * 0.05 + rawLat * s.gain2) : (rawLat * s.gain2);
           target1 = Math.max(-s.max1, Math.min(s.max1, target1));
           target2 = Math.max(-s.max2, Math.min(s.max2, target2));
         } else {
-          // Travelling multi-harmonic directional breeze + spin wave delayed progressively along chain depth!
-          const lagT = tSec - s.seg * 0.13;
-          const windEff = Math.min(1.85, totalWind);
-          const gustBase = windEff * (0.24 + 0.14 * Math.sin(lagT * 2.4 + s.phase) + 0.07 * Math.sin(lagT * 4.5 + s.phase * 1.4));
-          const idleShimmer = 0.022 * Math.sin(lagT * 1.45 + s.phase) + (s.kind === 'hair' ? headSwayVel * 0.05 : 0);
-          const patRipple = s.kind === 'hair' ? (stage3dHeadpatPulse * 0.14 * Math.sin(tSec * 13 - s.seg * 0.7)) : 0;
+          // Organic 3-octave travelling breeze + spin/sway whip lag along every hair/ribbon/skirt/cape chain!
+          const lagT = tSec - s.seg * 0.15;
+          const windEff = Math.min(2.0, totalWind);
+          const gustWave = 0.52 * Math.sin(lagT * 1.45 + s.phase) + 0.30 * Math.sin(lagT * 2.85 + s.phase * 1.37) + 0.18 * Math.cos(lagT * 4.60 + s.phase * 0.73);
+          const gustBase = windEff * (0.28 + 0.20 * gustWave);
+          const ambientLife = 0.036 * Math.sin(lagT * 1.25 + s.phase) + 0.018 * Math.sin(lagT * 2.65 + s.phase * 1.7);
+          const bodyCouple = s.kind === 'hair' ? (-headSwayVel * 0.085) : (-hipSwayVel * 0.095);
+          const patRipple = s.kind === 'hair' ? (stage3dHeadpatPulse * 0.20 * Math.sin(tSec * 13 - s.seg * 0.7)) : (stage3dHeadpatPulse * 0.08 * Math.sin(tSec * 10 - s.seg * 0.6));
 
-          const directSwirl = (omega * 0.25 + alphaSpin * 0.022) * s.gain1 + gustBase * (0.48 + 0.42 * s.windSwirlDot) * s.gain1 + idleShimmer + patRipple;
-          const directFlare = (Math.min(1.15, absOmega * 0.16 + absOmega * absOmega * 0.020) + gustBase * (0.22 + 0.55 * s.windFlareDot) + Math.max(0, -bodyAccY * 0.10) + Math.abs(vPhi) * 0.05) * s.gain2 + Math.abs(patRipple) * 0.35;
+          const swirlDot = s.windSwirlDot + windShift;
+          const directSwirl = (omega * 0.34 + alphaSpin * 0.030) * s.gain1 + gustBase * (0.50 + 0.44 * swirlDot) * s.gain1 + ambientLife + bodyCouple + patRipple;
+          const directFlare = (Math.min(1.35, absOmega * 0.21 + absOmega * absOmega * 0.026) + gustBase * (0.26 + 0.54 * s.windFlareDot) + Math.max(0, -bodyAccY * 0.14) + Math.abs(vPhi) * 0.07) * s.gain2 + Math.abs(patRipple) * 0.42;
 
           if (p) {
-            // Hierarchical wave coupling: child inherits & lags behind parent angle + velocity smoothly!
-            target1 = p.a1 * 0.48 + p.v1 * 0.065 + directSwirl * 0.62;
-            target2 = p.a2 * 0.44 + p.v2 * 0.055 + directFlare * 0.62;
+            // Hierarchical wave coupling: child inherits & lags smoothly behind parent angle + velocity!
+            target1 = p.a1 * 0.54 + p.v1 * 0.075 + directSwirl * 0.66;
+            target2 = p.a2 * 0.48 + p.v2 * 0.065 + directFlare * 0.66;
           } else {
             target1 = directSwirl;
             target2 = directFlare;
           }
           target1 = Math.max(-s.max1, Math.min(s.max1, target1));
-          target2 = Math.max(-0.04, Math.min(s.max2, target2));
+          target2 = Math.max(-0.05, Math.min(s.max2, target2));
         }
 
         // 2nd-order Damped Spring integration (Hooke's Law + Velocity Damping)
