@@ -2312,10 +2312,46 @@
 
     /* ── 3D DANCE STAGE (THREE.JS + BLENDER GLB) ── */
     .stage3d-shell {
-      display: grid; grid-template-columns: minmax(0, 1fr) 310px; gap: 18px; align-items: start;
+      display: grid; grid-template-columns: minmax(0, 1fr) 336px; gap: 18px; align-items: start;
       width: 100%; max-width: 100%;
     }
     .stage3d-shell > * { min-width: 0; max-width: 100%; }
+    .stage3d-stage-col {
+      position: sticky; top: 76px;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .stage3d-quickbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+      padding: 10px 12px; border-radius: 16px;
+      background: #fff; border: 2px solid #dce4f7;
+      box-shadow: 0 8px 22px rgba(17, 42, 120, 0.08);
+    }
+    .stage3d-quickbar-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .stage3d-quickbar .stage3d-pill {
+      flex: 0 1 auto; padding: 7px 12px; border-radius: 999px; font-size: 11.5px; white-space: nowrap;
+    }
+    body.dark-mode .stage3d-quickbar { background: #141e38; border-color: rgba(110, 148, 255, 0.28); }
+    .stage3d-ctrl-tabs {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px;
+      padding: 4px; border-radius: 14px; background: #eef3ff; border: 1.5px solid #dce4f7;
+    }
+    .stage3d-ctrl-tab {
+      border: none; background: transparent; color: var(--uma-blue-deep);
+      border-radius: 10px; padding: 8px 4px; font-family: var(--font-display);
+      font-weight: 900; font-size: 11px; cursor: pointer; transition: all 0.16s ease;
+      text-align: center; white-space: nowrap;
+    }
+    .stage3d-ctrl-tab:hover { background: rgba(42, 93, 250, 0.08); }
+    .stage3d-ctrl-tab.active {
+      background: linear-gradient(135deg, var(--uma-blue), #3b82f6); color: #fff;
+      box-shadow: 0 4px 12px rgba(42, 93, 250, 0.30);
+    }
+    .stage3d-ctrl-pane { display: none; flex-direction: column; gap: 13px; }
+    .stage3d-ctrl-pane.active { display: flex; }
+    body.dark-mode .stage3d-ctrl-tabs { background: #0f172e; border-color: #2a3d6e; }
+    body.dark-mode .stage3d-ctrl-tab:not(.active) { color: #b7ccf5; }
+    .stage3d-divider { height: 1px; background: #e2e8f8; margin: 2px 0; }
+    body.dark-mode .stage3d-divider { background: #263865; }
     .stage3d-viewport {
       position: relative; width: 100%; max-width: 100%; height: 560px; border-radius: 22px; overflow: hidden;
       background: radial-gradient(circle at 50% 35%, #1d2d66 0%, #0b1126 78%);
@@ -2555,11 +2591,16 @@
     body.dark-mode .stage3d-file-label.glb { background: #18264d; color: #a8c7ff; }
     @media (max-width: 960px) {
       .stage3d-shell { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+      .stage3d-stage-col { position: static; }
       .stage3d-viewport { height: 430px; }
     }
     @media (max-width: 780px) {
       #page-stage3d .subpage-wrap { padding-bottom: 92px; }
       .stage3d-viewport { height: 400px; border-radius: 18px; border-width: 2.5px; }
+      .stage3d-quickbar { padding: 8px 10px; gap: 6px; justify-content: center; }
+      .stage3d-quickbar-group { width: 100%; justify-content: center; }
+      .stage3d-quickbar .stage3d-pill { flex: 1 1 auto; padding: 7px 8px; font-size: 11px; }
+      .stage3d-ctrl-tab { font-size: 10.5px; padding: 8px 2px; }
       .stage3d-controls { padding: 13px; border-radius: 16px; gap: 12px; width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; }
       .stage3d-ctrl-group { min-width: 0; max-width: 100%; }
       .stage3d-model-cards {
@@ -11855,7 +11896,8 @@ data-color="#e8b4d8"
         <p style="margin:0 0 16px;font-size:14px;color:var(--uma-muted);font-weight:600;">Inspect high-detail 3D Uma Musume figures in 360&deg;. Drag to rotate, scroll or pinch to zoom, switch camera angles, or preview your own local <code>.glb</code> model.</p>
 
         <div class="stage3d-shell">
-          <div class="stage3d-viewport" id="stage3dViewport" style="--oshi-color:#38bdf8;--rim-color:#38bdf8;--rim-opacity:0.32;">
+          <div class="stage3d-stage-col">
+            <div class="stage3d-viewport" id="stage3dViewport" style="--oshi-color:#38bdf8;--rim-color:#38bdf8;--rim-opacity:0.32;">
             <div class="stage3d-spotlights" id="stage3dSpotlights" aria-hidden="true">
               <div class="stage3d-spot-beam beam-l"></div>
               <div class="stage3d-spot-beam beam-c"></div>
@@ -11887,7 +11929,7 @@ data-color="#e8b4d8"
                 <button type="button" class="stage3d-slot-tag" id="stage3dSlotTag0" data-slot="0">① CHEVAL GRAND</button>
                 <model-viewer
                   id="umaModelViewer"
-                  src="assets/models/cheval_grand_race.glb?v=anim13"
+                  src="assets/models/cheval_grand_race.glb?v=anim14"
                   alt="Cheval Grand 3D Model"
                   camera-controls
                   autoplay
@@ -11957,36 +11999,38 @@ data-color="#e8b4d8"
                 ></model-viewer>
               </div>
             </div>
+            </div>
+
+            <div class="stage3d-quickbar" aria-label="Quick Motion & Stage Controls">
+              <div class="stage3d-quickbar-group" id="stage3dAnimBtns">
+                <button type="button" class="stage3d-pill active" data-anim="Idle">✨ Idle</button>
+                <button type="button" class="stage3d-pill" data-anim="Cheer">💃 Cheer</button>
+                <button type="button" class="stage3d-pill" data-anim="Wink">😉 Wink</button>
+                <button type="button" class="stage3d-pill" data-anim="Pose">🧍 Pose</button>
+              </div>
+              <div class="stage3d-quickbar-group">
+                <button type="button" class="stage3d-pill" id="stage3dConcertBtn">🎤 Concert</button>
+                <button type="button" class="stage3d-pill" id="stage3dWindBurstBtn">🌬️ Wind</button>
+                <button type="button" class="stage3d-pill" id="stage3dVoiceTestBtn">🔊 Voice</button>
+              </div>
+            </div>
           </div>
 
           <div class="stage3d-controls">
-            <div class="stage3d-ctrl-group">
-              <span class="stage3d-ctrl-label">👥 Stage Group Mode (Single / Duo / Trio)</span>
-              <div class="stage3d-btn-row" id="stage3dGroupBtns">
-                <button type="button" class="stage3d-pill active" data-gmode="single">👤 Single</button>
-                <button type="button" class="stage3d-pill" data-gmode="duo">👥 Duo (2)</button>
-                <button type="button" class="stage3d-pill" data-gmode="trio">⭐ Trio (3)</button>
-              </div>
-              <div class="stage3d-slot-tabs" id="stage3dSlotTabs">
-                <button type="button" class="stage3d-pill active" data-slot="0">① Slot 1</button>
-                <button type="button" class="stage3d-pill" data-slot="1">② Slot 2</button>
-                <button type="button" class="stage3d-pill" data-slot="2" id="stage3dSlotTab2" style="display:none;">③ Slot 3</button>
-              </div>
-              <div class="stage3d-preset-chips" id="stage3dGroupPresets">
-                <button type="button" class="stage3d-preset-chip" data-preset="kitasato">Kitasan × Satono</button>
-                <button type="button" class="stage3d-preset-chip" data-preset="rudolfteio">Rudolf × Teio</button>
-                <button type="button" class="stage3d-preset-chip" data-preset="tachycafe">Tachyon × Cafe</button>
-                <button type="button" class="stage3d-preset-chip" data-preset="stayfam">Stay Gold × Golshi × Dream</button>
-                <button type="button" class="stage3d-preset-chip" data-preset="ogurisuzuka">Oguri × Suzuka</button>
-                <button type="button" class="stage3d-preset-chip" data-preset="triolegends">Almond × Cheval × FY</button>
-              </div>
+            <div class="stage3d-ctrl-tabs" id="stage3dCtrlTabs" role="tablist">
+              <button type="button" class="stage3d-ctrl-tab active" data-stab="uma" role="tab">⭐ Uma</button>
+              <button type="button" class="stage3d-ctrl-tab" data-stab="stage" role="tab">👥 Stage</button>
+              <button type="button" class="stage3d-ctrl-tab" data-stab="physics" role="tab">💨 Physics</button>
+              <button type="button" class="stage3d-ctrl-tab" data-stab="studio" role="tab">💡 Studio</button>
             </div>
 
-            <div class="stage3d-ctrl-group">
-              <span class="stage3d-ctrl-label">⭐ Select Character (<span id="stage3dModelCount">16</span>)</span>
-              <input type="search" id="stage3dCharSearch" class="stage3d-search-input" placeholder="🔍 Search 3D character..." autocomplete="off" />
-              <div id="stage3dEmptySearch" style="display:none;font-size:12px;font-weight:700;color:var(--uma-muted);padding:8px 4px;text-align:center;">No matching 3D character found.</div>
-              <div class="stage3d-model-cards" id="stage3dModelCards">
+            <!-- TAB 1: CHARACTER & OUTFIT PICKER -->
+            <div class="stage3d-ctrl-pane active" id="stage3dPaneUma" data-stab-pane="uma">
+              <div class="stage3d-ctrl-group">
+                <span class="stage3d-ctrl-label">⭐ Select Character (<span id="stage3dModelCount">16</span>)</span>
+                <input type="search" id="stage3dCharSearch" class="stage3d-search-input" placeholder="🔍 Search 3D character..." autocomplete="off" />
+                <div id="stage3dEmptySearch" style="display:none;font-size:12px;font-weight:700;color:var(--uma-muted);padding:8px 4px;text-align:center;">No matching 3D character found.</div>
+                <div class="stage3d-model-cards" id="stage3dModelCards" style="max-height:280px;">
                 <button type="button" class="stage3d-model-card active" data-char-id="cheval">
                   <img src="https://i.pinimg.com/736x/58/9b/a1/589ba14665b14d37af179f438a9abc2f.jpg" alt="Cheval Grand" onerror="this.src='1.png'" />
                   <div>
@@ -12026,7 +12070,7 @@ data-color="#e8b4d8"
                   <img src="https://umamusu.wiki/w/images/1/1f/Oguri_Cap_%28Main%29.png" alt="Oguri Cap" onerror="this.src='1.png'" />
                   <div>
                     <strong>OGURI CAP</strong>
-                    <small>2 Outfits Available</small>
+                    <small>4 Outfits Available</small>
                   </div>
                 </button>
                 <button type="button" class="stage3d-model-card" data-char-id="teio">
@@ -12102,105 +12146,146 @@ data-color="#e8b4d8"
               </div>
             </div>
 
-            <div class="stage3d-ctrl-group">
-              <span class="stage3d-ctrl-label">👗 Select Outfit</span>
-              <div class="stage3d-outfit-row" id="stage3dOutfitRow"></div>
-            </div>
+              <div class="stage3d-ctrl-group">
+                <span class="stage3d-ctrl-label">👗 Select Outfit</span>
+                <div class="stage3d-outfit-row" id="stage3dOutfitRow"></div>
+              </div>
 
-            <div class="stage3d-ctrl-group">
-              <span class="stage3d-ctrl-label">🎭 Motion, Concert &amp; Tap Voice</span>
-              <div class="stage3d-btn-row" id="stage3dAnimBtns">
-                <button type="button" class="stage3d-pill active" data-anim="Idle">✨ Idle</button>
-                <button type="button" class="stage3d-pill" data-anim="Cheer">💃 Cheer</button>
-                <button type="button" class="stage3d-pill" data-anim="Wink">😉 Wink</button>
-                <button type="button" class="stage3d-pill" data-anim="Pose">🧍 Pose</button>
-              </div>
-              <div class="stage3d-btn-row" style="margin-top:4px;">
-                <button type="button" class="stage3d-pill" id="stage3dConcertBtn">🎤 Concert Mode</button>
-                <button type="button" class="stage3d-pill" id="stage3dVoiceTestBtn">🔊 Play Voice</button>
-              </div>
-            </div>
-
-            <div class="stage3d-ctrl-group">
-              <span class="stage3d-ctrl-label">💨 Real-Time Physics &amp; Wind: <strong id="stage3dWindVal">0.38</strong></span>
-              <input type="range" id="stage3dWindRange" min="0" max="2" step="0.05" value="0.38" class="music-range" style="background:#cbd8f7;" />
-              <div class="stage3d-btn-row" style="margin-top:4px;">
-                <button type="button" class="stage3d-pill active" id="stage3dPhysicsBtn">💨 Physics: ON</button>
-                <button type="button" class="stage3d-pill" id="stage3dWindBurstBtn">🌬️ Wind Burst</button>
-              </div>
-            </div>
-
-            <div class="stage3d-ctrl-group">
-              <span class="stage3d-ctrl-label">📸 Photo Booth Pro Frame</span>
-              <div class="stage3d-btn-row" id="stage3dFrameBtns">
-                <button type="button" class="stage3d-pill active" data-frame="card">🖼 Archive</button>
-                <button type="button" class="stage3d-pill" data-frame="poster">🎤 Poster</button>
-                <button type="button" class="stage3d-pill" data-frame="polaroid">📷 Polaroid</button>
-                <button type="button" class="stage3d-pill" data-frame="clean">✨ Clean</button>
-              </div>
-              <div class="stage3d-btn-row" style="margin-top:4px;">
-                <button type="button" class="stage3d-pill active" id="stage3dBokehBtn">✨ Bokeh Glare: ON</button>
-              </div>
-            </div>
-
-            <div class="stage3d-ctrl-group">
-              <span class="stage3d-ctrl-label">📷 Camera Presets</span>
-              <div class="stage3d-btn-row" id="stage3dCamBtns">
-                <button type="button" class="stage3d-pill active" data-orbit="0deg 82deg 108%" data-target="0m 0.78m 0m">🎯 Front</button>
-                <button type="button" class="stage3d-pill" data-orbit="10deg 78deg 48%" data-target="face">🔍 Face</button>
-                <button type="button" class="stage3d-pill" data-orbit="180deg 80deg 108%" data-target="0m 0.78m 0m">🔄 Back</button>
-                <button type="button" class="stage3d-pill" data-orbit="-35deg 74deg 115%" data-target="0m 0.78m 0m">✨ 3/4 View</button>
-              </div>
-            </div>
-
-            <div class="stage3d-ctrl-group">
-              <span class="stage3d-ctrl-label">🎨 Backdrop &amp; Stage Floor</span>
-              <div class="stage3d-btn-row" id="stage3dBgBtns">
-                <button type="button" class="stage3d-pill active" data-bg="">🌙 Night</button>
-                <button type="button" class="stage3d-pill" data-bg="bg-studio">☀️ Studio</button>
-                <button type="button" class="stage3d-pill" data-bg="bg-sunset">🌆 Dusk</button>
-                <button type="button" class="stage3d-pill" data-bg="bg-oshi">🎨 Oshi</button>
-              </div>
-              <div class="stage3d-btn-row" id="stage3dFloorBtns" style="margin-top:4px;">
-                <button type="button" class="stage3d-pill active" data-floor="stage-holo">💠 Holo</button>
-                <button type="button" class="stage3d-pill" data-floor="stage-turf">🌱 Turf</button>
-                <button type="button" class="stage3d-pill" data-floor="stage-podium">🏆 Podium</button>
-                <button type="button" class="stage3d-pill" data-floor="stage-none">🚫 None</button>
-              </div>
-              <span class="stage3d-ctrl-label" style="margin-top:6px;">✨ Studio Lighting Presets</span>
-              <div class="stage3d-btn-row" id="stage3dLightPresetBtns">
-                <button type="button" class="stage3d-pill active" data-lpreset="default">🌙 Default</button>
-                <button type="button" class="stage3d-pill" data-lpreset="golden">🌅 Golden Hr</button>
-                <button type="button" class="stage3d-pill" data-lpreset="neon">🎤 Neon Live</button>
-                <button type="button" class="stage3d-pill" data-lpreset="cyber">⚡ Cyber Rim</button>
-                <button type="button" class="stage3d-pill" data-lpreset="pastel">🌸 Pastel</button>
-              </div>
-              <span class="stage3d-ctrl-label" style="margin-top:6px;">🌈 Rim-Light Color &amp; Glow: <strong id="stage3dRimVal">32%</strong></span>
-              <div class="stage3d-rim-row">
-                <button type="button" class="stage3d-color-swatch" data-rim="#38bdf8" style="background:#38bdf8;" title="Sky Cyan"></button>
-                <button type="button" class="stage3d-color-swatch" data-rim="#f59e0b" style="background:#f59e0b;" title="Golden Hour"></button>
-                <button type="button" class="stage3d-color-swatch" data-rim="#ec4899" style="background:#ec4899;" title="Neon Pink"></button>
-                <button type="button" class="stage3d-color-swatch" data-rim="#a855f7" style="background:#a855f7;" title="Royal Violet"></button>
-                <button type="button" class="stage3d-color-swatch" data-rim="#10b981" style="background:#10b981;" title="Emerald Turf"></button>
-                <input type="color" id="stage3dRimColor" class="stage3d-color-input" value="#38bdf8" title="Custom Rim Color" />
-              </div>
-              <input type="range" id="stage3dRimRange" min="0" max="100" step="2" value="32" class="music-range" style="background:#cbd8f7;margin-top:4px;" />
-              <span class="stage3d-ctrl-label" style="margin-top:4px;">💡 Brightness: <strong id="stage3dExpVal">1.05</strong></span>
-              <input type="range" id="stage3dExpRange" min="0.5" max="1.8" step="0.05" value="1.05" class="music-range" style="background:#cbd8f7;" />
-              <span class="stage3d-ctrl-label" style="margin-top:4px;">🔄 Auto-Turntable Speed: <strong id="stage3dSpinVal">18&deg;/s</strong></span>
-              <input type="range" id="stage3dSpinRange" min="0" max="60" step="2" value="18" class="music-range" style="background:#cbd8f7;" />
               <div class="stage3d-btn-row">
-                <button type="button" class="stage3d-pill active" id="stage3dOrbitBtn">🔄 Auto-Rotate</button>
-                <button type="button" class="stage3d-pill" id="stage3dOpenProfileBtn">📖 View Profile &raquo;</button>
+                <button type="button" class="stage3d-pill" id="stage3dOpenProfileBtn">📖 View Character Profile &raquo;</button>
               </div>
             </div>
 
-            <div class="stage3d-ctrl-group">
-              <span class="stage3d-ctrl-label">🧊 Preview Custom 3D File</span>
-              <label class="stage3d-file-label glb">
-                📂 Load Local .GLB / .GLTF Model
-                <input type="file" id="stage3dGlbInput" accept=".glb,.gltf" style="display:none;" />
-              </label>
+            <!-- TAB 2: DUO / TRIO GROUP STAGE & CAMERA -->
+            <div class="stage3d-ctrl-pane" id="stage3dPaneStage" data-stab-pane="stage">
+              <div class="stage3d-ctrl-group">
+                <span class="stage3d-ctrl-label">👥 Stage Mode (Single / Duo / Trio)</span>
+                <div class="stage3d-btn-row" id="stage3dGroupBtns">
+                  <button type="button" class="stage3d-pill active" data-gmode="single">👤 Single</button>
+                  <button type="button" class="stage3d-pill" data-gmode="duo">👥 Duo (2)</button>
+                  <button type="button" class="stage3d-pill" data-gmode="trio">⭐ Trio (3)</button>
+                </div>
+                <div class="stage3d-slot-tabs" id="stage3dSlotTabs">
+                  <button type="button" class="stage3d-pill active" data-slot="0">① Slot 1</button>
+                  <button type="button" class="stage3d-pill" data-slot="1">② Slot 2</button>
+                  <button type="button" class="stage3d-pill" data-slot="2" id="stage3dSlotTab2" style="display:none;">③ Slot 3</button>
+                </div>
+              </div>
+
+              <div class="stage3d-ctrl-group">
+                <span class="stage3d-ctrl-label">✨ Iconic Duo &amp; Trio Presets</span>
+                <div class="stage3d-preset-chips" id="stage3dGroupPresets">
+                  <button type="button" class="stage3d-preset-chip" data-preset="kitasato">Kitasan × Satono</button>
+                  <button type="button" class="stage3d-preset-chip" data-preset="rudolfteio">Rudolf × Teio</button>
+                  <button type="button" class="stage3d-preset-chip" data-preset="tachycafe">Tachyon × Cafe</button>
+                  <button type="button" class="stage3d-preset-chip" data-preset="stayfam">Stay Gold × Golshi × Dream</button>
+                  <button type="button" class="stage3d-preset-chip" data-preset="ogurisuzuka">Oguri × Suzuka</button>
+                  <button type="button" class="stage3d-preset-chip" data-preset="triolegends">Almond × Cheval × FY</button>
+                </div>
+              </div>
+
+              <div class="stage3d-divider"></div>
+
+              <div class="stage3d-ctrl-group">
+                <span class="stage3d-ctrl-label">📷 Camera Angles</span>
+                <div class="stage3d-btn-row" id="stage3dCamBtns">
+                  <button type="button" class="stage3d-pill active" data-orbit="0deg 82deg 108%" data-target="0m 0.78m 0m">🎯 Front</button>
+                  <button type="button" class="stage3d-pill" data-orbit="10deg 78deg 48%" data-target="face">🔍 Face</button>
+                  <button type="button" class="stage3d-pill" data-orbit="-35deg 74deg 115%" data-target="0m 0.78m 0m">✨ 3/4 View</button>
+                  <button type="button" class="stage3d-pill" data-orbit="180deg 80deg 108%" data-target="0m 0.78m 0m">🔄 Back</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- TAB 3: REAL-TIME PHYSICS, TURNTABLE & CUSTOM GLB -->
+            <div class="stage3d-ctrl-pane" id="stage3dPanePhysics" data-stab-pane="physics">
+              <div class="stage3d-ctrl-group">
+                <span class="stage3d-ctrl-label">💨 Hair, Cloth &amp; Soft-Body Physics</span>
+                <div class="stage3d-btn-row">
+                  <button type="button" class="stage3d-pill active" id="stage3dPhysicsBtn">💨 Physics: ON</button>
+                  <button type="button" class="stage3d-pill active" id="stage3dOrbitBtn">🔄 Auto-Rotate</button>
+                </div>
+              </div>
+
+              <div class="stage3d-ctrl-group">
+                <span class="stage3d-ctrl-label">🌬️ Ambient Breeze: <strong id="stage3dWindVal">0.28</strong></span>
+                <input type="range" id="stage3dWindRange" min="0" max="2" step="0.05" value="0.28" class="music-range" style="background:#cbd8f7;" />
+              </div>
+
+              <div class="stage3d-ctrl-group">
+                <span class="stage3d-ctrl-label">🔄 Turntable Speed: <strong id="stage3dSpinVal">18&deg;/s</strong></span>
+                <input type="range" id="stage3dSpinRange" min="0" max="60" step="2" value="18" class="music-range" style="background:#cbd8f7;" />
+              </div>
+
+              <div class="stage3d-divider"></div>
+
+              <div class="stage3d-ctrl-group">
+                <span class="stage3d-ctrl-label">🧊 Preview Custom 3D File</span>
+                <label class="stage3d-file-label glb">
+                  📂 Load Local .GLB / .GLTF Model
+                  <input type="file" id="stage3dGlbInput" accept=".glb,.gltf" style="display:none;" />
+                </label>
+              </div>
+            </div>
+
+            <!-- TAB 4: STUDIO LIGHTING, BACKDROP & PHOTO BOOTH -->
+            <div class="stage3d-ctrl-pane" id="stage3dPaneStudio" data-stab-pane="studio">
+              <div class="stage3d-ctrl-group">
+                <span class="stage3d-ctrl-label">✨ Studio Lighting Presets</span>
+                <div class="stage3d-btn-row" id="stage3dLightPresetBtns">
+                  <button type="button" class="stage3d-pill active" data-lpreset="default">🌙 Default</button>
+                  <button type="button" class="stage3d-pill" data-lpreset="golden">🌅 Golden Hr</button>
+                  <button type="button" class="stage3d-pill" data-lpreset="neon">🎤 Neon Live</button>
+                  <button type="button" class="stage3d-pill" data-lpreset="cyber">⚡ Cyber Rim</button>
+                  <button type="button" class="stage3d-pill" data-lpreset="pastel">🌸 Pastel</button>
+                </div>
+              </div>
+
+              <div class="stage3d-ctrl-group">
+                <span class="stage3d-ctrl-label">🌈 Rim-Light Color &amp; Glow: <strong id="stage3dRimVal">32%</strong></span>
+                <div class="stage3d-rim-row">
+                  <button type="button" class="stage3d-color-swatch" data-rim="#38bdf8" style="background:#38bdf8;" title="Sky Cyan"></button>
+                  <button type="button" class="stage3d-color-swatch" data-rim="#f59e0b" style="background:#f59e0b;" title="Golden Hour"></button>
+                  <button type="button" class="stage3d-color-swatch" data-rim="#ec4899" style="background:#ec4899;" title="Neon Pink"></button>
+                  <button type="button" class="stage3d-color-swatch" data-rim="#a855f7" style="background:#a855f7;" title="Royal Violet"></button>
+                  <button type="button" class="stage3d-color-swatch" data-rim="#10b981" style="background:#10b981;" title="Emerald Turf"></button>
+                  <input type="color" id="stage3dRimColor" class="stage3d-color-input" value="#38bdf8" title="Custom Rim Color" />
+                </div>
+                <input type="range" id="stage3dRimRange" min="0" max="100" step="2" value="32" class="music-range" style="background:#cbd8f7;margin-top:4px;" />
+                <span class="stage3d-ctrl-label" style="margin-top:4px;">💡 Brightness: <strong id="stage3dExpVal">1.05</strong></span>
+                <input type="range" id="stage3dExpRange" min="0.5" max="1.8" step="0.05" value="1.05" class="music-range" style="background:#cbd8f7;" />
+              </div>
+
+              <div class="stage3d-divider"></div>
+
+              <div class="stage3d-ctrl-group">
+                <span class="stage3d-ctrl-label">🎨 Backdrop &amp; Stage Floor</span>
+                <div class="stage3d-btn-row" id="stage3dBgBtns">
+                  <button type="button" class="stage3d-pill active" data-bg="">🌙 Night</button>
+                  <button type="button" class="stage3d-pill" data-bg="bg-studio">☀️ Studio</button>
+                  <button type="button" class="stage3d-pill" data-bg="bg-sunset">🌆 Dusk</button>
+                  <button type="button" class="stage3d-pill" data-bg="bg-oshi">🎨 Oshi</button>
+                </div>
+                <div class="stage3d-btn-row" id="stage3dFloorBtns" style="margin-top:4px;">
+                  <button type="button" class="stage3d-pill active" data-floor="stage-holo">💠 Holo</button>
+                  <button type="button" class="stage3d-pill" data-floor="stage-turf">🌱 Turf</button>
+                  <button type="button" class="stage3d-pill" data-floor="stage-podium">🏆 Podium</button>
+                  <button type="button" class="stage3d-pill" data-floor="stage-none">🚫 None</button>
+                </div>
+              </div>
+
+              <div class="stage3d-ctrl-group">
+                <span class="stage3d-ctrl-label">📸 Photo Booth Pro Frame</span>
+                <div class="stage3d-btn-row" id="stage3dFrameBtns">
+                  <button type="button" class="stage3d-pill active" data-frame="card">🖼 Archive</button>
+                  <button type="button" class="stage3d-pill" data-frame="poster">🎤 Poster</button>
+                  <button type="button" class="stage3d-pill" data-frame="polaroid">📷 Polaroid</button>
+                  <button type="button" class="stage3d-pill" data-frame="clean">✨ Clean</button>
+                </div>
+                <div class="stage3d-btn-row" style="margin-top:4px;">
+                  <button type="button" class="stage3d-pill active" id="stage3dBokehBtn">✨ Bokeh Glare: ON</button>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -16507,55 +16592,57 @@ data-color="#e8b4d8"
 
     /* ── 21. 3D UMA MUSUME MODEL VIEWER (GOOGLE MODEL-VIEWER) ── */
     const GALLERY_3D_MODELS = {
-      chevalRace:        { label: 'CHEVAL GRAND • RACEWEAR',        outfitName: 'Racewear',        charId: 'cheval',       charName: 'CHEVAL GRAND',   url: 'assets/models/cheval_grand_race.glb?v=anim13' },
-      chevalCasual:      { label: 'CHEVAL GRAND • CASUAL',          outfitName: 'Casual',          charId: 'cheval',       charName: 'CHEVAL GRAND',   url: 'assets/models/cheval_grand_casual.glb?v=anim13' },
-      chevalSummer:      { label: 'CHEVAL GRAND • SUMMER',          outfitName: 'Summer Swimsuit', charId: 'cheval',       charName: 'CHEVAL GRAND',   url: 'assets/models/cheval_grand_summer.glb?v=anim13' },
-      tachyonRace:       { label: 'AGNES TACHYON • RACEWEAR',       outfitName: 'Racewear',        charId: 'tachyon',      charName: 'AGNES TACHYON',  url: 'assets/models/tachyon_race.glb?v=anim13' },
-      tachyonSigma:      { label: 'AGNES TACHYON • SIGMA',          outfitName: 'Alt • Sigma',     charId: 'tachyon',      charName: 'AGNES TACHYON',  url: 'assets/models/tachyon_sigma.glb?v=anim13' },
-      tachyonSummer:     { label: 'AGNES TACHYON • SUMMER',         outfitName: 'Summer Lab',      charId: 'tachyon',      charName: 'AGNES TACHYON',  url: 'assets/models/tachyon_summer.glb?v=anim13' },
-      tachyonCasual:     { label: 'AGNES TACHYON • CASUAL',         outfitName: 'Casual',          charId: 'tachyon',      charName: 'AGNES TACHYON',  url: 'assets/models/tachyon_casual.glb?v=anim13' },
-      cafeRace:          { label: 'MANHATTAN CAFE • RACEWEAR',      outfitName: 'Racewear',        charId: 'cafe',         charName: 'MANHATTAN CAFE', url: 'assets/models/cafe_race.glb?v=anim13' },
-      cafeWedding:       { label: 'MANHATTAN CAFE • WEDDING',       outfitName: 'Wedding Dress',   charId: 'cafe',         charName: 'MANHATTAN CAFE', url: 'assets/models/cafe_wedding.glb?v=anim13' },
-      almondRace:        { label: 'ALMOND EYE • RACEWEAR',          outfitName: 'Racewear',        charId: 'almond',       charName: 'ALMOND EYE',     url: 'assets/models/almond_eye_race.glb?v=anim13' },
-      almondCasual:      { label: 'ALMOND EYE • CASUAL',            outfitName: 'Casual',          charId: 'almond',       charName: 'ALMOND EYE',     url: 'assets/models/almond_eye_casual.glb?v=anim13' },
-      dreamRace:         { label: 'DREAM JOURNEY • RACEWEAR',       outfitName: 'Racewear',        charId: 'dream',        charName: 'DREAM JOURNEY',  url: 'assets/models/dream_journey_race.glb?v=anim13' },
-      dreamCasual:       { label: 'DREAM JOURNEY • CASUAL',         outfitName: 'Casual',          charId: 'dream',        charName: 'DREAM JOURNEY',  url: 'assets/models/dream_journey_casual.glb?v=anim13' },
-      dreamXmas:         { label: 'DREAM JOURNEY • CHRISTMAS',      outfitName: 'Christmas',       charId: 'dream',        charName: 'DREAM JOURNEY',  url: 'assets/models/dream_journey_xmas.glb?v=anim13' },
-      oguriRace:         { label: 'OGURI CAP • RACEWEAR',           outfitName: 'Racewear',        charId: 'oguri',        charName: 'OGURI CAP',      url: 'assets/models/oguri_cap_race.glb?v=anim13' },
-      oguriAnime:        { label: 'OGURI CAP • ANIME',              outfitName: 'Anime Collab',    charId: 'oguri',        charName: 'OGURI CAP',      url: 'assets/models/oguri_cap_anime.glb?v=anim13' },
-      teioRace:          { label: 'TOKAI TEIO • RACEWEAR',          outfitName: 'Racewear',        charId: 'teio',         charName: 'TOKAI TEIO',     url: 'assets/models/tokai_teio_race.glb?v=anim13' },
-      teioAnime:         { label: 'TOKAI TEIO • ANIME',             outfitName: 'Anime Collab',    charId: 'teio',         charName: 'TOKAI TEIO',     url: 'assets/models/tokai_teio_anime.glb?v=anim13' },
-      teioCasual:        { label: 'TOKAI TEIO • CASUAL',            outfitName: 'Casual',          charId: 'teio',         charName: 'TOKAI TEIO',     url: 'assets/models/tokai_teio_casual.glb?v=anim13' },
-      teioFestival:      { label: 'TOKAI TEIO • FESTIVAL',          outfitName: 'Festival',        charId: 'teio',         charName: 'TOKAI TEIO',     url: 'assets/models/tokai_teio_festival.glb?v=anim13' },
-      suzukaRace:        { label: 'SILENCE SUZUKA • RACEWEAR',      outfitName: 'Racewear',        charId: 'suzuka',       charName: 'SILENCE SUZUKA', url: 'assets/models/silence_suzuka_race.glb?v=anim13' },
-      suzukaCasual:      { label: 'SILENCE SUZUKA • CASUAL',        outfitName: 'Casual',          charId: 'suzuka',       charName: 'SILENCE SUZUKA', url: 'assets/models/silence_suzuka_casual.glb?v=anim13' },
-      suzukaSummer:      { label: 'SILENCE SUZUKA • SUMMER',        outfitName: 'Summer Swimsuit', charId: 'suzuka',       charName: 'SILENCE SUZUKA', url: 'assets/models/silence_suzuka_summer.glb?v=anim13' },
-      goldshipRace:      { label: 'GOLD SHIP • RACEWEAR',           outfitName: 'Racewear',        charId: 'goldship',     charName: 'GOLD SHIP',      url: 'assets/models/gold_ship_race.glb?v=anim13' },
-      goldshipSummer:    { label: 'GOLD SHIP • SUMMER',             outfitName: 'Summer Swimsuit', charId: 'goldship',     charName: 'GOLD SHIP',      url: 'assets/models/gold_ship_summer.glb?v=anim13' },
-      goldshipLarc:      { label: 'GOLD SHIP • PROJECT L\'ARC',     outfitName: 'Project L\'Arc',  charId: 'goldship',     charName: 'GOLD SHIP',      url: 'assets/models/gold_ship_larc.glb?v=anim13' },
-      foreveryoungRace:  { label: 'FOREVER YOUNG • RACEWEAR',       outfitName: 'Racewear',        charId: 'foreveryoung', charName: 'FOREVER YOUNG',  url: 'assets/models/forever_young_race.glb?v=anim13' },
-      fujiRace:          { label: 'FUJI KISEKI • RACEWEAR',         outfitName: 'Racewear',        charId: 'fujikiseki',   charName: 'FUJI KISEKI',    url: 'assets/models/fuji_kiseki_race.glb?v=anim13' },
-      fujiCasual:        { label: 'FUJI KISEKI • CASUAL',           outfitName: 'Casual',          charId: 'fujikiseki',   charName: 'FUJI KISEKI',    url: 'assets/models/fuji_kiseki_casual.glb?v=anim13' },
-      fujiBallroom:      { label: 'FUJI KISEKI • BALLROOM',         outfitName: 'Ballroom',        charId: 'fujikiseki',   charName: 'FUJI KISEKI',    url: 'assets/models/fuji_kiseki_ballroom.glb?v=anim13' },
-      fujiCheer:         { label: 'FUJI KISEKI • CHEERLEADER',      outfitName: 'Cheerleader',     charId: 'fujikiseki',   charName: 'FUJI KISEKI',    url: 'assets/models/fuji_kiseki_cheerleader.glb?v=anim13' },
-      kitasanRace:       { label: 'KITASAN BLACK • RACEWEAR',       outfitName: 'Racewear',        charId: 'kitasan',      charName: 'KITASAN BLACK',  url: 'assets/models/kitasan_black_race.glb?v=anim13' },
-      kitasanAnime:      { label: 'KITASAN BLACK • ANIME',          outfitName: 'Anime Collab',    charId: 'kitasan',      charName: 'KITASAN BLACK',  url: 'assets/models/kitasan_black_anime.glb?v=anim13' },
-      kitasanCasual:     { label: 'KITASAN BLACK • CASUAL',         outfitName: 'Casual',          charId: 'kitasan',      charName: 'KITASAN BLACK',  url: 'assets/models/kitasan_black_casual.glb?v=anim13' },
-      kitasanNewYear:    { label: 'KITASAN BLACK • NEW YEAR',       outfitName: 'New Year',        charId: 'kitasan',      charName: 'KITASAN BLACK',  url: 'assets/models/kitasan_black_new_year.glb?v=anim13' },
-      riceRace:          { label: 'RICE SHOWER • RACEWEAR',         outfitName: 'Racewear',        charId: 'riceshower',   charName: 'RICE SHOWER',    url: 'assets/models/rice_shower_race.glb?v=anim13' },
-      riceCasual:        { label: 'RICE SHOWER • CASUAL',           outfitName: 'Casual',          charId: 'riceshower',   charName: 'RICE SHOWER',    url: 'assets/models/rice_shower_casual.glb?v=anim13' },
-      riceHalloween:     { label: 'RICE SHOWER • HALLOWEEN',        outfitName: 'Halloween',       charId: 'riceshower',   charName: 'RICE SHOWER',    url: 'assets/models/rice_shower_halloween.glb?v=anim13' },
-      riceFestival:      { label: 'RICE SHOWER • FOOD FESTIVAL',    outfitName: 'Food Festival',   charId: 'riceshower',   charName: 'RICE SHOWER',    url: 'assets/models/rice_shower_festival.glb?v=anim13' },
-      satonoRace:        { label: 'SATONO DIAMOND • RACEWEAR',      outfitName: 'Racewear',        charId: 'satono',       charName: 'SATONO DIAMOND', url: 'assets/models/satono_diamond_race.glb?v=anim13' },
-      satonoCasual:      { label: 'SATONO DIAMOND • CASUAL',        outfitName: 'Casual',          charId: 'satono',       charName: 'SATONO DIAMOND', url: 'assets/models/satono_diamond_casual.glb?v=anim13' },
-      satonoNewYear:     { label: 'SATONO DIAMOND • NEW YEAR',      outfitName: 'New Year',        charId: 'satono',       charName: 'SATONO DIAMOND', url: 'assets/models/satono_diamond_new_year.glb?v=anim13' },
-      satonoLarc:        { label: 'SATONO DIAMOND • PROJECT L\'ARC', outfitName: 'Project L\'Arc', charId: 'satono',       charName: 'SATONO DIAMOND', url: 'assets/models/satono_diamond_larc.glb?v=anim13' },
-      staygoldRace:      { label: 'STAY GOLD • RACEWEAR',           outfitName: 'Racewear',        charId: 'staygold',     charName: 'STAY GOLD',      url: 'assets/models/stay_gold_race.glb?v=anim13' },
-      staygoldCasual:    { label: 'STAY GOLD • CASUAL',             outfitName: 'Casual',          charId: 'staygold',     charName: 'STAY GOLD',      url: 'assets/models/stay_gold_casual.glb?v=anim13' },
-      rudolfRace:        { label: 'SYMBOLI RUDOLF • RACEWEAR',      outfitName: 'Racewear',        charId: 'rudolf',       charName: 'SYMBOLI RUDOLF', url: 'assets/models/symboli_rudolf_race.glb?v=anim13' },
-      rudolfCasual:      { label: 'SYMBOLI RUDOLF • CASUAL',        outfitName: 'Casual',          charId: 'rudolf',       charName: 'SYMBOLI RUDOLF', url: 'assets/models/symboli_rudolf_casual.glb?v=anim13' },
-      rudolfFestival:    { label: 'SYMBOLI RUDOLF • FESTIVAL',      outfitName: 'Festival',        charId: 'rudolf',       charName: 'SYMBOLI RUDOLF', url: 'assets/models/symboli_rudolf_festival.glb?v=anim13' },
-      rudolfHalloween:   { label: 'SYMBOLI RUDOLF • HALLOWEEN',     outfitName: 'Halloween',       charId: 'rudolf',       charName: 'SYMBOLI RUDOLF', url: 'assets/models/symboli_rudolf_halloween.glb?v=anim13' }
+      chevalRace:        { label: 'CHEVAL GRAND • RACEWEAR',        outfitName: 'Racewear',        charId: 'cheval',       charName: 'CHEVAL GRAND',   url: 'assets/models/cheval_grand_race.glb?v=anim14' },
+      chevalCasual:      { label: 'CHEVAL GRAND • CASUAL',          outfitName: 'Casual',          charId: 'cheval',       charName: 'CHEVAL GRAND',   url: 'assets/models/cheval_grand_casual.glb?v=anim14' },
+      chevalSummer:      { label: 'CHEVAL GRAND • SUMMER',          outfitName: 'Summer Swimsuit', charId: 'cheval',       charName: 'CHEVAL GRAND',   url: 'assets/models/cheval_grand_summer.glb?v=anim14' },
+      tachyonRace:       { label: 'AGNES TACHYON • RACEWEAR',       outfitName: 'Racewear',        charId: 'tachyon',      charName: 'AGNES TACHYON',  url: 'assets/models/tachyon_race.glb?v=anim14' },
+      tachyonSigma:      { label: 'AGNES TACHYON • SIGMA',          outfitName: 'Alt • Sigma',     charId: 'tachyon',      charName: 'AGNES TACHYON',  url: 'assets/models/tachyon_sigma.glb?v=anim14' },
+      tachyonSummer:     { label: 'AGNES TACHYON • SUMMER',         outfitName: 'Summer Lab',      charId: 'tachyon',      charName: 'AGNES TACHYON',  url: 'assets/models/tachyon_summer.glb?v=anim14' },
+      tachyonCasual:     { label: 'AGNES TACHYON • CASUAL',         outfitName: 'Casual',          charId: 'tachyon',      charName: 'AGNES TACHYON',  url: 'assets/models/tachyon_casual.glb?v=anim14' },
+      cafeRace:          { label: 'MANHATTAN CAFE • RACEWEAR',      outfitName: 'Racewear',        charId: 'cafe',         charName: 'MANHATTAN CAFE', url: 'assets/models/cafe_race.glb?v=anim14' },
+      cafeWedding:       { label: 'MANHATTAN CAFE • WEDDING',       outfitName: 'Wedding Dress',   charId: 'cafe',         charName: 'MANHATTAN CAFE', url: 'assets/models/cafe_wedding.glb?v=anim14' },
+      almondRace:        { label: 'ALMOND EYE • RACEWEAR',          outfitName: 'Racewear',        charId: 'almond',       charName: 'ALMOND EYE',     url: 'assets/models/almond_eye_race.glb?v=anim14' },
+      almondCasual:      { label: 'ALMOND EYE • CASUAL',            outfitName: 'Casual',          charId: 'almond',       charName: 'ALMOND EYE',     url: 'assets/models/almond_eye_casual.glb?v=anim14' },
+      dreamRace:         { label: 'DREAM JOURNEY • RACEWEAR',       outfitName: 'Racewear',        charId: 'dream',        charName: 'DREAM JOURNEY',  url: 'assets/models/dream_journey_race.glb?v=anim14' },
+      dreamCasual:       { label: 'DREAM JOURNEY • CASUAL',         outfitName: 'Casual',          charId: 'dream',        charName: 'DREAM JOURNEY',  url: 'assets/models/dream_journey_casual.glb?v=anim14' },
+      dreamXmas:         { label: 'DREAM JOURNEY • CHRISTMAS',      outfitName: 'Christmas',       charId: 'dream',        charName: 'DREAM JOURNEY',  url: 'assets/models/dream_journey_xmas.glb?v=anim14' },
+      oguriRace:         { label: 'OGURI CAP • RACEWEAR',           outfitName: 'Racewear',        charId: 'oguri',        charName: 'OGURI CAP',      url: 'assets/models/oguri_cap_race.glb?v=anim14' },
+      oguriAnime:        { label: 'OGURI CAP • ANIME',              outfitName: 'Anime Collab',    charId: 'oguri',        charName: 'OGURI CAP',      url: 'assets/models/oguri_cap_anime.glb?v=anim14' },
+      oguriCasual:       { label: 'OGURI CAP • CASUAL',             outfitName: 'Casual',          charId: 'oguri',        charName: 'OGURI CAP',      url: 'assets/models/oguri_cap_casual.glb?v=anim14' },
+      oguriXmas:         { label: 'OGURI CAP • CHRISTMAS',          outfitName: 'Christmas',       charId: 'oguri',        charName: 'OGURI CAP',      url: 'assets/models/oguri_cap_christmas.glb?v=anim14' },
+      teioRace:          { label: 'TOKAI TEIO • RACEWEAR',          outfitName: 'Racewear',        charId: 'teio',         charName: 'TOKAI TEIO',     url: 'assets/models/tokai_teio_race.glb?v=anim14' },
+      teioAnime:         { label: 'TOKAI TEIO • ANIME',             outfitName: 'Anime Collab',    charId: 'teio',         charName: 'TOKAI TEIO',     url: 'assets/models/tokai_teio_anime.glb?v=anim14' },
+      teioCasual:        { label: 'TOKAI TEIO • CASUAL',            outfitName: 'Casual',          charId: 'teio',         charName: 'TOKAI TEIO',     url: 'assets/models/tokai_teio_casual.glb?v=anim14' },
+      teioFestival:      { label: 'TOKAI TEIO • FESTIVAL',          outfitName: 'Festival',        charId: 'teio',         charName: 'TOKAI TEIO',     url: 'assets/models/tokai_teio_festival.glb?v=anim14' },
+      suzukaRace:        { label: 'SILENCE SUZUKA • RACEWEAR',      outfitName: 'Racewear',        charId: 'suzuka',       charName: 'SILENCE SUZUKA', url: 'assets/models/silence_suzuka_race.glb?v=anim14' },
+      suzukaCasual:      { label: 'SILENCE SUZUKA • CASUAL',        outfitName: 'Casual',          charId: 'suzuka',       charName: 'SILENCE SUZUKA', url: 'assets/models/silence_suzuka_casual.glb?v=anim14' },
+      suzukaSummer:      { label: 'SILENCE SUZUKA • SUMMER',        outfitName: 'Summer Swimsuit', charId: 'suzuka',       charName: 'SILENCE SUZUKA', url: 'assets/models/silence_suzuka_summer.glb?v=anim14' },
+      goldshipRace:      { label: 'GOLD SHIP • RACEWEAR',           outfitName: 'Racewear',        charId: 'goldship',     charName: 'GOLD SHIP',      url: 'assets/models/gold_ship_race.glb?v=anim14' },
+      goldshipSummer:    { label: 'GOLD SHIP • SUMMER',             outfitName: 'Summer Swimsuit', charId: 'goldship',     charName: 'GOLD SHIP',      url: 'assets/models/gold_ship_summer.glb?v=anim14' },
+      goldshipLarc:      { label: 'GOLD SHIP • PROJECT L\'ARC',     outfitName: 'Project L\'Arc',  charId: 'goldship',     charName: 'GOLD SHIP',      url: 'assets/models/gold_ship_larc.glb?v=anim14' },
+      foreveryoungRace:  { label: 'FOREVER YOUNG • RACEWEAR',       outfitName: 'Racewear',        charId: 'foreveryoung', charName: 'FOREVER YOUNG',  url: 'assets/models/forever_young_race.glb?v=anim14' },
+      fujiRace:          { label: 'FUJI KISEKI • RACEWEAR',         outfitName: 'Racewear',        charId: 'fujikiseki',   charName: 'FUJI KISEKI',    url: 'assets/models/fuji_kiseki_race.glb?v=anim14' },
+      fujiCasual:        { label: 'FUJI KISEKI • CASUAL',           outfitName: 'Casual',          charId: 'fujikiseki',   charName: 'FUJI KISEKI',    url: 'assets/models/fuji_kiseki_casual.glb?v=anim14' },
+      fujiBallroom:      { label: 'FUJI KISEKI • BALLROOM',         outfitName: 'Ballroom',        charId: 'fujikiseki',   charName: 'FUJI KISEKI',    url: 'assets/models/fuji_kiseki_ballroom.glb?v=anim14' },
+      fujiCheer:         { label: 'FUJI KISEKI • CHEERLEADER',      outfitName: 'Cheerleader',     charId: 'fujikiseki',   charName: 'FUJI KISEKI',    url: 'assets/models/fuji_kiseki_cheerleader.glb?v=anim14' },
+      kitasanRace:       { label: 'KITASAN BLACK • RACEWEAR',       outfitName: 'Racewear',        charId: 'kitasan',      charName: 'KITASAN BLACK',  url: 'assets/models/kitasan_black_race.glb?v=anim14' },
+      kitasanAnime:      { label: 'KITASAN BLACK • ANIME',          outfitName: 'Anime Collab',    charId: 'kitasan',      charName: 'KITASAN BLACK',  url: 'assets/models/kitasan_black_anime.glb?v=anim14' },
+      kitasanCasual:     { label: 'KITASAN BLACK • CASUAL',         outfitName: 'Casual',          charId: 'kitasan',      charName: 'KITASAN BLACK',  url: 'assets/models/kitasan_black_casual.glb?v=anim14' },
+      kitasanNewYear:    { label: 'KITASAN BLACK • NEW YEAR',       outfitName: 'New Year',        charId: 'kitasan',      charName: 'KITASAN BLACK',  url: 'assets/models/kitasan_black_new_year.glb?v=anim14' },
+      riceRace:          { label: 'RICE SHOWER • RACEWEAR',         outfitName: 'Racewear',        charId: 'riceshower',   charName: 'RICE SHOWER',    url: 'assets/models/rice_shower_race.glb?v=anim14' },
+      riceCasual:        { label: 'RICE SHOWER • CASUAL',           outfitName: 'Casual',          charId: 'riceshower',   charName: 'RICE SHOWER',    url: 'assets/models/rice_shower_casual.glb?v=anim14' },
+      riceHalloween:     { label: 'RICE SHOWER • HALLOWEEN',        outfitName: 'Halloween',       charId: 'riceshower',   charName: 'RICE SHOWER',    url: 'assets/models/rice_shower_halloween.glb?v=anim14' },
+      riceFestival:      { label: 'RICE SHOWER • FOOD FESTIVAL',    outfitName: 'Food Festival',   charId: 'riceshower',   charName: 'RICE SHOWER',    url: 'assets/models/rice_shower_festival.glb?v=anim14' },
+      satonoRace:        { label: 'SATONO DIAMOND • RACEWEAR',      outfitName: 'Racewear',        charId: 'satono',       charName: 'SATONO DIAMOND', url: 'assets/models/satono_diamond_race.glb?v=anim14' },
+      satonoCasual:      { label: 'SATONO DIAMOND • CASUAL',        outfitName: 'Casual',          charId: 'satono',       charName: 'SATONO DIAMOND', url: 'assets/models/satono_diamond_casual.glb?v=anim14' },
+      satonoNewYear:     { label: 'SATONO DIAMOND • NEW YEAR',      outfitName: 'New Year',        charId: 'satono',       charName: 'SATONO DIAMOND', url: 'assets/models/satono_diamond_new_year.glb?v=anim14' },
+      satonoLarc:        { label: 'SATONO DIAMOND • PROJECT L\'ARC', outfitName: 'Project L\'Arc', charId: 'satono',       charName: 'SATONO DIAMOND', url: 'assets/models/satono_diamond_larc.glb?v=anim14' },
+      staygoldRace:      { label: 'STAY GOLD • RACEWEAR',           outfitName: 'Racewear',        charId: 'staygold',     charName: 'STAY GOLD',      url: 'assets/models/stay_gold_race.glb?v=anim14' },
+      staygoldCasual:    { label: 'STAY GOLD • CASUAL',             outfitName: 'Casual',          charId: 'staygold',     charName: 'STAY GOLD',      url: 'assets/models/stay_gold_casual.glb?v=anim14' },
+      rudolfRace:        { label: 'SYMBOLI RUDOLF • RACEWEAR',      outfitName: 'Racewear',        charId: 'rudolf',       charName: 'SYMBOLI RUDOLF', url: 'assets/models/symboli_rudolf_race.glb?v=anim14' },
+      rudolfCasual:      { label: 'SYMBOLI RUDOLF • CASUAL',        outfitName: 'Casual',          charId: 'rudolf',       charName: 'SYMBOLI RUDOLF', url: 'assets/models/symboli_rudolf_casual.glb?v=anim14' },
+      rudolfFestival:    { label: 'SYMBOLI RUDOLF • FESTIVAL',      outfitName: 'Festival',        charId: 'rudolf',       charName: 'SYMBOLI RUDOLF', url: 'assets/models/symboli_rudolf_festival.glb?v=anim14' },
+      rudolfHalloween:   { label: 'SYMBOLI RUDOLF • HALLOWEEN',     outfitName: 'Halloween',       charId: 'rudolf',       charName: 'SYMBOLI RUDOLF', url: 'assets/models/symboli_rudolf_halloween.glb?v=anim14' }
     };
     const GALLERY_3D_CHAR_OUTFITS = {
       cheval:       ['chevalRace', 'chevalCasual', 'chevalSummer'],
@@ -16563,7 +16650,7 @@ data-color="#e8b4d8"
       cafe:         ['cafeRace', 'cafeWedding'],
       almond:       ['almondRace', 'almondCasual'],
       dream:        ['dreamRace', 'dreamCasual', 'dreamXmas'],
-      oguri:        ['oguriRace', 'oguriAnime'],
+      oguri:        ['oguriRace', 'oguriAnime', 'oguriCasual', 'oguriXmas'],
       teio:         ['teioRace', 'teioAnime', 'teioCasual', 'teioFestival'],
       suzuka:       ['suzukaRace', 'suzukaCasual', 'suzukaSummer'],
       goldship:     ['goldshipRace', 'goldshipSummer', 'goldshipLarc'],
@@ -16687,7 +16774,7 @@ data-color="#e8b4d8"
     };
 
     let stage3dPhysicsEnabled = true;
-    let stage3dWindStrength = 0.38;
+    let stage3dWindStrength = 0.28;
     let stage3dWindBurst = 0;
     let stage3dHeadpatPulse = 0;
     let stage3dConcertMode = false;
@@ -17285,8 +17372,12 @@ data-color="#e8b4d8"
           kind = 'bust';
         } else if (/^Sp_He_Hair/i.test(name)) {
           kind = 'hair';
+        } else if (/^Sp_.*(?:Skirt|Dress|Frill|Apron)/i.test(name)) {
+          kind = 'skirt';
+        } else if (/^Sp_.*(?:Sleeve|Slv)|^Sp_(?:El|Fa|Wr|Ao)_/i.test(name)) {
+          kind = 'sleeve';
         } else if (/^Sp_/i.test(name)) {
-          kind = 'cloth';
+          kind = 'cape';
         } else {
           continue;
         }
@@ -17350,24 +17441,70 @@ data-color="#e8b4d8"
 
         const isHair = kind === 'hair';
         const isBust = kind === 'bust';
+        const isSkirt = kind === 'skirt';
+        const isSleeve = kind === 'sleeve';
         const isLeaf = !childBone;
         const windDirW = new Vec3(0.92, 0.06, -0.38).normalize();
         const windSwirlDot = windDirW.dot(tangW);
-        const windFlareDot = Math.max(-0.22, windDirW.dot(radialW));
+        const windFlareDot = Math.max(-0.18, windDirW.dot(radialW));
+        // Cohesive azimuth phase for skirts (so inner petticoat & outer gown move as ONE unified fabric!)
+        const skirtAzimuth = Math.atan2(radialW.x, radialW.z);
+        const cohesivePhase = isSkirt
+          ? (skirtAzimuth * 1.35 + seg * 0.42)
+          : (headW.x * 4.8 + headW.z * 3.9 + seg * 0.72);
 
-        // V4 Vicineko-calibrated lush elastic spring parameters (vivid spin whip, silky settle overshoot!)
+        // V5 Realistic Studio Anime Physics (O1jz4zFvMk8 scalp-pinned hair + PWLik6jhNdo cohesive cloth):
+        // Tight gravity-weighted per-segment caps so multi-segment skirts NEVER flare 85° like saucers,
+        // hair roots stay locked to scalp while tips flow silkily, and kimono sleeves drape softly!
+        let stiff, damp, gain1, gain2, max1, max2;
+        if (isBust) {
+          stiff = seg === 0 ? 88 : 68;
+          damp  = seg === 0 ? 5.6 : 5.0;
+          gain1 = seg === 0 ? 0.22 : 0.07;
+          gain2 = seg === 0 ? 0.14 : 0.05;
+          max1  = seg === 0 ? 0.145 : 0.06;
+          max2  = seg === 0 ? 0.105 : 0.045;
+        } else if (isHair) {
+          // O1jz4zFvMk8: seg 0 tightly pinned to scalp -> progressive soft tip whip on seg 1,2,3+!
+          stiff = seg === 0 ? 64 : Math.max(20, 44 - seg * 5.8);
+          damp  = seg === 0 ? 6.4 : Math.max(3.4, 5.0 - seg * 0.42);
+          gain1 = seg === 0 ? 0.11 : (0.18 + seg * 0.055);
+          gain2 = seg === 0 ? 0.07 : (0.11 + seg * 0.036);
+          max1  = seg === 0 ? 0.115 : Math.min(0.32, 0.17 + seg * 0.042);
+          max2  = seg === 0 ? 0.080 : Math.min(0.22, 0.12 + seg * 0.028);
+        } else if (isSkirt) {
+          // PWLik6jhNdo cohesive pleated skirt: gentle gravity weight, ZERO umbrella flare, ZERO petticoat poke!
+          stiff = Math.max(34, 56 - seg * 6.5);
+          damp  = Math.max(4.8, 6.4 - seg * 0.45);
+          gain1 = 0.085 + seg * 0.022;
+          gain2 = 0.055 + seg * 0.016;
+          max1  = Math.min(0.135, 0.085 + seg * 0.018);
+          max2  = Math.min(0.105, 0.065 + seg * 0.014);
+        } else if (isSleeve) {
+          // Furisode kimono / bell sleeves: smooth hanging fabric sway, never rigid wing spike!
+          stiff = Math.max(32, 52 - seg * 5.5);
+          damp  = Math.max(4.6, 6.0 - seg * 0.40);
+          gain1 = 0.095 + seg * 0.026;
+          gain2 = 0.060 + seg * 0.018;
+          max1  = Math.min(0.155, 0.095 + seg * 0.022);
+          max2  = Math.min(0.110, 0.070 + seg * 0.015);
+        } else {
+          // Capes, mantles, coats, ties & ribbons: crisp silk billow without clipping backs!
+          stiff = Math.max(22, 42 - seg * 5.0);
+          damp  = Math.max(3.8, 5.4 - seg * 0.40);
+          gain1 = 0.15 + seg * 0.042;
+          gain2 = 0.10 + seg * 0.028;
+          max1  = Math.min(0.26, 0.15 + seg * 0.032);
+          max2  = Math.min(0.18, 0.11 + seg * 0.024);
+        }
+
         const entry = {
           bone, kind, seg, isLeaf, parentSpring,
           dirW: dirW.clone(),
           baseQuat: bone.quaternion.clone(),
           axis1L, axis2L,
-          stiff: isBust ? (seg === 0 ? 84 : 62) : (isHair ? Math.max(15, 42 - seg * 5.5) : Math.max(13, 34 - seg * 4.2)),
-          damp:  isBust ? (seg === 0 ? 4.4 : 3.8) : (isHair ? Math.max(2.5, 4.3 - seg * 0.36) : Math.max(2.3, 4.0 - seg * 0.32)),
-          gain1: isBust ? (seg === 0 ? 0.28 : 0.10) : (isHair ? (0.26 + seg * 0.080) : (0.23 + seg * 0.070)),
-          gain2: isBust ? (seg === 0 ? 0.19 : 0.08) : (isHair ? (0.17 + seg * 0.056) : (0.15 + seg * 0.048)),
-          max1:  isBust ? (seg === 0 ? 0.21 : 0.09) : (isHair ? (0.30 + seg * 0.055) : (0.26 + seg * 0.048)),
-          max2:  isBust ? (seg === 0 ? 0.16 : 0.07) : (isHair ? (0.20 + seg * 0.040) : (0.18 + seg * 0.036)),
-          phase: (headW.x * 5.6 + headW.z * 4.3 + seg * 0.78),
+          stiff, damp, gain1, gain2, max1, max2,
+          phase: cohesivePhase,
           windSwirlDot, windFlareDot,
           a1: 0, v1: 0, a2: 0, v2: 0
         };
@@ -17458,35 +17595,47 @@ data-color="#e8b4d8"
         let target1 = 0, target2 = 0;
 
         if (s.kind === 'bust') {
-          const breathSubtle = 0.11 * Math.sin(tSec * 2.1);
-          const rawVert = (-bodyAccY * 0.44 + vPhi * 0.42 + Math.abs(alphaSpin) * 0.052 + stage3dHeadpatPulse * 0.56 * Math.sin(tSec * 15) + breathSubtle);
-          const rawLat = (omega * 0.24 + alphaSpin * 0.052 - hipSwayVel * 0.28);
-          target1 = p ? (p.a1 * 0.58 + p.v1 * 0.055 + rawVert * s.gain1) : (rawVert * s.gain1);
-          target2 = p ? (p.a2 * 0.58 + p.v2 * 0.055 + rawLat * s.gain2) : (rawLat * s.gain2);
+          const breathSubtle = 0.09 * Math.sin(tSec * 2.1);
+          const rawVert = (-bodyAccY * 0.36 + vPhi * 0.32 + Math.abs(alphaSpin) * 0.040 + stage3dHeadpatPulse * 0.45 * Math.sin(tSec * 15) + breathSubtle);
+          const rawLat = (omega * 0.19 + alphaSpin * 0.042 - hipSwayVel * 0.22);
+          target1 = p ? (p.v1 * 0.045 + rawVert * s.gain1) : (rawVert * s.gain1);
+          target2 = p ? (p.v2 * 0.045 + rawLat * s.gain2) : (rawLat * s.gain2);
           target1 = Math.max(-s.max1, Math.min(s.max1, target1));
           target2 = Math.max(-s.max2, Math.min(s.max2, target2));
         } else {
-          const lagT = tSec - s.seg * 0.14;
-          const windEff = Math.min(2.2, totalWind);
-          const gustWave = 0.52 * Math.sin(lagT * 1.55 + s.phase) + 0.30 * Math.sin(lagT * 2.95 + s.phase * 1.37) + 0.18 * Math.cos(lagT * 4.70 + s.phase * 0.73);
-          const gustBase = windEff * (0.32 + 0.24 * gustWave);
-          const ambientLife = 0.045 * Math.sin(lagT * 1.30 + s.phase) + 0.022 * Math.sin(lagT * 2.75 + s.phase * 1.7);
-          const bodyCouple = s.kind === 'hair' ? (-headSwayVel * 0.12) : (-hipSwayVel * 0.13);
-          const patRipple = s.kind === 'hair' ? (stage3dHeadpatPulse * 0.25 * Math.sin(tSec * 13 - s.seg * 0.7)) : (stage3dHeadpatPulse * 0.11 * Math.sin(tSec * 10 - s.seg * 0.6));
+          const lagT = tSec - s.seg * 0.15;
+          const windEff = Math.min(1.9, totalWind);
+          const gustWave = 0.56 * Math.sin(lagT * 1.45 + s.phase) + 0.28 * Math.sin(lagT * 2.75 + s.phase * 1.25) + 0.16 * Math.cos(lagT * 4.20 + s.phase * 0.75);
+          const gustBase = windEff * (0.26 + 0.22 * gustWave);
+          const ambientAmp = s.kind === 'skirt' ? 0.014 : (s.kind === 'sleeve' ? 0.018 : 0.030);
+          const ambientLife = ambientAmp * Math.sin(lagT * 1.28 + s.phase) + (ambientAmp * 0.45) * Math.sin(lagT * 2.60 + s.phase * 1.4);
+          // True head-coupled hair lag (O1jz4zFvMk8) & hip-coupled cloth drag!
+          const bodyCouple = s.kind === 'hair'
+            ? (-headSwayVel * (0.14 + s.seg * 0.04))
+            : (-hipSwayVel * (s.kind === 'skirt' ? 0.055 : 0.10));
+          const patRipple = s.kind === 'hair'
+            ? (stage3dHeadpatPulse * (0.18 + s.seg * 0.04) * Math.sin(tSec * 12 - s.seg * 0.7))
+            : (stage3dHeadpatPulse * 0.06 * Math.sin(tSec * 9 - s.seg * 0.6));
 
           const swirlDot = s.windSwirlDot + windShift;
-          const directSwirl = (omega * 0.42 + alphaSpin * 0.038) * s.gain1 + gustBase * (0.52 + 0.44 * swirlDot) * s.gain1 + ambientLife + bodyCouple + patRipple;
-          const directFlare = (Math.min(1.55, absOmega * 0.26 + absOmega * absOmega * 0.032) + gustBase * (0.30 + 0.56 * s.windFlareDot) + Math.max(0, -bodyAccY * 0.18) + Math.abs(vPhi) * 0.09) * s.gain2 + Math.abs(patRipple) * 0.48;
+          const spinScale = s.kind === 'skirt' ? 0.26 : (s.kind === 'sleeve' ? 0.28 : 0.40);
+          const directSwirl = (omega * spinScale + alphaSpin * 0.032) * s.gain1 + gustBase * (0.48 + 0.42 * swirlDot) * s.gain1 + ambientLife + bodyCouple + patRipple;
+          const flareSpin = Math.min(1.15, absOmega * 0.18 + absOmega * absOmega * 0.020);
+          const directFlare = (flareSpin + gustBase * (0.22 + 0.42 * Math.max(0, s.windFlareDot)) + Math.max(0, -bodyAccY * 0.14) + Math.abs(vPhi) * 0.07) * s.gain2 + Math.abs(patRipple) * 0.32;
 
+          // Velocity-only parent wave propagation (Three.js already inherits parent angle geometrically!)
+          // Produces true silky S-curve travelling lag WITHOUT doubling/tripling cumulative skirt flare!
           if (p) {
-            target1 = p.a1 * 0.56 + p.v1 * 0.08 + directSwirl * 0.68;
-            target2 = p.a2 * 0.50 + p.v2 * 0.07 + directFlare * 0.68;
+            const vCoup = s.kind === 'skirt' ? 0.040 : 0.068;
+            target1 = p.v1 * vCoup + directSwirl;
+            target2 = p.v2 * (vCoup * 0.85) + directFlare;
           } else {
             target1 = directSwirl;
             target2 = directFlare;
           }
           target1 = Math.max(-s.max1, Math.min(s.max1, target1));
-          target2 = Math.max(-0.05, Math.min(s.max2, target2));
+          const minFlare = s.kind === 'skirt' ? -0.01 : -0.03;
+          target2 = Math.max(minFlare, Math.min(s.max2, target2));
         }
 
         const acc1 = (target1 - s.a1) * s.stiff - s.v1 * s.damp;
@@ -17546,6 +17695,19 @@ data-color="#e8b4d8"
       stage3dWindBurst *= Math.pow(0.24, dt);
       stage3dHeadpatPulse *= Math.pow(0.18, dt);
     }
+
+    // Tabbed Studio Inspector switcher (⭐ Uma | 👥 Stage | 💨 Physics | 💡 Studio)
+    document.querySelectorAll('#stage3dCtrlTabs .stage3d-ctrl-tab').forEach((tabBtn) => {
+      tabBtn.addEventListener('click', () => {
+        const target = tabBtn.getAttribute('data-stab') || 'uma';
+        document.querySelectorAll('#stage3dCtrlTabs .stage3d-ctrl-tab').forEach((b) => {
+          b.classList.toggle('active', b === tabBtn);
+        });
+        document.querySelectorAll('.stage3d-ctrl-pane').forEach((pane) => {
+          pane.classList.toggle('active', (pane.getAttribute('data-stab-pane') || '') === target);
+        });
+      });
+    });
 
     // Physics, Wind, Voice, Concert & Photo Booth Pro UI bindings
     document.getElementById('stage3dPhysicsBtn')?.addEventListener('click', (e) => {
