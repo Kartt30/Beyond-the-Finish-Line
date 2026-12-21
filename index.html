@@ -16602,7 +16602,7 @@ data-color="#e8b4d8"
 
     /* ── 21. 3D UMA MUSUME MODEL VIEWER (GOOGLE MODEL-VIEWER) ── */
     const GALLERY_3D_MODELS = {
-      chevalRace:        { label: 'CHEVAL GRAND • RACEWEAR',        outfitName: 'Racewear',        charId: 'cheval',       charName: 'CHEVAL GRAND',   url: 'assets/models/cheval_grand_race.glb?v=anim15' },
+      chevalRace:        { label: 'CHEVAL GRAND • RACEWEAR',        outfitName: 'Racewear',        charId: 'cheval',       charName: 'CHEVAL GRAND',   url: 'assets/models/cheval_grand_race.glb?v=anim16' },
       chevalCasual:      { label: 'CHEVAL GRAND • CASUAL',          outfitName: 'Casual',          charId: 'cheval',       charName: 'CHEVAL GRAND',   url: 'assets/models/cheval_grand_casual.glb?v=anim15' },
       chevalSummer:      { label: 'CHEVAL GRAND • SUMMER',          outfitName: 'Summer Swimsuit', charId: 'cheval',       charName: 'CHEVAL GRAND',   url: 'assets/models/cheval_grand_summer.glb?v=anim17' },
       tachyonRace:       { label: 'AGNES TACHYON • RACEWEAR',       outfitName: 'Racewear',        charId: 'tachyon',      charName: 'AGNES TACHYON',  url: 'assets/models/tachyon_race.glb?v=anim15' },
@@ -17594,6 +17594,7 @@ data-color="#e8b4d8"
         prevOrbitTheta: null, prevOrbitPhi: null, prevSpinOmega: 0,
         prevHipY: null, prevHipVy: 0, prevHeadX: null, prevHeadY: null, prevHeadVx: 0, prevHeadVy: 0,
         prevHeadYaw: null, prevChestX: null, prevChestY: null, prevChestVy: 0,
+        prevChestYaw: null, prevChestYawVel: 0,
         q1, q2, v1
       });
 
@@ -17651,6 +17652,8 @@ data-color="#e8b4d8"
           ctx.prevChestX = v1.x;
         }
       }
+      let chestYawVel = 0, chestYawAcc = 0;
+      const rotRefBone = ctx.chestBone || hipBone;
       if (ctx.chestBone && v1 && ctx.chestBone.matrixWorld) {
         v1.setFromMatrixPosition(ctx.chestBone.matrixWorld);
         if (ctx.prevChestY !== null) {
@@ -17659,6 +17662,21 @@ data-color="#e8b4d8"
           ctx.prevChestVy = cvy;
         }
         ctx.prevChestY = v1.y;
+      }
+      // V8 Full-Body Rotational Inertia: track live 3D torso spin (e.g. 180° Victory Pose turnaround!)
+      // so Cape wings, Hair, Bust, Tie & Belt Strap whip outward automatically with true centrifugal force!
+      if (rotRefBone && typeof rotRefBone.getWorldQuaternion === 'function') {
+        rotRefBone.getWorldQuaternion(q1);
+        const cYaw = Math.atan2(2 * (q1.w * q1.y + q1.x * q1.z), 1 - 2 * (q1.y * q1.y + q1.z * q1.z));
+        if (ctx.prevChestYaw !== null) {
+          let dCy = cYaw - ctx.prevChestYaw;
+          while (dCy > Math.PI) dCy -= Math.PI * 2;
+          while (dCy < -Math.PI) dCy += Math.PI * 2;
+          chestYawVel = Math.max(-14, Math.min(14, dCy / dt));
+          chestYawAcc = Math.max(-45, Math.min(45, (chestYawVel - (ctx.prevChestYawVel || 0)) / dt));
+          ctx.prevChestYawVel = chestYawVel;
+        }
+        ctx.prevChestYaw = cYaw;
       }
       let headSwayVel = 0, headAccY = 0, headYawVel = 0;
       if (headBone && v1 && headBone.matrixWorld) {
@@ -17686,8 +17704,10 @@ data-color="#e8b4d8"
         }
       }
       const effBustAccY = Math.abs(chestAccY) > Math.abs(bodyAccY) ? chestAccY : bodyAccY;
-
-      const absOmega = Math.abs(omega);
+      // Combine camera spin + live full-body torso spin so 180° Victory turnarounds whip cape/hair/bust/tie live!
+      const effOmega = Math.max(-20, Math.min(20, omega - chestYawVel * 1.18));
+      const effAlpha = Math.max(-55, Math.min(55, alphaSpin - chestYawAcc * 0.72));
+      const absOmega = Math.abs(effOmega);
       const pCfg = STAGE3D_PHYS_PRESETS[stage3dPhysPreset] || STAGE3D_PHYS_PRESETS.realistic;
       const bMul = pCfg.bounceMul || 1.0;
       const dMul = pCfg.dampMul || 1.0;
@@ -17708,8 +17728,8 @@ data-color="#e8b4d8"
 
         if (s.kind === 'bust') {
           const breathSubtle = 0.085 * Math.sin(tSec * 2.1);
-          const rawVert = (-effBustAccY * 0.42 + vPhi * 0.32 + Math.abs(alphaSpin) * 0.044 + stage3dHeadpatPulse * 0.46 * Math.sin(tSec * 15) + breathSubtle) * bMul;
-          const rawLat = (omega * 0.20 + alphaSpin * 0.046 - hipSwayVel * 0.26) * bMul;
+          const rawVert = (-effBustAccY * 0.42 + vPhi * 0.32 + Math.abs(effAlpha) * 0.044 + stage3dHeadpatPulse * 0.46 * Math.sin(tSec * 15) + breathSubtle) * bMul;
+          const rawLat = (effOmega * 0.20 + effAlpha * 0.046 - hipSwayVel * 0.26) * bMul;
           target1 = p ? (p.v1 * 0.045 + rawVert * s.gain1) : (rawVert * s.gain1);
           target2 = p ? (p.v2 * 0.045 + rawLat * s.gain2) : (rawLat * s.gain2);
           target1 = Math.max(-s.max1, Math.min(s.max1, target1));
@@ -17736,8 +17756,8 @@ data-color="#e8b4d8"
             : (stage3dHeadpatPulse * (s.kind === 'cord' ? 0.10 : 0.055) * Math.sin(tSec * 9 - s.seg * 0.6))) * bMul;
 
           const spinScale = (s.kind === 'garment' || s.isTubularCuff) ? 0.14 : (s.kind === 'skirt' ? 0.24 : (s.kind === 'sleeve' ? 0.26 : 0.39));
-          const directSwirl = (omega * spinScale + alphaSpin * 0.034) * s.gain1 * bMul + gustSwirl * s.gain1 + ambientLife + bodyCouple + patRipple;
-          const flareSpin = Math.min(1.10, absOmega * 0.17 + absOmega * absOmega * 0.019) * bMul;
+          const directSwirl = (effOmega * spinScale + effAlpha * 0.034) * s.gain1 * bMul + gustSwirl * s.gain1 + ambientLife + bodyCouple + patRipple;
+          const flareSpin = Math.min(1.15, absOmega * 0.18 + absOmega * absOmega * 0.022) * bMul;
           const directFlare = (flareSpin + gustFlare + vertCouple * bMul + Math.abs(vPhi) * 0.06) * s.gain2 + Math.abs(patRipple) * 0.30;
 
           if (p) {
