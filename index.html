@@ -2759,6 +2759,12 @@
     .stage3d-viewport.light-pastel .stage3d-rim-aura {
       mix-blend-mode: soft-light;
     }
+    .stage3d-viewport.light-shinkai {
+      background: linear-gradient(180deg, #0b4fa8 0%, #2b8be6 46%, #8ed3ff 74%, #ffd4a3 100%) !important;
+    }
+    .stage3d-viewport.light-shinkai .stage3d-rim-aura {
+      mix-blend-mode: screen;
+    }
     .stage3d-viewers-wrap {
       position: relative;
       z-index: 3;
@@ -12248,6 +12254,7 @@ data-color="#e8b4d8"
                   <button type="button" class="stage3d-pill" data-lpreset="neon">🎤 Neon Live</button>
                   <button type="button" class="stage3d-pill" data-lpreset="cyber">⚡ Cyber Rim</button>
                   <button type="button" class="stage3d-pill" data-lpreset="pastel">🌸 Pastel</button>
+                  <button type="button" class="stage3d-pill" data-lpreset="shinkai">🌤️ Shinkai</button>
                 </div>
               </div>
 
@@ -16602,9 +16609,9 @@ data-color="#e8b4d8"
 
     /* ── 21. 3D UMA MUSUME MODEL VIEWER (GOOGLE MODEL-VIEWER) ── */
     const GALLERY_3D_MODELS = {
-      chevalRace:        { label: 'CHEVAL GRAND • RACEWEAR',        outfitName: 'Racewear',        charId: 'cheval',       charName: 'CHEVAL GRAND',   url: 'assets/models/cheval_grand_race.glb?v=anim16' },
+      chevalRace:        { label: 'CHEVAL GRAND • RACEWEAR',        outfitName: 'Racewear',        charId: 'cheval',       charName: 'CHEVAL GRAND',   url: 'assets/models/cheval_grand_race.glb?v=anim17' },
       chevalCasual:      { label: 'CHEVAL GRAND • CASUAL',          outfitName: 'Casual',          charId: 'cheval',       charName: 'CHEVAL GRAND',   url: 'assets/models/cheval_grand_casual.glb?v=anim15' },
-      chevalSummer:      { label: 'CHEVAL GRAND • SUMMER',          outfitName: 'Summer Swimsuit', charId: 'cheval',       charName: 'CHEVAL GRAND',   url: 'assets/models/cheval_grand_summer.glb?v=anim17' },
+      chevalSummer:      { label: 'CHEVAL GRAND • SUMMER',          outfitName: 'Summer Swimsuit', charId: 'cheval',       charName: 'CHEVAL GRAND',   url: 'assets/models/cheval_grand_summer.glb?v=anim18' },
       tachyonRace:       { label: 'AGNES TACHYON • RACEWEAR',       outfitName: 'Racewear',        charId: 'tachyon',      charName: 'AGNES TACHYON',  url: 'assets/models/tachyon_race.glb?v=anim15' },
       tachyonSigma:      { label: 'AGNES TACHYON • SIGMA',          outfitName: 'Alt • Sigma',     charId: 'tachyon',      charName: 'AGNES TACHYON',  url: 'assets/models/tachyon_sigma.glb?v=anim15' },
       tachyonSummer:     { label: 'AGNES TACHYON • SUMMER',         outfitName: 'Summer Lab',      charId: 'tachyon',      charName: 'AGNES TACHYON',  url: 'assets/models/tachyon_summer.glb?v=anim15' },
@@ -16708,7 +16715,8 @@ data-color="#e8b4d8"
       golden:  { cls: 'light-golden', exp: 1.22, shadow: 0.58, rim: '#f59e0b', glow: 0.56 },
       neon:    { cls: 'light-neon',   exp: 1.12, shadow: 0.50, rim: '#ec4899', glow: 0.62 },
       cyber:   { cls: 'light-cyber',  exp: 1.15, shadow: 0.48, rim: '#06b6d4', glow: 0.64 },
-      pastel:  { cls: 'light-pastel', exp: 1.24, shadow: 0.32, rim: '#f472b6', glow: 0.42 }
+      pastel:  { cls: 'light-pastel',  exp: 1.24, shadow: 0.32, rim: '#f472b6', glow: 0.42 },
+      shinkai: { cls: 'light-shinkai', exp: 1.18, shadow: 0.42, rim: '#ffd166', glow: 0.54 }
     };
 
     function getActive3dViewers() {
@@ -17755,10 +17763,23 @@ data-color="#e8b4d8"
             ? (stage3dHeadpatPulse * (0.19 + s.seg * 0.042) * Math.sin(tSec * 12 - s.seg * 0.7))
             : (stage3dHeadpatPulse * (s.kind === 'cord' ? 0.10 : 0.055) * Math.sin(tSec * 9 - s.seg * 0.6))) * bMul;
 
-          const spinScale = (s.kind === 'garment' || s.isTubularCuff) ? 0.14 : (s.kind === 'skirt' ? 0.24 : (s.kind === 'sleeve' ? 0.26 : 0.39));
-          const directSwirl = (effOmega * spinScale + effAlpha * 0.034) * s.gain1 * bMul + gustSwirl * s.gain1 + ambientLife + bodyCouple + patRipple;
-          const flareSpin = Math.min(1.15, absOmega * 0.18 + absOmega * absOmega * 0.022) * bMul;
-          const directFlare = (flareSpin + gustFlare + vertCouple * bMul + Math.abs(vPhi) * 0.06) * s.gain2 + Math.abs(patRipple) * 0.30;
+          // V9 Gravity-Balanced Realistic Full-Body Physics + DillonGoo Snappy Silhouette Centrifugal Whip:
+          // Compute real world-gravity sag when head/torso leans forward/tilts (so leaning hair bangs,
+          // cords & resting capes obey true vertical gravity instead of floating stiffly!)
+          let gravSag = 0;
+          if ((s.kind === 'hair' || s.kind === 'cape' || s.kind === 'cord') && s.bone.parent && typeof s.bone.parent.getWorldQuaternion === 'function') {
+            s.bone.parent.getWorldQuaternion(q1);
+            // Parent local +Y (up) projected onto world Z (forward lean): tilts hanging locks smoothly toward world -Y!
+            const upZ = 2 * (q1.y * q1.z - q1.w * q1.x);
+            const leanPitch = Math.max(-0.55, Math.min(0.55, upZ));
+            const gStrength = s.kind === 'cord' ? 0.42 : (s.kind === 'hair' ? (0.14 + s.seg * 0.065) : (0.16 + s.seg * 0.04));
+            gravSag = leanPitch * gStrength;
+          }
+
+          const spinScale = (s.kind === 'garment' || s.isTubularCuff) ? 0.14 : (s.kind === 'skirt' ? 0.24 : (s.kind === 'sleeve' ? 0.26 : 0.42));
+          const directSwirl = (effOmega * spinScale + effAlpha * 0.036) * s.gain1 * bMul + gustSwirl * s.gain1 + ambientLife + bodyCouple + patRipple;
+          const flareSpin = Math.min(1.22, absOmega * 0.21 + absOmega * absOmega * 0.028) * bMul;
+          const directFlare = (flareSpin + gustFlare + vertCouple * bMul + Math.abs(vPhi) * 0.06) * s.gain2 + gravSag + Math.abs(patRipple) * 0.30;
 
           if (p) {
             const vCoup = (s.kind === 'skirt' || s.kind === 'garment') ? 0.038 : 0.068;
@@ -18028,7 +18049,7 @@ data-color="#e8b4d8"
       const cfg = STAGE3D_LIGHT_PRESETS[presetKey] || STAGE3D_LIGHT_PRESETS.default;
       stage3dLightPreset = presetKey;
       if (mvViewport) {
-        mvViewport.classList.remove('light-golden', 'light-neon', 'light-cyber', 'light-pastel');
+        mvViewport.classList.remove('light-golden', 'light-neon', 'light-cyber', 'light-pastel', 'light-shinkai');
         if (cfg.cls) mvViewport.classList.add(cfg.cls);
       }
       [mvEl, mvEl2, mvEl3].forEach((el) => {
@@ -18521,7 +18542,7 @@ data-color="#e8b4d8"
         document.querySelectorAll('#stage3dBgBtns .stage3d-pill').forEach((b) => b.classList.remove('active'));
         btn.classList.add('active');
         if (!mvViewport) return;
-        mvViewport.classList.remove('bg-studio', 'bg-sunset', 'bg-oshi', 'light-golden', 'light-neon', 'light-cyber', 'light-pastel');
+        mvViewport.classList.remove('bg-studio', 'bg-sunset', 'bg-oshi', 'light-golden', 'light-neon', 'light-cyber', 'light-pastel', 'light-shinkai');
         stage3dLightPreset = 'default';
         document.querySelectorAll('#stage3dLightPresetBtns .stage3d-pill').forEach((b, i) => b.classList.toggle('active', i === 0));
         const cls = btn.getAttribute('data-bg');
