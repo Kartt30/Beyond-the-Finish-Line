@@ -16609,9 +16609,9 @@ data-color="#e8b4d8"
 
     /* ── 21. 3D UMA MUSUME MODEL VIEWER (GOOGLE MODEL-VIEWER) ── */
     const GALLERY_3D_MODELS = {
-      chevalRace:        { label: 'CHEVAL GRAND • RACEWEAR',        outfitName: 'Racewear',        charId: 'cheval',       charName: 'CHEVAL GRAND',   url: 'assets/models/cheval_grand_race.glb?v=anim17' },
+      chevalRace:        { label: 'CHEVAL GRAND • RACEWEAR',        outfitName: 'Racewear',        charId: 'cheval',       charName: 'CHEVAL GRAND',   url: 'assets/models/cheval_grand_race.glb?v=anim18' },
       chevalCasual:      { label: 'CHEVAL GRAND • CASUAL',          outfitName: 'Casual',          charId: 'cheval',       charName: 'CHEVAL GRAND',   url: 'assets/models/cheval_grand_casual.glb?v=anim15' },
-      chevalSummer:      { label: 'CHEVAL GRAND • SUMMER',          outfitName: 'Summer Swimsuit', charId: 'cheval',       charName: 'CHEVAL GRAND',   url: 'assets/models/cheval_grand_summer.glb?v=anim18' },
+      chevalSummer:      { label: 'CHEVAL GRAND • SUMMER',          outfitName: 'Summer Swimsuit', charId: 'cheval',       charName: 'CHEVAL GRAND',   url: 'assets/models/cheval_grand_summer.glb?v=anim19' },
       tachyonRace:       { label: 'AGNES TACHYON • RACEWEAR',       outfitName: 'Racewear',        charId: 'tachyon',      charName: 'AGNES TACHYON',  url: 'assets/models/tachyon_race.glb?v=anim15' },
       tachyonSigma:      { label: 'AGNES TACHYON • SIGMA',          outfitName: 'Alt • Sigma',     charId: 'tachyon',      charName: 'AGNES TACHYON',  url: 'assets/models/tachyon_sigma.glb?v=anim15' },
       tachyonSummer:     { label: 'AGNES TACHYON • SUMMER',         outfitName: 'Summer Lab',      charId: 'tachyon',      charName: 'AGNES TACHYON',  url: 'assets/models/tachyon_summer.glb?v=anim15' },
@@ -17603,6 +17603,7 @@ data-color="#e8b4d8"
         prevHipY: null, prevHipVy: 0, prevHeadX: null, prevHeadY: null, prevHeadVx: 0, prevHeadVy: 0,
         prevHeadYaw: null, prevChestX: null, prevChestY: null, prevChestVy: 0,
         prevChestYaw: null, prevChestYawVel: 0,
+        emaChestYawVel: 0, emaChestYawAcc: 0, emaHeadYawVel: 0, emaHipSway: 0, emaBustAccY: 0,
         q1, q2, v1
       });
 
@@ -17711,11 +17712,24 @@ data-color="#e8b4d8"
           ctx.prevHeadYaw = hYaw;
         }
       }
-      const effBustAccY = Math.abs(chestAccY) > Math.abs(bodyAccY) ? chestAccY : bodyAccY;
-      // Combine camera spin + live full-body torso spin so 180° Victory turnarounds whip cape/hair/bust/tie live!
-      const effOmega = Math.max(-20, Math.min(20, omega - chestYawVel * 1.18));
-      const effAlpha = Math.max(-55, Math.min(55, alphaSpin - chestYawAcc * 0.72));
+      const rawBustAccY = Math.abs(chestAccY) > Math.abs(bodyAccY) ? chestAccY : bodyAccY;
+      // V10 Frame-Rate-Independent EMA Velocity Filter (zero finite-difference jitter on 120Hz/144Hz monitors!)
+      const vAlpha = 1 - Math.exp(-dt * 26);
+      ctx.emaChestYawVel = (ctx.emaChestYawVel || 0) + (chestYawVel - (ctx.emaChestYawVel || 0)) * vAlpha;
+      ctx.emaChestYawAcc = (ctx.emaChestYawAcc || 0) + (chestYawAcc - (ctx.emaChestYawAcc || 0)) * vAlpha;
+      ctx.emaHeadYawVel  = (ctx.emaHeadYawVel  || 0) + (headYawVel  - (ctx.emaHeadYawVel  || 0)) * vAlpha;
+      ctx.emaHipSway     = (ctx.emaHipSway     || 0) + (hipSwayVel  - (ctx.emaHipSway     || 0)) * vAlpha;
+      ctx.emaBustAccY    = (ctx.emaBustAccY    || 0) + (rawBustAccY - (ctx.emaBustAccY    || 0)) * vAlpha;
+      const effBustAccY = ctx.emaBustAccY;
+      hipSwayVel = ctx.emaHipSway;
+      headYawVel = ctx.emaHeadYawVel;
+      // Combine camera spin + smoothed 3D torso spin so 186° Victory turnarounds whip cape/hair/bust/tie like liquid silk!
+      const effOmega = Math.max(-20, Math.min(20, omega - ctx.emaChestYawVel * 1.18));
+      const effAlpha = Math.max(-55, Math.min(55, alphaSpin - ctx.emaChestYawAcc * 0.72));
       const absOmega = Math.abs(effOmega);
+      // V10 Fixed 240Hz Symplectic Sub-Stepping (<= 4.17ms per step -> 100% smooth on 60Hz/120Hz/144Hz/240Hz!)
+      const subSteps = Math.max(1, Math.min(4, Math.ceil(dt / 0.0042)));
+      const subDt = dt / subSteps;
       const pCfg = STAGE3D_PHYS_PRESETS[stage3dPhysPreset] || STAGE3D_PHYS_PRESETS.realistic;
       const bMul = pCfg.bounceMul || 1.0;
       const dMul = pCfg.dampMul || 1.0;
@@ -17795,13 +17809,15 @@ data-color="#e8b4d8"
         }
 
         const effDamp = s.damp * dMul;
-        const acc1 = (target1 - s.a1) * s.stiff - s.v1 * effDamp;
-        s.v1 += acc1 * dt;
-        s.a1 = Math.max(-s.max1, Math.min(s.max1, s.a1 + s.v1 * dt));
+        for (let st = 0; st < subSteps; st++) {
+          const acc1 = (target1 - s.a1) * s.stiff - s.v1 * effDamp;
+          s.v1 += acc1 * subDt;
+          s.a1 = Math.max(-s.max1, Math.min(s.max1, s.a1 + s.v1 * subDt));
 
-        const acc2 = (target2 - s.a2) * s.stiff - s.v2 * effDamp;
-        s.v2 += acc2 * dt;
-        s.a2 = Math.max(-s.max2, Math.min(s.max2, s.a2 + s.v2 * dt));
+          const acc2 = (target2 - s.a2) * s.stiff - s.v2 * effDamp;
+          s.v2 += acc2 * subDt;
+          s.a2 = Math.max(-s.max2, Math.min(s.max2, s.a2 + s.v2 * subDt));
+        }
 
         q1.setFromAxisAngle(s.axis1L, s.a1);
         q2.setFromAxisAngle(s.axis2L, s.a2);
