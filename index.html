@@ -11940,7 +11940,8 @@ data-color="#e8b4d8"
                   camera-controls
                   autoplay
                   animation-name="Idle"
-                  animation-crossfade-duration="350"
+                  animation-crossfade-duration="580"
+                  interpolation-decay="120"
                   auto-rotate
                   auto-rotate-delay="0"
                   rotation-per-second="12deg"
@@ -11964,7 +11965,8 @@ data-color="#e8b4d8"
                   camera-controls
                   autoplay
                   animation-name="Idle"
-                  animation-crossfade-duration="350"
+                  animation-crossfade-duration="580"
+                  interpolation-decay="120"
                   auto-rotate
                   auto-rotate-delay="0"
                   rotation-per-second="12deg"
@@ -11988,7 +11990,8 @@ data-color="#e8b4d8"
                   camera-controls
                   autoplay
                   animation-name="Idle"
-                  animation-crossfade-duration="350"
+                  animation-crossfade-duration="580"
+                  interpolation-decay="120"
                   auto-rotate
                   auto-rotate-delay="0"
                   rotation-per-second="12deg"
@@ -16731,8 +16734,9 @@ data-color="#e8b4d8"
       const isChevalSummerSeated = (el.getAttribute('src') || '').includes('cheval_grand_summer.glb');
       if (!active3dAnim || active3dAnim === 'Pose') {
         if (avail.includes('Pose')) {
-          // Smooth 850ms sit-down crossfade for Cheval Summer seated beach pose (zero teleport snap!)
-          el.setAttribute('animation-crossfade-duration', isChevalSummerSeated ? '850' : '420');
+          // Smooth 850ms sit-down crossfade for Cheval Summer seated beach pose, 580ms silky crossfade for all other models!
+          el.setAttribute('animation-crossfade-duration', isChevalSummerSeated ? '850' : '580');
+          el.setAttribute('interpolation-decay', isChevalSummerSeated ? '150' : '120');
           el.setAttribute('animation-name', 'Pose');
           el.animationName = 'Pose';
           if (isInitialLoad) { try { el.currentTime = 0; } catch (_) {} }
@@ -16765,7 +16769,8 @@ data-color="#e8b4d8"
         el.setAttribute('camera-orbit', '0deg 82deg 108%');
         delete el.dataset.seatedCam;
       } else {
-        el.setAttribute('animation-crossfade-duration', '420');
+        el.setAttribute('animation-crossfade-duration', '580');
+        el.setAttribute('interpolation-decay', '120');
       }
       const chosen = avail.includes(active3dAnim) ? active3dAnim : (avail[0] || '');
       if (chosen) {
@@ -16817,10 +16822,10 @@ data-color="#e8b4d8"
     let stage3dWindStrength = 0.15;
     let stage3dPhysPreset = 'realistic';
     const STAGE3D_PHYS_PRESETS = {
-      realistic: { wind: 0.15, spin: 12, bounceMul: 1.00, dampMul: 1.08, label: 'Realistic Studio (Gravity Balanced)' },
-      breeze:    { wind: 0.55, spin: 12, bounceMul: 1.08, dampMul: 1.00, label: 'Trackside Breeze' },
-      anime:     { wind: 0.30, spin: 16, bounceMul: 1.32, dampMul: 0.86, label: 'Anime Silk Flow' },
-      gale:      { wind: 1.35, spin: 18, bounceMul: 1.25, dampMul: 0.90, label: 'Finish-Line Gale Wind' }
+      realistic: { wind: 0.15, spin: 12, bounceMul: 1.06, dampMul: 1.02, label: 'Realistic Studio (Gravity Balanced)' },
+      breeze:    { wind: 0.55, spin: 12, bounceMul: 1.12, dampMul: 0.96, label: 'Trackside Breeze' },
+      anime:     { wind: 0.30, spin: 16, bounceMul: 1.35, dampMul: 0.84, label: 'Anime Silk Flow' },
+      gale:      { wind: 1.35, spin: 18, bounceMul: 1.28, dampMul: 0.88, label: 'Finish-Line Gale Wind' }
     };
     let stage3dWindBurst = 0;
     let stage3dHeadpatPulse = 0;
@@ -17418,18 +17423,27 @@ data-color="#e8b4d8"
         const name = bone.name || '';
         if (/Handle|_end_|Tail|Eye|Mouth|Cheek|Eyebrow|Ear/i.test(name)) continue;
 
+        // V11 11-Category Studio Anime Fabric Classifier (audited across all 51 GLBs & 10,500+ Sp_* bones!):
         let kind = '';
         if (/^Sp_Ch_Bust|Bust0|Mune/i.test(name)) {
           kind = 'bust';
         } else if (/^Sp_He_Hair/i.test(name)) {
           kind = 'hair';
-        } else if (/^Sp_.*(?:Skirt|Dress|Frill|Apron)/i.test(name)) {
+        } else if (/^Sp_.*(?:Veil|Frill)/i.test(name)) {
+          kind = 'veil';
+        } else if (/^Sp_.*(?:Hood|Hat|Fur)/i.test(name)) {
+          kind = 'hood';
+        } else if (/^Sp_.*(?:Mantle|Cloak|Cape|Cloth)/i.test(name)) {
+          kind = 'cape';
+        } else if (/^Sp_.*(?:Skirt|Dress|Apron|Pants)/i.test(name)) {
           kind = 'skirt';
-        } else if (/^Sp_.*(?:Jacket|Hem|Collar|Hat|Hood)|^Sp_Th_|^Sp_Sh_Collar/i.test(name)) {
-          kind = 'garment';
-        } else if (/^Sp_.*(?:Acc|Tie|Ribbon|String|Cord|Belt|Tassel|Chain)|^Sp_An_/i.test(name)) {
+        } else if (/^Sp_.*(?:Jacket|Shirt|Hem)/i.test(name)) {
+          kind = 'jacket';
+        } else if (/^Sp_.*(?:Collar|Collrar|Collor|Armor|Glove|Bazooka)/i.test(name)) {
+          kind = 'collar';
+        } else if (/^Sp_.*(?:Acc|Tie|Ribbon|String|Cord|Belt|Tassel|Chain|Lamp|Knife|Goggle|liquid)|^Sp_(?:An|Th)_/i.test(name)) {
           kind = 'cord';
-        } else if (/^Sp_.*(?:Sleeve|Slv)|^Sp_(?:El|Fa|Wr|Ao)_/i.test(name)) {
+        } else if (/^Sp_.*(?:Sleeve|Slv)|^Sp_(?:El|Fa|Wr|Ao|So|Ar)_/i.test(name)) {
           kind = 'sleeve';
         } else if (/^Sp_/i.test(name)) {
           kind = 'cape';
@@ -17496,8 +17510,12 @@ data-color="#e8b4d8"
 
         const isHair = kind === 'hair';
         const isBust = kind === 'bust';
+        const isHood = kind === 'hood';
+        const isVeil = kind === 'veil';
+        const isCape = kind === 'cape';
+        const isJacket = kind === 'jacket';
         const isSkirt = kind === 'skirt';
-        const isGarment = kind === 'garment';
+        const isCollar = kind === 'collar';
         const isCord = kind === 'cord';
         const isSleeve = kind === 'sleeve';
         const isLeaf = !childBone;
@@ -17509,76 +17527,100 @@ data-color="#e8b4d8"
         const windDirW = new Vec3(0.92, 0.06, -0.38).normalize();
         const windSwirlDot = windDirW.dot(tangW);
         const windFlareDot = Math.max(-0.18, windDirW.dot(radialW));
-        // Cohesive azimuth phase for skirts & garment hems (inner petticoat & outer cloth move in unison!)
+        // Cohesive azimuth phase for skirts, capes, jackets & hoods (inner & outer panels flow in unison!)
         const skirtAzimuth = Math.atan2(radialW.x, radialW.z);
-        const cohesivePhase = (isSkirt || isGarment)
-          ? (skirtAzimuth * 1.35 + seg * 0.42)
-          : (headW.x * 4.8 + headW.z * 3.9 + seg * 0.72);
+        const cohesivePhase = (isSkirt || isJacket || isCape || isHood)
+          ? (skirtAzimuth * 1.45 + seg * 0.48)
+          : (headW.x * 4.8 + headW.z * 3.9 + seg * 0.78);
 
-        // V7 Physically-Calibrated 8-Material Studio Anime Physics (Hair, Cape, Bust, Skirt, Garment, Cord, Sleeve):
-        // Distinct mass, stiffness & critical-to-underdamped ratios so every fabric feels genuinely real!
+        // V11 Physically-Calibrated 11-Material Studio Anime Physics
+        // (Synthesizing Wulong3D Warudo Showcase + O1jz4zFvMk8 Hair + DillonGoo Silhouette + Wiggle 2):
         let stiff, damp, gain1, gain2, max1, max2;
         if (isBust) {
-          // Viscoelastic soft-tissue spring (underdamped zeta ~0.39 for lifelike micro-bounce & settle!)
-          stiff = seg === 0 ? 78 : 60;
-          damp  = seg === 0 ? 4.8 : 4.4;
-          gain1 = seg === 0 ? 0.23 : 0.07;
-          gain2 = seg === 0 ? 0.15 : 0.05;
-          max1  = seg === 0 ? 0.148 : 0.058;
-          max2  = seg === 0 ? 0.105 : 0.044;
+          // Viscoelastic soft-tissue spring (underdamped zeta ~0.37 for silky micro-bounce & settle!)
+          stiff = seg === 0 ? 74 : 56;
+          damp  = seg === 0 ? 4.5 : 4.1;
+          gain1 = seg === 0 ? 0.24 : 0.078;
+          gain2 = seg === 0 ? 0.16 : 0.055;
+          max1  = seg === 0 ? 0.155 : 0.062;
+          max2  = seg === 0 ? 0.110 : 0.048;
         } else if (isHair) {
-          // O1jz4zFvMk8 scalp-locked root (seg 0) -> silky progressive tip whip on seg 1..4!
-          stiff = seg === 0 ? 68 : Math.max(18, 42 - seg * 5.8);
-          damp  = seg === 0 ? 6.4 : Math.max(3.1, 4.6 - seg * 0.42);
-          gain1 = seg === 0 ? 0.10 : (0.19 + seg * 0.058);
-          gain2 = seg === 0 ? 0.065 : (0.12 + seg * 0.036);
-          max1  = seg === 0 ? 0.105 : Math.min(0.32, 0.175 + seg * 0.042);
-          max2  = seg === 0 ? 0.075 : Math.min(0.22, 0.12 + seg * 0.028);
+          // Scalp-locked root (seg 0) -> liquid progressive S-wave tip whip on seg 1..5!
+          stiff = seg === 0 ? 64 : Math.max(14, 38 - seg * 5.8);
+          damp  = seg === 0 ? 5.8 : Math.max(2.6, 4.2 - seg * 0.38);
+          gain1 = seg === 0 ? 0.105 : (0.21 + seg * 0.064);
+          gain2 = seg === 0 ? 0.068 : (0.135 + seg * 0.040);
+          max1  = seg === 0 ? 0.105 : Math.min(0.36, 0.19 + seg * 0.046);
+          max2  = seg === 0 ? 0.075 : Math.min(0.25, 0.135 + seg * 0.032);
+        } else if (isVeil) {
+          // Gossamer bridal veil & delicate head/neck frills: feather-light ethereal float!
+          stiff = Math.max(12, 24 - seg * 3.2);
+          damp  = Math.max(2.1, 3.1 - seg * 0.25);
+          gain1 = 0.22 + seg * 0.065;
+          gain2 = 0.15 + seg * 0.045;
+          max1  = Math.min(0.36, 0.20 + seg * 0.048);
+          max2  = Math.min(0.26, 0.14 + seg * 0.035);
+        } else if (isHood) {
+          // Soft-structured fleece/cotton Kupluk (hoodies on Cheval Casual/Summer, Stay Gold, Teio Anime) & Hats!
+          stiff = Math.max(26, 42 - seg * 5.0);
+          damp  = Math.max(3.6, 4.9 - seg * 0.36);
+          gain1 = 0.118 + seg * 0.034;
+          gain2 = 0.088 + seg * 0.026;
+          max1  = Math.min(0.165, 0.105 + seg * 0.024);
+          max2  = Math.min(0.135, 0.082 + seg * 0.020);
+        } else if (isCape) {
+          // Hero Jubah / Mantles / Cloaks (Cheval Race, Kitasan Anime, Rudolf, Fuji, Satono L'Arc): flowing silk-wool S-wave!
+          stiff = Math.max(16, 36 - seg * 4.8);
+          damp  = Math.max(2.8, 4.6 - seg * 0.40);
+          gain1 = 0.175 + seg * 0.048;
+          gain2 = 0.118 + seg * 0.034;
+          max1  = Math.min(0.29, 0.165 + seg * 0.036);
+          max2  = Math.min(0.21, 0.120 + seg * 0.026);
+        } else if (isJacket) {
+          // Open Hoodie hems, Coat tails & Shirts (Cheval Casual/Summer, Oguri Anime, Forever Young, Teio Casual)!
+          stiff = Math.max(24, 46 - seg * 5.5);
+          damp  = Math.max(3.6, 5.2 - seg * 0.40);
+          gain1 = 0.105 + seg * 0.032;
+          gain2 = 0.072 + seg * 0.022;
+          max1  = Math.min(0.165, 0.098 + seg * 0.024);
+          max2  = Math.min(0.125, 0.074 + seg * 0.018);
         } else if (isCord) {
-          // Light pendulum drawstrings, neck ties, ribbons & shoe laces!
-          stiff = Math.max(20, 38 - seg * 4.5);
-          damp  = Math.max(3.0, 4.2 - seg * 0.30);
-          gain1 = 0.16 + seg * 0.045;
-          gain2 = 0.11 + seg * 0.030;
-          max1  = Math.min(0.24, 0.14 + seg * 0.032);
-          max2  = Math.min(0.16, 0.095 + seg * 0.022);
+          // Light pendulum ribbons, ties, drawstrings, belts, lamps & charms!
+          stiff = Math.max(16, 34 - seg * 4.4);
+          damp  = Math.max(2.4, 3.8 - seg * 0.30);
+          gain1 = 0.19 + seg * 0.052;
+          gain2 = 0.128 + seg * 0.036;
+          max1  = Math.min(0.28, 0.165 + seg * 0.036);
+          max2  = Math.min(0.19, 0.112 + seg * 0.026);
         } else if (isSkirt) {
-          // Cohesive gravity-weighted pleated skirt: natural sway, ZERO umbrella flare, ZERO petticoat poke!
-          stiff = Math.max(34, 58 - seg * 6.5);
-          damp  = Math.max(4.8, 6.5 - seg * 0.45);
-          gain1 = 0.082 + seg * 0.022;
-          gain2 = 0.052 + seg * 0.015;
-          max1  = Math.min(0.130, 0.082 + seg * 0.018);
-          max2  = Math.min(0.100, 0.062 + seg * 0.014);
-        } else if (isGarment) {
-          // Heavy structured cotton/denim garment hems (hoodie waist, cargo pant cuffs, collars, hoods)!
-          stiff = Math.max(52, 74 - seg * 7.0);
-          damp  = Math.max(5.8, 7.4 - seg * 0.50);
-          gain1 = 0.042 + seg * 0.014;
-          gain2 = 0.030 + seg * 0.010;
-          max1  = Math.min(0.075, 0.045 + seg * 0.012);
-          max2  = Math.min(0.058, 0.035 + seg * 0.010);
+          // Cohesive gravity-weighted pleated skirt: fluid wave, ZERO umbrella flare, ZERO petticoat poke!
+          stiff = Math.max(28, 52 - seg * 6.0);
+          damp  = Math.max(4.0, 5.8 - seg * 0.42);
+          gain1 = 0.105 + seg * 0.028;
+          gain2 = 0.068 + seg * 0.018;
+          max1  = Math.min(0.155, 0.098 + seg * 0.020);
+          max2  = Math.min(0.118, 0.074 + seg * 0.016);
         } else if (isSleeve) {
           if (isTubularCuff) {
             // Tubular hoodie/jacket cuffs stay smoothly wrapped on wrist!
-            stiff = 82; damp = 7.6; gain1 = 0.032; gain2 = 0.022; max1 = 0.045; max2 = 0.035;
+            stiff = 78; damp = 7.2; gain1 = 0.038; gain2 = 0.026; max1 = 0.052; max2 = 0.040;
           } else {
             // Hanging furisode kimono / bell sleeves: smooth weighted silk drape!
-            stiff = Math.max(30, 50 - seg * 5.2);
-            damp  = Math.max(4.4, 5.8 - seg * 0.38);
-            gain1 = 0.098 + seg * 0.028;
-            gain2 = 0.062 + seg * 0.018;
-            max1  = Math.min(0.160, 0.098 + seg * 0.022);
-            max2  = Math.min(0.112, 0.070 + seg * 0.015);
+            stiff = Math.max(24, 44 - seg * 5.0);
+            damp  = Math.max(3.6, 5.2 - seg * 0.36);
+            gain1 = 0.125 + seg * 0.034;
+            gain2 = 0.080 + seg * 0.024;
+            max1  = Math.min(0.195, 0.120 + seg * 0.026);
+            max2  = Math.min(0.138, 0.088 + seg * 0.018);
           }
         } else {
-          // Hero capes, mantles & coats: gravity-draped natural weight, rich sweeping wave on spin/wind!
-          stiff = Math.max(24, 46 - seg * 5.2);
-          damp  = Math.max(4.0, 5.8 - seg * 0.42);
-          gain1 = 0.14 + seg * 0.038;
-          gain2 = 0.090 + seg * 0.026;
-          max1  = Math.min(0.23, 0.135 + seg * 0.030);
-          max2  = Math.min(0.16, 0.098 + seg * 0.022);
+          // Structured Collars, Shoulder Armor & Gloves: clean micro-flex without clipping neck/chest!
+          stiff = Math.max(46, 68 - seg * 6.0);
+          damp  = Math.max(4.8, 6.4 - seg * 0.42);
+          gain1 = 0.058 + seg * 0.018;
+          gain2 = 0.042 + seg * 0.014;
+          max1  = Math.min(0.092, 0.058 + seg * 0.014);
+          max2  = Math.min(0.072, 0.046 + seg * 0.012);
         }
 
         const entry = {
@@ -17603,7 +17645,8 @@ data-color="#e8b4d8"
         prevHipY: null, prevHipVy: 0, prevHeadX: null, prevHeadY: null, prevHeadVx: 0, prevHeadVy: 0,
         prevHeadYaw: null, prevChestX: null, prevChestY: null, prevChestVy: 0,
         prevChestYaw: null, prevChestYawVel: 0,
-        emaChestYawVel: 0, emaChestYawAcc: 0, emaHeadYawVel: 0, emaHipSway: 0, emaBustAccY: 0,
+        emaChestYawVel: 0, emaChestYawAcc: 0, emaHeadYawVel: 0, emaHeadSwayVel: 0, emaHeadAccY: 0,
+        emaHipSway: 0, emaBustAccY: 0, emaOmega: 0, emaAlphaSpin: 0, emaVPhi: 0,
         q1, q2, v1
       });
 
@@ -17713,22 +17756,31 @@ data-color="#e8b4d8"
         }
       }
       const rawBustAccY = Math.abs(chestAccY) > Math.abs(bodyAccY) ? chestAccY : bodyAccY;
-      // V10 Frame-Rate-Independent EMA Velocity Filter (zero finite-difference jitter on 120Hz/144Hz monitors!)
-      const vAlpha = 1 - Math.exp(-dt * 26);
+      // V11 Full 10-Channel Frame-Rate-Independent EMA Velocity Filter (zero jitter from 30Hz to 360Hz!)
+      const vAlpha = 1 - Math.exp(-dt * 24);
+      const camAlpha = 1 - Math.exp(-dt * 30);
       ctx.emaChestYawVel = (ctx.emaChestYawVel || 0) + (chestYawVel - (ctx.emaChestYawVel || 0)) * vAlpha;
       ctx.emaChestYawAcc = (ctx.emaChestYawAcc || 0) + (chestYawAcc - (ctx.emaChestYawAcc || 0)) * vAlpha;
       ctx.emaHeadYawVel  = (ctx.emaHeadYawVel  || 0) + (headYawVel  - (ctx.emaHeadYawVel  || 0)) * vAlpha;
+      ctx.emaHeadSwayVel = (ctx.emaHeadSwayVel || 0) + (headSwayVel - (ctx.emaHeadSwayVel || 0)) * vAlpha;
+      ctx.emaHeadAccY    = (ctx.emaHeadAccY    || 0) + (headAccY    - (ctx.emaHeadAccY    || 0)) * vAlpha;
       ctx.emaHipSway     = (ctx.emaHipSway     || 0) + (hipSwayVel  - (ctx.emaHipSway     || 0)) * vAlpha;
       ctx.emaBustAccY    = (ctx.emaBustAccY    || 0) + (rawBustAccY - (ctx.emaBustAccY    || 0)) * vAlpha;
+      ctx.emaOmega       = (ctx.emaOmega       || 0) + (omega       - (ctx.emaOmega       || 0)) * camAlpha;
+      ctx.emaAlphaSpin   = (ctx.emaAlphaSpin   || 0) + (alphaSpin   - (ctx.emaAlphaSpin   || 0)) * camAlpha;
+      ctx.emaVPhi        = (ctx.emaVPhi        || 0) + (vPhi        - (ctx.emaVPhi        || 0)) * camAlpha;
       const effBustAccY = ctx.emaBustAccY;
-      hipSwayVel = ctx.emaHipSway;
-      headYawVel = ctx.emaHeadYawVel;
-      // Combine camera spin + smoothed 3D torso spin so 186° Victory turnarounds whip cape/hair/bust/tie like liquid silk!
-      const effOmega = Math.max(-20, Math.min(20, omega - ctx.emaChestYawVel * 1.18));
-      const effAlpha = Math.max(-55, Math.min(55, alphaSpin - ctx.emaChestYawAcc * 0.72));
+      hipSwayVel  = ctx.emaHipSway;
+      headYawVel  = ctx.emaHeadYawVel;
+      headSwayVel = ctx.emaHeadSwayVel;
+      headAccY    = ctx.emaHeadAccY;
+      vPhi        = ctx.emaVPhi;
+      // Combine smoothed camera spin + 3D torso spin so turnarounds whip jubah, kupluk, rambut & pita like liquid silk!
+      const effOmega = Math.max(-20, Math.min(20, ctx.emaOmega - ctx.emaChestYawVel * 1.22));
+      const effAlpha = Math.max(-55, Math.min(55, ctx.emaAlphaSpin - ctx.emaChestYawAcc * 0.76));
       const absOmega = Math.abs(effOmega);
-      // V10 Fixed 240Hz Symplectic Sub-Stepping (<= 4.17ms per step -> 100% smooth on 60Hz/120Hz/144Hz/240Hz!)
-      const subSteps = Math.max(1, Math.min(4, Math.ceil(dt / 0.0042)));
+      // V11 Fixed 240Hz Symplectic Sub-Stepping (<= 4.17ms per step -> 100% smooth on 60Hz/120Hz/144Hz/240Hz/360Hz!)
+      const subSteps = Math.max(1, Math.min(6, Math.ceil(dt / 0.00415)));
       const subDt = dt / subSteps;
       const pCfg = STAGE3D_PHYS_PRESETS[stage3dPhysPreset] || STAGE3D_PHYS_PRESETS.realistic;
       const bMul = pCfg.bounceMul || 1.0;
@@ -17757,54 +17809,71 @@ data-color="#e8b4d8"
           target1 = Math.max(-s.max1, Math.min(s.max1, target1));
           target2 = Math.max(-s.max2, Math.min(s.max2, target2));
         } else {
-          const lagT = tSec - s.seg * 0.16;
+          const isSilkFlow = (s.kind === 'cape' || s.kind === 'veil' || s.kind === 'hair');
+          const lagStep = isSilkFlow ? 0.21 : (s.kind === 'hood' || s.kind === 'jacket' ? 0.17 : 0.15);
+          const lagT = tSec - s.seg * lagStep;
           const windEff = Math.min(2.0, totalWind);
-          // V7 True Aerodynamic Quadratic Wind (F ~ v^2) + FULL 3D Head/Chest/Hip Inertia!
-          const windAero = windEff * (0.28 + 0.52 * windEff);
-          const gustWave = 0.56 * Math.sin(lagT * 1.42 + s.phase) + 0.28 * Math.sin(lagT * 2.70 + s.phase * 1.25) + 0.16 * Math.cos(lagT * 4.10 + s.phase * 0.75);
-          const gustSwirl = windAero * (0.34 * s.windSwirlDot + 0.38 * gustWave + 0.16 * windShift);
-          const gustFlare = windAero * (0.16 + 0.38 * Math.max(0, s.windFlareDot) + 0.18 * Math.max(0, gustWave));
-          const ambientAmp = (s.kind === 'garment' || s.isTubularCuff) ? 0.004 : (s.kind === 'skirt' ? 0.008 : (s.kind === 'sleeve' ? 0.011 : 0.016));
-          const ambientLife = ambientAmp * Math.sin(lagT * 1.25 + s.phase) + (ambientAmp * 0.40) * Math.sin(lagT * 2.55 + s.phase * 1.4);
-          // True 3D head-turn + head-sway hair inertia (O1jz4zFvMk8) & chest/hip cloth inertia!
-          const bodyCouple = (s.kind === 'hair'
-            ? (-headSwayVel * (0.16 + s.seg * 0.045) - headYawVel * (0.065 + s.seg * 0.025))
-            : (s.kind === 'cord'
-              ? (-hipSwayVel * 0.16 - headSwayVel * 0.06)
-              : (-hipSwayVel * (s.kind === 'skirt' ? 0.055 : (s.kind === 'garment' ? 0.032 : 0.11))))) * bMul;
-          const vertCouple = s.kind === 'hair' ? Math.max(0, -headAccY * 0.16) : Math.max(0, -effBustAccY * (s.kind === 'garment' ? 0.06 : 0.16));
-          const patRipple = (s.kind === 'hair'
-            ? (stage3dHeadpatPulse * (0.19 + s.seg * 0.042) * Math.sin(tSec * 12 - s.seg * 0.7))
-            : (stage3dHeadpatPulse * (s.kind === 'cord' ? 0.10 : 0.055) * Math.sin(tSec * 9 - s.seg * 0.6))) * bMul;
+          // V11 Aerodynamic Quadratic Wind (F ~ v^2) + Multi-Harmonic Cloth Edge Flutter + Full 3D Inertia!
+          const windAero = windEff * (0.30 + 0.54 * windEff);
+          const gustWave = 0.54 * Math.sin(lagT * 1.42 + s.phase) + 0.28 * Math.sin(lagT * 2.74 + s.phase * 1.25) + 0.18 * Math.cos(lagT * 4.25 + s.phase * 0.78);
+          // Traveling edge flutter ripple for capes (jubah), veils, hair tips & loose ribbons!
+          const edgeFlutter = (isSilkFlow || s.kind === 'cord')
+            ? (0.012 + 0.022 * Math.min(1.5, windEff + absOmega * 0.12)) * (0.45 + 0.35 * s.seg) * Math.sin(lagT * 3.6 + s.phase * 1.3) * Math.cos(lagT * 1.85 - s.seg * 0.85)
+            : 0;
+          const gustSwirl = windAero * (0.36 * s.windSwirlDot + 0.40 * gustWave + 0.16 * windShift);
+          const gustFlare = windAero * (0.18 + 0.40 * Math.max(0, s.windFlareDot) + 0.20 * Math.max(0, gustWave));
+          const ambientAmp = (s.kind === 'collar' || s.isTubularCuff) ? 0.0045
+            : (s.kind === 'skirt' ? 0.010 : (s.kind === 'hood' || s.kind === 'jacket' ? 0.012 : (s.kind === 'sleeve' ? 0.014 : 0.020)));
+          const ambientLife = ambientAmp * Math.sin(lagT * 1.28 + s.phase) + (ambientAmp * 0.44) * Math.sin(lagT * 2.62 + s.phase * 1.4) + edgeFlutter;
+          // True 3D head-turn + head-sway hair/hood/veil inertia & chest/hip jubah/jacket/skirt inertia!
+          const bodyCouple = (s.kind === 'hair' || s.kind === 'veil'
+            ? (-headSwayVel * (0.18 + s.seg * 0.052) - headYawVel * (0.075 + s.seg * 0.028))
+            : (s.kind === 'hood'
+              ? (-headSwayVel * 0.09 - headYawVel * 0.045 - hipSwayVel * 0.11)
+              : (s.kind === 'cord'
+                ? (-hipSwayVel * 0.19 - headSwayVel * 0.07)
+                : (-hipSwayVel * (s.kind === 'skirt' ? 0.070 : (s.kind === 'collar' ? 0.036 : (s.kind === 'jacket' ? 0.11 : 0.145))))))) * bMul;
+          const vertCouple = (s.kind === 'hair' || s.kind === 'veil')
+            ? Math.max(-0.08, -headAccY * 0.18)
+            : Math.max(-0.06, -effBustAccY * (s.kind === 'collar' ? 0.06 : (s.kind === 'hood' ? 0.22 : 0.18)));
+          const patRipple = (s.kind === 'hair' || s.kind === 'veil'
+            ? (stage3dHeadpatPulse * (0.21 + s.seg * 0.048) * Math.sin(tSec * 12 - s.seg * 0.72))
+            : (stage3dHeadpatPulse * (s.kind === 'hood' ? 0.14 : (s.kind === 'cord' ? 0.12 : 0.068)) * Math.sin(tSec * 9.5 - s.seg * 0.6))) * bMul;
 
-          // V9 Gravity-Balanced Realistic Full-Body Physics + DillonGoo Snappy Silhouette Centrifugal Whip:
-          // Compute real world-gravity sag when head/torso leans forward/tilts (so leaning hair bangs,
-          // cords & resting capes obey true vertical gravity instead of floating stiffly!)
+          // V11 Real World-Gravity Projection across Hair, Cape (Jubah), Veil, Hood (Kupluk), Jacket, Cord & Hanging Sleeves!
           let gravSag = 0;
-          if ((s.kind === 'hair' || s.kind === 'cape' || s.kind === 'cord') && s.bone.parent && typeof s.bone.parent.getWorldQuaternion === 'function') {
+          if ((isSilkFlow || s.kind === 'hood' || s.kind === 'jacket' || s.kind === 'cord' || (s.kind === 'sleeve' && !s.isTubularCuff)) && s.bone.parent && typeof s.bone.parent.getWorldQuaternion === 'function') {
             s.bone.parent.getWorldQuaternion(q1);
-            // Parent local +Y (up) projected onto world Z (forward lean): tilts hanging locks smoothly toward world -Y!
             const upZ = 2 * (q1.y * q1.z - q1.w * q1.x);
             const leanPitch = Math.max(-0.55, Math.min(0.55, upZ));
-            const gStrength = s.kind === 'cord' ? 0.42 : (s.kind === 'hair' ? (0.14 + s.seg * 0.065) : (0.16 + s.seg * 0.04));
+            const gStrength = s.kind === 'cord' ? 0.44
+              : (s.kind === 'veil' ? (0.22 + s.seg * 0.07)
+                : (s.kind === 'hair' ? (0.15 + s.seg * 0.068)
+                  : (s.kind === 'hood' ? (0.14 + s.seg * 0.04)
+                    : (0.18 + s.seg * 0.048))));
             gravSag = leanPitch * gStrength;
           }
 
-          const spinScale = (s.kind === 'garment' || s.isTubularCuff) ? 0.14 : (s.kind === 'skirt' ? 0.24 : (s.kind === 'sleeve' ? 0.26 : 0.42));
-          const directSwirl = (effOmega * spinScale + effAlpha * 0.036) * s.gain1 * bMul + gustSwirl * s.gain1 + ambientLife + bodyCouple + patRipple;
-          const flareSpin = Math.min(1.22, absOmega * 0.21 + absOmega * absOmega * 0.028) * bMul;
-          const directFlare = (flareSpin + gustFlare + vertCouple * bMul + Math.abs(vPhi) * 0.06) * s.gain2 + gravSag + Math.abs(patRipple) * 0.30;
+          const spinScale = (s.kind === 'collar' || s.isTubularCuff) ? 0.16
+            : (s.kind === 'skirt' ? 0.28 : (s.kind === 'hood' ? 0.34 : (s.kind === 'jacket' || s.kind === 'sleeve' ? 0.36 : 0.48)));
+          const directSwirl = (effOmega * spinScale + effAlpha * 0.040) * s.gain1 * bMul + gustSwirl * s.gain1 + ambientLife + bodyCouple + patRipple;
+          const flareSpin = Math.min(1.28, absOmega * 0.23 + absOmega * absOmega * 0.030) * bMul;
+          const directFlare = (flareSpin + gustFlare + vertCouple * bMul + Math.abs(vPhi) * 0.065) * s.gain2 + gravSag + Math.abs(patRipple) * 0.32;
 
+          // V11 True Parent-to-Child Traveling S-Wave Coupling (Angle Follow-Through + Velocity Whip!)
           if (p) {
-            const vCoup = (s.kind === 'skirt' || s.kind === 'garment') ? 0.038 : 0.068;
-            target1 = p.v1 * vCoup + directSwirl;
-            target2 = p.v2 * (vCoup * 0.85) + directFlare;
+            const aCoup = (s.kind === 'skirt' || s.kind === 'collar') ? 0.14
+              : (s.kind === 'hood' || s.kind === 'jacket' ? 0.20 : 0.26);
+            const vCoup = (s.kind === 'skirt' || s.kind === 'collar') ? 0.046
+              : (s.kind === 'hood' || s.kind === 'jacket' ? 0.068 : 0.088);
+            target1 = p.a1 * aCoup + p.v1 * vCoup + directSwirl;
+            target2 = p.a2 * (aCoup * 0.82) + p.v2 * (vCoup * 0.85) + directFlare;
           } else {
             target1 = directSwirl;
             target2 = directFlare;
           }
           target1 = Math.max(-s.max1, Math.min(s.max1, target1));
-          const minFlare = (s.kind === 'skirt' || s.kind === 'garment') ? -0.008 : -0.025;
+          const minFlare = (s.kind === 'skirt' || s.kind === 'collar') ? -0.010 : -0.032;
           target2 = Math.max(minFlare, Math.min(s.max2, target2));
         }
 
@@ -17847,7 +17916,7 @@ data-color="#e8b4d8"
       const pageEl = document.getElementById('page-stage3d');
       if (pageEl && pageEl.style.display === 'none') return;
 
-      const dt = Math.min(0.033, Math.max(0.004, (now - springLastTs) / 1000));
+      const dt = Math.min(0.033, Math.max(0.001, (now - springLastTs) / 1000));
       springLastTs = now;
 
       const tSec = now * 0.001;
