@@ -1383,6 +1383,7 @@
       padding: 0;
       background: rgba(246, 247, 254, 0.98);
       backdrop-filter: blur(12px);
+      flex-direction: column;
       align-items: stretch;
       justify-content: flex-start;
       overflow-y: auto;
@@ -1392,10 +1393,12 @@
     }
     #characterModal .character-modal-content {
       margin: 0;
+      flex: 0 0 auto;
       width: 100%;
+      height: auto;
       max-width: none;
       max-height: none;
-      min-height: 100vh;
+      min-height: 100%;
       border-radius: 0;
       border: none;
       box-shadow: none;
@@ -1491,8 +1494,8 @@
     .char-official-grid {
       display: grid;
       grid-template-columns: minmax(0, 52%) minmax(0, 48%);
-      flex: 1;
-      min-height: calc(100vh - 110px);
+      flex: 1 0 auto;
+      align-items: stretch;
       width: 100%;
     }
 
@@ -1500,13 +1503,14 @@
     #characterModal .character-modal-left {
       width: 100%;
       min-height: 760px;
-      padding: 68px 36px 34px 52px;
+      padding: 76px 36px 40px 76px;
       background: #ffffff !important;
       position: relative;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: space-between;
+      justify-content: flex-start;
+      gap: 24px;
       overflow: hidden;
     }
     #characterModal .character-modal-left::before { display: none; }
@@ -1545,13 +1549,13 @@
       position: relative;
       z-index: 2;
       width: 100%;
-      flex: 1;
+      flex: 0 0 auto;
       min-height: 460px;
       max-height: 680px;
       display: flex;
       align-items: center;
       justify-content: center;
-      margin: 6px auto 12px;
+      margin: 6px auto 0;
     }
     #characterModal #modalCharacterImg {
       position: relative;
@@ -1734,28 +1738,42 @@
       max-height: none !important;
       transition: transform 0.6s cubic-bezier(0.19, 1, 0.22, 1);
     }
+    .outfit-circle-avatar img.is-fullbody-thumb {
+      object-fit: cover;
+      object-position: 50% 6%;
+      transform: scale(1.0);
+    }
     .outfit-circle-item:hover .outfit-circle-avatar img { transform: scale(1.13); }
+    .outfit-circle-item:hover .outfit-circle-avatar img.is-fullbody-thumb { transform: scale(1.14); }
+    .outfit-circle-avatar img.is-3d-portrait {
+      object-fit: contain;
+      object-position: 50% 50%;
+      transform: scale(1.02);
+    }
+    .outfit-circle-item:hover .outfit-circle-avatar img.is-3d-portrait { transform: scale(1.14); }
     .outfit-3d-tag {
       position: absolute;
-      top: 4px; right: 4px;
-      z-index: 3;
+      top: -3px; right: -2px;
+      z-index: 7;
       background: linear-gradient(135deg, #ec4899, #7c3aed);
       color: #fff;
       font-family: var(--font-display);
       font-weight: 900;
       font-size: 9px;
-      padding: 1px 5px;
+      padding: 2px 6px;
       border-radius: 999px;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+      border: 1.5px solid #ffffff;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
       letter-spacing: 0.04em;
+      pointer-events: none;
     }
     .outfit-ribbon-lbl {
       position: relative;
       z-index: 4;
       margin-top: -13px;
       min-width: 82px;
-      max-width: 96px;
-      padding: 2px 11px 2px 8px;
+      max-width: 112px;
+      padding: 3px 13px 3px 9px;
       background: var(--char-main);
       color: #ffffff;
       font-family: var(--font-display);
@@ -1764,8 +1782,6 @@
       letter-spacing: 0.02em;
       text-align: center;
       white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
       clip-path: polygon(0 0, 0 100%, 100% 100%, calc(100% - 7px) 50%, 100% 0);
       box-shadow: 0 3px 8px rgba(15, 23, 42, 0.18);
       transition: background 0.22s;
@@ -1777,7 +1793,7 @@
     /* RIGHT INFO COLUMN: Subtle Faceted Lavender-White Background + Official Typography */
     #characterModal .character-modal-right {
       width: 100%;
-      padding: 74px 68px 44px 56px;
+      padding: 76px 76px 44px 52px;
       background:
         linear-gradient(135deg, rgba(140, 131, 255, 0.07) 0%, transparent 45%, rgba(51, 118, 210, 0.06) 100%),
         repeating-linear-gradient(118deg, rgba(140, 131, 255, 0.03) 0px, rgba(140, 131, 255, 0.03) 80px, transparent 80px, transparent 170px),
@@ -1954,16 +1970,16 @@
     #characterModal .stat-rank-val { background: rgba(51, 118, 210, 0.09); color: #141414; font-size: 13px; }
     #characterModal .birthday-row { display: none; }
 
-    /* Official 16:9 Character Highlight Preview Card (matching umamusume.com Movie Card!) */
+    /* Official Framed Card Art Showcase (100% UN-CROPPED full Card Art over blurred ambient fill!) */
     .char-official-media-card {
       position: relative;
       width: 100%;
-      aspect-ratio: 16 / 9;
-      border-radius: 10px;
+      height: 320px;
+      border-radius: 12px;
       border: 3px solid var(--char-main);
       overflow: hidden;
-      background: linear-gradient(125deg, var(--char-main) 0%, #162244 65%, var(--char-sub) 100%);
-      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.18);
+      background: linear-gradient(125deg, var(--char-main) 0%, #101935 65%, var(--char-sub) 100%);
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.22);
       margin-bottom: 24px;
       cursor: pointer;
       display: flex;
@@ -1971,27 +1987,61 @@
       padding: 14px 16px;
       transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
-    .char-official-media-card:hover { box-shadow: 0 12px 28px rgba(15, 23, 42, 0.26); }
+    .char-official-media-card:hover { box-shadow: 0 14px 32px rgba(15, 23, 42, 0.30); }
+    .char-official-media-card .comc-bg-blur {
+      position: absolute;
+      inset: -16px;
+      width: calc(100% + 32px);
+      height: calc(100% + 32px);
+      object-fit: cover;
+      object-position: 50% 25%;
+      filter: blur(18px) brightness(0.55) saturate(1.25);
+      pointer-events: none;
+    }
     .char-official-media-card .comc-bg {
       position: absolute;
       inset: 0;
-      width: 100%; height: 100%;
-      object-fit: cover;
-      object-position: 50% 18%;
-      opacity: 0.88;
-      transition: transform 0.65s cubic-bezier(0.19, 1, 0.22, 1);
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center center;
+      z-index: 1;
+      filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.45));
+      transition: transform 0.55s cubic-bezier(0.19, 1, 0.22, 1);
     }
-    .char-official-media-card:hover .comc-bg { transform: scale(1.07); }
+    .char-official-media-card:hover .comc-bg { transform: scale(1.03); }
     .char-official-media-card::after {
       content: '';
       position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, rgba(15, 23, 42, 0.05) 35%, rgba(10, 16, 36, 0.84) 100%);
+      left: 0; right: 0; bottom: 0;
+      height: 44%;
+      z-index: 2;
+      background: linear-gradient(180deg, rgba(10, 16, 36, 0) 0%, rgba(10, 16, 36, 0.86) 100%);
       pointer-events: none;
+    }
+    .comc-cardart-pill {
+      position: absolute;
+      top: 10px; right: 10px;
+      z-index: 4;
+      border: 1.5px solid rgba(255, 255, 255, 0.55);
+      background: rgba(12, 18, 42, 0.72);
+      backdrop-filter: blur(6px);
+      color: #ffffff;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 11px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .comc-cardart-pill:hover {
+      background: var(--char-main);
+      border-color: #ffffff;
     }
     .comc-caption {
       position: relative;
-      z-index: 2;
+      z-index: 3;
       max-width: 78%;
       color: #ffffff;
     }
@@ -2088,12 +2138,20 @@
 
     /* Official Centered Bottom "« Return to Characters" Lavender Button */
     .char-official-footer {
+      position: relative;
+      z-index: 8;
+      flex: 0 0 auto;
       width: 100%;
-      padding: 26px 20px 38px;
+      padding: 28px 20px 44px;
       display: flex;
       justify-content: center;
       align-items: center;
-      background: linear-gradient(180deg, transparent, rgba(140, 131, 255, 0.08));
+      background: #f2f4fd;
+      border-top: 1px solid rgba(140, 131, 255, 0.18);
+    }
+    body.dark-mode .char-official-footer {
+      background: #0b1226;
+      border-top-color: rgba(140, 131, 255, 0.22);
     }
     .char-return-btn {
       position: relative;
@@ -2849,20 +2907,18 @@
     }
 
     @media (max-width: 780px) {
-      .character-modal, .pedigree-modal { padding: 10px; }
-      .character-modal-content {
+      .pedigree-modal { padding: 10px; }
+      .pedigree-modal .character-modal-content {
         flex-direction: column; max-height: 92vh; overflow-y: auto;
         -webkit-overflow-scrolling: touch; border-radius: 18px;
       }
-      .character-modal-left {
+      .pedigree-modal .character-modal-left {
         width: 100%; min-height: 220px; flex-shrink: 0; padding: 16px 16px 14px 30px;
       }
-      .character-modal-left img { max-height: 195px; }
-      .character-modal-right { width: 100%; padding: 18px 16px 22px; overflow-y: visible; }
-      .character-modal-right h2 { font-size: 22px; line-height: 1.15; }
-      .character-close { top: 10px; right: 10px; z-index: 20; }
-      .modal-vertical-quote { left: 8px; top: 14px; bottom: 14px; font-size: 9.5px; }
-      .visual-change-bar { flex-wrap: wrap; justify-content: center; border-radius: 14px; padding: 6px 8px; }
+      .pedigree-modal .character-modal-left img { max-height: 195px; }
+      .pedigree-modal .character-modal-right { width: 100%; padding: 18px 16px 22px; overflow-y: visible; }
+      .pedigree-modal .character-modal-right h2 { font-size: 22px; line-height: 1.15; }
+      .pedigree-modal .character-close { top: 10px; right: 10px; z-index: 20; }
       .modal-bottom-actions { flex-wrap: wrap; gap: 10px; }
       .modal-detail-btn { width: 100%; text-align: center; }
 
@@ -13477,9 +13533,11 @@ data-color="#e8b4d8"
             </div>
           </div>
 
-          <!-- Official-Style 16:9 Featured Visual / Intro Card -->
-          <div class="char-official-media-card" id="modalMediaCard" role="button" tabindex="0" title="Play Voice Intro / Open 3D Stage">
+          <!-- Official Framed Card Art Showcase (100% Un-cropped!) -->
+          <div class="char-official-media-card" id="modalMediaCard" role="button" tabindex="0" title="View Card Art / Open 3D Stage">
+            <img class="comc-bg-blur" id="modalMediaBgBlur" src="" alt="" aria-hidden="true" />
             <img class="comc-bg" id="modalMediaImg" src="" alt="" />
+            <button type="button" class="comc-cardart-pill" id="vcBtnAlt">🖼 Card Art</button>
             <div class="comc-caption">
               <div class="comc-name-pill"><span id="modalMediaName">Character</span></div>
               <div class="comc-quote-sub" id="modalMediaQuote"></div>
@@ -14774,48 +14832,72 @@ data-color="#e8b4d8"
       modalImg.alt = rawName;
       setTimeout(() => modalImg.classList.remove('is-swapping'), 40);
 
-      // Update Official 16:9 Featured Media Preview Card
+      // Update Official Un-cropped Side Card Art Showcase
+      const modalMediaBgBlur = document.getElementById('modalMediaBgBlur');
+      if (modalMediaBgBlur) {
+        modalMediaBgBlur.src = thumbFallback;
+      }
       if (modalMediaImg) {
-        modalMediaImg.onerror = () => { modalMediaImg.src = mainImgUrl; };
+        modalMediaImg.onerror = () => { modalMediaImg.src = mainImgUrl; if (modalMediaBgBlur) modalMediaBgBlur.src = mainImgUrl; };
         modalMediaImg.src = thumbFallback;
         modalMediaImg.alt = displayName;
       }
       if (modalMediaName) modalMediaName.textContent = displayName;
       if (modalMediaQuote) modalMediaQuote.textContent = card.dataset.quote || card.dataset.desc || '';
 
-      // OFFICIAL CIRCULAR OUTFITS SWITCHER (2D Main Art + Card Art + ALL Live 3D Outfits!)
+      // Wire Card Art button right on the side Card Art Showcase (cleanly removed from Outfits circles!)
+      const vcBtnAltEl = document.getElementById('vcBtnAlt');
+      if (vcBtnAltEl) {
+        vcBtnAltEl.onclick = (ev) => {
+          ev.stopPropagation();
+          setModal3dMode(false);
+          if (modalOutfitsList) {
+            modalOutfitsList.querySelectorAll('.outfit-circle-item').forEach((b) => b.classList.remove('active'));
+          }
+          modalImg.classList.add('is-swapping');
+          modalImg.src = thumbFallback;
+          const raf = window.requestAnimationFrame ? window.requestAnimationFrame.bind(window) : (cb) => setTimeout(cb, 16);
+          raf(() => modalImg.classList.remove('is-swapping'));
+        };
+      }
+
+      // OFFICIAL CIRCULAR OUTFITS SWITCHER (Pure Outfits ONLY: Main Art + ALL Live 3D Outfits with real bust thumbnails!)
       const target3dId = CHAR_NAME_TO_3D_ID[nameUpper] || '';
+      const shortOutfitLabel = (rawLbl) => {
+        const map = {
+          'Summer Swimsuit': 'Summer',
+          'Summer Lab': 'Summer',
+          'Wedding Dress': 'Wedding',
+          'Anime Collab': 'Anime',
+          'Alt • Sigma': 'Sigma',
+          'Cheerleader': 'Cheer'
+        };
+        return map[rawLbl] || rawLbl || 'Outfit';
+      };
       if (visualChangeBar && modalOutfitsList) {
         modalOutfitsList.innerHTML = '';
-        const outfitItems = [];
-        outfitItems.push({
+        const outfitItems = [{
           id: 'vcBtnMain',
           imgId: 'vcThumbMain',
           label: 'Main Art',
           thumb: mainImgUrl,
+          thumbClass: 'is-fullbody-thumb',
           kind: '2d',
           src: mainImgUrl
-        });
-        if (thumbFallback && thumbFallback !== mainImgUrl) {
-          outfitItems.push({
-            id: 'vcBtnAlt',
-            imgId: 'vcThumbAlt',
-            label: 'Card Art',
-            thumb: thumbFallback,
-            kind: '2d',
-            src: thumbFallback
-          });
-        }
+        }];
         const gApi = window.UMA_3D_GALLERY_API;
         if (target3dId && gApi && gApi.outfitsByChar && gApi.outfitsByChar[target3dId]) {
           gApi.outfitsByChar[target3dId].forEach((mKey) => {
             const mInfo = gApi.models[mKey];
             if (!mInfo) return;
+            const stemMatch = (mInfo.url || '').match(/assets\/models\/([^/.?]+)\.glb/i);
+            const thumb3d = stemMatch ? `assets/models/thumbs/${stemMatch[1]}.png` : mainImgUrl;
             outfitItems.push({
               id: '',
               imgId: '',
-              label: mInfo.outfitName || '3D Outfit',
-              thumb: thumbFallback || mainImgUrl,
+              label: shortOutfitLabel(mInfo.outfitName),
+              thumb: thumb3d,
+              thumbClass: 'is-3d-portrait',
               kind: '3d',
               src: mInfo.url,
               modelLabel: mInfo.label
@@ -14823,19 +14905,23 @@ data-color="#e8b4d8"
           });
         }
 
-        if (outfitItems.length >= 2) {
+        if (outfitItems.length >= 1) {
           outfitItems.forEach((it, idx) => {
             const btn = document.createElement('button');
             btn.type = 'button';
             btn.className = 'outfit-circle-item' + (idx === 0 ? ' active' : '');
             if (it.id) btn.id = it.id;
             btn.innerHTML = `
+              ${it.kind === '3d' ? '<span class="outfit-3d-tag">3D</span>' : ''}
               <div class="outfit-circle-avatar">
-                <img ${it.imgId ? `id="${it.imgId}"` : ''} src="${it.thumb}" alt="${it.label}" />
-                ${it.kind === '3d' ? '<span class="outfit-3d-tag">3D</span>' : ''}
+                <img ${it.imgId ? `id="${it.imgId}"` : ''} class="${it.thumbClass || ''}" src="${it.thumb}" alt="${it.label}" />
               </div>
               <span class="outfit-ribbon-lbl">${it.label}</span>
             `;
+            const imgEl = btn.querySelector('img');
+            if (imgEl && it.kind === '3d') {
+              imgEl.onerror = () => { imgEl.className = 'is-fullbody-thumb'; imgEl.src = mainImgUrl; };
+            }
             btn.addEventListener('click', () => {
               modalOutfitsList.querySelectorAll('.outfit-circle-item').forEach((b) => b.classList.remove('active'));
               btn.classList.add('active');
@@ -15027,6 +15113,11 @@ data-color="#e8b4d8"
       const pool = filteredCards.length ? filteredCards : allCards;
       const pick = pool[Math.floor(Math.random() * pool.length)];
       if (pick) openCharacterModal(pick);
+    };
+    window.__refreshOpenCharacterOutfits = function () {
+      if (characterModal.style.display === 'flex' && activeCardIndex >= 0 && allCards[activeCardIndex]) {
+        openCharacterModal(allCards[activeCardIndex]);
+      }
     };
 
     /* ── 8. UNIFIED SUPPORT / ARCHIVE / PEDIGREE CARD MODAL ── */
@@ -18043,6 +18134,9 @@ data-color="#e8b4d8"
       models: GALLERY_3D_MODELS,
       outfitsByChar: GALLERY_3D_CHAR_OUTFITS
     };
+    if (typeof window.__refreshOpenCharacterOutfits === 'function') {
+      window.__refreshOpenCharacterOutfits();
+    }
     document.getElementById('modal3dPreview')?.addEventListener('load', (e) => {
       const el = e.currentTarget;
       const avail = Array.isArray(el.availableAnimations) ? el.availableAnimations : [];
