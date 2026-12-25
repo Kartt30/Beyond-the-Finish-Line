@@ -3488,9 +3488,13 @@
         grid-template-columns: repeat(3, minmax(0, 1fr));
       }
       .stage3d-slot-tag {
-        bottom: 46px;
+        bottom: 78px;
         font-size: 9px;
         padding: 3px 7px;
+        max-width: calc(100% - 8px);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
       }
       .stage3d-preset-chips {
         flex-wrap: nowrap;
@@ -3520,7 +3524,7 @@
     @media (max-width: 480px) {
       .stage3d-viewport.mode-duo-vp,
       .stage3d-viewport.mode-trio-vp { height: 340px; }
-      .stage3d-slot-tag { font-size: 8px; padding: 2px 6px; bottom: 44px; }
+      .stage3d-slot-tag { font-size: 8px; padding: 2px 6px; bottom: 74px; max-width: calc(100% - 6px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
       .compare-subtab-btn { font-size: 13px; padding: 10px 12px; }
       .cmp-apt-table { font-size: 11px; }
       .apt-badge { width: 22px; height: 21px; font-size: 10.5px; }
@@ -11935,7 +11939,7 @@ data-color="#e8b4d8"
                 <button type="button" class="stage3d-slot-tag" id="stage3dSlotTag0" data-slot="0">① CHEVAL GRAND</button>
                 <model-viewer
                   id="umaModelViewer"
-                  src="assets/models/cheval_grand_race.glb?v=anim22"
+                  src="assets/models/cheval_grand_race.glb?v=anim28"
                   alt="Cheval Grand 3D Model"
                   camera-controls
                   autoplay
@@ -16612,57 +16616,57 @@ data-color="#e8b4d8"
 
     /* ── 21. 3D UMA MUSUME MODEL VIEWER (GOOGLE MODEL-VIEWER) ── */
     const GALLERY_3D_MODELS = {
-      chevalRace:        { label: 'CHEVAL GRAND • RACEWEAR',        outfitName: 'Racewear',        charId: 'cheval',       charName: 'CHEVAL GRAND',   url: 'assets/models/cheval_grand_race.glb?v=anim22' },
-      chevalCasual:      { label: 'CHEVAL GRAND • CASUAL',          outfitName: 'Casual',          charId: 'cheval',       charName: 'CHEVAL GRAND',   url: 'assets/models/cheval_grand_casual.glb?v=anim27' },
-      chevalSummer:      { label: 'CHEVAL GRAND • SUMMER',          outfitName: 'Summer Swimsuit', charId: 'cheval',       charName: 'CHEVAL GRAND',   url: 'assets/models/cheval_grand_summer.glb?v=anim22' },
-      tachyonRace:       { label: 'AGNES TACHYON • RACEWEAR',       outfitName: 'Racewear',        charId: 'tachyon',      charName: 'AGNES TACHYON',  url: 'assets/models/tachyon_race.glb?v=anim22' },
-      tachyonSigma:      { label: 'AGNES TACHYON • SIGMA',          outfitName: 'Alt • Sigma',     charId: 'tachyon',      charName: 'AGNES TACHYON',  url: 'assets/models/tachyon_sigma.glb?v=anim22' },
-      tachyonSummer:     { label: 'AGNES TACHYON • SUMMER',         outfitName: 'Summer Lab',      charId: 'tachyon',      charName: 'AGNES TACHYON',  url: 'assets/models/tachyon_summer.glb?v=anim22' },
-      tachyonCasual:     { label: 'AGNES TACHYON • CASUAL',         outfitName: 'Casual',          charId: 'tachyon',      charName: 'AGNES TACHYON',  url: 'assets/models/tachyon_casual.glb?v=anim27' },
-      cafeRace:          { label: 'MANHATTAN CAFE • RACEWEAR',      outfitName: 'Racewear',        charId: 'cafe',         charName: 'MANHATTAN CAFE', url: 'assets/models/cafe_race.glb?v=anim22' },
-      cafeWedding:       { label: 'MANHATTAN CAFE • WEDDING',       outfitName: 'Wedding Dress',   charId: 'cafe',         charName: 'MANHATTAN CAFE', url: 'assets/models/cafe_wedding.glb?v=anim22' },
-      almondRace:        { label: 'ALMOND EYE • RACEWEAR',          outfitName: 'Racewear',        charId: 'almond',       charName: 'ALMOND EYE',     url: 'assets/models/almond_eye_race.glb?v=anim22' },
-      almondCasual:      { label: 'ALMOND EYE • CASUAL',            outfitName: 'Casual',          charId: 'almond',       charName: 'ALMOND EYE',     url: 'assets/models/almond_eye_casual.glb?v=anim27' },
-      dreamRace:         { label: 'DREAM JOURNEY • RACEWEAR',       outfitName: 'Racewear',        charId: 'dream',        charName: 'DREAM JOURNEY',  url: 'assets/models/dream_journey_race.glb?v=anim22' },
-      dreamCasual:       { label: 'DREAM JOURNEY • CASUAL',         outfitName: 'Casual',          charId: 'dream',        charName: 'DREAM JOURNEY',  url: 'assets/models/dream_journey_casual.glb?v=anim27' },
-      dreamXmas:         { label: 'DREAM JOURNEY • CHRISTMAS',      outfitName: 'Christmas',       charId: 'dream',        charName: 'DREAM JOURNEY',  url: 'assets/models/dream_journey_xmas.glb?v=anim22' },
-      oguriRace:         { label: 'OGURI CAP • RACEWEAR',           outfitName: 'Racewear',        charId: 'oguri',        charName: 'OGURI CAP',      url: 'assets/models/oguri_cap_race.glb?v=anim22' },
-      oguriAnime:        { label: 'OGURI CAP • ANIME',              outfitName: 'Anime Collab',    charId: 'oguri',        charName: 'OGURI CAP',      url: 'assets/models/oguri_cap_anime.glb?v=anim22' },
-      oguriCasual:       { label: 'OGURI CAP • CASUAL',             outfitName: 'Casual',          charId: 'oguri',        charName: 'OGURI CAP',      url: 'assets/models/oguri_cap_casual.glb?v=anim27' },
-      oguriXmas:         { label: 'OGURI CAP • CHRISTMAS',          outfitName: 'Christmas',       charId: 'oguri',        charName: 'OGURI CAP',      url: 'assets/models/oguri_cap_christmas.glb?v=anim22' },
-      teioRace:          { label: 'TOKAI TEIO • RACEWEAR',          outfitName: 'Racewear',        charId: 'teio',         charName: 'TOKAI TEIO',     url: 'assets/models/tokai_teio_race.glb?v=anim22' },
-      teioAnime:         { label: 'TOKAI TEIO • ANIME',             outfitName: 'Anime Collab',    charId: 'teio',         charName: 'TOKAI TEIO',     url: 'assets/models/tokai_teio_anime.glb?v=anim22' },
-      teioCasual:        { label: 'TOKAI TEIO • CASUAL',            outfitName: 'Casual',          charId: 'teio',         charName: 'TOKAI TEIO',     url: 'assets/models/tokai_teio_casual.glb?v=anim27' },
-      teioFestival:      { label: 'TOKAI TEIO • FESTIVAL',          outfitName: 'Festival',        charId: 'teio',         charName: 'TOKAI TEIO',     url: 'assets/models/tokai_teio_festival.glb?v=anim22' },
-      suzukaRace:        { label: 'SILENCE SUZUKA • RACEWEAR',      outfitName: 'Racewear',        charId: 'suzuka',       charName: 'SILENCE SUZUKA', url: 'assets/models/silence_suzuka_race.glb?v=anim22' },
-      suzukaCasual:      { label: 'SILENCE SUZUKA • CASUAL',        outfitName: 'Casual',          charId: 'suzuka',       charName: 'SILENCE SUZUKA', url: 'assets/models/silence_suzuka_casual.glb?v=anim27' },
-      suzukaSummer:      { label: 'SILENCE SUZUKA • SUMMER',        outfitName: 'Summer Swimsuit', charId: 'suzuka',       charName: 'SILENCE SUZUKA', url: 'assets/models/silence_suzuka_summer.glb?v=anim22' },
-      goldshipRace:      { label: 'GOLD SHIP • RACEWEAR',           outfitName: 'Racewear',        charId: 'goldship',     charName: 'GOLD SHIP',      url: 'assets/models/gold_ship_race.glb?v=anim22' },
-      goldshipSummer:    { label: 'GOLD SHIP • SUMMER',             outfitName: 'Summer Swimsuit', charId: 'goldship',     charName: 'GOLD SHIP',      url: 'assets/models/gold_ship_summer.glb?v=anim22' },
-      goldshipLarc:      { label: 'GOLD SHIP • PROJECT L\'ARC',     outfitName: 'Project L\'Arc',  charId: 'goldship',     charName: 'GOLD SHIP',      url: 'assets/models/gold_ship_larc.glb?v=anim22' },
-      foreveryoungRace:  { label: 'FOREVER YOUNG • RACEWEAR',       outfitName: 'Racewear',        charId: 'foreveryoung', charName: 'FOREVER YOUNG',  url: 'assets/models/forever_young_race.glb?v=anim22' },
-      fujiRace:          { label: 'FUJI KISEKI • RACEWEAR',         outfitName: 'Racewear',        charId: 'fujikiseki',   charName: 'FUJI KISEKI',    url: 'assets/models/fuji_kiseki_race.glb?v=anim22' },
-      fujiCasual:        { label: 'FUJI KISEKI • CASUAL',           outfitName: 'Casual',          charId: 'fujikiseki',   charName: 'FUJI KISEKI',    url: 'assets/models/fuji_kiseki_casual.glb?v=anim27' },
-      fujiBallroom:      { label: 'FUJI KISEKI • BALLROOM',         outfitName: 'Ballroom',        charId: 'fujikiseki',   charName: 'FUJI KISEKI',    url: 'assets/models/fuji_kiseki_ballroom.glb?v=anim22' },
-      fujiCheer:         { label: 'FUJI KISEKI • CHEERLEADER',      outfitName: 'Cheerleader',     charId: 'fujikiseki',   charName: 'FUJI KISEKI',    url: 'assets/models/fuji_kiseki_cheerleader.glb?v=anim22' },
-      kitasanRace:       { label: 'KITASAN BLACK • RACEWEAR',       outfitName: 'Racewear',        charId: 'kitasan',      charName: 'KITASAN BLACK',  url: 'assets/models/kitasan_black_race.glb?v=anim22' },
-      kitasanAnime:      { label: 'KITASAN BLACK • ANIME',          outfitName: 'Anime Collab',    charId: 'kitasan',      charName: 'KITASAN BLACK',  url: 'assets/models/kitasan_black_anime.glb?v=anim22' },
-      kitasanCasual:     { label: 'KITASAN BLACK • CASUAL',         outfitName: 'Casual',          charId: 'kitasan',      charName: 'KITASAN BLACK',  url: 'assets/models/kitasan_black_casual.glb?v=anim27' },
-      kitasanNewYear:    { label: 'KITASAN BLACK • NEW YEAR',       outfitName: 'New Year',        charId: 'kitasan',      charName: 'KITASAN BLACK',  url: 'assets/models/kitasan_black_new_year.glb?v=anim22' },
-      riceRace:          { label: 'RICE SHOWER • RACEWEAR',         outfitName: 'Racewear',        charId: 'riceshower',   charName: 'RICE SHOWER',    url: 'assets/models/rice_shower_race.glb?v=anim22' },
-      riceCasual:        { label: 'RICE SHOWER • CASUAL',           outfitName: 'Casual',          charId: 'riceshower',   charName: 'RICE SHOWER',    url: 'assets/models/rice_shower_casual.glb?v=anim27' },
-      riceHalloween:     { label: 'RICE SHOWER • HALLOWEEN',        outfitName: 'Halloween',       charId: 'riceshower',   charName: 'RICE SHOWER',    url: 'assets/models/rice_shower_halloween.glb?v=anim22' },
-      riceFestival:      { label: 'RICE SHOWER • FOOD FESTIVAL',    outfitName: 'Food Festival',   charId: 'riceshower',   charName: 'RICE SHOWER',    url: 'assets/models/rice_shower_festival.glb?v=anim22' },
-      satonoRace:        { label: 'SATONO DIAMOND • RACEWEAR',      outfitName: 'Racewear',        charId: 'satono',       charName: 'SATONO DIAMOND', url: 'assets/models/satono_diamond_race.glb?v=anim22' },
-      satonoCasual:      { label: 'SATONO DIAMOND • CASUAL',        outfitName: 'Casual',          charId: 'satono',       charName: 'SATONO DIAMOND', url: 'assets/models/satono_diamond_casual.glb?v=anim27' },
-      satonoNewYear:     { label: 'SATONO DIAMOND • NEW YEAR',      outfitName: 'New Year',        charId: 'satono',       charName: 'SATONO DIAMOND', url: 'assets/models/satono_diamond_new_year.glb?v=anim22' },
-      satonoLarc:        { label: 'SATONO DIAMOND • PROJECT L\'ARC', outfitName: 'Project L\'Arc', charId: 'satono',       charName: 'SATONO DIAMOND', url: 'assets/models/satono_diamond_larc.glb?v=anim22' },
-      staygoldRace:      { label: 'STAY GOLD • RACEWEAR',           outfitName: 'Racewear',        charId: 'staygold',     charName: 'STAY GOLD',      url: 'assets/models/stay_gold_race.glb?v=anim22' },
-      staygoldCasual:    { label: 'STAY GOLD • CASUAL',             outfitName: 'Casual',          charId: 'staygold',     charName: 'STAY GOLD',      url: 'assets/models/stay_gold_casual.glb?v=anim27' },
-      rudolfRace:        { label: 'SYMBOLI RUDOLF • RACEWEAR',      outfitName: 'Racewear',        charId: 'rudolf',       charName: 'SYMBOLI RUDOLF', url: 'assets/models/symboli_rudolf_race.glb?v=anim22' },
-      rudolfCasual:      { label: 'SYMBOLI RUDOLF • CASUAL',        outfitName: 'Casual',          charId: 'rudolf',       charName: 'SYMBOLI RUDOLF', url: 'assets/models/symboli_rudolf_casual.glb?v=anim27' },
-      rudolfFestival:    { label: 'SYMBOLI RUDOLF • FESTIVAL',      outfitName: 'Festival',        charId: 'rudolf',       charName: 'SYMBOLI RUDOLF', url: 'assets/models/symboli_rudolf_festival.glb?v=anim22' },
-      rudolfHalloween:   { label: 'SYMBOLI RUDOLF • HALLOWEEN',     outfitName: 'Halloween',       charId: 'rudolf',       charName: 'SYMBOLI RUDOLF', url: 'assets/models/symboli_rudolf_halloween.glb?v=anim22' }
+      chevalRace:        { label: 'CHEVAL GRAND • RACEWEAR',        outfitName: 'Racewear',        charId: 'cheval',       charName: 'CHEVAL GRAND',   url: 'assets/models/cheval_grand_race.glb?v=anim28' },
+      chevalCasual:      { label: 'CHEVAL GRAND • CASUAL',          outfitName: 'Casual',          charId: 'cheval',       charName: 'CHEVAL GRAND',   url: 'assets/models/cheval_grand_casual.glb?v=anim28' },
+      chevalSummer:      { label: 'CHEVAL GRAND • SUMMER',          outfitName: 'Summer Swimsuit', charId: 'cheval',       charName: 'CHEVAL GRAND',   url: 'assets/models/cheval_grand_summer.glb?v=anim28' },
+      tachyonRace:       { label: 'AGNES TACHYON • RACEWEAR',       outfitName: 'Racewear',        charId: 'tachyon',      charName: 'AGNES TACHYON',  url: 'assets/models/tachyon_race.glb?v=anim28' },
+      tachyonSigma:      { label: 'AGNES TACHYON • SIGMA',          outfitName: 'Alt • Sigma',     charId: 'tachyon',      charName: 'AGNES TACHYON',  url: 'assets/models/tachyon_sigma.glb?v=anim28' },
+      tachyonSummer:     { label: 'AGNES TACHYON • SUMMER',         outfitName: 'Summer Lab',      charId: 'tachyon',      charName: 'AGNES TACHYON',  url: 'assets/models/tachyon_summer.glb?v=anim28' },
+      tachyonCasual:     { label: 'AGNES TACHYON • CASUAL',         outfitName: 'Casual',          charId: 'tachyon',      charName: 'AGNES TACHYON',  url: 'assets/models/tachyon_casual.glb?v=anim28' },
+      cafeRace:          { label: 'MANHATTAN CAFE • RACEWEAR',      outfitName: 'Racewear',        charId: 'cafe',         charName: 'MANHATTAN CAFE', url: 'assets/models/cafe_race.glb?v=anim28' },
+      cafeWedding:       { label: 'MANHATTAN CAFE • WEDDING',       outfitName: 'Wedding Dress',   charId: 'cafe',         charName: 'MANHATTAN CAFE', url: 'assets/models/cafe_wedding.glb?v=anim28' },
+      almondRace:        { label: 'ALMOND EYE • RACEWEAR',          outfitName: 'Racewear',        charId: 'almond',       charName: 'ALMOND EYE',     url: 'assets/models/almond_eye_race.glb?v=anim28' },
+      almondCasual:      { label: 'ALMOND EYE • CASUAL',            outfitName: 'Casual',          charId: 'almond',       charName: 'ALMOND EYE',     url: 'assets/models/almond_eye_casual.glb?v=anim28' },
+      dreamRace:         { label: 'DREAM JOURNEY • RACEWEAR',       outfitName: 'Racewear',        charId: 'dream',        charName: 'DREAM JOURNEY',  url: 'assets/models/dream_journey_race.glb?v=anim28' },
+      dreamCasual:       { label: 'DREAM JOURNEY • CASUAL',         outfitName: 'Casual',          charId: 'dream',        charName: 'DREAM JOURNEY',  url: 'assets/models/dream_journey_casual.glb?v=anim28' },
+      dreamXmas:         { label: 'DREAM JOURNEY • CHRISTMAS',      outfitName: 'Christmas',       charId: 'dream',        charName: 'DREAM JOURNEY',  url: 'assets/models/dream_journey_xmas.glb?v=anim28' },
+      oguriRace:         { label: 'OGURI CAP • RACEWEAR',           outfitName: 'Racewear',        charId: 'oguri',        charName: 'OGURI CAP',      url: 'assets/models/oguri_cap_race.glb?v=anim28' },
+      oguriAnime:        { label: 'OGURI CAP • ANIME',              outfitName: 'Anime Collab',    charId: 'oguri',        charName: 'OGURI CAP',      url: 'assets/models/oguri_cap_anime.glb?v=anim28' },
+      oguriCasual:       { label: 'OGURI CAP • CASUAL',             outfitName: 'Casual',          charId: 'oguri',        charName: 'OGURI CAP',      url: 'assets/models/oguri_cap_casual.glb?v=anim28' },
+      oguriXmas:         { label: 'OGURI CAP • CHRISTMAS',          outfitName: 'Christmas',       charId: 'oguri',        charName: 'OGURI CAP',      url: 'assets/models/oguri_cap_christmas.glb?v=anim28' },
+      teioRace:          { label: 'TOKAI TEIO • RACEWEAR',          outfitName: 'Racewear',        charId: 'teio',         charName: 'TOKAI TEIO',     url: 'assets/models/tokai_teio_race.glb?v=anim28' },
+      teioAnime:         { label: 'TOKAI TEIO • ANIME',             outfitName: 'Anime Collab',    charId: 'teio',         charName: 'TOKAI TEIO',     url: 'assets/models/tokai_teio_anime.glb?v=anim28' },
+      teioCasual:        { label: 'TOKAI TEIO • CASUAL',            outfitName: 'Casual',          charId: 'teio',         charName: 'TOKAI TEIO',     url: 'assets/models/tokai_teio_casual.glb?v=anim28' },
+      teioFestival:      { label: 'TOKAI TEIO • FESTIVAL',          outfitName: 'Festival',        charId: 'teio',         charName: 'TOKAI TEIO',     url: 'assets/models/tokai_teio_festival.glb?v=anim28' },
+      suzukaRace:        { label: 'SILENCE SUZUKA • RACEWEAR',      outfitName: 'Racewear',        charId: 'suzuka',       charName: 'SILENCE SUZUKA', url: 'assets/models/silence_suzuka_race.glb?v=anim28' },
+      suzukaCasual:      { label: 'SILENCE SUZUKA • CASUAL',        outfitName: 'Casual',          charId: 'suzuka',       charName: 'SILENCE SUZUKA', url: 'assets/models/silence_suzuka_casual.glb?v=anim28' },
+      suzukaSummer:      { label: 'SILENCE SUZUKA • SUMMER',        outfitName: 'Summer Swimsuit', charId: 'suzuka',       charName: 'SILENCE SUZUKA', url: 'assets/models/silence_suzuka_summer.glb?v=anim28' },
+      goldshipRace:      { label: 'GOLD SHIP • RACEWEAR',           outfitName: 'Racewear',        charId: 'goldship',     charName: 'GOLD SHIP',      url: 'assets/models/gold_ship_race.glb?v=anim28' },
+      goldshipSummer:    { label: 'GOLD SHIP • SUMMER',             outfitName: 'Summer Swimsuit', charId: 'goldship',     charName: 'GOLD SHIP',      url: 'assets/models/gold_ship_summer.glb?v=anim28' },
+      goldshipLarc:      { label: 'GOLD SHIP • PROJECT L\'ARC',     outfitName: 'Project L\'Arc',  charId: 'goldship',     charName: 'GOLD SHIP',      url: 'assets/models/gold_ship_larc.glb?v=anim28' },
+      foreveryoungRace:  { label: 'FOREVER YOUNG • RACEWEAR',       outfitName: 'Racewear',        charId: 'foreveryoung', charName: 'FOREVER YOUNG',  url: 'assets/models/forever_young_race.glb?v=anim28' },
+      fujiRace:          { label: 'FUJI KISEKI • RACEWEAR',         outfitName: 'Racewear',        charId: 'fujikiseki',   charName: 'FUJI KISEKI',    url: 'assets/models/fuji_kiseki_race.glb?v=anim28' },
+      fujiCasual:        { label: 'FUJI KISEKI • CASUAL',           outfitName: 'Casual',          charId: 'fujikiseki',   charName: 'FUJI KISEKI',    url: 'assets/models/fuji_kiseki_casual.glb?v=anim28' },
+      fujiBallroom:      { label: 'FUJI KISEKI • BALLROOM',         outfitName: 'Ballroom',        charId: 'fujikiseki',   charName: 'FUJI KISEKI',    url: 'assets/models/fuji_kiseki_ballroom.glb?v=anim28' },
+      fujiCheer:         { label: 'FUJI KISEKI • CHEERLEADER',      outfitName: 'Cheerleader',     charId: 'fujikiseki',   charName: 'FUJI KISEKI',    url: 'assets/models/fuji_kiseki_cheerleader.glb?v=anim28' },
+      kitasanRace:       { label: 'KITASAN BLACK • RACEWEAR',       outfitName: 'Racewear',        charId: 'kitasan',      charName: 'KITASAN BLACK',  url: 'assets/models/kitasan_black_race.glb?v=anim28' },
+      kitasanAnime:      { label: 'KITASAN BLACK • ANIME',          outfitName: 'Anime Collab',    charId: 'kitasan',      charName: 'KITASAN BLACK',  url: 'assets/models/kitasan_black_anime.glb?v=anim28' },
+      kitasanCasual:     { label: 'KITASAN BLACK • CASUAL',         outfitName: 'Casual',          charId: 'kitasan',      charName: 'KITASAN BLACK',  url: 'assets/models/kitasan_black_casual.glb?v=anim28' },
+      kitasanNewYear:    { label: 'KITASAN BLACK • NEW YEAR',       outfitName: 'New Year',        charId: 'kitasan',      charName: 'KITASAN BLACK',  url: 'assets/models/kitasan_black_new_year.glb?v=anim28' },
+      riceRace:          { label: 'RICE SHOWER • RACEWEAR',         outfitName: 'Racewear',        charId: 'riceshower',   charName: 'RICE SHOWER',    url: 'assets/models/rice_shower_race.glb?v=anim28' },
+      riceCasual:        { label: 'RICE SHOWER • CASUAL',           outfitName: 'Casual',          charId: 'riceshower',   charName: 'RICE SHOWER',    url: 'assets/models/rice_shower_casual.glb?v=anim28' },
+      riceHalloween:     { label: 'RICE SHOWER • HALLOWEEN',        outfitName: 'Halloween',       charId: 'riceshower',   charName: 'RICE SHOWER',    url: 'assets/models/rice_shower_halloween.glb?v=anim28' },
+      riceFestival:      { label: 'RICE SHOWER • FOOD FESTIVAL',    outfitName: 'Food Festival',   charId: 'riceshower',   charName: 'RICE SHOWER',    url: 'assets/models/rice_shower_festival.glb?v=anim28' },
+      satonoRace:        { label: 'SATONO DIAMOND • RACEWEAR',      outfitName: 'Racewear',        charId: 'satono',       charName: 'SATONO DIAMOND', url: 'assets/models/satono_diamond_race.glb?v=anim28' },
+      satonoCasual:      { label: 'SATONO DIAMOND • CASUAL',        outfitName: 'Casual',          charId: 'satono',       charName: 'SATONO DIAMOND', url: 'assets/models/satono_diamond_casual.glb?v=anim28' },
+      satonoNewYear:     { label: 'SATONO DIAMOND • NEW YEAR',      outfitName: 'New Year',        charId: 'satono',       charName: 'SATONO DIAMOND', url: 'assets/models/satono_diamond_new_year.glb?v=anim28' },
+      satonoLarc:        { label: 'SATONO DIAMOND • PROJECT L\'ARC', outfitName: 'Project L\'Arc', charId: 'satono',       charName: 'SATONO DIAMOND', url: 'assets/models/satono_diamond_larc.glb?v=anim28' },
+      staygoldRace:      { label: 'STAY GOLD • RACEWEAR',           outfitName: 'Racewear',        charId: 'staygold',     charName: 'STAY GOLD',      url: 'assets/models/stay_gold_race.glb?v=anim28' },
+      staygoldCasual:    { label: 'STAY GOLD • CASUAL',             outfitName: 'Casual',          charId: 'staygold',     charName: 'STAY GOLD',      url: 'assets/models/stay_gold_casual.glb?v=anim28' },
+      rudolfRace:        { label: 'SYMBOLI RUDOLF • RACEWEAR',      outfitName: 'Racewear',        charId: 'rudolf',       charName: 'SYMBOLI RUDOLF', url: 'assets/models/symboli_rudolf_race.glb?v=anim28' },
+      rudolfCasual:      { label: 'SYMBOLI RUDOLF • CASUAL',        outfitName: 'Casual',          charId: 'rudolf',       charName: 'SYMBOLI RUDOLF', url: 'assets/models/symboli_rudolf_casual.glb?v=anim28' },
+      rudolfFestival:    { label: 'SYMBOLI RUDOLF • FESTIVAL',      outfitName: 'Festival',        charId: 'rudolf',       charName: 'SYMBOLI RUDOLF', url: 'assets/models/symboli_rudolf_festival.glb?v=anim28' },
+      rudolfHalloween:   { label: 'SYMBOLI RUDOLF • HALLOWEEN',     outfitName: 'Halloween',       charId: 'rudolf',       charName: 'SYMBOLI RUDOLF', url: 'assets/models/symboli_rudolf_halloween.glb?v=anim28' }
     };
     const GALLERY_3D_CHAR_OUTFITS = {
       cheval:       ['chevalRace', 'chevalCasual', 'chevalSummer'],
@@ -16837,6 +16841,7 @@ data-color="#e8b4d8"
     let stage3dFloorUpAxis = null;
     let stage3dFloorCanvas = null;
     let stage3dFloorTex = null;
+    const stage3dFloorMap = new Map();
     let stage3dFrameStyle = 'card';
     let stage3dBokehEnabled = true;
     let tapRevertTimer = 0;
@@ -17000,28 +17005,72 @@ data-color="#e8b4d8"
       ctx.restore();
     }
 
-    function update3dStageFloorStyle() {
-      if (!stage3dFloorMesh || !stage3dFloorCanvas) return;
-      const isNone = stage3dFloorTheme === 'stage-none';
-      stage3dFloorMesh.visible = !isNone;
-      if (!isNone) {
-        const col = STAGE3D_OSHI_COLORS[active3dChar] || '#38bdf8';
-        paint3dStageFloorCanvas(stage3dFloorCanvas, stage3dFloorTheme, col, stage3dConcertMode);
-        if (stage3dFloorTex) stage3dFloorTex.needsUpdate = true;
-      }
-      if (mvThreeScene && typeof mvThreeScene.queueRender === 'function') mvThreeScene.queueRender();
-      else if (mvNeedsRenderFn) mvNeedsRenderFn();
+    function get3dOshiColorForEl(el) {
+      let slotIdx = 0;
+      if (el === mvEl2) slotIdx = 1;
+      else if (el === mvEl3) slotIdx = 2;
+      const key = (slotIdx === 0 && stage3dGroupMode === 'single')
+        ? active3dKey
+        : (stage3dSlotKeys[slotIdx] || active3dKey);
+      const charId = GALLERY_3D_MODELS[key]?.charId || active3dChar;
+      return STAGE3D_OSHI_COLORS[charId] || '#38bdf8';
     }
 
-    function init3dStageFloorMesh(scene, sampleMesh, hipBone, ankleL, ankleR, toeL, toeR) {
-      if (stage3dFloorMesh && stage3dFloorMesh.parent) {
-        try { stage3dFloorMesh.parent.remove(stage3dFloorMesh); } catch (_) {}
+    function update3dStageFloorStyle() {
+      const isNone = stage3dFloorTheme === 'stage-none';
+      for (const [el, info] of stage3dFloorMap.entries()) {
+        if (!info || !info.mesh || !info.canvas) continue;
+        info.mesh.visible = !isNone;
+        if (!isNone) {
+          const col = get3dOshiColorForEl(el);
+          paint3dStageFloorCanvas(info.canvas, stage3dFloorTheme, col, stage3dConcertMode);
+          if (info.tex) info.tex.needsUpdate = true;
+        }
+        if (info.scene && typeof info.scene.queueRender === 'function') info.scene.queueRender();
+        else if (info.needsRender) info.needsRender();
       }
-      stage3dFloorMesh = null;
-      stage3dFloorBaseQuat = null;
-      stage3dFloorSpin = 0;
+      if (stage3dFloorMesh && !stage3dFloorMap.size) {
+        stage3dFloorMesh.visible = !isNone;
+      }
+    }
+
+    function compute3dStageFloorWorldPos(info, outVec) {
+      if (!info || !outVec) return false;
+      const { ankleL, ankleR, hipBone, soleY, Vec3Ctor } = info;
+      if (ankleL && ankleR && ankleL.matrixWorld && ankleR.matrixWorld) {
+        const pL = new Vec3Ctor().setFromMatrixPosition(ankleL.matrixWorld);
+        const pR = new Vec3Ctor().setFromMatrixPosition(ankleR.matrixWorld);
+        if (Number.isFinite(pL.x) && Number.isFinite(pR.x) && Number.isFinite(pL.z) && Number.isFinite(pR.z)) {
+          outVec.set(0.5 * (pL.x + pR.x), soleY + 0.002, 0.5 * (pL.z + pR.z));
+          return true;
+        }
+      }
+      if (hipBone && hipBone.matrixWorld) {
+        const pH = new Vec3Ctor().setFromMatrixPosition(hipBone.matrixWorld);
+        if (Number.isFinite(pH.x) && Number.isFinite(pH.z)) {
+          outVec.set(pH.x, soleY + 0.002, pH.z);
+          return true;
+        }
+      }
+      outVec.set(0, soleY + 0.002, 0);
+      return true;
+    }
+
+    function init3dStageFloorMesh(targetEl, scene, sampleMesh, hipBone, ankleL, ankleR, toeL, toeR, needsRender) {
+      const el = targetEl || mvEl;
+      const isPrimary = (el === mvEl);
+      const prevInfo = stage3dFloorMap.get(el);
+      if (prevInfo && prevInfo.mesh && prevInfo.mesh.parent) {
+        try { prevInfo.mesh.parent.remove(prevInfo.mesh); } catch (_) {}
+      }
+      stage3dFloorMap.delete(el);
+      if (isPrimary) {
+        stage3dFloorMesh = null;
+        stage3dFloorBaseQuat = null;
+        stage3dFloorSpin = 0;
+      }
       if (!scene || !sampleMesh || !sampleMesh.geometry || !sampleMesh.material) {
-        if (mvFloor) mvFloor.classList.remove('is-3d-active');
+        if (isPrimary && mvFloor) mvFloor.classList.remove('is-3d-active');
         return;
       }
       try {
@@ -17041,7 +17090,7 @@ data-color="#e8b4d8"
         const AttrCtor = sampleMesh.geometry.attributes && sampleMesh.geometry.attributes.position
           ? sampleMesh.geometry.attributes.position.constructor : null;
         if (!MeshCtor || !GeomCtor || !AttrCtor || !TexCtor) {
-          if (mvFloor) mvFloor.classList.remove('is-3d-active');
+          if (isPrimary && mvFloor) mvFloor.classList.remove('is-3d-active');
           return;
         }
         // Attach to model-viewer's pivot (world Y-up, rotates with auto-rotate) or highest root inside scene!
@@ -17055,18 +17104,15 @@ data-color="#e8b4d8"
         }
         if (typeof floorHost.updateMatrixWorld === 'function') floorHost.updateMatrixWorld(true);
 
-        if (!stage3dFloorCanvas) {
-          stage3dFloorCanvas = document.createElement('canvas');
-          stage3dFloorCanvas.width = 512;
-          stage3dFloorCanvas.height = 512;
-        }
-        const col = STAGE3D_OSHI_COLORS[active3dChar] || '#38bdf8';
-        paint3dStageFloorCanvas(stage3dFloorCanvas, stage3dFloorTheme, col, stage3dConcertMode);
+        const canvas = document.createElement('canvas');
+        canvas.width = 512;
+        canvas.height = 512;
+        const col = get3dOshiColorForEl(el);
+        paint3dStageFloorCanvas(canvas, stage3dFloorTheme, col, stage3dConcertMode);
 
-        const tex = new TexCtor(stage3dFloorCanvas);
+        const tex = new TexCtor(canvas);
         if ('colorSpace' in tex) tex.colorSpace = 'srgb';
         tex.needsUpdate = true;
-        stage3dFloorTex = tex;
 
         const R = 0.62; // 1.24m diameter flat horizontal stage ring right beneath her soles
         const geom = new GeomCtor();
@@ -17115,8 +17161,8 @@ data-color="#e8b4d8"
           floorHost.getWorldQuaternion(hostWorldQ);
           disc.quaternion.copy(hostWorldQ).invert();
         }
-        stage3dFloorBaseQuat = disc.quaternion.clone();
-        stage3dFloorUpAxis = new Vec3Ctor(0, 1, 0);
+        const baseQuat = disc.quaternion.clone();
+        const upAxis = new Vec3Ctor(0, 1, 0);
 
         // Compensate non-unit world scale on floorHost so ring is always exact 1.24m diameter!
         if (typeof floorHost.getWorldScale === 'function') {
@@ -17127,38 +17173,54 @@ data-color="#e8b4d8"
           }
         }
 
-        // Exact world-space floor center: X/Z = midpoint of Ankle_L & Ankle_R, Y = true shoe sole plane!
-        const floorW = new Vec3Ctor(0, 0.002, 0);
-        if (ankleL && ankleR) {
+        // Exact world-space ground plane Y: prefer model-viewer's exact contact shadow plane Y, else Toe/Ankle!
+        let soleY = 0;
+        if (scene.shadow && typeof scene.shadow.getWorldPosition === 'function') {
+          const sp = new Vec3Ctor();
+          scene.shadow.getWorldPosition(sp);
+          if (Number.isFinite(sp.y)) soleY = sp.y;
+        } else if (toeL && toeR) {
+          const tL = new Vec3Ctor().setFromMatrixPosition(toeL.matrixWorld);
+          const tR = new Vec3Ctor().setFromMatrixPosition(toeR.matrixWorld);
+          soleY = Math.min(tL.y, tR.y) - 0.026;
+        } else if (ankleL && ankleR) {
           const pL = new Vec3Ctor().setFromMatrixPosition(ankleL.matrixWorld);
           const pR = new Vec3Ctor().setFromMatrixPosition(ankleR.matrixWorld);
-          floorW.x = 0.5 * (pL.x + pR.x);
-          floorW.z = 0.5 * (pL.z + pR.z);
-          // True floor Y: prefer model-viewer's exact contact shadow plane Y, else Toe/Ankle estimate!
-          let soleY = Math.min(pL.y, pR.y) - 0.105;
-          if (scene.shadow && typeof scene.shadow.getWorldPosition === 'function') {
-            const sp = new Vec3Ctor();
-            scene.shadow.getWorldPosition(sp);
-            if (Number.isFinite(sp.y)) soleY = sp.y;
-          } else if (toeL && toeR) {
-            const tL = new Vec3Ctor().setFromMatrixPosition(toeL.matrixWorld);
-            const tR = new Vec3Ctor().setFromMatrixPosition(toeR.matrixWorld);
-            soleY = Math.min(tL.y, tR.y) - 0.026;
-          }
-          floorW.y = soleY + 0.002;
+          soleY = Math.min(pL.y, pR.y) - 0.105;
         }
+
+        const floorInfo = {
+          el, scene, needsRender, floorHost,
+          mesh: disc, tex, canvas, baseQuat, upAxis,
+          ankleL, ankleR, toeL, toeR, hipBone,
+          soleY, spin: 0, Vec3Ctor,
+          tmpPos: new Vec3Ctor(),
+          snappedFrames: 0
+        };
+        compute3dStageFloorWorldPos(floorInfo, floorInfo.tmpPos);
         if (typeof floorHost.worldToLocal === 'function') {
-          floorHost.worldToLocal(floorW);
+          floorHost.worldToLocal(floorInfo.tmpPos);
         }
-        disc.position.copy(floorW);
+        disc.position.copy(floorInfo.tmpPos);
         disc.renderOrder = 1;
         disc.visible = (stage3dFloorTheme !== 'stage-none');
         floorHost.add(disc);
-        stage3dFloorMesh = disc;
-        if (mvFloor) mvFloor.classList.add('is-3d-active');
-        window.__stage3dHasRealFloor = true;
+        stage3dFloorMap.set(el, floorInfo);
+
+        if (isPrimary) {
+          stage3dFloorCanvas = canvas;
+          stage3dFloorTex = tex;
+          stage3dFloorMesh = disc;
+          stage3dFloorBaseQuat = baseQuat;
+          stage3dFloorUpAxis = upAxis;
+          stage3dFloorSpin = 0;
+          if (mvFloor) mvFloor.classList.add('is-3d-active');
+          window.__stage3dHasRealFloor = true;
+        }
+        if (typeof scene.queueRender === 'function') scene.queueRender();
+        else if (needsRender) needsRender();
       } catch (_) {
-        if (mvFloor) mvFloor.classList.remove('is-3d-active');
+        if (isPrimary && mvFloor) mvFloor.classList.remove('is-3d-active');
       }
     }
 
@@ -17404,15 +17466,15 @@ data-color="#e8b4d8"
         }
       });
       if (!Vec3 || !Quat || !rawBones.length) {
-        if (isPrimary) init3dStageFloorMesh(scene, sampleMesh, hipB, ankleL, ankleR, toeL, toeR);
+        init3dStageFloorMesh(el, scene, sampleMesh, hipB, ankleL, ankleR, toeL, toeR, needsRender);
         return;
       }
       const q1 = new Quat(), q2 = new Quat(), v1 = new Vec3();
       if (isPrimary) {
         _tmpQ1 = q1; _tmpQ2 = q2; _tmpV1 = v1;
         springHipBone = hipB; springHeadBone = headB; springChestBone = chestB;
-        init3dStageFloorMesh(scene, sampleMesh, hipB, ankleL, ankleR, toeL, toeR);
       }
+      init3dStageFloorMesh(el, scene, sampleMesh, hipB, ankleL, ankleR, toeL, toeR, needsRender);
 
       const centerW = new Vec3(0, 0.85, 0);
       if (hipB) centerW.setFromMatrixPosition(hipB.matrixWorld);
@@ -17663,7 +17725,7 @@ data-color="#e8b4d8"
 
     function stepOneSpringContext(ctx, dt, tSec, totalWind, windShift) {
       const { el, scene, needsRender, springBones: bones, hipBone, headBone, q1, q2, v1 } = ctx;
-      if (!bones.length || !el || !scene) return;
+      if (!el || !scene) return;
       if (!el.getAttribute('src')) return;
 
       let omega = 0, vPhi = 0, alphaSpin = 0;
@@ -17912,11 +17974,36 @@ data-color="#e8b4d8"
         }
       }
 
-      if (ctx.isPrimary && stage3dFloorMesh && stage3dFloorMesh.visible && stage3dFloorBaseQuat && stage3dFloorUpAxis && q1 && (stage3dFloorTheme === 'stage-holo' || stage3dConcertMode)) {
-        stage3dFloorSpin += dt * (stage3dConcertMode ? 0.36 : 0.12);
-        q1.setFromAxisAngle(stage3dFloorUpAxis, stage3dFloorSpin);
-        stage3dFloorMesh.quaternion.copy(stage3dFloorBaseQuat).multiply(q1);
-        anyMoved = true;
+      // Live per-viewer 3D stage ring: keep EVERY slot (Single/Duo/Trio) dead-center under live ankles
+      // (fixes Cheval Summer seated-Pose <-> standing-Idle offset!) & smoothly spin holo/concert ring.
+      const floorInfo = stage3dFloorMap.get(el);
+      if (floorInfo && floorInfo.mesh && floorInfo.mesh.visible) {
+        const { mesh, floorHost, baseQuat, upAxis, tmpPos } = floorInfo;
+        if (compute3dStageFloorWorldPos(floorInfo, tmpPos)) {
+          if (typeof floorHost.worldToLocal === 'function') floorHost.worldToLocal(tmpPos);
+          const dx = tmpPos.x - mesh.position.x;
+          const dy = tmpPos.y - mesh.position.y;
+          const dz = tmpPos.z - mesh.position.z;
+          const distSq = dx * dx + dy * dy + dz * dz;
+          if (floorInfo.snappedFrames < 4) {
+            mesh.position.copy(tmpPos);
+            floorInfo.snappedFrames += 1;
+            anyMoved = true;
+          } else if (distSq > 1e-6) {
+            const trackAlpha = 1 - Math.exp(-dt * 12);
+            mesh.position.x += dx * trackAlpha;
+            mesh.position.y += dy * trackAlpha;
+            mesh.position.z += dz * trackAlpha;
+            anyMoved = true;
+          }
+        }
+        if (baseQuat && upAxis && q1 && (stage3dFloorTheme === 'stage-holo' || stage3dConcertMode)) {
+          floorInfo.spin += dt * (stage3dConcertMode ? 0.36 : 0.12);
+          if (ctx.isPrimary) stage3dFloorSpin = floorInfo.spin;
+          q1.setFromAxisAngle(upAxis, floorInfo.spin);
+          mesh.quaternion.copy(baseQuat).multiply(q1);
+          anyMoved = true;
+        }
       }
 
       if (anyMoved) {
@@ -17927,7 +18014,7 @@ data-color="#e8b4d8"
 
     function step3dSpringPhysics(now) {
       springRafId = requestAnimationFrame(step3dSpringPhysics);
-      if (!stage3dPhysicsEnabled || !springContexts.size) return;
+      if (!springContexts.size) return;
       const pageEl = document.getElementById('page-stage3d');
       if (pageEl && pageEl.style.display === 'none') return;
 
@@ -17938,12 +18025,30 @@ data-color="#e8b4d8"
       const totalWind = stage3dWindStrength + stage3dWindBurst * 2.4;
       const windShift = 0.22 * Math.sin(tSec * 0.42) + 0.12 * Math.cos(tSec * 0.88);
       const windFxEl = document.getElementById('stage3dWindFx');
-      if (windFxEl) windFxEl.classList.toggle('active', totalWind > 0.65);
+      if (windFxEl) windFxEl.classList.toggle('active', stage3dPhysicsEnabled && totalWind > 0.65);
 
       const activeSet = new Set(getActive3dViewers());
       for (const [el, ctx] of springContexts.entries()) {
         if (activeSet.has(el)) {
-          stepOneSpringContext(ctx, dt, tSec, totalWind, windShift);
+          if (stage3dPhysicsEnabled) {
+            stepOneSpringContext(ctx, dt, tSec, totalWind, windShift);
+          } else {
+            const floorInfo = stage3dFloorMap.get(el);
+            if (floorInfo && floorInfo.mesh && floorInfo.mesh.visible && compute3dStageFloorWorldPos(floorInfo, floorInfo.tmpPos)) {
+              if (typeof floorInfo.floorHost.worldToLocal === 'function') floorInfo.floorHost.worldToLocal(floorInfo.tmpPos);
+              const dx = floorInfo.tmpPos.x - floorInfo.mesh.position.x;
+              const dy = floorInfo.tmpPos.y - floorInfo.mesh.position.y;
+              const dz = floorInfo.tmpPos.z - floorInfo.mesh.position.z;
+              if (dx * dx + dy * dy + dz * dz > 1e-6) {
+                const a = 1 - Math.exp(-dt * 12);
+                floorInfo.mesh.position.x += dx * a;
+                floorInfo.mesh.position.y += dy * a;
+                floorInfo.mesh.position.z += dz * a;
+                if (typeof ctx.scene.queueRender === 'function') ctx.scene.queueRender();
+                else if (ctx.needsRender) ctx.needsRender();
+              }
+            }
+          }
         }
       }
 
@@ -18202,6 +18307,8 @@ data-color="#e8b4d8"
         }
       } else if (mvEl2) {
         mvEl2.removeAttribute('src');
+        stage3dFloorMap.delete(mvEl2);
+        springContexts.delete(mvEl2);
       }
 
       if (stage3dGroupMode === 'trio') {
@@ -18212,6 +18319,8 @@ data-color="#e8b4d8"
         }
       } else if (mvEl3) {
         mvEl3.removeAttribute('src');
+        stage3dFloorMap.delete(mvEl3);
+        springContexts.delete(mvEl3);
       }
 
       document.querySelectorAll('#stage3dGroupBtns .stage3d-pill').forEach((b) => {
@@ -18254,6 +18363,7 @@ data-color="#e8b4d8"
       }
       updateGroupStageBadgeAndTags();
       syncSlotSelectionUI();
+      update3dStageFloorStyle();
     }
 
     function select3dCharacter(charId) {
@@ -18277,6 +18387,7 @@ data-color="#e8b4d8"
       stage3dActiveSlot = idx;
       updateGroupStageBadgeAndTags();
       syncSlotSelectionUI();
+      update3dStageFloorStyle();
     }
     document.querySelectorAll('#stage3dSlotTabs .stage3d-pill, .stage3d-slot-tag').forEach((btn) => {
       btn.addEventListener('click', () => setActiveSlot(Number(btn.getAttribute('data-slot')) || 0));
