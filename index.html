@@ -1376,20 +1376,22 @@
     .character-modal-left { flex-direction: column; }
 
     /* =========================================================================
-       OFFICIAL UMAMUSUME-STYLE CHARACTER DETAIL VIEW (#characterModal V30)
+       OFFICIAL UMAMUSUME.JP-STYLE CHARACTER DETAIL VIEW (#characterModal V33)
+       Pure 2D Standing Art + VISUAL CHANGE Bar (3D lives on dedicated 3D Stage!)
        Scoped strictly to #characterModal so #pedigreeModal remains untouched!
        ========================================================================= */
     #characterModal.character-modal {
       padding: 0;
-      background: rgba(246, 247, 254, 0.98);
-      backdrop-filter: blur(12px);
+      background: #f6f7fe;
+      backdrop-filter: none;
       flex-direction: column;
       align-items: stretch;
       justify-content: flex-start;
       overflow-y: auto;
       overflow-x: hidden;
-      --char-main: var(--modal-accent, #3376D2);
-      --char-sub: #FF99D0;
+      --char-main: var(--modal-accent, #64C3C1);
+      --char-sub: #1E3872;
+      --color-page: #8C83FF;
     }
     #characterModal .character-modal-content {
       margin: 0;
@@ -1402,26 +1404,68 @@
       border-radius: 0;
       border: none;
       box-shadow: none;
-      background: transparent;
+      background: #f6f7fe;
       display: flex;
       flex-direction: column;
       overflow: visible;
       animation: charOfficialIn 0.34s cubic-bezier(0.22, 1, 0.36, 1);
     }
     @keyframes charOfficialIn {
-      from { opacity: 0; transform: translateY(16px); }
+      from { opacity: 0; transform: translateY(14px); }
       to   { opacity: 1; transform: translateY(0); }
     }
-    /* Floating Top Breadcrumb & Close Button */
+    /* Official Slanted Lavender "Character キャラクター" Top Header & Breadcrumb */
     .char-official-topbar {
-      position: fixed;
+      position: absolute;
       top: 0; left: 0; right: 0;
       z-index: 40;
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: space-between;
-      padding: 16px 26px;
+      padding: 18px 28px 0 36px;
       pointer-events: none;
+    }
+    .char-official-head-left {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+      pointer-events: none;
+    }
+    .char-official-title-banner {
+      pointer-events: auto;
+      position: relative;
+      display: inline-flex;
+      align-items: baseline;
+      gap: 16px;
+      padding: 10px 56px 10px 38px;
+      background:
+        linear-gradient(115deg, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0.04) 38%, rgba(76,65,196,0.18) 38.5%, rgba(255,255,255,0.12) 72%, transparent 100%),
+        var(--color-page, #8C83FF);
+      transform: skewX(-15deg);
+      box-shadow: 0 4px 12px rgba(74, 64, 185, 0.28);
+      color: #ffffff;
+      user-select: none;
+    }
+    .char-official-title-banner .cotb-inner {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 16px;
+      transform: skewX(15deg);
+    }
+    .char-official-title-banner .cotb-en {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-weight: 800;
+      font-size: clamp(26px, 2.8vw, 40px);
+      letter-spacing: 0.04em;
+      line-height: 1.05;
+    }
+    .char-official-title-banner .cotb-jp {
+      font-weight: 700;
+      font-size: clamp(13px, 1.3vw, 18px);
+      letter-spacing: 0.12em;
+      opacity: 0.94;
     }
     .char-official-crumb {
       pointer-events: auto;
@@ -1429,32 +1473,35 @@
       align-items: center;
       gap: 9px;
       font-family: var(--font-display);
-      font-style: italic;
+      font-style: normal;
       font-weight: 700;
       font-size: 13px;
+      letter-spacing: 0.03em;
       color: #ffffff;
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
-      background: rgba(15, 23, 42, 0.20);
-      backdrop-filter: blur(6px);
-      padding: 6px 14px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.28);
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.22);
+      background: transparent;
+      backdrop-filter: none;
+      padding: 2px 6px 2px 10px;
+      border-radius: 0;
+      border: none;
     }
     .char-official-crumb button {
       background: none; border: none; color: inherit; font: inherit;
-      cursor: pointer; padding: 0; opacity: 0.88; transition: opacity 0.18s;
+      cursor: pointer; padding: 0; opacity: 0.90; transition: opacity 0.18s;
     }
     .char-official-crumb button:hover { opacity: 1; text-decoration: underline; }
-    .char-official-crumb .crumb-sep { opacity: 0.7; font-size: 11px; font-style: normal; }
+    .char-official-crumb .crumb-sep { opacity: 0.78; font-size: 11px; font-style: normal; }
     .char-official-crumb .crumb-cur { border-bottom: 1.5px solid #fff; padding-bottom: 1px; }
     #characterModal .character-close {
       pointer-events: auto;
-      position: static;
+      position: fixed;
+      top: 18px; right: 24px;
+      z-index: 50;
       width: 42px; height: 42px;
       background: #ffffff;
       color: var(--char-main);
-      border: 2.5px solid var(--char-main);
-      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.16);
+      border: 2px solid var(--char-main);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.14);
       font-size: 26px;
       line-height: 1;
       transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), background 0.2s, color 0.2s;
@@ -1465,74 +1512,74 @@
       transform: scale(0.92) rotate(90deg);
     }
 
-    /* Edge Floating Prev / Next Character Chevrons */
+    /* Official Minimal Edge Prev / Next Chevrons (umamusume.jp style) */
     .char-edge-nav {
       position: fixed;
       top: 50%;
       transform: translateY(-50%);
       z-index: 35;
-      width: 46px; height: 72px;
+      width: 44px; height: 68px;
       display: flex; align-items: center; justify-content: center;
-      background: rgba(255, 255, 255, 0.88);
-      border: 2px solid rgba(20, 20, 20, 0.12);
-      border-radius: 14px;
-      color: #262c3f;
+      background: transparent;
+      border: none;
+      border-radius: 10px;
+      color: #5a5a5a;
       cursor: pointer;
-      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.14);
-      transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), background 0.2s, color 0.2s, border-color 0.2s;
+      filter: drop-shadow(0 2px 6px rgba(255, 255, 255, 0.75));
+      box-shadow: none;
+      transition: transform 0.28s cubic-bezier(0.175, 0.885, 0.32, 1.275), color 0.2s;
     }
-    .char-edge-nav.prev { left: 16px; }
-    .char-edge-nav.next { right: 16px; }
+    .char-edge-nav.prev { left: 12px; }
+    .char-edge-nav.next { right: 12px; }
     .char-edge-nav:hover {
-      background: var(--char-main);
-      border-color: var(--char-main);
-      color: #ffffff;
-      transform: translateY(-50%) scale(0.92);
+      background: transparent;
+      color: var(--char-main);
+      transform: translateY(-50%) scale(1.12);
     }
 
-    /* Official 2-Column Asymmetric Split (52% Visual Stage / 48% Info Column) */
+    /* Official 2-Column Asymmetric Split (55% Left Visual Stage / 45% Right Info Column) */
     .char-official-grid {
       display: grid;
-      grid-template-columns: minmax(0, 52%) minmax(0, 48%);
+      grid-template-columns: minmax(0, 55%) minmax(0, 45%);
       flex: 1 0 auto;
       align-items: stretch;
       width: 100%;
     }
 
-    /* LEFT STAGE: Pure White + Dual -22.5deg Character-Color Diagonal Stripes + Horseshoes */
+    /* LEFT STAGE: Pure White + Dual -22.5deg Character-Color Diagonal Stripes + Floating Horseshoes */
     #characterModal .character-modal-left {
       width: 100%;
-      min-height: 760px;
-      padding: 76px 36px 40px 76px;
+      min-height: 820px;
+      padding: 112px 32px 44px 56px;
       background: #ffffff !important;
       position: relative;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: flex-start;
-      gap: 24px;
+      justify-content: space-between;
+      gap: 20px;
       overflow: hidden;
     }
     #characterModal .character-modal-left::before { display: none; }
     .char-diag-stripe-top {
       position: absolute;
-      top: 0; left: -24%; right: -24%;
+      top: -18%; left: -36%; right: -36%;
       height: 56%;
       background: var(--char-main);
-      transform-origin: top right;
-      transform: rotate(-22.5deg) translateY(-34%);
+      transform-origin: center center;
+      transform: rotate(-22.5deg) translateY(-16%);
       z-index: 0;
       pointer-events: none;
       transition: background 0.35s ease;
     }
     .char-diag-stripe-bot {
       position: absolute;
-      left: -28%; right: -28%;
+      left: -36%; right: -36%;
       bottom: -8%;
-      height: 235px;
+      height: 195px;
       background: var(--char-sub);
-      transform-origin: bottom left;
-      transform: rotate(-22.5deg) translateY(16%);
+      transform-origin: center center;
+      transform: rotate(-22.5deg) translateY(8%);
       z-index: 0;
       pointer-events: none;
       transition: background 0.35s ease;
@@ -1540,22 +1587,22 @@
     #characterModal .modal-horseshoe-bg {
       z-index: 1;
       opacity: 0.14;
-      background-size: 92px 92px;
+      background-size: 98px 98px;
     }
     #characterModal .modal-vertical-quote { display: none; }
 
-    /* Full-Body Character Visual / 3D Outfit Switcher Stage */
+    /* Pure 2D Official Standing Art Stage (NO 3D directly on front visual!) */
     .char-official-stage {
       position: relative;
       z-index: 2;
       width: 100%;
-      flex: 0 0 auto;
-      min-height: 460px;
-      max-height: 680px;
+      flex: 1 0 auto;
+      min-height: 490px;
+      max-height: 740px;
       display: flex;
       align-items: center;
       justify-content: center;
-      margin: 6px auto 0;
+      margin: 0 auto;
     }
     #characterModal #modalCharacterImg {
       position: relative;
@@ -1563,71 +1610,28 @@
       width: auto;
       max-width: 92%;
       height: auto;
-      max-height: min(68vh, 650px);
+      max-height: min(74vh, 720px);
       object-fit: contain;
       border-radius: 0;
-      filter: drop-shadow(0 14px 28px rgba(15, 23, 42, 0.22));
-      transition: opacity 0.28s cubic-bezier(0.25, 1, 0.5, 1), transform 0.32s cubic-bezier(0.25, 1, 0.5, 1);
+      filter: drop-shadow(0 10px 22px rgba(15, 23, 42, 0.15));
+      transition: opacity 0.32s cubic-bezier(0.25, 1, 0.5, 1), transform 0.36s cubic-bezier(0.25, 1, 0.5, 1);
     }
     #characterModal #modalCharacterImg.is-swapping {
       opacity: 0;
-      transform: scale(0.96) translateY(8px);
+      transform: scale(0.97) translateY(6px);
     }
     .char-official-3d-wrap {
-      display: none;
-      position: relative;
-      z-index: 3;
-      width: 100%;
-      max-width: 560px;
-      height: min(65vh, 620px);
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-    }
-    .char-official-3d-wrap.active { display: flex; }
-    .char-official-3d-wrap model-viewer {
-      width: 100%;
-      height: 100%;
-      background: transparent;
-      --poster-color: transparent;
-    }
-    .char-official-3d-pills {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-      justify-content: center;
-      margin-top: 6px;
-      background: rgba(15, 23, 42, 0.78);
-      backdrop-filter: blur(8px);
-      padding: 5px 10px;
-      border-radius: 999px;
-      border: 1.5px solid rgba(255, 255, 255, 0.22);
-    }
-    .char-3d-mini-pill {
-      border: none;
-      background: transparent;
-      color: #e2e8f0;
-      font-family: var(--font-display);
-      font-weight: 800;
-      font-size: 11px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: all 0.18s;
-    }
-    .char-3d-mini-pill.active, .char-3d-mini-pill:hover {
-      background: var(--char-main);
-      color: #ffffff;
+      display: none !important;
     }
 
-    /* OFFICIAL CIRCULAR OUTFITS SWITCHER BAR */
+    /* OFFICIAL UMAMUSUME.JP "VISUAL CHANGE" CIRCULAR OUTFIT BAR */
     #characterModal .visual-change-bar {
       position: relative;
       z-index: 5;
       width: 100%;
-      max-width: 660px;
-      margin: 14px auto 0;
-      padding: 4px 0;
+      max-width: 680px;
+      margin: 8px auto 0;
+      padding: 4px 0 8px;
       background: transparent;
       backdrop-filter: none;
       border: none;
@@ -1635,16 +1639,16 @@
       display: none;
       align-items: center;
       justify-content: center;
-      gap: 10px;
+      gap: 12px;
     }
     #characterModal .visual-change-bar.show { display: flex; }
     .outfits-badge-circle {
       flex: 0 0 auto;
-      width: 82px; height: 82px;
+      width: 94px; height: 94px;
       border-radius: 50%;
       background: var(--char-main);
-      border: 3px solid var(--char-sub);
-      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.20);
+      border: 3.5px solid var(--char-sub);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.18);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -1655,18 +1659,19 @@
       transition: background 0.3s, border-color 0.3s;
     }
     .outfits-badge-circle .ob-arrow {
-      font-size: 11px;
+      font-size: 10px;
       letter-spacing: -1px;
-      opacity: 0.88;
+      opacity: 0.90;
       line-height: 1;
     }
     .outfits-badge-circle .ob-txt {
       font-family: var(--font-display);
       font-style: italic;
-      font-weight: 900;
-      font-size: 14px;
-      letter-spacing: 0.03em;
-      line-height: 1;
+      font-weight: 800;
+      font-size: 12px;
+      letter-spacing: 0.05em;
+      line-height: 1.15;
+      text-align: center;
     }
     .outfits-triple-chev {
       flex: 0 0 auto;
@@ -1675,17 +1680,17 @@
       gap: 1px;
       color: var(--char-main);
       font-weight: 900;
-      font-size: 18px;
+      font-size: 20px;
       line-height: 1;
       user-select: none;
     }
-    .outfits-triple-chev span:nth-child(1) { opacity: 0.38; }
-    .outfits-triple-chev span:nth-child(2) { opacity: 0.65; }
+    .outfits-triple-chev span:nth-child(1) { opacity: 0.36; }
+    .outfits-triple-chev span:nth-child(2) { opacity: 0.64; }
     .outfits-triple-chev span:nth-child(3) { opacity: 1; }
     .outfits-thumbs-track {
       display: flex;
       align-items: flex-start;
-      gap: 12px;
+      gap: 14px;
       overflow-x: auto;
       padding: 6px 8px 10px;
       scrollbar-width: thin;
@@ -1701,17 +1706,17 @@
       padding: 0;
       cursor: pointer;
       position: relative;
+      filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.18));
       transition: transform 0.26s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     }
     .outfit-circle-item:hover { transform: translateY(-2px); }
     .outfit-circle-avatar {
-      width: 78px; height: 78px;
+      width: 88px; height: 88px;
       border-radius: 50%;
-      background: #ffffff;
-      border: 2.5px solid var(--char-main);
+      background: #ffffff !important;
+      border: 1.5px solid var(--char-main);
       overflow: hidden;
       position: relative;
-      box-shadow: 0 5px 14px rgba(15, 23, 42, 0.14);
       transition: box-shadow 0.25s, border-color 0.25s;
     }
     .outfit-circle-avatar::after {
@@ -1720,141 +1725,134 @@
       inset: 0;
       background: var(--char-main);
       opacity: 0;
-      transition: opacity 0.32s ease;
+      transition: opacity 0.28s ease;
       pointer-events: none;
     }
-    .outfit-circle-item:hover .outfit-circle-avatar::after { opacity: 0.32; }
+    .outfit-circle-item:hover .outfit-circle-avatar::after { opacity: 0.38; }
     .outfit-circle-item.active .outfit-circle-avatar {
-      border-width: 3px;
-      box-shadow: 0 0 0 3px var(--char-sub), 0 8px 18px rgba(15, 23, 42, 0.24);
+      border: 2.5px solid var(--char-main);
+      box-shadow: 0 0 0 3px #ffffff, 0 0 0 5.5px var(--char-sub);
     }
+    /* Crisp upper-body/bust zoom crop on official full-body 2D standing PNGs! */
     .outfit-circle-avatar img {
       width: 100%; height: 100%;
       object-fit: cover;
-      object-position: 50% 14%;
+      object-position: 50% 6%;
       border-radius: 50%;
       position: static !important;
       filter: none !important;
       max-height: none !important;
-      transition: transform 0.6s cubic-bezier(0.19, 1, 0.22, 1);
+      transform: scale(1.78);
+      transform-origin: 50% 18%;
+      transition: transform 0.55s cubic-bezier(0.19, 1, 0.22, 1);
     }
-    .outfit-circle-avatar img.is-fullbody-thumb {
-      object-fit: cover;
-      object-position: 50% 6%;
-      transform: scale(1.0);
-    }
-    .outfit-circle-item:hover .outfit-circle-avatar img { transform: scale(1.13); }
-    .outfit-circle-item:hover .outfit-circle-avatar img.is-fullbody-thumb { transform: scale(1.14); }
-    .outfit-circle-avatar img.is-3d-portrait {
-      object-fit: contain;
-      object-position: 50% 50%;
-      transform: scale(1.02);
-    }
-    .outfit-circle-item:hover .outfit-circle-avatar img.is-3d-portrait { transform: scale(1.14); }
-    .outfit-3d-tag {
-      position: absolute;
-      top: -3px; right: -2px;
-      z-index: 7;
-      background: linear-gradient(135deg, #ec4899, #7c3aed);
-      color: #fff;
-      font-family: var(--font-display);
-      font-weight: 900;
-      font-size: 9px;
-      padding: 2px 6px;
-      border-radius: 999px;
-      border: 1.5px solid #ffffff;
-      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
-      letter-spacing: 0.04em;
-      pointer-events: none;
+    .outfit-circle-item:hover .outfit-circle-avatar img {
+      transform: scale(1.92);
     }
     .outfit-ribbon-lbl {
       position: relative;
       z-index: 4;
-      margin-top: -13px;
-      min-width: 82px;
-      max-width: 112px;
-      padding: 3px 13px 3px 9px;
+      margin-top: -12px;
+      min-width: 84px;
+      max-width: 108px;
+      height: 22px;
+      padding: 0 13px 0 9px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       background: var(--char-main);
       color: #ffffff;
       font-family: var(--font-display);
       font-weight: 800;
       font-size: 10.5px;
-      letter-spacing: 0.02em;
+      letter-spacing: 0.03em;
       text-align: center;
       white-space: nowrap;
       clip-path: polygon(0 0, 0 100%, 100% 100%, calc(100% - 7px) 50%, 100% 0);
-      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.18);
-      transition: background 0.22s;
+      transition: filter 0.22s;
     }
     .outfit-circle-item.active .outfit-ribbon-lbl {
       filter: brightness(1.06);
     }
 
-    /* RIGHT INFO COLUMN: Subtle Faceted Lavender-White Background + Official Typography */
+    /* RIGHT INFO COLUMN: Official Luminous Faceted Lavender-White Gallery Panel */
     #characterModal .character-modal-right {
       width: 100%;
-      padding: 76px 76px 44px 52px;
+      padding: 68px 68px 48px 48px;
       background:
-        linear-gradient(135deg, rgba(140, 131, 255, 0.07) 0%, transparent 45%, rgba(51, 118, 210, 0.06) 100%),
-        repeating-linear-gradient(118deg, rgba(140, 131, 255, 0.03) 0px, rgba(140, 131, 255, 0.03) 80px, transparent 80px, transparent 170px),
-        #f7f8fe;
-      color: #141414;
+        linear-gradient(142deg, rgba(140, 131, 255, 0.09) 0%, transparent 40%, rgba(100, 195, 193, 0.06) 100%),
+        linear-gradient(28deg, rgba(255, 255, 255, 0.85) 0%, rgba(242, 244, 253, 0.92) 55%, rgba(235, 237, 252, 0.95) 100%),
+        #f7f8fe !important;
+      color: #3a3f4e !important;
       overflow-y: visible;
     }
     #characterModal .modal-top-meta {
       flex-wrap: wrap;
       gap: 6px;
-      margin-bottom: 14px;
-      padding-right: 0;
+      margin-bottom: 18px;
+      padding-right: 34px;
     }
     #characterModal .modal-cat-pill {
       background: var(--char-main);
       border-radius: 999px;
       padding: 4px 12px;
       font-size: 10.5px;
+      color: #ffffff;
     }
     #characterModal .modal-fav-btn {
       background: #ffffff;
-      border: 1.5px solid rgba(51, 118, 210, 0.22);
-      color: #26314d;
-      font-size: 11.5px;
-      padding: 4px 11px;
+      border: 1.5px solid rgba(100, 116, 139, 0.22);
+      color: #3a4358;
+      font-size: 11px;
+      padding: 4px 10px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
     }
     #characterModal .modal-fav-btn:hover {
       border-color: var(--char-main);
       color: var(--char-main);
+      background: #ffffff;
+    }
+    .char-official-en-sub {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: 0.05em;
+      color: #555c6e;
+      margin: 0 0 4px 2px;
     }
     #characterModal .character-modal-right h2 {
       font-family: var(--font-display);
       font-style: normal;
       font-weight: 900;
       font-size: clamp(30px, 3.1vw, 44px);
-      color: #141414;
+      color: #2b2f3a !important;
       text-transform: none;
-      letter-spacing: -0.01em;
-      margin: 0 0 8px;
+      letter-spacing: -0.02em;
+      line-height: 1.12;
+      margin: 0 0 10px;
     }
 
     /* Official VA + Circular Character-Color Audio Button */
     .char-official-va-row {
       display: flex;
       align-items: center;
-      gap: 12px;
-      margin-bottom: 26px;
+      gap: 14px;
+      margin-bottom: 18px;
     }
     .char-official-va-text {
       font-family: var(--font-display);
       font-weight: 800;
-      font-size: clamp(16px, 1.55vw, 22px);
-      letter-spacing: 0.03em;
-      color: #141414;
+      font-size: clamp(16px, 1.45vw, 21px);
+      letter-spacing: 0.04em;
+      color: #3a3f4e !important;
     }
     .char-official-va-text .va-lbl {
-      opacity: 0.68;
-      margin-right: 5px;
+      opacity: 0.72;
+      margin-right: 4px;
     }
     #characterModal .cv-voice-btn {
-      width: 34px; height: 34px;
+      width: 30px; height: 30px;
       padding: 0;
       border-radius: 50%;
       border: none;
@@ -1863,14 +1861,13 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 15px;
+      font-size: 14px;
       font-style: normal;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.24);
-      transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), background 0.2s;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.18);
+      transition: transform 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275), filter 0.2s;
     }
     #characterModal .cv-voice-btn:hover:not(:disabled) {
-      transform: scale(0.90);
-      background: var(--char-main);
+      transform: scale(0.88);
       filter: brightness(1.08);
     }
     #characterModal .cv-voice-btn.playing {
@@ -1883,42 +1880,42 @@
       100% { box-shadow: 0 0 0 0 rgba(236, 72, 153, 0); }
     }
 
-    /* Official Catchphrase in Character Main Color (pure typography!) */
+    /* Official Catchphrase in Character Main Color */
     #characterModal .character-modal-right .quote {
       background: transparent;
       border: none;
       border-radius: 0;
       padding: 0;
-      margin: 0 0 14px;
+      margin: 0 0 12px;
       font-family: var(--font-display);
       font-style: normal;
       font-weight: 800;
-      font-size: clamp(18px, 1.65vw, 23px);
-      line-height: 1.5;
+      font-size: clamp(16px, 1.35vw, 19px);
+      line-height: 1.55;
       letter-spacing: 0.02em;
       color: var(--char-main);
     }
 
-    /* Official Horseshoe Divider */
+    /* Official Horseshoe Divider (.line-teitetsu) */
     #characterModal .line-teitetsu {
-      margin: 10px 0 20px;
+      margin: 12px 0 22px;
       color: var(--char-main);
       gap: 12px;
     }
     #characterModal .line-teitetsu::before,
     #characterModal .line-teitetsu::after {
-      height: 1.5px;
+      height: 1px;
       background: var(--char-main);
-      opacity: 0.72;
+      opacity: 0.85;
     }
 
-    /* Official Profile Definition Grid (Right-Notched Ribbon Labels!) */
+    /* Official Profile Definition Grid (Right-Notched Swallowtail Tags!) */
     .char-official-profile {
       display: grid;
-      grid-template-columns: 122px 1fr;
-      gap: 8px 18px;
+      grid-template-columns: 126px 1fr;
+      gap: 7px 18px;
       align-items: center;
-      margin: 0 0 20px;
+      margin: 0 0 22px;
     }
     .char-official-profile dt {
       background: var(--char-main);
@@ -1926,7 +1923,7 @@
       font-family: var(--font-display);
       font-weight: 800;
       font-size: 12px;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.08em;
       height: 22px;
       display: flex;
       align-items: center;
@@ -1936,26 +1933,28 @@
     }
     .char-official-profile dd {
       margin: 0;
-      font-size: 14.5px;
+      font-size: 14px;
       font-weight: 700;
-      color: #1f2937;
+      letter-spacing: 0.04em;
+      color: #3a3f4e !important;
     }
 
     /* Bio Bounded by Top & Bottom Character-Color 1px Rules */
     #characterModal .character-modal-right .desc {
-      border-top: 1.5px solid var(--char-main);
-      border-bottom: 1.5px solid var(--char-main);
-      padding: 18px 0;
-      margin: 0 0 20px;
-      font-size: 15px;
-      line-height: 1.65;
-      color: #1f2937;
+      border-top: 1px solid var(--char-main);
+      border-bottom: 1px solid var(--char-main);
+      padding: 20px 0;
+      margin: 0 0 22px;
+      font-size: 14.5px;
+      line-height: 1.9;
+      letter-spacing: 0.04em;
+      color: #3d4354 !important;
     }
 
     /* Compact Official Stats with Right-Notched Ribbons */
     #characterModal .character-stats {
       gap: 7px;
-      margin-bottom: 22px;
+      margin-bottom: 24px;
     }
     #characterModal .stat-chevron-label {
       background: var(--char-main);
@@ -1964,30 +1963,32 @@
       padding: 3px 12px 3px 10px;
       clip-path: polygon(0 0, 0 100%, 100% 100%, calc(100% - 7px) 50%, 100% 0);
       text-align: center;
+      color: #ffffff;
     }
-    #characterModal .bar { height: 9px; background: rgba(51, 118, 210, 0.14); }
+    #characterModal .bar { height: 8px; background: rgba(100, 116, 139, 0.14); }
     #characterModal .fill { background: linear-gradient(90deg, var(--char-main), var(--char-sub)); }
-    #characterModal .stat-rank-val { background: rgba(51, 118, 210, 0.09); color: #141414; font-size: 13px; }
+    #characterModal .stat-rank-val { background: rgba(100, 116, 139, 0.09); color: #2b2f3a !important; font-size: 12.5px; }
     #characterModal .birthday-row { display: none; }
 
-    /* Official Framed Card Art Showcase (100% UN-CROPPED full Card Art over blurred ambient fill!) */
+    /* Official 16:9 Framed Card Art Showcase (100% Un-cropped!) */
     .char-official-media-card {
       position: relative;
       width: 100%;
-      height: 320px;
-      border-radius: 12px;
-      border: 3px solid var(--char-main);
+      aspect-ratio: 16 / 9;
+      max-height: 270px;
+      border-radius: 10px;
+      border: 2.5px solid var(--char-main);
       overflow: hidden;
-      background: linear-gradient(125deg, var(--char-main) 0%, #101935 65%, var(--char-sub) 100%);
-      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.22);
-      margin-bottom: 24px;
+      background: linear-gradient(125deg, var(--char-main) 0%, #162344 65%, var(--char-sub) 100%);
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.16);
+      margin-bottom: 28px;
       cursor: pointer;
       display: flex;
       align-items: flex-end;
-      padding: 14px 16px;
+      padding: 12px 14px;
       transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
-    .char-official-media-card:hover { box-shadow: 0 14px 32px rgba(15, 23, 42, 0.30); }
+    .char-official-media-card:hover { box-shadow: 0 10px 26px rgba(15, 23, 42, 0.22); }
     .char-official-media-card .comc-bg-blur {
       position: absolute;
       inset: -16px;
@@ -1995,7 +1996,7 @@
       height: calc(100% + 32px);
       object-fit: cover;
       object-position: 50% 25%;
-      filter: blur(18px) brightness(0.55) saturate(1.25);
+      filter: blur(18px) brightness(0.62) saturate(1.2);
       pointer-events: none;
     }
     .char-official-media-card .comc-bg {
@@ -2006,7 +2007,7 @@
       object-fit: contain;
       object-position: center center;
       z-index: 1;
-      filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.45));
+      filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.38));
       transition: transform 0.55s cubic-bezier(0.19, 1, 0.22, 1);
     }
     .char-official-media-card:hover .comc-bg { transform: scale(1.03); }
@@ -2016,21 +2017,21 @@
       left: 0; right: 0; bottom: 0;
       height: 44%;
       z-index: 2;
-      background: linear-gradient(180deg, rgba(10, 16, 36, 0) 0%, rgba(10, 16, 36, 0.86) 100%);
+      background: linear-gradient(180deg, rgba(10, 16, 36, 0) 0%, rgba(10, 16, 36, 0.80) 100%);
       pointer-events: none;
     }
     .comc-cardart-pill {
       position: absolute;
       top: 10px; right: 10px;
       z-index: 4;
-      border: 1.5px solid rgba(255, 255, 255, 0.55);
-      background: rgba(12, 18, 42, 0.72);
+      border: 1.5px solid rgba(255, 255, 255, 0.65);
+      background: rgba(15, 23, 42, 0.66);
       backdrop-filter: blur(6px);
       color: #ffffff;
       font-family: var(--font-display);
       font-weight: 800;
       font-size: 11px;
-      padding: 5px 12px;
+      padding: 4px 11px;
       border-radius: 999px;
       cursor: pointer;
       transition: all 0.2s;
@@ -2048,19 +2049,19 @@
     .comc-name-pill {
       display: inline-block;
       background: #ffffff;
-      color: #141414;
+      color: #1f2937;
       font-family: var(--font-display);
       font-style: italic;
       font-weight: 900;
-      font-size: 14px;
-      padding: 3px 14px;
+      font-size: 13px;
+      padding: 2px 12px;
       transform: skew(-14deg);
-      margin-bottom: 5px;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.28);
+      margin-bottom: 4px;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.22);
     }
     .comc-name-pill span { display: inline-block; transform: skew(14deg); }
     .comc-quote-sub {
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
       color: rgba(255, 255, 255, 0.94);
       text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
@@ -2073,24 +2074,24 @@
       position: absolute;
       right: 12px; bottom: 12px;
       z-index: 3;
-      width: 50px; height: 50px;
+      width: 44px; height: 44px;
       border-radius: 50%;
       background: var(--char-main);
       color: #ffffff;
-      border: 2.5px solid rgba(255, 255, 255, 0.88);
+      border: 2px solid rgba(255, 255, 255, 0.9);
       display: flex; align-items: center; justify-content: center;
-      font-size: 18px;
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.32);
-      transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      font-size: 16px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.26);
+      transition: transform 0.28s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     }
     .char-official-media-card:hover .comc-play-btn { transform: scale(1.08); }
 
-    /* Official 2-Column Download Icon / Download Banner Pill Grid */
+    /* Official 2-Column White-Glass SNS Icon / SNS Banner Download Pills (umamusume.jp!) */
     .char-official-dl-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 14px;
-      margin-bottom: 18px;
+      gap: 16px;
+      margin-bottom: 20px;
     }
     .char-official-dl-btn {
       position: relative;
@@ -2101,16 +2102,16 @@
       height: 42px;
       padding: 0 18px;
       border-radius: 999px;
-      background: #ffffff;
+      background: #ffffff !important;
       border: 1.5px solid var(--char-main);
-      color: var(--char-main);
+      color: var(--char-main) !important;
       font-family: var(--font-display);
       font-weight: 800;
-      font-size: 13.5px;
+      font-size: 13px;
       cursor: pointer;
       overflow: hidden;
       box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
-      transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), background 0.2s, color 0.2s;
+      transition: transform 0.28s cubic-bezier(0.175, 0.885, 0.32, 1.275), background 0.2s, color 0.2s;
     }
     .char-official-dl-btn::before,
     .char-official-dl-btn::after {
@@ -2124,34 +2125,44 @@
     .char-official-dl-btn::before { left: 0; top: 0; clip-path: polygon(0 0, 100% 0, 0 100%); }
     .char-official-dl-btn::after  { right: 0; bottom: 0; clip-path: polygon(100% 0, 100% 100%, 0 100%); }
     .char-official-dl-btn:hover {
-      background: var(--char-main);
-      color: #ffffff;
-      transform: scale(0.95);
+      background: var(--char-main) !important;
+      color: #ffffff !important;
+      transform: scale(0.96);
     }
     #characterModal .modal-bottom-actions {
-      margin-top: 6px;
-      padding-top: 14px;
-      border-top: 1px solid rgba(51, 118, 210, 0.15);
+      margin-top: 4px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(100, 116, 139, 0.16);
       justify-content: flex-start;
-      gap: 10px;
+      gap: 12px;
+    }
+    #characterModal .modal-3d-btn {
+      background: linear-gradient(135deg, var(--char-sub), var(--char-main));
+      border: none;
+      border-radius: 999px;
+      padding: 9px 18px;
+      font-size: 12.5px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.16);
+    }
+    #characterModal .modal-detail-btn {
+      border-radius: 999px;
+      padding: 9px 18px;
+      font-size: 12.5px;
     }
 
-    /* Official Centered Bottom "« Return to Characters" Lavender Button */
+    /* Official Centered Bottom "« Return to Characters" Lavender Button (umamusume.jp!) */
     .char-official-footer {
       position: relative;
       z-index: 8;
       flex: 0 0 auto;
       width: 100%;
-      padding: 28px 20px 44px;
+      padding: 36px 20px 56px;
       display: flex;
       justify-content: center;
       align-items: center;
-      background: #f2f4fd;
-      border-top: 1px solid rgba(140, 131, 255, 0.18);
-    }
-    body.dark-mode .char-official-footer {
-      background: #0b1226;
-      border-top-color: rgba(140, 131, 255, 0.22);
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.6) 0%, #f1f3fc 100%);
+      border-top: 1px solid rgba(140, 131, 255, 0.16);
     }
     .char-return-btn {
       position: relative;
@@ -2159,80 +2170,42 @@
       align-items: center;
       justify-content: center;
       gap: 14px;
-      width: 340px;
+      width: 368px;
       max-width: 92vw;
-      height: 60px;
+      height: 64px;
       border-radius: 10px;
-      background: #8C83FF;
-      border: 3px solid #7D75E3;
+      background: var(--color-page, #8C83FF);
+      border: 2.5px solid #7C74E4;
       color: #ffffff;
       font-family: var(--font-display);
-      font-style: italic;
-      font-weight: 900;
+      font-style: normal;
+      font-weight: 800;
       font-size: 18px;
-      letter-spacing: 0.03em;
+      letter-spacing: 0.05em;
       cursor: pointer;
       overflow: hidden;
-      box-shadow: 0 10px 26px rgba(125, 117, 227, 0.34);
-      transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), filter 0.2s;
+      box-shadow: 0 6px 18px rgba(124, 116, 228, 0.34);
+      transition: transform 0.28s cubic-bezier(0.175, 0.885, 0.32, 1.275), filter 0.2s;
     }
     .char-return-btn::before,
     .char-return-btn::after {
       content: '';
       position: absolute;
-      width: 34px; height: 34px;
-      background: rgba(255, 255, 255, 0.18);
+      width: 44px; height: 44px;
       transform: rotate(45deg);
       pointer-events: none;
     }
-    .char-return-btn::before { left: -17px; top: -17px; }
-    .char-return-btn::after  { right: -17px; bottom: -17px; }
-    .char-return-btn:hover { transform: scale(0.95); filter: brightness(1.06); }
+    .char-return-btn::before { left: -22px; top: -22px; background: rgba(255, 255, 255, 0.34); }
+    .char-return-btn::after  { right: -22px; bottom: -22px; background: rgba(15, 23, 42, 0.18); }
+    .char-return-btn:hover { transform: scale(0.96); filter: brightness(1.06); }
 
-    /* Dark Mode Harmony for Official Character Detail View */
-    body.dark-mode #characterModal.character-modal {
-      background: rgba(10, 16, 36, 0.98);
+    /* Keep Official Bright Gallery Aesthetic Clean Even When Site Dark Mode Is Active */
+    body.dark-mode #characterModal.character-modal,
+    body.dark-mode #characterModal .character-modal-content {
+      background: #f6f7fe !important;
     }
-    body.dark-mode #characterModal .character-modal-left {
-      background: #131c36 !important;
-    }
-    body.dark-mode #characterModal .character-modal-right {
-      background:
-        linear-gradient(135deg, rgba(140, 131, 255, 0.10) 0%, transparent 45%, rgba(56, 189, 248, 0.06) 100%),
-        #0f172e !important;
-      color: #eef3ff !important;
-    }
-    body.dark-mode #characterModal .character-modal-right h2,
-    body.dark-mode .char-official-va-text,
-    body.dark-mode .char-official-profile dd,
-    body.dark-mode #characterModal .character-modal-right .desc {
-      color: #eef3ff;
-    }
-    body.dark-mode #characterModal .modal-fav-btn {
-      background: #1a2547;
-      border-color: rgba(148, 163, 184, 0.28);
-      color: #e2e8f0;
-    }
-    body.dark-mode .char-official-dl-btn {
-      background: #182342;
-      color: #eef3ff;
-      border-color: var(--char-main);
-    }
-    body.dark-mode .char-official-dl-btn:hover {
-      background: var(--char-main);
-      color: #ffffff;
-    }
-    body.dark-mode #characterModal .stat-rank-val {
-      background: rgba(255, 255, 255, 0.10);
-      color: #ffffff;
-    }
-    body.dark-mode .outfit-circle-avatar {
-      background: #182342;
-    }
-    body.dark-mode .char-edge-nav {
-      background: rgba(20, 30, 56, 0.90);
-      border-color: rgba(148, 163, 184, 0.28);
-      color: #f1f5f9;
+    body.dark-mode .char-official-footer {
+      background: linear-gradient(180deg, rgba(255,255,255,0.6) 0%, #f1f3fc 100%) !important;
     }
 
     /* Mobile & Tablet Responsive Official Stack (<= 960px) */
@@ -2241,52 +2214,61 @@
         grid-template-columns: 1fr;
         min-height: auto;
       }
+      .char-official-topbar {
+        padding: 12px 14px 0;
+      }
+      .char-official-title-banner {
+        padding: 7px 34px 7px 20px;
+      }
+      .char-official-title-banner .cotb-en { font-size: 22px; }
+      .char-official-title-banner .cotb-jp { font-size: 12px; }
+      .char-official-crumb { font-size: 11px; padding: 2px 4px; }
+      #characterModal .character-close {
+        top: 12px; right: 12px;
+        width: 36px; height: 36px;
+        font-size: 22px;
+      }
       #characterModal .character-modal-left {
-        min-height: 480px;
-        padding: 64px 16px 22px;
+        min-height: 500px;
+        padding: 96px 16px 26px;
       }
       .char-official-stage {
-        min-height: 310px;
-        max-height: 430px;
+        min-height: 320px;
+        max-height: 440px;
       }
       #characterModal #modalCharacterImg {
-        max-height: 390px;
-      }
-      .char-official-3d-wrap {
-        height: 380px;
+        max-height: 410px;
       }
       #characterModal .visual-change-bar {
         flex-direction: column;
-        gap: 8px;
-        margin-top: 10px;
+        gap: 10px;
+        margin-top: 8px;
       }
       .outfits-badge-circle {
-        width: auto; height: 32px;
+        width: auto; height: 34px;
         border-radius: 999px;
         flex-direction: row;
         padding: 0 18px;
         gap: 8px;
       }
+      .outfits-badge-circle .ob-txt br { display: none; }
       .outfits-triple-chev { display: none; }
-      .outfit-circle-avatar { width: 66px; height: 66px; }
-      .outfit-ribbon-lbl { min-width: 70px; font-size: 9.5px; }
+      .outfit-circle-avatar { width: 72px; height: 72px; }
+      .outfit-ribbon-lbl { min-width: 72px; font-size: 9.5px; }
       #characterModal .character-modal-right {
-        padding: 26px 20px 28px;
+        padding: 28px 20px 30px;
       }
-      .char-official-va-row { justify-content: flex-start; margin-bottom: 18px; }
+      .char-official-va-row { justify-content: flex-start; margin-bottom: 16px; }
       .char-official-dl-grid { grid-template-columns: 1fr; gap: 10px; }
       .char-edge-nav {
-        width: 36px; height: 36px;
-        border-radius: 50%;
-        background: var(--char-main);
-        border-color: rgba(255, 255, 255, 0.75);
+        position: absolute;
+        width: 36px; height: 48px;
         color: #ffffff;
-        top: 230px;
+        filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.35));
+        top: 250px;
       }
-      .char-edge-nav.prev { left: 10px; }
-      .char-edge-nav.next { right: 10px; }
-      .char-official-topbar { padding: 12px 14px; }
-      .char-official-crumb { font-size: 11px; padding: 5px 10px; }
+      .char-edge-nav.prev { left: 6px; }
+      .char-edge-nav.next { right: 6px; }
     }
 
     /* ── STAT FILTER MODAL & BUTTON ── */
@@ -13401,15 +13383,23 @@ data-color="#e8b4d8"
   <!-- CHARACTER DETAIL MODAL (Official Umamusume-Style Full Showcase V30) -->
   <div class="character-modal" id="characterModal">
     <div class="character-modal-content">
-      <!-- Top Breadcrumb & Close -->
+      <!-- Official Slanted Lavender Header Banner + Breadcrumb & Close -->
       <div class="char-official-topbar">
-        <nav class="char-official-crumb" aria-label="Breadcrumb">
-          <button type="button" id="modalCrumbTop">Top</button>
-          <span class="crumb-sep">&gt;</span>
-          <button type="button" id="modalCrumbChars">Characters</button>
-          <span class="crumb-sep">&gt;</span>
-          <span class="crumb-cur" id="modalCrumbName">Character</span>
-        </nav>
+        <div class="char-official-head-left">
+          <div class="char-official-title-banner" aria-hidden="true">
+            <span class="cotb-inner">
+              <span class="cotb-en">Character</span>
+              <span class="cotb-jp">キャラクター</span>
+            </span>
+          </div>
+          <nav class="char-official-crumb" aria-label="Breadcrumb">
+            <button type="button" id="modalCrumbTop">Top</button>
+            <span class="crumb-sep">&gt;</span>
+            <button type="button" id="modalCrumbChars">Character</button>
+            <span class="crumb-sep">&gt;</span>
+            <span class="crumb-cur" id="modalCrumbName">Character</span>
+          </nav>
+        </div>
         <span class="character-close" id="charModalClose" title="Close">&times;</span>
       </div>
 
@@ -13455,11 +13445,11 @@ data-color="#e8b4d8"
             </div>
           </div>
 
-          <!-- Official Circular Outfits Switcher Bar -->
+          <!-- Official umamusume.jp Circular VISUAL CHANGE Switcher Bar (Pure 2D Outfits!) -->
           <div class="visual-change-bar" id="visualChangeBar">
             <div class="outfits-badge-circle" aria-hidden="true">
               <span class="ob-arrow">───&gt;</span>
-              <span class="ob-txt">Outfits</span>
+              <span class="ob-txt">VISUAL <br>CHANGE</span>
               <span class="ob-arrow">&lt;───</span>
             </div>
             <div class="outfits-triple-chev" aria-hidden="true">
@@ -13480,10 +13470,11 @@ data-color="#e8b4d8"
             <button class="modal-fav-btn" id="modalOshiBtn" title="Apply this runner's signature color as your site theme">🎨 Oshi Theme</button>
           </div>
 
+          <div class="char-official-en-sub" id="modalCharacterEnSub">Umamusume</div>
           <h2 id="modalCharacterName"></h2>
 
           <div class="char-official-va-row">
-            <div class="char-official-va-text"><span class="va-lbl">VA:</span><span id="modalVaName">Tracen Archive</span></div>
+            <div class="char-official-va-text"><span class="va-lbl">CV :</span><span id="modalVaName">Tracen Archive</span></div>
             <button class="cv-voice-btn" id="modalVoiceBtn" title="Play Character Voice" aria-label="Play Character Voice">🔊</button>
           </div>
 
@@ -14785,6 +14776,8 @@ data-color="#e8b4d8"
       modalFavBtn.textContent = isFav ? '★ Favorited' : '☆ Favorite';
     }
 
+    const UMA_OFFICIAL_2D_OUTFITS = {"AGNES TACHYON":[["Uniform","https://umamusu.wiki/w/images/3/39/Agnes_Tachyon_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/6/61/Agnes_Tachyon_%28Race%29.png"],["Concept Art","https://umamusu.wiki/w/images/9/95/Agnes_Tachyon_%28Proto%29.png"],["Starting Future","https://umamusu.wiki/w/images/9/97/Agnes_Tachyon_%28Stage%29.png"]],"CHEVAL GRAND":[["Uniform","https://umamusu.wiki/w/images/2/20/Cheval_Grand_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/6/64/Cheval_Grand_%28Race%29.png"],["Concept Art","https://umamusu.wiki/w/images/d/d7/Cheval_Grand_%28Proto%29.png"],["Starting Future","https://umamusu.wiki/w/images/7/75/Cheval_Grand_%28Stage%29.png"]],"T.M OPERA O":[["Uniform","https://umamusu.wiki/w/images/7/74/T.M._Opera_O_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/e/e6/T.M._Opera_O_%28Race%29.png"],["Concept Art","https://umamusu.wiki/w/images/b/b9/T.M._Opera_O_%28Proto%29.png"],["Starting Future","https://umamusu.wiki/w/images/1/1e/T.M._Opera_O_%28Stage%29.png"]],"OGURI CAP":[["Uniform","https://umamusu.wiki/w/images/1/1f/Oguri_Cap_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/3/39/Oguri_Cap_%28Race%29.png"],["Concept Art","https://umamusu.wiki/w/images/f/fe/Oguri_Cap_%28Proto%29.png"],["Starting Future","https://umamusu.wiki/w/images/b/b1/Oguri_Cap_%28Stage%29.png"]],"MANHATTAN CAFE":[["Uniform","https://umamusu.wiki/w/images/5/57/Manhattan_Cafe_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/2/22/Manhattan_Cafe_%28Race%29.png"],["Concept Art","https://umamusu.wiki/w/images/1/19/Manhattan_Cafe_%28Proto%29.png"],["Starting Future","https://umamusu.wiki/w/images/3/32/Manhattan_Cafe_%28Stage%29.png"]],"DREAM JOURNEY":[["Uniform","https://umamusu.wiki/w/images/a/a3/Dream_Journey_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/c/c8/Dream_Journey_%28Race%29.png"],["Starting Future","https://umamusu.wiki/w/images/a/a7/Dream_Journey_%28Stage%29.png"]],"TOKAI TEIO":[["Uniform","https://umamusu.wiki/w/images/7/7f/Tokai_Teio_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/0/04/Tokai_Teio_%28Race%29.png"],["Concept Art","https://umamusu.wiki/w/images/d/d1/Tokai_Teio_%28Proto%29.png"],["Starting Future","https://umamusu.wiki/w/images/d/d1/Tokai_Teio_%28Stage%29.png"]],"SILENT SUZUKA":[["Uniform","https://umamusu.wiki/w/images/b/be/Silence_Suzuka_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/c/c4/Silence_Suzuka_%28Race%29.png"],["Concept Art","https://umamusu.wiki/w/images/6/6f/Silence_Suzuka_%28Proto%29.png"],["Starting Future","https://umamusu.wiki/w/images/c/c1/Silence_Suzuka_%28Stage%29.png"]],"GOLD SHIP":[["Uniform","https://umamusu.wiki/w/images/8/8e/Gold_Ship_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/1/10/Gold_Ship_%28Race%29.png"],["Concept Art","https://umamusu.wiki/w/images/f/fb/Gold_Ship_%28Proto%29.png"],["Starting Future","https://umamusu.wiki/w/images/a/a4/Gold_Ship_%28Stage%29.png"]],"FOREVER YOUNG":[["Uniform","https://umamusu.wiki/w/images/7/71/Forever_Young_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/e/ef/Forever_Young_%28Race%29.png"]],"RICE SHOWER":[["Uniform","https://umamusu.wiki/w/images/2/26/Rice_Shower_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/4/4e/Rice_Shower_%28Race%29.png"],["Concept Art","https://umamusu.wiki/w/images/3/30/Rice_Shower_%28Proto%29.png"],["Starting Future","https://umamusu.wiki/w/images/d/df/Rice_Shower_%28Stage%29.png"]],"FUJI KISEKI":[["Uniform","https://umamusu.wiki/w/images/a/a2/Fuji_Kiseki_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/1/1d/Fuji_Kiseki_%28Race%29.png"],["Concept Art","https://umamusu.wiki/w/images/2/2a/Fuji_Kiseki_%28Proto%29.png"],["Starting Future","https://umamusu.wiki/w/images/c/c3/Fuji_Kiseki_%28Stage%29.png"]],"KITASAN BLACK":[["Uniform","https://umamusu.wiki/w/images/f/fd/Kitasan_Black_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/9/9d/Kitasan_Black_%28Race%29.png"],["Concept Art","https://umamusu.wiki/w/images/8/86/Kitasan_Black_%28Proto%29.png"],["Starting Future","https://umamusu.wiki/w/images/c/c5/Kitasan_Black_%28Stage%29.png"]],"SATONO DIAMOND":[["Uniform","https://umamusu.wiki/w/images/d/dc/Satono_Diamond_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/3/38/Satono_Diamond_%28Race%29.png"],["Concept Art","https://umamusu.wiki/w/images/a/a9/Satono_Diamond_%28Proto%29.png"],["Starting Future","https://umamusu.wiki/w/images/9/92/Satono_Diamond_%28Stage%29.png"]],"STAY GOLD":[["Uniform","https://umamusu.wiki/w/images/4/44/Stay_Gold_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/2/26/Stay_Gold_%28Race%29.png"],["Concept Art","https://umamusu.wiki/w/images/9/95/Stay_Gold_%28Proto%29.png"]],"SYMBOLY RUDOLF":[["Uniform","https://umamusu.wiki/w/images/2/21/Symboli_Rudolf_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/7/71/Symboli_Rudolf_%28Race%29.png"],["Concept Art","https://umamusu.wiki/w/images/7/70/Symboli_Rudolf_%28Proto%29.png"],["Starting Future","https://umamusu.wiki/w/images/f/f2/Symboli_Rudolf_%28Stage%29.png"]],"AGNES DIGITAL":[["Uniform","https://umamusu.wiki/w/images/3/33/Agnes_Digital_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/4/4f/Agnes_Digital_%28Race%29.png"],["Concept Art","https://umamusu.wiki/w/images/e/e5/Agnes_Digital_%28Proto%29.png"],["Starting Future","https://umamusu.wiki/w/images/4/46/Agnes_Digital_%28Stage%29.png"]],"JUNGLE POCKET":[["Uniform","https://umamusu.wiki/w/images/6/6d/Jungle_Pocket_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/2/21/Jungle_Pocket_%28Race%29.png"],["Concept Art","https://umamusu.wiki/w/images/0/01/Jungle_Pocket_%28Proto%29.png"],["Starting Future","https://umamusu.wiki/w/images/f/f9/Jungle_Pocket_%28Stage%29.png"]],"NARITA TOP ROAD":[["Uniform","https://umamusu.wiki/w/images/2/2e/Narita_Top_Road_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/d/df/Narita_Top_Road_%28Race%29.png"],["Concept Art","https://umamusu.wiki/w/images/7/79/Narita_Top_Road_%28Proto%29.png"],["Starting Future","https://umamusu.wiki/w/images/b/b1/Narita_Top_Road_%28Stage%29.png"]],"ADMIRE VEGA":[["Uniform","https://umamusu.wiki/w/images/e/ec/Admire_Vega_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/4/4b/Admire_Vega_%28Race%29.png"],["Concept Art","https://umamusu.wiki/w/images/e/e1/Admire_Vega_%28Proto%29.png"],["Starting Future","https://umamusu.wiki/w/images/2/2c/Admire_Vega_%28Stage%29.png"]],"ALMOND EYE":[["Uniform","https://umamusu.wiki/w/images/5/58/Almond_Eye_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/9/9a/Almond_Eye_%28Race%29.png"],["Concept Art","https://umamusu.wiki/w/images/5/5a/Almond_Eye_%28Proto%29.png"],["Starting Future","https://umamusu.wiki/w/images/1/15/Almond_Eye_%28Stage%29.png"]],"GENTILDONNA":[["Uniform","https://umamusu.wiki/w/images/f/fc/Gentildonna_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/9/9c/Gentildonna_%28Race%29.png"],["Concept Art","https://umamusu.wiki/w/images/3/3c/Gentildonna_%28Proto%29.png"],["Starting Future","https://umamusu.wiki/w/images/b/b4/Gentildonna_%28Stage%29.png"]],"VODKA":[["Uniform","https://umamusu.wiki/w/images/1/13/Vodka_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/3/3b/Vodka_%28Race%29.png"],["Concept Art","https://umamusu.wiki/w/images/0/09/Vodka_%28Proto%29.png"],["Starting Future","https://umamusu.wiki/w/images/7/7d/Vodka_%28Stage%29.png"]],"DAIWA SCARLET":[["Uniform","https://umamusu.wiki/w/images/6/63/Daiwa_Scarlet_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/2/2d/Daiwa_Scarlet_%28Race%29.png"],["Concept Art","https://umamusu.wiki/w/images/4/4b/Daiwa_Scarlet_%28Proto%29.png"],["Starting Future","https://umamusu.wiki/w/images/c/c0/Daiwa_Scarlet_%28Stage%29.png"]],"SEIUN SKY":[["Uniform","https://umamusu.wiki/w/images/c/cd/Seiun_Sky_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/5/5a/Seiun_Sky_%28Race%29.png"],["Concept Art","https://umamusu.wiki/w/images/2/20/Seiun_Sky_%28Proto%29.png"],["Starting Future","https://umamusu.wiki/w/images/a/a6/Seiun_Sky_%28Stage%29.png"]],"NISHINO FLOWER":[["Uniform","https://umamusu.wiki/w/images/9/98/Nishino_Flower_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/c/c7/Nishino_Flower_%28Race%29.png"],["Concept Art","https://umamusu.wiki/w/images/b/b5/Nishino_Flower_%28Proto%29.png"],["Starting Future","https://umamusu.wiki/w/images/4/4f/Nishino_Flower_%28Stage%29.png"]],"SPECIAL WEEK":[["Uniform","https://umamusu.wiki/w/images/f/f6/Special_Week_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/d/dd/Special_Week_%28Race%29.png"],["Concept Art","https://umamusu.wiki/w/images/6/69/Special_Week_%28Proto%29.png"],["Starting Future","https://umamusu.wiki/w/images/f/f2/Special_Week_%28Stage%29.png"]],"IJAZAH JOKOWI":[["Uniform","https://media.suara.com/pictures/653x366/2025/05/15/69552-polemik-ijazah-jokowi.jpg"]],"MEJIRO MCQUEEN":[["Uniform","https://umamusu.wiki/w/images/d/dc/Mejiro_McQueen_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/3/3a/Mejiro_McQueen_%28Race%29.png"],["Concept Art","https://umamusu.wiki/w/images/e/e9/Mejiro_McQueen_%28Proto%29.png"],["Starting Future","https://umamusu.wiki/w/images/e/e5/Mejiro_McQueen_%28Stage%29.png"]],"MEISHO DOTO":[["Uniform","https://umamusu.wiki/w/images/e/e0/Meisho_Doto_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/a/a7/Meisho_Doto_%28Race%29.png"],["Concept Art","https://umamusu.wiki/w/images/f/f8/Meisho_Doto_%28Proto%29.png"],["Starting Future","https://umamusu.wiki/w/images/8/86/Meisho_Doto_%28Stage%29.png"]],"HARU URARA":[["Uniform","https://umamusu.wiki/w/images/2/25/Haru_Urara_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/f/f4/Haru_Urara_%28Race%29.png"],["Concept Art","https://umamusu.wiki/w/images/b/b1/Haru_Urara_%28Proto%29.png"],["Starting Future","https://umamusu.wiki/w/images/5/52/Haru_Urara_%28Stage%29.png"]],"BELNO LIGHT":[["Uniform","https://umamusu.wiki/w/images/5/5d/Berno_Light_%28Main%29.png"]],"TAMAMO CROSS":[["Uniform","https://umamusu.wiki/w/images/0/02/Tamamo_Cross_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/a/ae/Tamamo_Cross_%28Race%29.png"],["Concept Art","https://umamusu.wiki/w/images/5/5f/Tamamo_Cross_%28Proto%29.png"],["Starting Future","https://umamusu.wiki/w/images/7/76/Tamamo_Cross_%28Stage%29.png"]],"MATIKANE TANHAUSER":[["Uniform","https://umamusu.wiki/w/images/2/2a/Matikanetannhauser_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/7/78/Matikanetannhauser_%28Race%29.png"],["Concept Art","https://umamusu.wiki/w/images/6/65/Matikanetannhauser_%28Proto%29.png"],["Starting Future","https://umamusu.wiki/w/images/e/ea/Matikanetannhauser_%28Stage%29.png"]],"EL CONDOR PASA":[["Uniform","https://umamusu.wiki/w/images/0/0e/El_Condor_Pasa_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/f/f4/El_Condor_Pasa_%28Race%29.png"],["Concept Art","https://umamusu.wiki/w/images/5/56/El_Condor_Pasa_%28Proto%29.png"],["Starting Future","https://umamusu.wiki/w/images/0/0c/El_Condor_Pasa_%28Stage%29.png"]],"GRASS WONDER":[["Uniform","https://umamusu.wiki/w/images/2/23/Grass_Wonder_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/c/cd/Grass_Wonder_%28Race%29.png"],["Concept Art","https://umamusu.wiki/w/images/2/24/Grass_Wonder_%28Proto%29.png"],["Starting Future","https://umamusu.wiki/w/images/d/d8/Grass_Wonder_%28Stage%29.png"]],"KING HALO":[["Uniform","https://umamusu.wiki/w/images/c/c0/King_Halo_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/8/80/King_Halo_%28Race%29.png"],["Concept Art","https://umamusu.wiki/w/images/4/4d/King_Halo_%28Proto%29.png"],["Starting Future","https://umamusu.wiki/w/images/0/04/King_Halo_%28Stage%29.png"]],"SUPER CREEK":[["Uniform","https://umamusu.wiki/w/images/e/e9/Super_Creek_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/6/60/Super_Creek_%28Race%29.png"],["Concept Art","https://umamusu.wiki/w/images/1/1e/Super_Creek_%28Proto%29.png"],["Starting Future","https://umamusu.wiki/w/images/2/23/Super_Creek_%28Stage%29.png"]],"DANTSU FLAME":[["Uniform","https://umamusu.wiki/w/images/1/19/Dantsu_Flame_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/0/0a/Dantsu_Flame_%28Race%29.png"],["Concept Art","https://umamusu.wiki/w/images/d/dd/Dantsu_Flame_%28Proto%29.png"],["Starting Future","https://umamusu.wiki/w/images/c/c2/Dantsu_Flame_%28Stage%29.png"]],"MR C.B.":[["Uniform","https://umamusu.wiki/w/images/9/9d/Mr._C.B._%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/1/19/Mr._C.B._%28Race%29.png"],["Concept Art","https://umamusu.wiki/w/images/f/f9/Mr._C.B._%28Proto%29.png"],["Starting Future","https://umamusu.wiki/w/images/b/b3/Mr._C.B._%28Stage%29.png"]],"MEJIRO PALMER":[["Uniform","https://umamusu.wiki/w/images/6/69/Mejiro_Palmer_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/1/15/Mejiro_Palmer_%28Race%29.png"],["Concept Art","https://umamusu.wiki/w/images/8/82/Mejiro_Palmer_%28Proto%29.png"],["Starting Future","https://umamusu.wiki/w/images/2/2f/Mejiro_Palmer_%28Stage%29.png"]],"DAITAKU HELIOS":[["Uniform","https://umamusu.wiki/w/images/3/3b/Daitaku_Helios_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/2/22/Daitaku_Helios_%28Race%29.png"],["Concept Art","https://umamusu.wiki/w/images/7/7f/Daitaku_Helios_%28Proto%29.png"],["Starting Future","https://umamusu.wiki/w/images/1/14/Daitaku_Helios_%28Stage%29.png"]],"DAICHI RUBY":[["Uniform","https://umamusu.wiki/w/images/a/ae/Daiichi_Ruby_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/e/e5/Daiichi_Ruby_%28Race%29.png"],["Concept Art","https://umamusu.wiki/w/images/8/8a/Daiichi_Ruby_%28Proto%29.png"],["Starting Future","https://umamusu.wiki/w/images/3/39/Daiichi_Ruby_%28Stage%29.png"]],"YAE NO MUTEKI":[["Uniform","https://umamusu.wiki/w/images/e/ee/Yaeno_Muteki_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/7/72/Yaeno_Muteki_%28Race%29.png"],["Concept Art","https://umamusu.wiki/w/images/a/ad/Yaeno_Muteki_%28Proto%29.png"],["Starting Future","https://umamusu.wiki/w/images/c/c9/Yaeno_Muteki_%28Stage%29.png"]],"MIHONO BOURBON":[["Uniform","https://umamusu.wiki/w/images/5/55/Mihono_Bourbon_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/0/0a/Mihono_Bourbon_%28Race%29.png"],["Concept Art","https://umamusu.wiki/w/images/6/61/Mihono_Bourbon_%28Proto%29.png"],["Starting Future","https://umamusu.wiki/w/images/b/bf/Mihono_Bourbon_%28Stage%29.png"]],"WINING TICKET":[["Uniform","https://umamusu.wiki/w/images/6/66/Winning_Ticket_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/0/0d/Winning_Ticket_%28Race%29.png"],["Concept Art","https://umamusu.wiki/w/images/0/02/Winning_Ticket_%28Proto%29.png"],["Starting Future","https://umamusu.wiki/w/images/2/2b/Winning_Ticket_%28Stage%29.png"]],"HISHI AKEBONO":[["Uniform","https://umamusu.wiki/w/images/f/f5/Hishi_Akebono_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/1/12/Hishi_Akebono_%28Race%29.png"],["Concept Art","https://umamusu.wiki/w/images/7/72/Hishi_Akebono_%28Proto%29.png"],["Starting Future","https://umamusu.wiki/w/images/d/da/Hishi_Akebono_%28Stage%29.png"]],"TWIN TURBO":[["Uniform","https://umamusu.wiki/w/images/1/11/Twin_Turbo_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/4/46/Twin_Turbo_%28Race%29.png"],["Concept Art","https://umamusu.wiki/w/images/9/9d/Twin_Turbo_%28Proto%29.png"],["Starting Future","https://umamusu.wiki/w/images/5/50/Twin_Turbo_%28Stage%29.png"]],"BIWA HAYAHIDE":[["Uniform","https://umamusu.wiki/w/images/f/f9/Biwa_Hayahide_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/a/a3/Biwa_Hayahide_%28Race%29.png"],["Concept Art","https://umamusu.wiki/w/images/e/ed/Biwa_Hayahide_%28Proto%29.png"],["Starting Future","https://umamusu.wiki/w/images/8/80/Biwa_Hayahide_%28Stage%29.png"]],"ASTON MACHAN":[["Uniform","https://umamusu.wiki/w/images/b/b3/Aston_Machan_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/d/d0/Aston_Machan_%28Race%29.png"],["Concept Art","https://umamusu.wiki/w/images/0/00/Aston_Machan_%28Proto%29.png"],["Starting Future","https://umamusu.wiki/w/images/a/ad/Aston_Machan_%28Stage%29.png"]],"SYMBOLI KRIS S":[["Uniform","https://umamusu.wiki/w/images/5/51/Symboli_Kris_S_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/1/19/Symboli_Kris_S_%28Race%29.png"],["Concept Art","https://umamusu.wiki/w/images/5/5a/Symboli_Kris_S_%28Proto%29.png"],["Starting Future","https://umamusu.wiki/w/images/0/05/Symboli_Kris_S_%28Stage%29.png"]],"TOSEN JORDAN":[["Uniform","https://umamusu.wiki/w/images/4/4b/Tosen_Jordan_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/7/78/Tosen_Jordan_%28Race%29.png"],["Concept Art","https://umamusu.wiki/w/images/6/66/Tosen_Jordan_%28Proto%29.png"],["Starting Future","https://umamusu.wiki/w/images/5/57/Tosen_Jordan_%28Stage%29.png"]],"MEJIRO DOBER":[["Uniform","https://umamusu.wiki/w/images/8/87/Mejiro_Dober_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/1/1c/Mejiro_Dober_%28Race%29.png"],["Concept Art","https://umamusu.wiki/w/images/9/9b/Mejiro_Dober_%28Proto%29.png"],["Starting Future","https://umamusu.wiki/w/images/f/f9/Mejiro_Dober_%28Stage%29.png"]],"MEJIRO RAMONU":[["Uniform","https://umamusu.wiki/w/images/8/88/Mejiro_Ramonu_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/1/1c/Mejiro_Ramonu_%28Race%29.png"],["Concept Art","https://umamusu.wiki/w/images/4/42/Mejiro_Ramonu_%28Proto%29.png"],["Starting Future","https://umamusu.wiki/w/images/f/f3/Mejiro_Ramonu_%28Stage%29.png"]],"MEJIRO BRIGHT":[["Uniform","https://umamusu.wiki/w/images/a/af/Mejiro_Bright_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/2/24/Mejiro_Bright_%28Race%29.png"],["Concept Art","https://umamusu.wiki/w/images/3/31/Mejiro_Bright_%28Proto%29.png"],["Starting Future","https://umamusu.wiki/w/images/b/ba/Mejiro_Bright_%28Stage%29.png"]],"MEJIRO ARDAN":[["Uniform","https://umamusu.wiki/w/images/4/42/Mejiro_Ardan_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/6/62/Mejiro_Ardan_%28Race%29.png"],["Concept Art","https://umamusu.wiki/w/images/a/ae/Mejiro_Ardan_%28Proto%29.png"],["Starting Future","https://umamusu.wiki/w/images/6/60/Mejiro_Ardan_%28Stage%29.png"]],"SAKURA CHIYONO O":[["Uniform","https://umamusu.wiki/w/images/2/2e/Sakura_Chiyono_O_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/f/f8/Sakura_Chiyono_O_%28Race%29.png"],["Concept Art","https://umamusu.wiki/w/images/9/97/Sakura_Chiyono_O_%28Proto%29.png"],["Starting Future","https://umamusu.wiki/w/images/b/b1/Sakura_Chiyono_O_%28Stage%29.png"]],"SAKURA BAKUSHIN O":[["Uniform","https://umamusu.wiki/w/images/9/96/Sakura_Bakushin_O_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/7/76/Sakura_Bakushin_O_%28Race%29.png"],["Concept Art","https://umamusu.wiki/w/images/e/e5/Sakura_Bakushin_O_%28Proto%29.png"],["Starting Future","https://umamusu.wiki/w/images/b/b1/Sakura_Bakushin_O_%28Stage%29.png"]],"MARUZENSKY":[["Uniform","https://umamusu.wiki/w/images/6/67/Maruzensky_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/0/07/Maruzensky_%28Race%29.png"],["Concept Art","https://umamusu.wiki/w/images/b/bb/Maruzensky_%28Proto%29.png"],["Starting Future","https://umamusu.wiki/w/images/a/a7/Maruzensky_%28Stage%29.png"]],"ORFEVRE":[["Uniform","https://umamusu.wiki/w/images/d/dc/Orfevre_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/4/41/Orfevre_%28Race%29.png"],["Concept Art","https://umamusu.wiki/w/images/f/fa/Orfevre_%28Proto%29.png"],["Starting Future","https://umamusu.wiki/w/images/9/91/Orfevre_%28Stage%29.png"]],"FENOMENO":[["Uniform","https://umamusu.wiki/w/images/8/84/Fenomeno_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/3/34/Fenomeno_%28Race%29.png"],["Concept Art","https://umamusu.wiki/w/images/9/92/Fenomeno_%28Proto%29.png"],["Starting Future","https://umamusu.wiki/w/images/a/a4/Fenomeno_%28Stage%29.png"]],"RHEIN KRAFT":[["Uniform","https://umamusu.wiki/w/images/a/a4/Rhein_Kraft_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/b/b1/Rhein_Kraft_%28Race%29.png"],["Concept Art","https://umamusu.wiki/w/images/f/fb/Rhein_Kraft_%28Proto%29.png"],["Starting Future","https://umamusu.wiki/w/images/b/bc/Rhein_Kraft_%28Stage%29.png"]],"SMART FALCON":[["Uniform","https://umamusu.wiki/w/images/d/db/Smart_Falcon_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/2/24/Smart_Falcon_%28Race%29.png"],["Concept Art","https://umamusu.wiki/w/images/d/d7/Smart_Falcon_%28Proto%29.png"],["Starting Future","https://umamusu.wiki/w/images/5/5e/Smart_Falcon_%28Stage%29.png"]],"INARI ONE":[["Uniform","https://umamusu.wiki/w/images/3/3c/Inari_One_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/f/f6/Inari_One_%28Race%29.png"],["Concept Art","https://umamusu.wiki/w/images/0/09/Inari_One_%28Proto%29.png"],["Starting Future","https://umamusu.wiki/w/images/e/ef/Inari_One_%28Stage%29.png"]],"FINE MOTION":[["Uniform","https://umamusu.wiki/w/images/e/e2/Fine_Motion_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/2/2d/Fine_Motion_%28Race%29.png"],["Concept Art","https://umamusu.wiki/w/images/e/ef/Fine_Motion_%28Proto%29.png"],["Starting Future","https://umamusu.wiki/w/images/1/1b/Fine_Motion_%28Stage%29.png"]],"AIR GROOVE":[["Uniform","https://umamusu.wiki/w/images/7/7d/Air_Groove_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/c/cb/Air_Groove_%28Race%29.png"],["Concept Art","https://umamusu.wiki/w/images/4/47/Air_Groove_%28Proto%29.png"],["Starting Future","https://umamusu.wiki/w/images/d/d6/Air_Groove_%28Stage%29.png"]],"EISHIN FLASH":[["Uniform","https://umamusu.wiki/w/images/9/91/Eishin_Flash_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/f/ff/Eishin_Flash_%28Race%29.png"],["Concept Art","https://umamusu.wiki/w/images/e/e8/Eishin_Flash_%28Proto%29.png"],["Starting Future","https://umamusu.wiki/w/images/7/71/Eishin_Flash_%28Stage%29.png"]],"NICE NATURE":[["Uniform","https://umamusu.wiki/w/images/3/37/Nice_Nature_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/a/ad/Nice_Nature_%28Race%29.png"],["Concept Art","https://umamusu.wiki/w/images/6/60/Nice_Nature_%28Proto%29.png"],["Starting Future","https://umamusu.wiki/w/images/9/94/Nice_Nature_%28Stage%29.png"]],"INES FUJIN":[["Uniform","https://umamusu.wiki/w/images/b/bd/Ines_Fujin_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/4/4b/Ines_Fujin_%28Race%29.png"],["Concept Art","https://umamusu.wiki/w/images/f/f9/Ines_Fujin_%28Proto%29.png"],["Starting Future","https://umamusu.wiki/w/images/c/c2/Ines_Fujin_%28Stage%29.png"]],"MAYANO TOP GUN":[["Uniform","https://umamusu.wiki/w/images/8/87/Mayano_Top_Gun_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/b/bd/Mayano_Top_Gun_%28Race%29.png"],["Concept Art","https://umamusu.wiki/w/images/4/48/Mayano_Top_Gun_%28Proto%29.png"],["Starting Future","https://umamusu.wiki/w/images/7/75/Mayano_Top_Gun_%28Stage%29.png"]],"BUENA VISTA":[["Uniform","https://umamusu.wiki/w/images/7/7e/Buena_Vista_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/a/a0/Buena_Vista_%28Race%29.png"],["Concept Art","https://umamusu.wiki/w/images/e/ef/Buena_Vista_%28Proto%29.png"],["Starting Future","https://umamusu.wiki/w/images/1/1e/Buena_Vista_%28Stage%29.png"]],"CESARIO":[["Uniform","https://umamusu.wiki/w/images/6/61/Cesario_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/7/7a/Cesario_%28Race%29.png"],["Starting Future","https://umamusu.wiki/w/images/3/3b/Cesario_%28Stage%29.png"]],"TAIKI SHUTTLE":[["Uniform","https://umamusu.wiki/w/images/8/8c/Taiki_Shuttle_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/3/39/Taiki_Shuttle_%28Race%29.png"],["Concept Art","https://umamusu.wiki/w/images/d/d7/Taiki_Shuttle_%28Proto%29.png"],["Starting Future","https://umamusu.wiki/w/images/9/9e/Taiki_Shuttle_%28Stage%29.png"]],"HISHI AMAZON":[["Uniform","https://umamusu.wiki/w/images/0/0a/Hishi_Amazon_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/c/c3/Hishi_Amazon_%28Race%29.png"],["Concept Art","https://umamusu.wiki/w/images/c/ca/Hishi_Amazon_%28Proto%29.png"],["Starting Future","https://umamusu.wiki/w/images/9/93/Hishi_Amazon_%28Stage%29.png"]],"SWEEP TOSHO":[["Uniform","https://umamusu.wiki/w/images/a/a6/Sweep_Tosho_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/d/df/Sweep_Tosho_%28Race%29.png"],["Concept Art","https://umamusu.wiki/w/images/f/ff/Sweep_Tosho_%28Proto%29.png"],["Starting Future","https://umamusu.wiki/w/images/4/45/Sweep_Tosho_%28Stage%29.png"]],"NARITA BRIAN":[["Uniform","https://umamusu.wiki/w/images/d/d4/Narita_Brian_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/a/a2/Narita_Brian_%28Race%29.png"],["Concept Art","https://umamusu.wiki/w/images/a/a7/Narita_Brian_%28Proto%29.png"],["Starting Future","https://umamusu.wiki/w/images/0/05/Narita_Brian_%28Stage%29.png"]],"NARITA TAISHIN":[["Uniform","https://umamusu.wiki/w/images/3/3b/Narita_Taishin_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/d/d8/Narita_Taishin_%28Race%29.png"],["Concept Art","https://umamusu.wiki/w/images/d/da/Narita_Taishin_%28Proto%29.png"],["Starting Future","https://umamusu.wiki/w/images/7/76/Narita_Taishin_%28Stage%29.png"]],"YUKINO BIJIN":[["Uniform","https://umamusu.wiki/w/images/7/74/Yukino_Bijin_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/5/5b/Yukino_Bijin_%28Race%29.png"],["Concept Art","https://umamusu.wiki/w/images/d/db/Yukino_Bijin_%28Proto%29.png"],["Starting Future","https://umamusu.wiki/w/images/4/4c/Yukino_Bijin_%28Stage%29.png"]],"MEJIRO RYAN":[["Uniform","https://umamusu.wiki/w/images/d/d7/Mejiro_Ryan_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/6/6c/Mejiro_Ryan_%28Race%29.png"],["Concept Art","https://umamusu.wiki/w/images/1/17/Mejiro_Ryan_%28Proto%29.png"],["Starting Future","https://umamusu.wiki/w/images/d/d9/Mejiro_Ryan_%28Stage%29.png"]],"CURREN CHAN":[["Uniform","https://umamusu.wiki/w/images/b/b7/Curren_Chan_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/a/ad/Curren_Chan_%28Race%29.png"],["Concept Art","https://umamusu.wiki/w/images/d/d7/Curren_Chan_%28Proto%29.png"],["Starting Future","https://umamusu.wiki/w/images/6/65/Curren_Chan_%28Stage%29.png"]],"AIR SHAKUR":[["Uniform","https://umamusu.wiki/w/images/3/31/Air_Shakur_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/5/5c/Air_Shakur_%28Race%29.png"],["Concept Art","https://umamusu.wiki/w/images/d/d9/Air_Shakur_%28Proto%29.png"],["Starting Future","https://umamusu.wiki/w/images/4/42/Air_Shakur_%28Stage%29.png"]],"GOLD CITY":[["Uniform","https://umamusu.wiki/w/images/6/62/Gold_City_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/3/3f/Gold_City_%28Race%29.png"],["Concept Art","https://umamusu.wiki/w/images/b/b1/Gold_City_%28Proto%29.png"],["Starting Future","https://umamusu.wiki/w/images/1/16/Gold_City_%28Stage%29.png"]],"SEEKING THE PEARL":[["Uniform","https://umamusu.wiki/w/images/1/1f/Seeking_the_Pearl_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/3/31/Seeking_the_Pearl_%28Race%29.png"],["Concept Art","https://umamusu.wiki/w/images/b/bb/Seeking_the_Pearl_%28Proto%29.png"],["Starting Future","https://umamusu.wiki/w/images/4/42/Seeking_the_Pearl_%28Stage%29.png"]],"MARVELOUS SUNDAY":[["Uniform","https://umamusu.wiki/w/images/5/5e/Marvelous_Sunday_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/5/56/Marvelous_Sunday_%28Race%29.png"],["Concept Art","https://umamusu.wiki/w/images/5/5a/Marvelous_Sunday_%28Proto%29.png"],["Starting Future","https://umamusu.wiki/w/images/9/9b/Marvelous_Sunday_%28Stage%29.png"]],"KAWAKAMI PRINCESS":[["Uniform","https://umamusu.wiki/w/images/d/d6/Kawakami_Princess_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/d/dc/Kawakami_Princess_%28Race%29.png"],["Concept Art","https://umamusu.wiki/w/images/6/6a/Kawakami_Princess_%28Proto%29.png"],["Starting Future","https://umamusu.wiki/w/images/1/1b/Kawakami_Princess_%28Stage%29.png"]],"SHINKO WIND":[["Uniform","https://umamusu.wiki/w/images/8/8f/Shinko_Windy_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/e/e3/Shinko_Windy_%28Race%29.png"],["Concept Art","https://umamusu.wiki/w/images/9/93/Shinko_Windy_%28Proto%29.png"],["Starting Future","https://umamusu.wiki/w/images/1/10/Shinko_Windy_%28Stage%29.png"]],"ZENNO ROB ROY":[["Uniform","https://umamusu.wiki/w/images/c/c6/Zenno_Rob_Roy_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/c/ce/Zenno_Rob_Roy_%28Race%29.png"],["Concept Art","https://umamusu.wiki/w/images/d/db/Zenno_Rob_Roy_%28Proto%29.png"],["Starting Future","https://umamusu.wiki/w/images/6/6f/Zenno_Rob_Roy_%28Stage%29.png"]],"NAKAYAMA FESTA":[["Uniform","https://umamusu.wiki/w/images/f/fe/Nakayama_Festa_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/7/7b/Nakayama_Festa_%28Race%29.png"],["Concept Art","https://umamusu.wiki/w/images/f/fb/Nakayama_Festa_%28Proto%29.png"],["Starting Future","https://umamusu.wiki/w/images/0/03/Nakayama_Festa_%28Stage%29.png"]],"BAMBOO MEMORY":[["Uniform","https://umamusu.wiki/w/images/a/a3/Bamboo_Memory_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/1/10/Bamboo_Memory_%28Race%29.png"],["Concept Art","https://umamusu.wiki/w/images/a/a0/Bamboo_Memory_%28Proto%29.png"],["Starting Future","https://umamusu.wiki/w/images/9/96/Bamboo_Memory_%28Stage%29.png"]],"BIKO PEGASUS":[["Uniform","https://umamusu.wiki/w/images/a/a4/Biko_Pegasus_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/2/2c/Biko_Pegasus_%28Race%29.png"],["Concept Art","https://umamusu.wiki/w/images/0/04/Biko_Pegasus_%28Proto%29.png"],["Starting Future","https://umamusu.wiki/w/images/a/a0/Biko_Pegasus_%28Stage%29.png"]],"MATIKANE FUKUKITARU":[["Uniform","https://umamusu.wiki/w/images/d/dd/Matikanefukukitaru_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/9/97/Matikanefukukitaru_%28Race%29.png"],["Concept Art","https://umamusu.wiki/w/images/1/11/Matikanefukukitaru_%28Proto%29.png"],["Starting Future","https://umamusu.wiki/w/images/2/28/Matikanefukukitaru_%28Stage%29.png"]],"IKUNO DICTUS":[["Uniform","https://umamusu.wiki/w/images/3/30/Ikuno_Dictus_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/1/12/Ikuno_Dictus_%28Race%29.png"],["Concept Art","https://umamusu.wiki/w/images/d/df/Ikuno_Dictus_%28Proto%29.png"],["Starting Future","https://umamusu.wiki/w/images/8/8e/Ikuno_Dictus_%28Stage%29.png"]],"SIRIUS SYMBOLI":[["Uniform","https://umamusu.wiki/w/images/9/99/Sirius_Symboli_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/4/40/Sirius_Symboli_%28Race%29.png"],["Concept Art","https://umamusu.wiki/w/images/8/81/Sirius_Symboli_%28Proto%29.png"],["Starting Future","https://umamusu.wiki/w/images/e/eb/Sirius_Symboli_%28Stage%29.png"]],"LITTLE COCON":[["Uniform","https://umamusu.wiki/w/images/9/95/Little_Cocon_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/6/60/Little_Cocon_%28Race%29.png"]],"TRANSCEND":[["Uniform","https://umamusu.wiki/w/images/8/84/Transcend_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/3/35/Transcend_%28Race%29.png"],["Concept Art","https://umamusu.wiki/w/images/1/1a/Transcend_%28Proto%29.png"],["Starting Future","https://umamusu.wiki/w/images/1/18/Transcend_%28Stage%29.png"]],"STILL IN LOVE":[["Uniform","https://umamusu.wiki/w/images/b/b4/Still_in_Love_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/b/b2/Still_in_Love_%28Race%29.png"],["Concept Art","https://umamusu.wiki/w/images/1/15/Still_in_Love_%28Proto%29.png"],["Starting Future","https://umamusu.wiki/w/images/3/3a/Still_in_Love_%28Stage%29.png"]],"ONLY LOVE YOU":[["Uniform","https://umamusu.wiki/w/images/6/60/Loves_Only_You_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/d/db/Loves_Only_You_%28Race%29.png"],["Concept Art","https://umamusu.wiki/w/images/1/12/Loves_Only_You_%28Proto%29.png"],["Starting Future","https://umamusu.wiki/w/images/3/3f/Loves_Only_You_%28Stage%29.png"]],"CALSTONE LIGHT O":[["Uniform","https://umamusu.wiki/w/images/a/a5/Calstone_Light_O_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/c/c6/Calstone_Light_O_%28Race%29.png"],["Concept Art","https://umamusu.wiki/w/images/f/fa/Calstone_Light_O_%28Proto%29.png"],["Starting Future","https://umamusu.wiki/w/images/e/e5/Calstone_Light_O_%28Stage%29.png"]],"TANINO GIMLET":[["Uniform","https://umamusu.wiki/w/images/e/e1/Tanino_Gimlet_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/e/ed/Tanino_Gimlet_%28Race%29.png"],["Concept Art","https://umamusu.wiki/w/images/e/e0/Tanino_Gimlet_%28Proto%29.png"],["Starting Future","https://umamusu.wiki/w/images/c/c1/Tanino_Gimlet_%28Stage%29.png"]],"SAKURA LAUREL":[["Uniform","https://umamusu.wiki/w/images/7/74/Sakura_Laurel_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/d/d9/Sakura_Laurel_%28Race%29.png"],["Starting Future","https://umamusu.wiki/w/images/3/37/Sakura_Laurel_%28Stage%29.png"]],"ROSE KINGDOM":[["Uniform","https://umamusu.wiki/w/images/8/85/Rose_Kingdom_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/6/6f/Rose_Kingdom_%28Race%29.png"]],"SAKURA CHITOSE O":[["Uniform","https://umamusu.wiki/w/images/c/cc/Sakura_Chitose_O_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/2/2a/Sakura_Chitose_O_%28Race%29.png"],["Starting Future","https://umamusu.wiki/w/images/a/ac/Sakura_Chitose_O_%28Stage%29.png"]],"ADMIRE GROOVE":[["Uniform","https://umamusu.wiki/w/images/d/d6/Admire_Groove_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/6/66/Admire_Groove_%28Race%29.png"],["Concept Art","https://umamusu.wiki/w/images/d/de/Admire_Groove_%28Proto%29.png"]],"AIR MESSIAH":[["Uniform","https://umamusu.wiki/w/images/f/fc/Air_Messiah_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/d/d6/Air_Messiah_%28Race%29.png"],["Starting Future","https://umamusu.wiki/w/images/9/9e/Air_Messiah_%28Stage%29.png"]],"BELIEVE":[["Uniform","https://umamusu.wiki/w/images/3/38/Believe_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/9/98/Believe_%28Race%29.png"],["Concept Art","https://umamusu.wiki/w/images/7/73/Believe_%28Proto%29.png"],["Starting Future","https://umamusu.wiki/w/images/c/c9/Believe_%28Stage%29.png"]],"BLAST ONEPIECE":[["Uniform","https://umamusu.wiki/w/images/3/3f/Blast_Onepiece_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/b/b5/Blast_Onepiece_%28Race%29.png"]],"BUBBLE GUM FELLOW":[["Uniform","https://umamusu.wiki/w/images/4/46/Bubble_Gum_Fellow_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/5/5a/Bubble_Gum_Fellow_%28Race%29.png"],["Concept Art","https://umamusu.wiki/w/images/9/93/Bubble_Gum_Fellow_%28Proto%29.png"],["Starting Future","https://umamusu.wiki/w/images/e/e3/Bubble_Gum_Fellow_%28Stage%29.png"]],"CHRONO GENESIS":[["Uniform","https://umamusu.wiki/w/images/a/ac/Chrono_Genesis_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/e/e2/Chrono_Genesis_%28Race%29.png"],["Concept Art","https://umamusu.wiki/w/images/f/f9/Chrono_Genesis_%28Proto%29.png"],["Starting Future","https://umamusu.wiki/w/images/e/e4/Chrono_Genesis_%28Stage%29.png"]],"COPANO RICKEY":[["Uniform","https://umamusu.wiki/w/images/8/8a/Copano_Rickey_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/f/f1/Copano_Rickey_%28Race%29.png"],["Concept Art","https://umamusu.wiki/w/images/a/ab/Copano_Rickey_%28Proto%29.png"],["Starting Future","https://umamusu.wiki/w/images/3/3c/Copano_Rickey_%28Stage%29.png"]],"CURREN BOUQUETD'OR":[["Uniform","https://umamusu.wiki/w/images/1/1e/Curren_Bouquetd%27or_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/d/dc/Curren_Bouquetd%27or_%28Race%29.png"],["Concept Art","https://umamusu.wiki/w/images/e/e9/Curren_Bouquetd%27or_%28Proto%29.png"],["Starting Future","https://umamusu.wiki/w/images/3/30/Curren_Bouquetd%27or_%28Stage%29.png"]],"DARING HEART":[["Uniform","https://umamusu.wiki/w/images/a/a8/Daring_Heart_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/4/46/Daring_Heart_%28Race%29.png"],["Concept Art","https://umamusu.wiki/w/images/7/70/Daring_Heart_%28Proto%29.png"],["Starting Future","https://umamusu.wiki/w/images/8/8b/Daring_Heart_%28Stage%29.png"]],"DARING TACT":[["Uniform","https://umamusu.wiki/w/images/f/f3/Daring_Tact_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/f/fd/Daring_Tact_%28Race%29.png"],["Starting Future","https://umamusu.wiki/w/images/5/52/Daring_Tact_%28Stage%29.png"]],"DURAMENTE":[["Uniform","https://umamusu.wiki/w/images/b/b3/Duramente_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/0/04/Duramente_%28Race%29.png"],["Concept Art","https://umamusu.wiki/w/images/d/d1/Duramente_%28Proto%29.png"],["Starting Future","https://umamusu.wiki/w/images/9/99/Duramente_%28Stage%29.png"]],"DURANDAL":[["Uniform","https://umamusu.wiki/w/images/f/fb/Durandal_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/d/d8/Durandal_%28Race%29.png"],["Concept Art","https://umamusu.wiki/w/images/5/5e/Durandal_%28Proto%29.png"],["Starting Future","https://umamusu.wiki/w/images/4/44/Durandal_%28Stage%29.png"]],"EPIPHANEIA":[["Uniform","https://umamusu.wiki/w/images/c/cc/Epiphaneia_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/7/7c/Epiphaneia_%28Race%29.png"],["Concept Art","https://umamusu.wiki/w/images/0/0c/Epiphaneia_%28Proto%29.png"]],"ESPOIR CITY":[["Uniform","https://umamusu.wiki/w/images/1/19/Espoir_City_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/8/8e/Espoir_City_%28Race%29.png"],["Concept Art","https://umamusu.wiki/w/images/3/3f/Espoir_City_%28Proto%29.png"],["Starting Future","https://umamusu.wiki/w/images/d/db/Espoir_City_%28Stage%29.png"]],"FURIOSO":[["Uniform","https://umamusu.wiki/w/images/f/f7/Furioso_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/e/e6/Furioso_%28Race%29.png"],["Concept Art","https://umamusu.wiki/w/images/7/7a/Furioso_%28Proto%29.png"],["Starting Future","https://umamusu.wiki/w/images/e/ef/Furioso_%28Stage%29.png"]],"FUSAICHI PANDORA":[["Uniform","https://umamusu.wiki/w/images/7/7b/Fusaichi_Pandora_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/5/54/Fusaichi_Pandora_%28Race%29.png"],["Starting Future","https://umamusu.wiki/w/images/8/80/Fusaichi_Pandora_%28Stage%29.png"]],"GRAN ALEGRIA":[["Uniform","https://umamusu.wiki/w/images/4/46/Gran_Alegria_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/1/1c/Gran_Alegria_%28Race%29.png"],["Concept Art","https://umamusu.wiki/w/images/e/ed/Gran_Alegria_%28Proto%29.png"],["Starting Future","https://umamusu.wiki/w/images/9/99/Gran_Alegria_%28Stage%29.png"]],"HISHI MIRACLE":[["Uniform","https://umamusu.wiki/w/images/0/0e/Hishi_Miracle_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/5/5e/Hishi_Miracle_%28Race%29.png"],["Concept Art","https://umamusu.wiki/w/images/9/93/Hishi_Miracle_%28Proto%29.png"],["Starting Future","https://umamusu.wiki/w/images/5/56/Hishi_Miracle_%28Stage%29.png"]],"HOKKO TARUMAE":[["Uniform","https://umamusu.wiki/w/images/6/69/Hokko_Tarumae_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/0/08/Hokko_Tarumae_%28Race%29.png"],["Concept Art","https://umamusu.wiki/w/images/3/34/Hokko_Tarumae_%28Proto%29.png"],["Starting Future","https://umamusu.wiki/w/images/9/91/Hokko_Tarumae_%28Stage%29.png"]],"K.S. MIRACLE":[["Uniform","https://i.pinimg.com/736x/18/fd/62/18fd62e84e02878dcec11b8a20d8bcc0.jpg"]],"KATSURAGI ACE":[["Uniform","https://umamusu.wiki/w/images/3/34/Katsuragi_Ace_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/5/51/Katsuragi_Ace_%28Race%29.png"],["Concept Art","https://umamusu.wiki/w/images/f/fb/Katsuragi_Ace_%28Proto%29.png"],["Starting Future","https://umamusu.wiki/w/images/4/4c/Katsuragi_Ace_%28Stage%29.png"]],"LOGOTYPE":[["Uniform","https://umamusu.wiki/w/images/1/19/Logotype_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/e/ed/Logotype_%28Race%29.png"]],"LUCKY LILAC":[["Uniform","https://umamusu.wiki/w/images/9/93/Lucky_Lilac_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/5/51/Lucky_Lilac_%28Race%29.png"],["Concept Art","https://umamusu.wiki/w/images/8/87/Lucky_Lilac_%28Proto%29.png"],["Starting Future","https://umamusu.wiki/w/images/6/6c/Lucky_Lilac_%28Stage%29.png"]],"MARCHE LORRAINE":[["Uniform","https://umamusu.wiki/w/images/2/29/Marche_Lorraine_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/7/7f/Marche_Lorraine_%28Race%29.png"]],"NEO UNIVERSE":[["Uniform","https://umamusu.wiki/w/images/e/e0/Neo_Universe_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/d/da/Neo_Universe_%28Race%29.png"],["Concept Art","https://umamusu.wiki/w/images/0/0e/Neo_Universe_%28Proto%29.png"],["Starting Future","https://umamusu.wiki/w/images/3/38/Neo_Universe_%28Stage%29.png"]],"NO REASON":[["Uniform","https://umamusu.wiki/w/images/c/ca/No_Reason_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/4/45/No_Reason_%28Race%29.png"],["Starting Future","https://umamusu.wiki/w/images/2/20/No_Reason_%28Stage%29.png"]],"NORTH FLIGHT":[["Uniform","https://umamusu.wiki/w/images/0/0e/North_Flight_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/a/ac/North_Flight_%28Race%29.png"],["Concept Art","https://umamusu.wiki/w/images/6/66/North_Flight_%28Proto%29.png"],["Starting Future","https://umamusu.wiki/w/images/5/5e/North_Flight_%28Stage%29.png"]],"RED DESIRE":[["Uniform","https://umamusu.wiki/w/images/a/aa/Red_Desire_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/3/3d/Red_Desire_%28Race%29.png"],["Concept Art","https://umamusu.wiki/w/images/b/b7/Red_Desire_%28Proto%29.png"]],"ROYCE AND ROYCE":[["Uniform","https://umamusu.wiki/w/images/d/d5/Royce_and_Royce_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/a/a2/Royce_and_Royce_%28Race%29.png"],["Concept Art","https://umamusu.wiki/w/images/b/b9/Royce_and_Royce_%28Proto%29.png"],["Starting Future","https://umamusu.wiki/w/images/7/70/Royce_and_Royce_%28Stage%29.png"]],"SAMSON BIG":[["Uniform","https://umamusu.wiki/w/images/b/be/Samson_Big_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/4/41/Samson_Big_%28Race%29.png"],["Starting Future","https://umamusu.wiki/w/images/2/28/Samson_Big_%28Stage%29.png"]],"SATONO CROWN":[["Uniform","https://umamusu.wiki/w/images/6/6d/Satono_Crown_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/9/96/Satono_Crown_%28Race%29.png"],["Concept Art","https://umamusu.wiki/w/images/2/21/Satono_Crown_%28Proto%29.png"],["Starting Future","https://umamusu.wiki/w/images/8/8d/Satono_Crown_%28Stage%29.png"]],"SOUNDS OF EARTH":[["Uniform","https://umamusu.wiki/w/images/b/b5/Sounds_of_Earth_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/1/1a/Sounds_of_Earth_%28Race%29.png"],["Starting Future","https://umamusu.wiki/w/images/9/9a/Sounds_of_Earth_%28Stage%29.png"]],"TAP DANCE CITY":[["Uniform","https://umamusu.wiki/w/images/4/47/Tap_Dance_City_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/f/f2/Tap_Dance_City_%28Race%29.png"],["Concept Art","https://umamusu.wiki/w/images/9/9c/Tap_Dance_City_%28Proto%29.png"],["Starting Future","https://umamusu.wiki/w/images/e/eb/Tap_Dance_City_%28Stage%29.png"]],"TSURUMARU TSUYOSHI":[["Uniform","https://umamusu.wiki/w/images/2/2e/Tsurumaru_Tsuyoshi_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/b/bc/Tsurumaru_Tsuyoshi_%28Race%29.png"],["Concept Art","https://umamusu.wiki/w/images/1/11/Tsurumaru_Tsuyoshi_%28Proto%29.png"],["Starting Future","https://umamusu.wiki/w/images/e/eb/Tsurumaru_Tsuyoshi_%28Stage%29.png"]],"VERXINA":[["Uniform","https://umamusu.wiki/w/images/8/8c/Verxina_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/3/3f/Verxina_%28Race%29.png"],["Starting Future","https://umamusu.wiki/w/images/d/dc/Verxina_%28Stage%29.png"]],"VIVLOS":[["Uniform","https://umamusu.wiki/w/images/4/40/Vivlos_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/6/64/Vivlos_%28Race%29.png"],["Concept Art","https://umamusu.wiki/w/images/4/4c/Vivlos_%28Proto%29.png"],["Starting Future","https://umamusu.wiki/w/images/7/73/Vivlos_%28Stage%29.png"]],"VICTOIRE PISA":[["Uniform","https://umamusu.wiki/w/images/0/0e/Victoire_Pisa_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/c/c1/Victoire_Pisa_%28Race%29.png"]],"WIN VARIATION":[["Uniform","https://umamusu.wiki/w/images/b/b1/Win_Variation_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/c/cd/Win_Variation_%28Race%29.png"],["Concept Art","https://umamusu.wiki/w/images/2/2e/Win_Variation_%28Proto%29.png"],["Starting Future","https://umamusu.wiki/w/images/6/60/Win_Variation_%28Stage%29.png"]],"WONDER ACUTE":[["Uniform","https://umamusu.wiki/w/images/d/d9/Wonder_Acute_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/e/e7/Wonder_Acute_%28Race%29.png"],["Concept Art","https://umamusu.wiki/w/images/d/d9/Wonder_Acute_%28Proto%29.png"],["Starting Future","https://umamusu.wiki/w/images/4/46/Wonder_Acute_%28Stage%29.png"]],"YAMANIN ZEPHYR":[["Uniform","https://umamusu.wiki/w/images/1/1e/Yamanin_Zephyr_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/8/81/Yamanin_Zephyr_%28Race%29.png"],["Concept Art","https://umamusu.wiki/w/images/f/fe/Yamanin_Zephyr_%28Proto%29.png"],["Starting Future","https://umamusu.wiki/w/images/5/55/Yamanin_Zephyr_%28Stage%29.png"]],"RULERSHIP":[["Uniform","https://umamusu.wiki/w/images/a/a2/Rulership_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/0/05/Rulership_%28Race%29.png"]],"KISEKI":[["Uniform","https://umamusu.wiki/w/images/d/d3/Kiseki_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/e/e4/Kiseki_%28Race%29.png"],["Concept Art","https://umamusu.wiki/w/images/4/4f/Kiseki_%28Proto%29.png"]],"DON QUIXOTE":[["Uniform","https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcT_kZoMoQYuwDhwqdcT0UGS6nQv38_T_wHOb5F-mOo5Rxqb0U5E"]],"EFFORIA":[["Uniform","https://umamusu.wiki/w/images/c/c2/Efforia_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/3/38/Efforia_%28Race%29.png"]],"PHALAENOPSIS":[["Uniform","https://umamusu.wiki/w/images/a/a1/Phalaenopsis_%28Main%29.png"],["Racewear","https://umamusu.wiki/w/images/f/f9/Phalaenopsis_%28Race%29.png"],["Concept Art","https://umamusu.wiki/w/images/5/53/Phalaenopsis_%28Proto%29.png"]]};
+
     function openCharacterModal(card) {
       if (!card) return;
       activeCardIndex = Number(card.dataset.origIndex);
@@ -14822,15 +14815,17 @@ data-color="#e8b4d8"
         modalWeightVal.textContent = UMA_OFFICIAL_WEIGHT[nameUpper] || 'No change';
       }
 
-      // Reset to 2D main full-body artwork on open!
+      // Reset to 2D main full-body artwork on open (fade smoothly on load, zero stale flash!)
       setModal3dMode(false);
       const thumbFallback = card.dataset.thumbImg || card.querySelector('img')?.src || '1.png';
       const mainImgUrl = card.dataset.img || thumbFallback;
-      modalImg.onerror = () => { modalImg.src = thumbFallback; };
+      const revealModalImg = () => modalImg.classList.remove('is-swapping');
       modalImg.classList.add('is-swapping');
+      modalImg.onload = revealModalImg;
+      modalImg.onerror = () => { modalImg.src = thumbFallback; revealModalImg(); };
       modalImg.src = mainImgUrl;
       modalImg.alt = rawName;
-      setTimeout(() => modalImg.classList.remove('is-swapping'), 40);
+      setTimeout(revealModalImg, 550);
 
       // Update Official Un-cropped Side Card Art Showcase
       const modalMediaBgBlur = document.getElementById('modalMediaBgBlur');
@@ -14861,48 +14856,24 @@ data-color="#e8b4d8"
         };
       }
 
-      // OFFICIAL CIRCULAR OUTFITS SWITCHER (Pure Outfits ONLY: Main Art + ALL Live 3D Outfits with real bust thumbnails!)
+      // OFFICIAL UMAMUSUME.JP 2D VISUAL CHANGE SWITCHER (Pure 2D Standing Outfits ONLY — 3D lives on dedicated 3D Stage!)
       const target3dId = CHAR_NAME_TO_3D_ID[nameUpper] || '';
-      const shortOutfitLabel = (rawLbl) => {
-        const map = {
-          'Summer Swimsuit': 'Summer',
-          'Summer Lab': 'Summer',
-          'Wedding Dress': 'Wedding',
-          'Anime Collab': 'Anime',
-          'Alt • Sigma': 'Sigma',
-          'Cheerleader': 'Cheer'
-        };
-        return map[rawLbl] || rawLbl || 'Outfit';
-      };
+      const enSubEl = document.getElementById('modalCharacterEnSub');
+      if (enSubEl) enSubEl.textContent = displayName;
       if (visualChangeBar && modalOutfitsList) {
         modalOutfitsList.innerHTML = '';
-        const outfitItems = [{
-          id: 'vcBtnMain',
-          imgId: 'vcThumbMain',
-          label: 'Main Art',
-          thumb: mainImgUrl,
-          thumbClass: 'is-fullbody-thumb',
-          kind: '2d',
-          src: mainImgUrl
-        }];
-        const gApi = window.UMA_3D_GALLERY_API;
-        if (target3dId && gApi && gApi.outfitsByChar && gApi.outfitsByChar[target3dId]) {
-          gApi.outfitsByChar[target3dId].forEach((mKey) => {
-            const mInfo = gApi.models[mKey];
-            if (!mInfo) return;
-            const stemMatch = (mInfo.url || '').match(/assets\/models\/([^/.?]+)\.glb/i);
-            const thumb3d = stemMatch ? `assets/models/thumbs/${stemMatch[1]}.png` : mainImgUrl;
-            outfitItems.push({
-              id: '',
-              imgId: '',
-              label: shortOutfitLabel(mInfo.outfitName),
-              thumb: thumb3d,
-              thumbClass: 'is-3d-portrait',
-              kind: '3d',
-              src: mInfo.url,
-              modelLabel: mInfo.label
-            });
-          });
+        const raw2dList = UMA_OFFICIAL_2D_OUTFITS[nameUpper];
+        const outfitItems = (Array.isArray(raw2dList) && raw2dList.length)
+          ? raw2dList.map((pair, idx) => ({
+              id: idx === 0 ? 'vcBtnMain' : '',
+              imgId: idx === 0 ? 'vcThumbMain' : '',
+              label: pair[0] || 'Uniform',
+              src: pair[1] || mainImgUrl
+            }))
+          : [{ id: 'vcBtnMain', imgId: 'vcThumbMain', label: 'Uniform', src: mainImgUrl }];
+
+        if (outfitItems[0] && outfitItems[0].src) {
+          modalImg.src = outfitItems[0].src;
         }
 
         if (outfitItems.length >= 1) {
@@ -14912,27 +14883,26 @@ data-color="#e8b4d8"
             btn.className = 'outfit-circle-item' + (idx === 0 ? ' active' : '');
             if (it.id) btn.id = it.id;
             btn.innerHTML = `
-              ${it.kind === '3d' ? '<span class="outfit-3d-tag">3D</span>' : ''}
               <div class="outfit-circle-avatar">
-                <img ${it.imgId ? `id="${it.imgId}"` : ''} class="${it.thumbClass || ''}" src="${it.thumb}" alt="${it.label}" />
+                <img ${it.imgId ? `id="${it.imgId}"` : ''} src="${it.src}" alt="${it.label}" />
               </div>
               <span class="outfit-ribbon-lbl">${it.label}</span>
             `;
             const imgEl = btn.querySelector('img');
-            if (imgEl && it.kind === '3d') {
-              imgEl.onerror = () => { imgEl.className = 'is-fullbody-thumb'; imgEl.src = mainImgUrl; };
+            if (imgEl) {
+              imgEl.onerror = () => { imgEl.src = mainImgUrl; };
             }
             btn.addEventListener('click', () => {
               modalOutfitsList.querySelectorAll('.outfit-circle-item').forEach((b) => b.classList.remove('active'));
               btn.classList.add('active');
-              if (it.kind === '3d') {
-                setModal3dMode(true, it.src, it.modelLabel);
-              } else {
-                setModal3dMode(false);
+              setModal3dMode(false);
+              if (modalImg.src !== it.src) {
                 modalImg.classList.add('is-swapping');
                 modalImg.src = it.src;
-                const raf = window.requestAnimationFrame ? window.requestAnimationFrame.bind(window) : (cb) => setTimeout(cb, 16);
-                raf(() => modalImg.classList.remove('is-swapping'));
+                modalImg.alt = `${rawName} — ${it.label}`;
+                const doneSwap = () => modalImg.classList.remove('is-swapping');
+                modalImg.onload = doneSwap;
+                setTimeout(doneSwap, 160);
               }
             });
             modalOutfitsList.appendChild(btn);
@@ -14980,6 +14950,9 @@ data-color="#e8b4d8"
       };
       if (modal3dBtn) {
         if (target3dId) {
+          const gApi = window.UMA_3D_GALLERY_API;
+          const cnt3d = (gApi && gApi.outfitsByChar && gApi.outfitsByChar[target3dId]) ? gApi.outfitsByChar[target3dId].length : 0;
+          modal3dBtn.textContent = cnt3d > 1 ? `🧊 3D STAGE (${cnt3d} OUTFITS)` : '🧊 3D STAGE VIEW';
           modal3dBtn.style.display = 'inline-flex';
           modal3dBtn.onclick = jumpTo3dStage;
         } else {
