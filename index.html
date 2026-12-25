@@ -1375,6 +1375,862 @@
     }
     .character-modal-left { flex-direction: column; }
 
+    /* =========================================================================
+       OFFICIAL UMAMUSUME-STYLE CHARACTER DETAIL VIEW (#characterModal V30)
+       Scoped strictly to #characterModal so #pedigreeModal remains untouched!
+       ========================================================================= */
+    #characterModal.character-modal {
+      padding: 0;
+      background: rgba(246, 247, 254, 0.98);
+      backdrop-filter: blur(12px);
+      align-items: stretch;
+      justify-content: flex-start;
+      overflow-y: auto;
+      overflow-x: hidden;
+      --char-main: var(--modal-accent, #3376D2);
+      --char-sub: #FF99D0;
+    }
+    #characterModal .character-modal-content {
+      margin: 0;
+      width: 100%;
+      max-width: none;
+      max-height: none;
+      min-height: 100vh;
+      border-radius: 0;
+      border: none;
+      box-shadow: none;
+      background: transparent;
+      display: flex;
+      flex-direction: column;
+      overflow: visible;
+      animation: charOfficialIn 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes charOfficialIn {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    /* Floating Top Breadcrumb & Close Button */
+    .char-official-topbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 26px;
+      pointer-events: none;
+    }
+    .char-official-crumb {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-family: var(--font-display);
+      font-style: italic;
+      font-weight: 700;
+      font-size: 13px;
+      color: #ffffff;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
+      background: rgba(15, 23, 42, 0.20);
+      backdrop-filter: blur(6px);
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+    }
+    .char-official-crumb button {
+      background: none; border: none; color: inherit; font: inherit;
+      cursor: pointer; padding: 0; opacity: 0.88; transition: opacity 0.18s;
+    }
+    .char-official-crumb button:hover { opacity: 1; text-decoration: underline; }
+    .char-official-crumb .crumb-sep { opacity: 0.7; font-size: 11px; font-style: normal; }
+    .char-official-crumb .crumb-cur { border-bottom: 1.5px solid #fff; padding-bottom: 1px; }
+    #characterModal .character-close {
+      pointer-events: auto;
+      position: static;
+      width: 42px; height: 42px;
+      background: #ffffff;
+      color: var(--char-main);
+      border: 2.5px solid var(--char-main);
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.16);
+      font-size: 26px;
+      line-height: 1;
+      transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), background 0.2s, color 0.2s;
+    }
+    #characterModal .character-close:hover {
+      background: var(--char-main);
+      color: #ffffff;
+      transform: scale(0.92) rotate(90deg);
+    }
+
+    /* Edge Floating Prev / Next Character Chevrons */
+    .char-edge-nav {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 35;
+      width: 46px; height: 72px;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(255, 255, 255, 0.88);
+      border: 2px solid rgba(20, 20, 20, 0.12);
+      border-radius: 14px;
+      color: #262c3f;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.14);
+      transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), background 0.2s, color 0.2s, border-color 0.2s;
+    }
+    .char-edge-nav.prev { left: 16px; }
+    .char-edge-nav.next { right: 16px; }
+    .char-edge-nav:hover {
+      background: var(--char-main);
+      border-color: var(--char-main);
+      color: #ffffff;
+      transform: translateY(-50%) scale(0.92);
+    }
+
+    /* Official 2-Column Asymmetric Split (52% Visual Stage / 48% Info Column) */
+    .char-official-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 52%) minmax(0, 48%);
+      flex: 1;
+      min-height: calc(100vh - 110px);
+      width: 100%;
+    }
+
+    /* LEFT STAGE: Pure White + Dual -22.5deg Character-Color Diagonal Stripes + Horseshoes */
+    #characterModal .character-modal-left {
+      width: 100%;
+      min-height: 760px;
+      padding: 68px 36px 34px 52px;
+      background: #ffffff !important;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+    #characterModal .character-modal-left::before { display: none; }
+    .char-diag-stripe-top {
+      position: absolute;
+      top: 0; left: -24%; right: -24%;
+      height: 56%;
+      background: var(--char-main);
+      transform-origin: top right;
+      transform: rotate(-22.5deg) translateY(-34%);
+      z-index: 0;
+      pointer-events: none;
+      transition: background 0.35s ease;
+    }
+    .char-diag-stripe-bot {
+      position: absolute;
+      left: -28%; right: -28%;
+      bottom: -8%;
+      height: 235px;
+      background: var(--char-sub);
+      transform-origin: bottom left;
+      transform: rotate(-22.5deg) translateY(16%);
+      z-index: 0;
+      pointer-events: none;
+      transition: background 0.35s ease;
+    }
+    #characterModal .modal-horseshoe-bg {
+      z-index: 1;
+      opacity: 0.14;
+      background-size: 92px 92px;
+    }
+    #characterModal .modal-vertical-quote { display: none; }
+
+    /* Full-Body Character Visual / 3D Outfit Switcher Stage */
+    .char-official-stage {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      flex: 1;
+      min-height: 460px;
+      max-height: 680px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 6px auto 12px;
+    }
+    #characterModal #modalCharacterImg {
+      position: relative;
+      z-index: 2;
+      width: auto;
+      max-width: 92%;
+      height: auto;
+      max-height: min(68vh, 650px);
+      object-fit: contain;
+      border-radius: 0;
+      filter: drop-shadow(0 14px 28px rgba(15, 23, 42, 0.22));
+      transition: opacity 0.28s cubic-bezier(0.25, 1, 0.5, 1), transform 0.32s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+    #characterModal #modalCharacterImg.is-swapping {
+      opacity: 0;
+      transform: scale(0.96) translateY(8px);
+    }
+    .char-official-3d-wrap {
+      display: none;
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      max-width: 560px;
+      height: min(65vh, 620px);
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .char-official-3d-wrap.active { display: flex; }
+    .char-official-3d-wrap model-viewer {
+      width: 100%;
+      height: 100%;
+      background: transparent;
+      --poster-color: transparent;
+    }
+    .char-official-3d-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 6px;
+      background: rgba(15, 23, 42, 0.78);
+      backdrop-filter: blur(8px);
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(255, 255, 255, 0.22);
+    }
+    .char-3d-mini-pill {
+      border: none;
+      background: transparent;
+      color: #e2e8f0;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+    .char-3d-mini-pill.active, .char-3d-mini-pill:hover {
+      background: var(--char-main);
+      color: #ffffff;
+    }
+
+    /* OFFICIAL CIRCULAR OUTFITS SWITCHER BAR */
+    #characterModal .visual-change-bar {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+      max-width: 660px;
+      margin: 14px auto 0;
+      padding: 4px 0;
+      background: transparent;
+      backdrop-filter: none;
+      border: none;
+      border-radius: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    #characterModal .visual-change-bar.show { display: flex; }
+    .outfits-badge-circle {
+      flex: 0 0 auto;
+      width: 82px; height: 82px;
+      border-radius: 50%;
+      background: var(--char-main);
+      border: 3px solid var(--char-sub);
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.20);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      color: #ffffff;
+      user-select: none;
+      transition: background 0.3s, border-color 0.3s;
+    }
+    .outfits-badge-circle .ob-arrow {
+      font-size: 11px;
+      letter-spacing: -1px;
+      opacity: 0.88;
+      line-height: 1;
+    }
+    .outfits-badge-circle .ob-txt {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-weight: 900;
+      font-size: 14px;
+      letter-spacing: 0.03em;
+      line-height: 1;
+    }
+    .outfits-triple-chev {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 1px;
+      color: var(--char-main);
+      font-weight: 900;
+      font-size: 18px;
+      line-height: 1;
+      user-select: none;
+    }
+    .outfits-triple-chev span:nth-child(1) { opacity: 0.38; }
+    .outfits-triple-chev span:nth-child(2) { opacity: 0.65; }
+    .outfits-triple-chev span:nth-child(3) { opacity: 1; }
+    .outfits-thumbs-track {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      overflow-x: auto;
+      padding: 6px 8px 10px;
+      scrollbar-width: thin;
+      max-width: 100%;
+    }
+    .outfit-circle-item {
+      flex: 0 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.26s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    .outfit-circle-item:hover { transform: translateY(-2px); }
+    .outfit-circle-avatar {
+      width: 78px; height: 78px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 2.5px solid var(--char-main);
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 5px 14px rgba(15, 23, 42, 0.14);
+      transition: box-shadow 0.25s, border-color 0.25s;
+    }
+    .outfit-circle-avatar::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--char-main);
+      opacity: 0;
+      transition: opacity 0.32s ease;
+      pointer-events: none;
+    }
+    .outfit-circle-item:hover .outfit-circle-avatar::after { opacity: 0.32; }
+    .outfit-circle-item.active .outfit-circle-avatar {
+      border-width: 3px;
+      box-shadow: 0 0 0 3px var(--char-sub), 0 8px 18px rgba(15, 23, 42, 0.24);
+    }
+    .outfit-circle-avatar img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: 50% 14%;
+      border-radius: 50%;
+      position: static !important;
+      filter: none !important;
+      max-height: none !important;
+      transition: transform 0.6s cubic-bezier(0.19, 1, 0.22, 1);
+    }
+    .outfit-circle-item:hover .outfit-circle-avatar img { transform: scale(1.13); }
+    .outfit-3d-tag {
+      position: absolute;
+      top: 4px; right: 4px;
+      z-index: 3;
+      background: linear-gradient(135deg, #ec4899, #7c3aed);
+      color: #fff;
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 9px;
+      padding: 1px 5px;
+      border-radius: 999px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+      letter-spacing: 0.04em;
+    }
+    .outfit-ribbon-lbl {
+      position: relative;
+      z-index: 4;
+      margin-top: -13px;
+      min-width: 82px;
+      max-width: 96px;
+      padding: 2px 11px 2px 8px;
+      background: var(--char-main);
+      color: #ffffff;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 10.5px;
+      letter-spacing: 0.02em;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      clip-path: polygon(0 0, 0 100%, 100% 100%, calc(100% - 7px) 50%, 100% 0);
+      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.18);
+      transition: background 0.22s;
+    }
+    .outfit-circle-item.active .outfit-ribbon-lbl {
+      filter: brightness(1.06);
+    }
+
+    /* RIGHT INFO COLUMN: Subtle Faceted Lavender-White Background + Official Typography */
+    #characterModal .character-modal-right {
+      width: 100%;
+      padding: 74px 68px 44px 56px;
+      background:
+        linear-gradient(135deg, rgba(140, 131, 255, 0.07) 0%, transparent 45%, rgba(51, 118, 210, 0.06) 100%),
+        repeating-linear-gradient(118deg, rgba(140, 131, 255, 0.03) 0px, rgba(140, 131, 255, 0.03) 80px, transparent 80px, transparent 170px),
+        #f7f8fe;
+      color: #141414;
+      overflow-y: visible;
+    }
+    #characterModal .modal-top-meta {
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+      padding-right: 0;
+    }
+    #characterModal .modal-cat-pill {
+      background: var(--char-main);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 10.5px;
+    }
+    #characterModal .modal-fav-btn {
+      background: #ffffff;
+      border: 1.5px solid rgba(51, 118, 210, 0.22);
+      color: #26314d;
+      font-size: 11.5px;
+      padding: 4px 11px;
+    }
+    #characterModal .modal-fav-btn:hover {
+      border-color: var(--char-main);
+      color: var(--char-main);
+    }
+    #characterModal .character-modal-right h2 {
+      font-family: var(--font-display);
+      font-style: normal;
+      font-weight: 900;
+      font-size: clamp(30px, 3.1vw, 44px);
+      color: #141414;
+      text-transform: none;
+      letter-spacing: -0.01em;
+      margin: 0 0 8px;
+    }
+
+    /* Official VA + Circular Character-Color Audio Button */
+    .char-official-va-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 26px;
+    }
+    .char-official-va-text {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(16px, 1.55vw, 22px);
+      letter-spacing: 0.03em;
+      color: #141414;
+    }
+    .char-official-va-text .va-lbl {
+      opacity: 0.68;
+      margin-right: 5px;
+    }
+    #characterModal .cv-voice-btn {
+      width: 34px; height: 34px;
+      padding: 0;
+      border-radius: 50%;
+      border: none;
+      background: var(--char-main);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      font-style: normal;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.24);
+      transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), background 0.2s;
+    }
+    #characterModal .cv-voice-btn:hover:not(:disabled) {
+      transform: scale(0.90);
+      background: var(--char-main);
+      filter: brightness(1.08);
+    }
+    #characterModal .cv-voice-btn.playing {
+      background: var(--uma-pink);
+      animation: voicePulseRing 1.3s ease-out infinite;
+    }
+    @keyframes voicePulseRing {
+      0%   { box-shadow: 0 0 0 0 rgba(236, 72, 153, 0.55); }
+      70%  { box-shadow: 0 0 0 11px rgba(236, 72, 153, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(236, 72, 153, 0); }
+    }
+
+    /* Official Catchphrase in Character Main Color (pure typography!) */
+    #characterModal .character-modal-right .quote {
+      background: transparent;
+      border: none;
+      border-radius: 0;
+      padding: 0;
+      margin: 0 0 14px;
+      font-family: var(--font-display);
+      font-style: normal;
+      font-weight: 800;
+      font-size: clamp(18px, 1.65vw, 23px);
+      line-height: 1.5;
+      letter-spacing: 0.02em;
+      color: var(--char-main);
+    }
+
+    /* Official Horseshoe Divider */
+    #characterModal .line-teitetsu {
+      margin: 10px 0 20px;
+      color: var(--char-main);
+      gap: 12px;
+    }
+    #characterModal .line-teitetsu::before,
+    #characterModal .line-teitetsu::after {
+      height: 1.5px;
+      background: var(--char-main);
+      opacity: 0.72;
+    }
+
+    /* Official Profile Definition Grid (Right-Notched Ribbon Labels!) */
+    .char-official-profile {
+      display: grid;
+      grid-template-columns: 122px 1fr;
+      gap: 8px 18px;
+      align-items: center;
+      margin: 0 0 20px;
+    }
+    .char-official-profile dt {
+      background: var(--char-main);
+      color: #ffffff;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      height: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-right: 7px;
+      clip-path: polygon(0 0, 0 100%, 100% 100%, calc(100% - 7px) 50%, 100% 0);
+    }
+    .char-official-profile dd {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #1f2937;
+    }
+
+    /* Bio Bounded by Top & Bottom Character-Color 1px Rules */
+    #characterModal .character-modal-right .desc {
+      border-top: 1.5px solid var(--char-main);
+      border-bottom: 1.5px solid var(--char-main);
+      padding: 18px 0;
+      margin: 0 0 20px;
+      font-size: 15px;
+      line-height: 1.65;
+      color: #1f2937;
+    }
+
+    /* Compact Official Stats with Right-Notched Ribbons */
+    #characterModal .character-stats {
+      gap: 7px;
+      margin-bottom: 22px;
+    }
+    #characterModal .stat-chevron-label {
+      background: var(--char-main);
+      font-style: normal;
+      font-size: 10.5px;
+      padding: 3px 12px 3px 10px;
+      clip-path: polygon(0 0, 0 100%, 100% 100%, calc(100% - 7px) 50%, 100% 0);
+      text-align: center;
+    }
+    #characterModal .bar { height: 9px; background: rgba(51, 118, 210, 0.14); }
+    #characterModal .fill { background: linear-gradient(90deg, var(--char-main), var(--char-sub)); }
+    #characterModal .stat-rank-val { background: rgba(51, 118, 210, 0.09); color: #141414; font-size: 13px; }
+    #characterModal .birthday-row { display: none; }
+
+    /* Official 16:9 Character Highlight Preview Card (matching umamusume.com Movie Card!) */
+    .char-official-media-card {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 10px;
+      border: 3px solid var(--char-main);
+      overflow: hidden;
+      background: linear-gradient(125deg, var(--char-main) 0%, #162244 65%, var(--char-sub) 100%);
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.18);
+      margin-bottom: 24px;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-end;
+      padding: 14px 16px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .char-official-media-card:hover { box-shadow: 0 12px 28px rgba(15, 23, 42, 0.26); }
+    .char-official-media-card .comc-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: 50% 18%;
+      opacity: 0.88;
+      transition: transform 0.65s cubic-bezier(0.19, 1, 0.22, 1);
+    }
+    .char-official-media-card:hover .comc-bg { transform: scale(1.07); }
+    .char-official-media-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.05) 35%, rgba(10, 16, 36, 0.84) 100%);
+      pointer-events: none;
+    }
+    .comc-caption {
+      position: relative;
+      z-index: 2;
+      max-width: 78%;
+      color: #ffffff;
+    }
+    .comc-name-pill {
+      display: inline-block;
+      background: #ffffff;
+      color: #141414;
+      font-family: var(--font-display);
+      font-style: italic;
+      font-weight: 900;
+      font-size: 14px;
+      padding: 3px 14px;
+      transform: skew(-14deg);
+      margin-bottom: 5px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.28);
+    }
+    .comc-name-pill span { display: inline-block; transform: skew(14deg); }
+    .comc-quote-sub {
+      font-size: 12px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.94);
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .comc-play-btn {
+      position: absolute;
+      right: 12px; bottom: 12px;
+      z-index: 3;
+      width: 50px; height: 50px;
+      border-radius: 50%;
+      background: var(--char-main);
+      color: #ffffff;
+      border: 2.5px solid rgba(255, 255, 255, 0.88);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.32);
+      transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    .char-official-media-card:hover .comc-play-btn { transform: scale(1.08); }
+
+    /* Official 2-Column Download Icon / Download Banner Pill Grid */
+    .char-official-dl-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .char-official-dl-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      height: 42px;
+      padding: 0 18px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1.5px solid var(--char-main);
+      color: var(--char-main);
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 13.5px;
+      cursor: pointer;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+      transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), background 0.2s, color 0.2s;
+    }
+    .char-official-dl-btn::before,
+    .char-official-dl-btn::after {
+      content: '';
+      position: absolute;
+      width: 18px; height: 18px;
+      background: var(--char-main);
+      opacity: 0.14;
+      pointer-events: none;
+    }
+    .char-official-dl-btn::before { left: 0; top: 0; clip-path: polygon(0 0, 100% 0, 0 100%); }
+    .char-official-dl-btn::after  { right: 0; bottom: 0; clip-path: polygon(100% 0, 100% 100%, 0 100%); }
+    .char-official-dl-btn:hover {
+      background: var(--char-main);
+      color: #ffffff;
+      transform: scale(0.95);
+    }
+    #characterModal .modal-bottom-actions {
+      margin-top: 6px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(51, 118, 210, 0.15);
+      justify-content: flex-start;
+      gap: 10px;
+    }
+
+    /* Official Centered Bottom "« Return to Characters" Lavender Button */
+    .char-official-footer {
+      width: 100%;
+      padding: 26px 20px 38px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(180deg, transparent, rgba(140, 131, 255, 0.08));
+    }
+    .char-return-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      width: 340px;
+      max-width: 92vw;
+      height: 60px;
+      border-radius: 10px;
+      background: #8C83FF;
+      border: 3px solid #7D75E3;
+      color: #ffffff;
+      font-family: var(--font-display);
+      font-style: italic;
+      font-weight: 900;
+      font-size: 18px;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      overflow: hidden;
+      box-shadow: 0 10px 26px rgba(125, 117, 227, 0.34);
+      transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), filter 0.2s;
+    }
+    .char-return-btn::before,
+    .char-return-btn::after {
+      content: '';
+      position: absolute;
+      width: 34px; height: 34px;
+      background: rgba(255, 255, 255, 0.18);
+      transform: rotate(45deg);
+      pointer-events: none;
+    }
+    .char-return-btn::before { left: -17px; top: -17px; }
+    .char-return-btn::after  { right: -17px; bottom: -17px; }
+    .char-return-btn:hover { transform: scale(0.95); filter: brightness(1.06); }
+
+    /* Dark Mode Harmony for Official Character Detail View */
+    body.dark-mode #characterModal.character-modal {
+      background: rgba(10, 16, 36, 0.98);
+    }
+    body.dark-mode #characterModal .character-modal-left {
+      background: #131c36 !important;
+    }
+    body.dark-mode #characterModal .character-modal-right {
+      background:
+        linear-gradient(135deg, rgba(140, 131, 255, 0.10) 0%, transparent 45%, rgba(56, 189, 248, 0.06) 100%),
+        #0f172e !important;
+      color: #eef3ff !important;
+    }
+    body.dark-mode #characterModal .character-modal-right h2,
+    body.dark-mode .char-official-va-text,
+    body.dark-mode .char-official-profile dd,
+    body.dark-mode #characterModal .character-modal-right .desc {
+      color: #eef3ff;
+    }
+    body.dark-mode #characterModal .modal-fav-btn {
+      background: #1a2547;
+      border-color: rgba(148, 163, 184, 0.28);
+      color: #e2e8f0;
+    }
+    body.dark-mode .char-official-dl-btn {
+      background: #182342;
+      color: #eef3ff;
+      border-color: var(--char-main);
+    }
+    body.dark-mode .char-official-dl-btn:hover {
+      background: var(--char-main);
+      color: #ffffff;
+    }
+    body.dark-mode #characterModal .stat-rank-val {
+      background: rgba(255, 255, 255, 0.10);
+      color: #ffffff;
+    }
+    body.dark-mode .outfit-circle-avatar {
+      background: #182342;
+    }
+    body.dark-mode .char-edge-nav {
+      background: rgba(20, 30, 56, 0.90);
+      border-color: rgba(148, 163, 184, 0.28);
+      color: #f1f5f9;
+    }
+
+    /* Mobile & Tablet Responsive Official Stack (<= 960px) */
+    @media (max-width: 960px) {
+      .char-official-grid {
+        grid-template-columns: 1fr;
+        min-height: auto;
+      }
+      #characterModal .character-modal-left {
+        min-height: 480px;
+        padding: 64px 16px 22px;
+      }
+      .char-official-stage {
+        min-height: 310px;
+        max-height: 430px;
+      }
+      #characterModal #modalCharacterImg {
+        max-height: 390px;
+      }
+      .char-official-3d-wrap {
+        height: 380px;
+      }
+      #characterModal .visual-change-bar {
+        flex-direction: column;
+        gap: 8px;
+        margin-top: 10px;
+      }
+      .outfits-badge-circle {
+        width: auto; height: 32px;
+        border-radius: 999px;
+        flex-direction: row;
+        padding: 0 18px;
+        gap: 8px;
+      }
+      .outfits-triple-chev { display: none; }
+      .outfit-circle-avatar { width: 66px; height: 66px; }
+      .outfit-ribbon-lbl { min-width: 70px; font-size: 9.5px; }
+      #characterModal .character-modal-right {
+        padding: 26px 20px 28px;
+      }
+      .char-official-va-row { justify-content: flex-start; margin-bottom: 18px; }
+      .char-official-dl-grid { grid-template-columns: 1fr; gap: 10px; }
+      .char-edge-nav {
+        width: 36px; height: 36px;
+        border-radius: 50%;
+        background: var(--char-main);
+        border-color: rgba(255, 255, 255, 0.75);
+        color: #ffffff;
+        top: 230px;
+      }
+      .char-edge-nav.prev { left: 10px; }
+      .char-edge-nav.next { right: 10px; }
+      .char-official-topbar { padding: 12px 14px; }
+      .char-official-crumb { font-size: 11px; padding: 5px 10px; }
+    }
+
     /* ── STAT FILTER MODAL & BUTTON ── */
     .stat-filter-btn {
       padding: 12px 15px; border-radius: 12px; border: 2px solid #dce4f7;
@@ -12486,85 +13342,176 @@ data-color="#e8b4d8"
   <audio id="characterVoice"></audio>
   <canvas id="umaFxCanvas" aria-hidden="true"></canvas>
 
-  <!-- CHARACTER DETAIL MODAL -->
+  <!-- CHARACTER DETAIL MODAL (Official Umamusume-Style Full Showcase V30) -->
   <div class="character-modal" id="characterModal">
     <div class="character-modal-content">
-      <span class="character-close" id="charModalClose">&times;</span>
-      <div class="character-modal-left" id="modalLeftPanel">
-        <div class="modal-horseshoe-bg"></div>
-        <div class="modal-vertical-quote" id="modalVerticalQuote"></div>
-        <img id="modalCharacterImg" src="" alt="" />
-        <div class="visual-change-bar" id="visualChangeBar">
-          <span class="visual-change-label">VISUAL CHANGE</span>
-          <button type="button" class="vc-thumb-btn active" id="vcBtnMain">
-            <img id="vcThumbMain" src="" alt="" /><span>Main Art</span>
-          </button>
-          <button type="button" class="vc-thumb-btn" id="vcBtnAlt">
-            <img id="vcThumbAlt" src="" alt="" /><span>Card Art</span>
-          </button>
-        </div>
+      <!-- Top Breadcrumb & Close -->
+      <div class="char-official-topbar">
+        <nav class="char-official-crumb" aria-label="Breadcrumb">
+          <button type="button" id="modalCrumbTop">Top</button>
+          <span class="crumb-sep">&gt;</span>
+          <button type="button" id="modalCrumbChars">Characters</button>
+          <span class="crumb-sep">&gt;</span>
+          <span class="crumb-cur" id="modalCrumbName">Character</span>
+        </nav>
+        <span class="character-close" id="charModalClose" title="Close">&times;</span>
       </div>
 
-      <div class="character-modal-right">
-        <div class="modal-top-meta">
-          <span class="modal-cat-pill" id="modalCategoryPill">MILE</span>
-          <button class="modal-fav-btn" id="modalFavBtn">☆ Favorite</button>
-          <button class="modal-fav-btn" id="modalCopyLinkBtn" title="Copy shareable character link">🔗 Share</button>
-          <button class="modal-fav-btn" id="modalCompareBtn" title="Compare this runner with another">⚖ Compare</button>
-          <button class="modal-fav-btn" id="modalTeamBtn" title="Assign this runner to your Dream Team">🏆 + Team</button>
-          <button class="modal-fav-btn" id="modalOshiBtn" title="Apply this runner's signature color as your site theme">🎨 Oshi Theme</button>
+      <!-- Edge Floating Prev / Next Character Arrows -->
+      <button type="button" class="char-edge-nav prev" id="modalPrevBtn" title="Previous Character" aria-label="Previous Character">
+        <svg width="20" height="32" viewBox="0 0 20 32" fill="none"><path d="M16 3L4 16L16 29" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button type="button" class="char-edge-nav next" id="modalNextBtn" title="Next Character" aria-label="Next Character">
+        <svg width="20" height="32" viewBox="0 0 20 32" fill="none"><path d="M4 3L16 16L4 29" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+
+      <!-- Official 2-Column Asymmetric Split -->
+      <div class="char-official-grid">
+        <!-- LEFT FULL-BODY VISUAL & CIRCULAR OUTFITS STAGE -->
+        <div class="character-modal-left" id="modalLeftPanel">
+          <div class="char-diag-stripe-top" aria-hidden="true"></div>
+          <div class="char-diag-stripe-bot" aria-hidden="true"></div>
+          <div class="modal-horseshoe-bg" aria-hidden="true"></div>
+          <div class="modal-vertical-quote" id="modalVerticalQuote"></div>
+
+          <div class="char-official-stage">
+            <img id="modalCharacterImg" src="" alt="" />
+            <div class="char-official-3d-wrap" id="modal3dWrap">
+              <model-viewer
+                id="modal3dPreview"
+                alt="3D Outfit Preview"
+                camera-controls
+                auto-rotate
+                rotation-per-second="14deg"
+                camera-orbit="0deg 82deg 108%"
+                camera-target="0m 0.78m 0m"
+                shadow-intensity="0.55"
+                exposure="1.05"
+                interaction-prompt="none"
+                autoplay
+              ></model-viewer>
+              <div class="char-official-3d-pills" id="modal3dAnimPills">
+                <button type="button" class="char-3d-mini-pill active" data-m3anim="Idle">✨ Idle</button>
+                <button type="button" class="char-3d-mini-pill" data-m3anim="Cheer">💃 Cheer</button>
+                <button type="button" class="char-3d-mini-pill" data-m3anim="Wink">😉 Wink</button>
+                <button type="button" class="char-3d-mini-pill" data-m3anim="Pose">🧍 Pose</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Official Circular Outfits Switcher Bar -->
+          <div class="visual-change-bar" id="visualChangeBar">
+            <div class="outfits-badge-circle" aria-hidden="true">
+              <span class="ob-arrow">───&gt;</span>
+              <span class="ob-txt">Outfits</span>
+              <span class="ob-arrow">&lt;───</span>
+            </div>
+            <div class="outfits-triple-chev" aria-hidden="true">
+              <span>&rsaquo;</span><span>&rsaquo;</span><span>&rsaquo;</span>
+            </div>
+            <div class="outfits-thumbs-track" id="modalOutfitsList"></div>
+          </div>
         </div>
 
-        <h2 id="modalCharacterName"></h2>
+        <!-- RIGHT OFFICIAL PROFILE, BIO, MEDIA & DOWNLOADS COLUMN -->
+        <div class="character-modal-right">
+          <div class="modal-top-meta">
+            <span class="modal-cat-pill" id="modalCategoryPill">MILE</span>
+            <button class="modal-fav-btn" id="modalFavBtn">☆ Favorite</button>
+            <button class="modal-fav-btn" id="modalCopyLinkBtn" title="Copy shareable character link">🔗 Share</button>
+            <button class="modal-fav-btn" id="modalCompareBtn" title="Compare this runner with another">⚖ Compare</button>
+            <button class="modal-fav-btn" id="modalTeamBtn" title="Assign this runner to your Dream Team">🏆 + Team</button>
+            <button class="modal-fav-btn" id="modalOshiBtn" title="Apply this runner's signature color as your site theme">🎨 Oshi Theme</button>
+          </div>
 
-        <div class="voice-player-row">
-          <button class="cv-voice-btn" id="modalVoiceBtn">🔊 Play Voice Sample</button>
-        </div>
+          <h2 id="modalCharacterName"></h2>
 
-        <div class="line-teitetsu">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a8 8 0 0 0-8 8c0 4.5 2.5 8.5 5 10.5l1.5-2C8.7 17 7 13.8 7 10a5 5 0 0 1 10 0c0 3.8-1.7 7-3.5 8.5l1.5 2c2.5-2 5-6 5-10.5a8 8 0 0 0-8-8Z"/></svg>
-        </div>
+          <div class="char-official-va-row">
+            <div class="char-official-va-text"><span class="va-lbl">VA:</span><span id="modalVaName">Tracen Archive</span></div>
+            <button class="cv-voice-btn" id="modalVoiceBtn" title="Play Character Voice" aria-label="Play Character Voice">🔊</button>
+          </div>
 
-        <p class="quote" id="modalCharacterQuote"></p>
-        <p class="desc" id="modalCharacterDesc"></p>
+          <p class="quote" id="modalCharacterQuote"></p>
 
-        <div class="character-stats">
-          <div class="stat-row">
-            <span class="stat-chevron-label">SPEED</span>
-            <div class="bar"><div class="fill" id="speedBar"></div></div>
-            <p class="stat-rank-val" id="modalSpeed"></p>
+          <div class="line-teitetsu">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a8 8 0 0 0-8 8c0 4.5 2.5 8.5 5 10.5l1.5-2C8.7 17 7 13.8 7 10a5 5 0 0 1 10 0c0 3.8-1.7 7-3.5 8.5l1.5 2c2.5-2 5-6 5-10.5a8 8 0 0 0-8-8Z"/></svg>
           </div>
-          <div class="stat-row">
-            <span class="stat-chevron-label">STAMINA</span>
-            <div class="bar"><div class="fill" id="staminaBar"></div></div>
-            <p class="stat-rank-val" id="modalStamina"></p>
-          </div>
-          <div class="stat-row">
-            <span class="stat-chevron-label">POWER</span>
-            <div class="bar"><div class="fill" id="powerBar"></div></div>
-            <p class="stat-rank-val" id="modalPower"></p>
-          </div>
-          <div class="stat-row">
-            <span class="stat-chevron-label">WIT</span>
-            <div class="bar"><div class="fill" id="witBar"></div></div>
-            <p class="stat-rank-val" id="modalWit"></p>
-          </div>
-          <div class="birthday-row">
-            <span class="stat-chevron-label">BIRTHDAY</span>
-            <p class="birthday-val" id="modalDate"></p>
-          </div>
-        </div>
 
-        <div class="modal-bottom-actions">
-          <div class="modal-nav-group">
-            <button class="modal-nav-btn" id="modalPrevBtn">&laquo; PREV</button>
-            <button class="modal-nav-btn" id="modalNextBtn">NEXT &raquo;</button>
+          <dl class="char-official-profile">
+            <dt>Birthday</dt>
+            <dd id="modalDate">-</dd>
+            <dt>Height</dt>
+            <dd id="modalHeightVal">-</dd>
+            <dt>Distance</dt>
+            <dd id="modalDistanceVal">-</dd>
+            <dt>Weight</dt>
+            <dd id="modalWeightVal">No change</dd>
+          </dl>
+
+          <p class="desc" id="modalCharacterDesc"></p>
+
+          <div class="character-stats">
+            <div class="stat-row">
+              <span class="stat-chevron-label">SPEED</span>
+              <div class="bar"><div class="fill" id="speedBar"></div></div>
+              <p class="stat-rank-val" id="modalSpeed"></p>
+            </div>
+            <div class="stat-row">
+              <span class="stat-chevron-label">STAMINA</span>
+              <div class="bar"><div class="fill" id="staminaBar"></div></div>
+              <p class="stat-rank-val" id="modalStamina"></p>
+            </div>
+            <div class="stat-row">
+              <span class="stat-chevron-label">POWER</span>
+              <div class="bar"><div class="fill" id="powerBar"></div></div>
+              <p class="stat-rank-val" id="modalPower"></p>
+            </div>
+            <div class="stat-row">
+              <span class="stat-chevron-label">WIT</span>
+              <div class="bar"><div class="fill" id="witBar"></div></div>
+              <p class="stat-rank-val" id="modalWit"></p>
+            </div>
+            <div class="birthday-row">
+              <span class="stat-chevron-label">BIRTHDAY</span>
+              <p class="birthday-val"></p>
+            </div>
           </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-            <button type="button" id="modalView3dBtn" class="modal-3d-btn" style="display:none;">🧊 3D VIEW</button>
+
+          <!-- Official-Style 16:9 Featured Visual / Intro Card -->
+          <div class="char-official-media-card" id="modalMediaCard" role="button" tabindex="0" title="Play Voice Intro / Open 3D Stage">
+            <img class="comc-bg" id="modalMediaImg" src="" alt="" />
+            <div class="comc-caption">
+              <div class="comc-name-pill"><span id="modalMediaName">Character</span></div>
+              <div class="comc-quote-sub" id="modalMediaQuote"></div>
+            </div>
+            <div class="comc-play-btn" id="modalMediaPlayIcon" aria-hidden="true">▶</div>
+          </div>
+
+          <!-- Official 2-Column Download Icon & Download Banner Buttons -->
+          <div class="char-official-dl-grid">
+            <button type="button" class="char-official-dl-btn" id="modalDlIconBtn">
+              <span>Download Icon</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </button>
+            <button type="button" class="char-official-dl-btn" id="modalDlBannerBtn">
+              <span>Download Banner</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </button>
+          </div>
+
+          <div class="modal-bottom-actions">
+            <button type="button" id="modalView3dBtn" class="modal-3d-btn" style="display:none;">🧊 3D STAGE VIEW</button>
             <a id="modalDetailBtn" href="#" target="_blank" class="modal-detail-btn">WIKI DETAIL &raquo;</a>
           </div>
         </div>
+      </div>
+
+      <!-- Official Centered Bottom Return Button -->
+      <div class="char-official-footer">
+        <button type="button" class="char-return-btn" id="charModalReturnBtn">
+          <span>&laquo;</span>
+          <span>Return to Characters</span>
+        </button>
       </div>
     </div>
   </div>
@@ -13424,11 +14371,313 @@ data-color="#e8b4d8"
     const modalCopyLinkBtn = document.getElementById('modalCopyLinkBtn');
     const modalCompareBtn = document.getElementById('modalCompareBtn');
     const visualChangeBar = document.getElementById('visualChangeBar');
-    const vcBtnMain = document.getElementById('vcBtnMain');
-    const vcBtnAlt = document.getElementById('vcBtnAlt');
-    const vcThumbMain = document.getElementById('vcThumbMain');
-    const vcThumbAlt = document.getElementById('vcThumbAlt');
+    const modalOutfitsList = document.getElementById('modalOutfitsList');
+    const modal3dWrap = document.getElementById('modal3dWrap');
+    const modal3dPreview = document.getElementById('modal3dPreview');
+    const modalCrumbName = document.getElementById('modalCrumbName');
+    const modalVaName = document.getElementById('modalVaName');
+    const modalHeightVal = document.getElementById('modalHeightVal');
+    const modalDistanceVal = document.getElementById('modalDistanceVal');
+    const modalWeightVal = document.getElementById('modalWeightVal');
+    const modalMediaCard = document.getElementById('modalMediaCard');
+    const modalMediaImg = document.getElementById('modalMediaImg');
+    const modalMediaName = document.getElementById('modalMediaName');
+    const modalMediaQuote = document.getElementById('modalMediaQuote');
+    const modalDlIconBtn = document.getElementById('modalDlIconBtn');
+    const modalDlBannerBtn = document.getElementById('modalDlBannerBtn');
     const characterVoice = document.getElementById('characterVoice');
+
+    const UMA_OFFICIAL_SUB_COLORS = {
+      'TOKAI TEIO': '#FF99D0',
+      'SILENT SUZUKA': '#fde047', 'SILENCE SUZUKA': '#fde047',
+      'SPECIAL WEEK': '#fda4af',
+      'GOLD SHIP': '#fde047',
+      'OGURI CAP': '#93c5fd',
+      'AGNES TACHYON': '#a7f3d0',
+      'CHEVAL GRAND': '#bae6fd',
+      'MANHATTAN CAFE': '#c4b5fd',
+      'ALMOND EYE': '#f472b6',
+      'DREAM JOURNEY': '#fda4af',
+      'KITASAN BLACK': '#fbbf24',
+      'SATONO DIAMOND': '#fde68a',
+      'RICE SHOWER': '#c7d2fe',
+      'SYMBOLI RUDOLF': '#fde047', 'SYMBOLY RUDOLF': '#fde047',
+      'STAY GOLD': '#fde047',
+      'FUJI KISEKI': '#c4b5fd',
+      'FOREVER YOUNG': '#fde047',
+      'MEJIRO MCQUEEN': '#a5b4fc',
+      'DAIWA SCARLET': '#93c5fd', 'DAIWASCARLET': '#93c5fd',
+      'VODKA': '#facc15',
+      'HARU URARA': '#fde68a',
+      'ORFEVRE': '#fbbf24',
+      'GENTILDONNA': '#f9a8d4',
+      'T.M. OPERA O': '#fde047', 'TM OPERA O': '#fde047',
+      'NARITA BRIAN': '#f87171',
+      'MARUZENSKY': '#fda4af',
+      'MIHONO BOURBON': '#f9a8d4',
+      'SUPER CREEK': '#bae6fd',
+      'TAMAMO CROSS': '#93c5fd',
+      'NICE NATURE': '#fde68a',
+      'STILL IN LOVE': '#fda4af',
+      'JUNGLE POCKET': '#a7f3d0'
+    };
+
+    const UMA_OFFICIAL_VA = {
+      'TOKAI TEIO': 'Machico',
+      'SPECIAL WEEK': 'Azumi Waki',
+      'SILENT SUZUKA': 'Marika Kohno', 'SILENCE SUZUKA': 'Marika Kohno',
+      'GOLD SHIP': 'Hitomi Ueda',
+      'VODKA': 'Ayaka Ohashi',
+      'DAIWA SCARLET': 'Chisa Kimura', 'DAIWASCARLET': 'Chisa Kimura',
+      'MEJIRO MCQUEEN': 'Saori Onishi',
+      'OGURI CAP': 'Tomoyo Takayanagi',
+      'AGNES TACHYON': 'Sumire Uesaka',
+      'MANHATTAN CAFE': 'Yui Ogura',
+      'CHEVAL GRAND': 'Yuko Natsuyoshi',
+      'ALMOND EYE': 'Kaori Ishihara',
+      'DREAM JOURNEY': 'Riho Yoshioka',
+      'KITASAN BLACK': 'Hinaki Yano',
+      'SATONO DIAMOND': 'Hina Tachibana',
+      'RICE SHOWER': 'Manaka Iwami',
+      'SYMBOLI RUDOLF': 'Azusa Tadokoro', 'SYMBOLY RUDOLF': 'Azusa Tadokoro',
+      'FUJI KISEKI': 'Eriko Matsui',
+      'STAY GOLD': 'Satsumi Matsuda',
+      'FOREVER YOUNG': 'Hina Aoki',
+      'HARU URARA': 'Yukina Shuto',
+      'MARUZENSKY': 'Lynn',
+      'GRASS WONDER': 'Rena Maeda',
+      'EL CONDOR PASA': 'Minami Takahashi',
+      'SEIUN SKY': 'Akari Kito',
+      'KING HALO': 'Iori Saeki',
+      'AIR GROOVE': 'Ruriko Aoki',
+      'SUPER CREEK': 'Kana Yuki',
+      'BIWA HAYAHIDE': 'Yui Kondo',
+      'NARITA BRIAN': 'Rika Kinugawa',
+      'MIHONO BOURBON': 'Ikumi Hasegawa',
+      'T.M. OPERA O': 'Sora Tokui', 'TM OPERA O': 'Sora Tokui',
+      'MEISHO DOTO': 'Misaki Watada',
+      'MAYANO TOP GUN': 'Mio Hoshitani',
+      'TAMAMO CROSS': 'Naomi Ozora',
+      'NICE NATURE': 'Kaori Maeda',
+      'TWIN TURBO': 'Miharu Hanai',
+      'MATIKANE TANHAUSER': 'Hikaru Tono',
+      'CURREN CHAN': 'Yu Sasahara',
+      'SMART FALCON': 'Hitomi Owada',
+      'SAKURA BAKUSHIN O': 'Sachika Misawa',
+      'TAIKI SHUTTLE': 'Yuka Otsubo',
+      'HISHI AMAZON': 'Yuiko Tatsumi',
+      'ORFEVRE': 'Yoko Hikasa',
+      'GENTILDONNA': 'Yu Serizawa',
+      'VERXINA': 'Kaya Okuno',
+      'VIVLOS': 'Ayasa Ito',
+      'JUNGLE POCKET': 'Yuri Fujimoto',
+      'DANTSU FLAME': 'Haruna Fukushima',
+      'NARITA TOP ROAD': 'Kanna Nakamura',
+      'ADMIRE VEGA': 'Hitomi Sasaki',
+      'MR. C.B.': 'Yurina Amami',
+      'KATSURAGI ACE': 'Akina Fujiwara',
+      'DURAMENTE': 'Akina',
+      'STILL IN LOVE': 'Saki Miyashita',
+      'SWEEP TOSHO': 'Shiori Sugiura',
+      'NISHINO FLOWER': 'Haruna Kawai',
+      'EISHIN FLASH': 'Ayami Fujino',
+      'AGNES DIGITAL': 'Minori Suzuki',
+      'GOLD CITY': 'Saki Kosaka',
+      'MEJIRO RYAN': 'Afumi Hashi',
+      'MEJIRO DOBER': 'Hikari Kubota',
+      'MEJIRO PALMER': 'Yuri Noguchi',
+      'MEJIRO ARDAN': 'Saya Aizawa',
+      'MEJIRO BRIGHT': 'Ayaka Ohnishi',
+      'NEO UNIVERSE': 'Haruka Shiraishi', 'NEOUNIVERSE': 'Haruka Shiraishi',
+      'WIN VARIATION': 'Yuna Tsukishiro',
+      'SOUNDS OF EARTH': 'MAKIKO',
+      'COPANO RICKEY': 'Konomi Inagaki',
+      'HOKKO TARUMAE': 'Sayaka Kikuchi',
+      'WONDER ACUTE': 'Kanae Sudo',
+      'CHRONO GENESIS': 'Hina Suguta',
+      'LOVES ONLY YOU': 'Miyu Kubota',
+      'GRAN ALEGRIA': 'Natsumi Kawaida',
+      'LUCKY LILAC': 'Aina Suzuki'
+    };
+
+    const UMA_OFFICIAL_WEIGHT = {
+      'TOKAI TEIO': 'No change',
+      'OGURI CAP': 'Slight increase (ate too much)',
+      'GOLD SHIP': 'Immeasurable',
+      'AGNES TACHYON': 'Refuses to measure',
+      'SILENT SUZUKA': 'No change', 'SILENCE SUZUKA': 'No change',
+      'SPECIAL WEEK': 'Slight decrease (from nerves)',
+      'CHEVAL GRAND': 'No change',
+      'MANHATTAN CAFE': 'No change',
+      'ALMOND EYE': 'Ideal racing form',
+      'DREAM JOURNEY': 'Slightly light',
+      'RICE SHOWER': 'No fluctuations',
+      'KITASAN BLACK': 'Growing steadily',
+      'SATONO DIAMOND': 'No change',
+      'SYMBOLI RUDOLF': 'Ideal balance', 'SYMBOLY RUDOLF': 'Ideal balance',
+      'STAY GOLD': 'Light as a feather',
+      'FUJI KISEKI': 'No change',
+      'FOREVER YOUNG': 'Peak condition'
+    };
+
+    function toOfficialTitleCase(raw) {
+      return (raw || '').toLowerCase().replace(/(^|[\s.-])([a-z])/g, (_, sep, ch) => sep + ch.toUpperCase());
+    }
+
+    function getOfficialSubColor(nameUpper, mainHex) {
+      if (UMA_OFFICIAL_SUB_COLORS[nameUpper]) return UMA_OFFICIAL_SUB_COLORS[nameUpper];
+      // Harmonious pastel complementary stripe fallback for every runner
+      const palette = ['#FF99D0', '#fde047', '#93c5fd', '#a7f3d0', '#c4b5fd', '#fda4af', '#7dd3fc'];
+      let h = 0;
+      for (let i = 0; i < nameUpper.length; i++) h = (h * 31 + nameUpper.charCodeAt(i)) % palette.length;
+      return palette[h];
+    }
+
+    function getOfficialReadableAccent(hex) {
+      // Ensure bright neon/yellow accents stay legible on light background text & ribbons
+      const c = (hex || '#3376D2').trim();
+      if (/^#([fF]{2}[dDeEfF][0-9a-fA-F]{3}|[eEfF][0-9a-fA-F][fF]{2}|59ffb4|ffd700|ffea00|00ffcc)$/i.test(c)) {
+        if (/ffd700|ffea00|ffaa00/i.test(c)) return '#d97706';
+        if (/59ffb4|00ffcc/i.test(c)) return '#0d9488';
+      }
+      return c;
+    }
+
+    function downloadOfficialCharAsset(mode) {
+      const card = allCards[activeCardIndex];
+      if (!card) return;
+      const name = toOfficialTitleCase(card.dataset.name || 'Uma Musume');
+      const nameUpper = (card.dataset.name || '').toUpperCase();
+      const mainCol = getOfficialReadableAccent(card.dataset.color || '#3376D2');
+      const subCol = getOfficialSubColor(nameUpper, mainCol);
+      const quote = card.dataset.quote || '';
+      const va = UMA_OFFICIAL_VA[nameUpper] || 'Tracen Archive';
+      const imgUrl = (modalImg && modalImg.src) || card.dataset.img || card.querySelector('img')?.src || '';
+
+      const W = mode === 'icon' ? 512 : 1200;
+      const H = mode === 'icon' ? 512 : 420;
+      const cvs = document.createElement('canvas');
+      cvs.width = W; cvs.height = H;
+      const ctx = cvs.getContext('2d');
+      if (!ctx) return;
+
+      const finishDraw = (loadedImg) => {
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, W, H);
+
+        // Official -22.5 deg diagonal main & sub stripes!
+        ctx.save();
+        ctx.translate(W * 0.5, H * 0.5);
+        ctx.rotate(-22.5 * Math.PI / 180);
+        ctx.fillStyle = mainCol;
+        ctx.fillRect(-W, -H * 1.15, W * 2, H * 0.85);
+        ctx.fillStyle = subCol;
+        ctx.fillRect(-W, H * 0.36, W * 2, H * 0.32);
+        ctx.restore();
+
+        if (loadedImg) {
+          ctx.save();
+          if (mode === 'icon') {
+            const asp = (loadedImg.naturalWidth || 1) / (loadedImg.naturalHeight || 1);
+            const dh = H * 0.94;
+            const dw = dh * asp;
+            ctx.drawImage(loadedImg, (W - dw) * 0.5, H * 0.04, dw, dh);
+          } else {
+            const asp = (loadedImg.naturalWidth || 1) / (loadedImg.naturalHeight || 1);
+            const dh = H * 1.25;
+            const dw = dh * asp;
+            ctx.drawImage(loadedImg, W * 0.16 - dw * 0.5, H * 0.02, dw, dh);
+          }
+          ctx.restore();
+        }
+
+        if (mode === 'icon') {
+          ctx.strokeStyle = mainCol;
+          ctx.lineWidth = 18;
+          ctx.strokeRect(9, 9, W - 18, H - 18);
+          ctx.fillStyle = mainCol;
+          ctx.fillRect(24, H - 72, W - 48, 46);
+          ctx.fillStyle = '#ffffff';
+          ctx.font = 'italic 900 24px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(name.toUpperCase(), W * 0.5, H - 41);
+        } else {
+          // Right-side typography on Banner
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.92)';
+          ctx.fillRect(W * 0.42, 34, W * 0.54, H - 68);
+          ctx.fillStyle = mainCol;
+          ctx.fillRect(W * 0.42, 34, 10, H - 68);
+          ctx.fillStyle = '#141414';
+          ctx.font = '900 48px sans-serif';
+          ctx.fillText(name, W * 0.46, 128);
+          ctx.fillStyle = '#334155';
+          ctx.font = '700 22px sans-serif';
+          ctx.fillText(`VA: ${va}  •  ${(card.dataset.category || 'UMA').toUpperCase()}`, W * 0.46, 168);
+          ctx.fillStyle = mainCol;
+          ctx.font = 'italic 800 24px sans-serif';
+          ctx.fillText(`"${quote.slice(0, 56)}${quote.length > 56 ? '…' : ''}"`, W * 0.46, 232);
+          ctx.fillStyle = '#64748b';
+          ctx.font = '700 17px sans-serif';
+          ctx.fillText(`Birthday: ${card.dataset.date || '-'}   |   Height: ${typeof getUmaHeightCm === 'function' ? getUmaHeightCm(card) + 'cm' : '-'}`, W * 0.46, 290);
+          ctx.fillStyle = mainCol;
+          ctx.font = 'italic 900 16px sans-serif';
+          ctx.fillText('BEYOND THE FINISH LINE  •  UMA MUSUME ARCHIVE', W * 0.46, H - 56);
+        }
+
+        try {
+          const a = document.createElement('a');
+          a.href = cvs.toDataURL('image/png');
+          a.download = `${(card.dataset.slug || 'uma')}_${mode}.png`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          if (typeof showToast === 'function') showToast(`✨ ${name} ${mode === 'icon' ? 'Icon (512×512)' : 'Banner (1200×420)'} downloaded!`);
+        } catch (_) {
+          if (typeof showToast === 'function') showToast('Unable to export cross-origin image directly.');
+        }
+      };
+
+      const im = new Image();
+      im.crossOrigin = 'anonymous';
+      im.onload = () => finishDraw(im);
+      im.onerror = () => finishDraw(null);
+      im.src = imgUrl;
+    }
+
+    modalDlIconBtn?.addEventListener('click', () => downloadOfficialCharAsset('icon'));
+    modalDlBannerBtn?.addEventListener('click', () => downloadOfficialCharAsset('banner'));
+
+    function setModal3dMode(active, glbUrl, label) {
+      if (!modal3dWrap || !modal3dPreview) return;
+      if (active && glbUrl) {
+        modalImg.style.display = 'none';
+        modal3dWrap.classList.add('active');
+        if (modal3dPreview.getAttribute('src') !== glbUrl) {
+          modal3dPreview.setAttribute('src', glbUrl);
+        }
+        modal3dPreview.setAttribute('alt', label || '3D Outfit');
+        modal3dPreview.setAttribute('animation-name', 'Idle');
+        document.querySelectorAll('#modal3dAnimPills .char-3d-mini-pill').forEach((b) => {
+          b.classList.toggle('active', b.getAttribute('data-m3anim') === 'Idle');
+        });
+      } else {
+        modal3dWrap.classList.remove('active');
+        modal3dPreview.removeAttribute('src');
+        modalImg.style.display = '';
+      }
+    }
+
+    document.querySelectorAll('#modal3dAnimPills .char-3d-mini-pill').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const anim = btn.getAttribute('data-m3anim') || 'Idle';
+        document.querySelectorAll('#modal3dAnimPills .char-3d-mini-pill').forEach((b) => b.classList.toggle('active', b === btn));
+        if (modal3dPreview) {
+          modal3dPreview.setAttribute('animation-name', anim);
+          modal3dPreview.animationName = anim;
+          if (typeof modal3dPreview.play === 'function') modal3dPreview.play({ repetitions: Infinity });
+        }
+      });
+    });
 
     function setUrlHash(hashValue) {
       try {
@@ -13462,7 +14711,8 @@ data-color="#e8b4d8"
       duckBgm(false);
       if (modalVoiceBtn && !modalVoiceBtn.disabled) {
         modalVoiceBtn.classList.remove('playing');
-        modalVoiceBtn.textContent = '🔊 Play Voice Sample';
+        modalVoiceBtn.textContent = '🔊';
+        modalVoiceBtn.title = 'Play Character Voice';
       }
       document.querySelectorAll('.sr-play.playing').forEach((b) => {
         b.classList.remove('playing');
@@ -13480,44 +14730,128 @@ data-color="#e8b4d8"
     function openCharacterModal(card) {
       if (!card) return;
       activeCardIndex = Number(card.dataset.origIndex);
-      const accent = card.dataset.color || '#2a5dfa';
+      const rawName = (card.dataset.name || '').trim();
+      const nameUpper = rawName.toUpperCase();
+      const displayName = toOfficialTitleCase(rawName);
+      const rawAccent = card.dataset.color || '#3376D2';
+      const mainAccent = getOfficialReadableAccent(rawAccent);
+      const subAccent = getOfficialSubColor(nameUpper, mainAccent);
 
-      characterModal.style.setProperty('--modal-accent', accent);
+      characterModal.style.setProperty('--modal-accent', mainAccent);
+      characterModal.style.setProperty('--char-main', mainAccent);
+      characterModal.style.setProperty('--char-sub', subAccent);
       if (modalLeftPanel) {
-        modalLeftPanel.style.background = card.dataset.bg || `linear-gradient(135deg, ${accent}, #141c38)`;
+        modalLeftPanel.style.background = '#ffffff';
       }
 
-      modalName.textContent = card.dataset.name || '';
+      modalName.textContent = rawName;
+      if (modalCrumbName) modalCrumbName.textContent = displayName;
       modalCategoryPill.textContent = (card.dataset.category || 'UMA').toUpperCase();
-      modalCategoryPill.style.background = accent;
+      modalCategoryPill.style.background = mainAccent;
+      if (modalVaName) modalVaName.textContent = UMA_OFFICIAL_VA[nameUpper] || 'Tracen Archive';
       modalQuote.textContent = card.dataset.quote || '';
       if (modalVerticalQuote) modalVerticalQuote.textContent = card.dataset.quote || '';
       modalDesc.textContent = card.dataset.desc || '';
 
+      if (modalHeightVal) {
+        modalHeightVal.textContent = typeof getUmaHeightCm === 'function' ? `${getUmaHeightCm(card)}cm` : '158cm';
+      }
+      if (modalDistanceVal) {
+        const catMap = { sprint: 'Sprint / Short', mile: 'Mile', medium: 'Medium', long: 'Medium / Long', dirt: 'Dirt / Mile' };
+        modalDistanceVal.textContent = catMap[(card.dataset.category || '').toLowerCase()] || toOfficialTitleCase(card.dataset.category || 'All-Rounder');
+      }
+      if (modalWeightVal) {
+        modalWeightVal.textContent = UMA_OFFICIAL_WEIGHT[nameUpper] || 'No change';
+      }
+
+      // Reset to 2D main full-body artwork on open!
+      setModal3dMode(false);
       const thumbFallback = card.dataset.thumbImg || card.querySelector('img')?.src || '1.png';
       const mainImgUrl = card.dataset.img || thumbFallback;
       modalImg.onerror = () => { modalImg.src = thumbFallback; };
+      modalImg.classList.add('is-swapping');
       modalImg.src = mainImgUrl;
-      modalImg.alt = card.dataset.name || '';
+      modalImg.alt = rawName;
+      setTimeout(() => modalImg.classList.remove('is-swapping'), 40);
 
-      // VISUAL CHANGE switcher (only shown when main art & card art are distinct)
-      if (visualChangeBar && vcBtnMain && vcBtnAlt && vcThumbMain && vcThumbAlt) {
-        if (mainImgUrl && thumbFallback && mainImgUrl !== thumbFallback) {
-          vcThumbMain.src = mainImgUrl;
-          vcThumbAlt.src = thumbFallback;
-          vcBtnMain.classList.add('active');
-          vcBtnAlt.classList.remove('active');
+      // Update Official 16:9 Featured Media Preview Card
+      if (modalMediaImg) {
+        modalMediaImg.onerror = () => { modalMediaImg.src = mainImgUrl; };
+        modalMediaImg.src = thumbFallback;
+        modalMediaImg.alt = displayName;
+      }
+      if (modalMediaName) modalMediaName.textContent = displayName;
+      if (modalMediaQuote) modalMediaQuote.textContent = card.dataset.quote || card.dataset.desc || '';
+
+      // OFFICIAL CIRCULAR OUTFITS SWITCHER (2D Main Art + Card Art + ALL Live 3D Outfits!)
+      const target3dId = CHAR_NAME_TO_3D_ID[nameUpper] || '';
+      if (visualChangeBar && modalOutfitsList) {
+        modalOutfitsList.innerHTML = '';
+        const outfitItems = [];
+        outfitItems.push({
+          id: 'vcBtnMain',
+          imgId: 'vcThumbMain',
+          label: 'Main Art',
+          thumb: mainImgUrl,
+          kind: '2d',
+          src: mainImgUrl
+        });
+        if (thumbFallback && thumbFallback !== mainImgUrl) {
+          outfitItems.push({
+            id: 'vcBtnAlt',
+            imgId: 'vcThumbAlt',
+            label: 'Card Art',
+            thumb: thumbFallback,
+            kind: '2d',
+            src: thumbFallback
+          });
+        }
+        const gApi = window.UMA_3D_GALLERY_API;
+        if (target3dId && gApi && gApi.outfitsByChar && gApi.outfitsByChar[target3dId]) {
+          gApi.outfitsByChar[target3dId].forEach((mKey) => {
+            const mInfo = gApi.models[mKey];
+            if (!mInfo) return;
+            outfitItems.push({
+              id: '',
+              imgId: '',
+              label: mInfo.outfitName || '3D Outfit',
+              thumb: thumbFallback || mainImgUrl,
+              kind: '3d',
+              src: mInfo.url,
+              modelLabel: mInfo.label
+            });
+          });
+        }
+
+        if (outfitItems.length >= 2) {
+          outfitItems.forEach((it, idx) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'outfit-circle-item' + (idx === 0 ? ' active' : '');
+            if (it.id) btn.id = it.id;
+            btn.innerHTML = `
+              <div class="outfit-circle-avatar">
+                <img ${it.imgId ? `id="${it.imgId}"` : ''} src="${it.thumb}" alt="${it.label}" />
+                ${it.kind === '3d' ? '<span class="outfit-3d-tag">3D</span>' : ''}
+              </div>
+              <span class="outfit-ribbon-lbl">${it.label}</span>
+            `;
+            btn.addEventListener('click', () => {
+              modalOutfitsList.querySelectorAll('.outfit-circle-item').forEach((b) => b.classList.remove('active'));
+              btn.classList.add('active');
+              if (it.kind === '3d') {
+                setModal3dMode(true, it.src, it.modelLabel);
+              } else {
+                setModal3dMode(false);
+                modalImg.classList.add('is-swapping');
+                modalImg.src = it.src;
+                const raf = window.requestAnimationFrame ? window.requestAnimationFrame.bind(window) : (cb) => setTimeout(cb, 16);
+                raf(() => modalImg.classList.remove('is-swapping'));
+              }
+            });
+            modalOutfitsList.appendChild(btn);
+          });
           visualChangeBar.classList.add('show');
-          vcBtnMain.onclick = () => {
-            modalImg.src = mainImgUrl;
-            vcBtnMain.classList.add('active');
-            vcBtnAlt.classList.remove('active');
-          };
-          vcBtnAlt.onclick = () => {
-            modalImg.src = thumbFallback;
-            vcBtnAlt.classList.add('active');
-            vcBtnMain.classList.remove('active');
-          };
         } else {
           visualChangeBar.classList.remove('show');
         }
@@ -13532,6 +14866,8 @@ data-color="#e8b4d8"
       modalDate.textContent = card.dataset.date || '-';
 
       characterModal.style.display = 'flex';
+      characterModal.scrollTop = 0;
+      document.body.style.overflow = 'hidden';
 
       document.getElementById('speedBar').style.width = '0%';
       document.getElementById('staminaBar').style.width = '0%';
@@ -13550,21 +14886,26 @@ data-color="#e8b4d8"
       const cardLink = card.querySelector('.content a');
       modalDetailBtn.href = cardLink ? cardLink.getAttribute('href') : '#';
       const modal3dBtn = document.getElementById('modalView3dBtn');
-      const target3dId = CHAR_NAME_TO_3D_ID[(card.dataset.name || '').toUpperCase()] || '';
+      const jumpTo3dStage = () => {
+        closeCharacterModal();
+        switchPage('stage3d', true);
+        window.select3dCharacterById?.(target3dId);
+        document.getElementById('page-stage3d')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      };
       if (modal3dBtn) {
         if (target3dId) {
           modal3dBtn.style.display = 'inline-flex';
-          modal3dBtn.onclick = () => {
-            characterModal.style.display = 'none';
-            stopCharacterVoice();
-            switchPage('stage3d', true);
-            window.select3dCharacterById?.(target3dId);
-            document.getElementById('page-stage3d')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          };
+          modal3dBtn.onclick = jumpTo3dStage;
         } else {
           modal3dBtn.style.display = 'none';
           modal3dBtn.onclick = null;
         }
+      }
+      if (modalMediaCard) {
+        modalMediaCard.onclick = () => {
+          if (target3dId) jumpTo3dStage();
+          else if (modalVoiceBtn && !modalVoiceBtn.disabled) modalVoiceBtn.click();
+        };
       }
       syncModalFavButton();
 
@@ -13572,19 +14913,22 @@ data-color="#e8b4d8"
       const voiceSrc = card.dataset.voice || '';
       if (isValidVoice(voiceSrc)) {
         modalVoiceBtn.disabled = false;
-        modalVoiceBtn.textContent = '🔊 Play Voice Sample';
+        modalVoiceBtn.textContent = '🔊';
+        modalVoiceBtn.title = 'Play Character Voice';
         characterVoice.src = voiceSrc;
         characterVoice.volume = 0.85;
         characterVoice.play().then(() => {
           duckBgm(true);
           modalVoiceBtn.classList.add('playing');
-          modalVoiceBtn.textContent = '⏸ Pause Voice';
+          modalVoiceBtn.textContent = '⏸';
+          modalVoiceBtn.title = 'Pause Character Voice';
         }).catch(() => { duckBgm(false); });
       } else {
         characterVoice.removeAttribute('src');
         modalVoiceBtn.disabled = true;
         modalVoiceBtn.classList.remove('playing');
-        modalVoiceBtn.textContent = '🔇 No Voice Sample';
+        modalVoiceBtn.textContent = '🔇';
+        modalVoiceBtn.title = 'No Voice Sample';
       }
     }
 
@@ -13592,7 +14936,7 @@ data-color="#e8b4d8"
       duckBgm(false);
       if (modalVoiceBtn && !modalVoiceBtn.disabled) {
         modalVoiceBtn.classList.remove('playing');
-        modalVoiceBtn.textContent = '🔊 Play Voice Sample';
+        modalVoiceBtn.textContent = '🔊';
       }
     });
 
@@ -13603,13 +14947,13 @@ data-color="#e8b4d8"
           characterVoice.play().then(() => {
             duckBgm(true);
             modalVoiceBtn.classList.add('playing');
-            modalVoiceBtn.textContent = '⏸ Pause Voice';
+            modalVoiceBtn.textContent = '⏸';
           }).catch(() => {});
         } else {
           characterVoice.pause();
           duckBgm(false);
           modalVoiceBtn.classList.remove('playing');
-          modalVoiceBtn.textContent = '🔊 Play Voice Sample';
+          modalVoiceBtn.textContent = '🔊';
         }
       });
     }
@@ -13632,11 +14976,20 @@ data-color="#e8b4d8"
 
     function closeCharacterModal() {
       characterModal.style.display = 'none';
+      document.body.style.overflow = '';
+      setModal3dMode(false);
       stopCharacterVoice();
       if (window.location.hash.startsWith('#char=')) {
         setUrlHash(activePage || 'characters');
       }
     }
+
+    document.getElementById('charModalReturnBtn')?.addEventListener('click', closeCharacterModal);
+    document.getElementById('modalCrumbChars')?.addEventListener('click', closeCharacterModal);
+    document.getElementById('modalCrumbTop')?.addEventListener('click', () => {
+      closeCharacterModal();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
 
     modalCopyLinkBtn?.addEventListener('click', () => {
       const url = window.location.href;
@@ -16686,6 +18039,20 @@ data-color="#e8b4d8"
       staygold:     ['staygoldRace', 'staygoldCasual'],
       rudolf:       ['rudolfRace', 'rudolfCasual', 'rudolfFestival', 'rudolfHalloween']
     };
+    window.UMA_3D_GALLERY_API = {
+      models: GALLERY_3D_MODELS,
+      outfitsByChar: GALLERY_3D_CHAR_OUTFITS
+    };
+    document.getElementById('modal3dPreview')?.addEventListener('load', (e) => {
+      const el = e.currentTarget;
+      const avail = Array.isArray(el.availableAnimations) ? el.availableAnimations : [];
+      const targetAnim = avail.includes('Idle') ? 'Idle' : (avail[0] || '');
+      if (targetAnim) {
+        el.setAttribute('animation-name', targetAnim);
+        el.animationName = targetAnim;
+        if (typeof el.play === 'function') el.play({ repetitions: Infinity });
+      }
+    });
 
     let active3dKey = 'chevalRace';
     let active3dChar = 'cheval';
