@@ -12853,7 +12853,7 @@ data-color="#e8b4d8"
                 <button type="button" class="stage3d-slot-tag" id="stage3dSlotTag0" data-slot="0">① CHEVAL GRAND</button>
                 <model-viewer
                   id="umaModelViewer"
-                  src="assets/models/cheval_grand_race.glb?v=anim28"
+                  src="assets/models/cheval_grand_race.glb?v=vmd1"
                   alt="Cheval Grand 3D Model"
                   camera-controls
                   autoplay
@@ -18442,13 +18442,13 @@ data-color="#e8b4d8"
 
     /* ── 21. 3D UMA MUSUME MODEL VIEWER (GOOGLE MODEL-VIEWER) ── */
     const GALLERY_3D_MODELS = {
-      chevalRace:        { label: 'CHEVAL GRAND • RACEWEAR',        outfitName: 'Racewear',        charId: 'cheval',       charName: 'CHEVAL GRAND',   url: 'assets/models/cheval_grand_race.glb?v=anim28' },
-      chevalCasual:      { label: 'CHEVAL GRAND • CASUAL',          outfitName: 'Casual',          charId: 'cheval',       charName: 'CHEVAL GRAND',   url: 'assets/models/cheval_grand_casual.glb?v=anim29' },
-      chevalSummer:      { label: 'CHEVAL GRAND • SUMMER',          outfitName: 'Summer Swimsuit', charId: 'cheval',       charName: 'CHEVAL GRAND',   url: 'assets/models/cheval_grand_summer.glb?v=anim28' },
-      tachyonRace:       { label: 'AGNES TACHYON • RACEWEAR',       outfitName: 'Racewear',        charId: 'tachyon',      charName: 'AGNES TACHYON',  url: 'assets/models/tachyon_race.glb?v=anim28' },
-      tachyonSigma:      { label: 'AGNES TACHYON • SIGMA',          outfitName: 'Alt • Sigma',     charId: 'tachyon',      charName: 'AGNES TACHYON',  url: 'assets/models/tachyon_sigma.glb?v=anim28' },
-      tachyonSummer:     { label: 'AGNES TACHYON • SUMMER',         outfitName: 'Summer Lab',      charId: 'tachyon',      charName: 'AGNES TACHYON',  url: 'assets/models/tachyon_summer.glb?v=anim28' },
-      tachyonCasual:     { label: 'AGNES TACHYON • CASUAL',         outfitName: 'Casual',          charId: 'tachyon',      charName: 'AGNES TACHYON',  url: 'assets/models/tachyon_casual.glb?v=anim30' },
+      chevalRace:        { label: 'CHEVAL GRAND • RACEWEAR',        outfitName: 'Racewear',        charId: 'cheval',       charName: 'CHEVAL GRAND',   url: 'assets/models/cheval_grand_race.glb?v=vmd1' },
+      chevalCasual:      { label: 'CHEVAL GRAND • CASUAL',          outfitName: 'Casual',          charId: 'cheval',       charName: 'CHEVAL GRAND',   url: 'assets/models/cheval_grand_casual.glb?v=vmd1' },
+      chevalSummer:      { label: 'CHEVAL GRAND • SUMMER',          outfitName: 'Summer Swimsuit', charId: 'cheval',       charName: 'CHEVAL GRAND',   url: 'assets/models/cheval_grand_summer.glb?v=vmd1' },
+      tachyonRace:       { label: 'AGNES TACHYON • RACEWEAR',       outfitName: 'Racewear',        charId: 'tachyon',      charName: 'AGNES TACHYON',  url: 'assets/models/tachyon_race.glb?v=vmd1' },
+      tachyonSigma:      { label: 'AGNES TACHYON • SIGMA',          outfitName: 'Alt • Sigma',     charId: 'tachyon',      charName: 'AGNES TACHYON',  url: 'assets/models/tachyon_sigma.glb?v=vmd1' },
+      tachyonSummer:     { label: 'AGNES TACHYON • SUMMER',         outfitName: 'Summer Lab',      charId: 'tachyon',      charName: 'AGNES TACHYON',  url: 'assets/models/tachyon_summer.glb?v=vmd1' },
+      tachyonCasual:     { label: 'AGNES TACHYON • CASUAL',         outfitName: 'Casual',          charId: 'tachyon',      charName: 'AGNES TACHYON',  url: 'assets/models/tachyon_casual.glb?v=vmd1' },
       cafeRace:          { label: 'MANHATTAN CAFE • RACEWEAR',      outfitName: 'Racewear',        charId: 'cafe',         charName: 'MANHATTAN CAFE', url: 'assets/models/cafe_race.glb?v=anim29' },
       cafeWedding:       { label: 'MANHATTAN CAFE • WEDDING',       outfitName: 'Wedding Dress',   charId: 'cafe',         charName: 'MANHATTAN CAFE', url: 'assets/models/cafe_wedding.glb?v=anim28' },
       almondRace:        { label: 'ALMOND EYE • RACEWEAR',          outfitName: 'Racewear',        charId: 'almond',       charName: 'ALMOND EYE',     url: 'assets/models/almond_eye_race.glb?v=anim28' },
@@ -18753,7 +18753,7 @@ data-color="#e8b4d8"
     function apply3dAnimationToEl(el, isInitialLoad = false) {
       if (!el) return;
       const avail = Array.isArray(el.availableAnimations) ? el.availableAnimations : [];
-      const isChevalSummerSeated = (el.getAttribute('src') || '').includes('cheval_grand_summer.glb');
+      const isChevalSummerSeated = (el.getAttribute('src') || '').includes('cheval_grand_summer.glb?v=vmd1');
       if (!active3dAnim || active3dAnim === 'Pose') {
         if (avail.includes('Pose')) {
           // Smooth 850ms sit-down crossfade for Cheval Summer seated beach pose, 580ms silky crossfade for all other models!
@@ -19397,7 +19397,7 @@ data-color="#e8b4d8"
       // CRITICAL FIX: Remove any keyframed Sp_* (hair/bust/cloth) tracks from AnimationClips so
       // Three.js AnimationMixer NEVER overwrites real-time spin/wind/bounce spring physics!
       // (Tail & Ear tracks are intentionally preserved!)
-      const isChevalSummerEl = !!(el && (el.getAttribute('src') || '').includes('cheval_grand_summer.glb'));
+      const isChevalSummerEl = !!(el && (el.getAttribute('src') || '').includes('cheval_grand_summer.glb?v=vmd1'));
       const isSpringTrack = (trackName, clipName) => {
         if (!trackName || /Tail|Ear|Eye|Mouth|Cheek|Eyebrow|Handle|_end_/i.test(trackName)) return false;
         // Preserve Blender floor-draped hoodie hem (Sp_Si_Jacket*) ONLY inside Cheval Summer seated Pose!
@@ -19929,7 +19929,7 @@ data-color="#e8b4d8"
       const curAnimName = el.animationName || el.getAttribute('animation-name') || '';
       const isPoseAnim = (curAnimName === 'Pose');
       const poseDyn = isPoseAnim ? 1.18 : 1.0;
-      const isSeatedJacketPose = (el.getAttribute('src') || '').includes('cheval_grand_summer.glb') && isPoseAnim;
+      const isSeatedJacketPose = (el.getAttribute('src') || '').includes('cheval_grand_summer.glb?v=vmd1') && isPoseAnim;
 
       for (let i = 0; i < bones.length; i++) {
         const s = bones[i];

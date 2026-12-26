@@ -2,3 +2,5 @@
 winning live/
 # Raw downloaded 3D models (optimized Draco GLBs live in assets/models/)
 Uma Model/
+# Local UmaViewer desktop utility (not committed to GitHub)
+UmaViewer/
