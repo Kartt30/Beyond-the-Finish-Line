@@ -19099,26 +19099,33 @@ data-color="#e8b4d8"
       }
     }
 
-    function compute3dStageFloorWorldPos(info, outVec) {
-      if (!info || !outVec) return false;
-      const { ankleL, ankleR, hipBone, soleY, Vec3Ctor } = info;
-      if (ankleL && ankleR && ankleL.matrixWorld && ankleR.matrixWorld) {
-        const pL = new Vec3Ctor().setFromMatrixPosition(ankleL.matrixWorld);
-        const pR = new Vec3Ctor().setFromMatrixPosition(ankleR.matrixWorld);
-        if (Number.isFinite(pL.x) && Number.isFinite(pR.x) && Number.isFinite(pL.z) && Number.isFinite(pR.z)) {
-          outVec.set(0.5 * (pL.x + pR.x), soleY + 0.002, 0.5 * (pL.z + pR.z));
-          return true;
+    function get3dStageFloorLocalAnchor(el, scene, floorHost, Vec3Ctor) {
+      // Lock the altar permanently in model-local (scene.target) coordinates so panning,
+      // zooming, camera presets, and Summer-seated -> standing switches can NEVER drift or float it!
+      if (scene && scene.shadow && scene.shadow.parent === floorHost && scene.shadow.position) {
+        const sp = scene.shadow.position;
+        if (Number.isFinite(sp.x) && Number.isFinite(sp.y) && Number.isFinite(sp.z)) {
+          return new Vec3Ctor(sp.x, sp.y + 0.002, sp.z);
         }
       }
-      if (hipBone && hipBone.matrixWorld) {
-        const pH = new Vec3Ctor().setFromMatrixPosition(hipBone.matrixWorld);
-        if (Number.isFinite(pH.x) && Number.isFinite(pH.z)) {
-          outVec.set(pH.x, soleY + 0.002, pH.z);
-          return true;
+      if (scene && scene.boundingBox && scene.boundingBox.min && scene.boundingBox.max) {
+        const mn = scene.boundingBox.min;
+        const mx = scene.boundingBox.max;
+        if (Number.isFinite(mn.x) && Number.isFinite(mn.y) && Number.isFinite(mn.z) &&
+            Number.isFinite(mx.x) && Number.isFinite(mx.z)) {
+          return new Vec3Ctor(0.5 * (mn.x + mx.x), mn.y + 0.002, 0.5 * (mn.z + mx.z));
         }
       }
-      outVec.set(0, soleY + 0.002, 0);
-      return true;
+      if (el && typeof el.getBoundingBoxCenter === 'function' && typeof el.getDimensions === 'function') {
+        try {
+          const c = el.getBoundingBoxCenter();
+          const d = el.getDimensions();
+          if (c && d && Number.isFinite(c.x) && Number.isFinite(c.y) && Number.isFinite(c.z) && Number.isFinite(d.y)) {
+            return new Vec3Ctor(c.x, (c.y - d.y * 0.5) + 0.002, c.z);
+          }
+        } catch (_) {}
+      }
+      return new Vec3Ctor(0, 0.002, 0);
     }
 
     function init3dStageFloorMesh(targetEl, scene, sampleMesh, hipBone, ankleL, ankleR, toeL, toeR, needsRender) {
@@ -19158,10 +19165,16 @@ data-color="#e8b4d8"
           if (isPrimary && mvFloor) mvFloor.classList.remove('is-3d-active');
           return;
         }
-        // Attach to model-viewer's pivot (world Y-up, rotates with auto-rotate) or highest root inside scene!
+        // Attach directly to model-viewer's scene.target (world Y-up, sibling of scene.shadow & scene._model).
+        // Because scene.target moves with camera-target/pan and rotates with auto-rotate, the altar
+        // stays 100% locked to the character's soles with ZERO vertical float or lateral drift!
         let floorHost = null;
-        if (scene.pivot && typeof scene.pivot.add === 'function') {
+        if (scene.target && typeof scene.target.add === 'function') {
+          floorHost = scene.target;
+        } else if (scene.pivot && typeof scene.pivot.add === 'function') {
           floorHost = scene.pivot;
+        } else if (scene.shadow && scene.shadow.parent && typeof scene.shadow.parent.add === 'function') {
+          floorHost = scene.shadow.parent;
         } else {
           let cur = sampleMesh;
           while (cur && cur.parent && cur.parent !== scene) cur = cur.parent;
@@ -19217,20 +19230,18 @@ data-color="#e8b4d8"
         const disc = new MeshCtor(geom, mat);
         disc.name = 'UmaStage3dFloorMesh';
 
-        // CRITICAL: Counter-rotate by floorHost's world quaternion so disc is ALWAYS 100% FLAT HORIZONTAL
-        // in world space (even if host has a -90 deg X Blender/Sketchfab Z-up rotation!).
         const QuatCtor = disc.quaternion.constructor;
         const Vec3Ctor = disc.position.constructor;
-        const hostWorldQ = new QuatCtor();
-        if (typeof floorHost.getWorldQuaternion === 'function') {
+        const isYUpStageHost = (floorHost === scene.target || floorHost === scene.pivot || floorHost === scene);
+        if (!isYUpStageHost && typeof floorHost.getWorldQuaternion === 'function') {
+          const hostWorldQ = new QuatCtor();
           floorHost.getWorldQuaternion(hostWorldQ);
           disc.quaternion.copy(hostWorldQ).invert();
         }
         const baseQuat = disc.quaternion.clone();
         const upAxis = new Vec3Ctor(0, 1, 0);
 
-        // Compensate non-unit world scale on floorHost so ring is always exact 1.24m diameter!
-        if (typeof floorHost.getWorldScale === 'function') {
+        if (!isYUpStageHost && typeof floorHost.getWorldScale === 'function') {
           const hs = new Vec3Ctor(1, 1, 1);
           floorHost.getWorldScale(hs);
           if (Math.abs(hs.x) > 1e-4 && Math.abs(hs.y) > 1e-4 && Math.abs(hs.z) > 1e-4) {
@@ -19238,38 +19249,17 @@ data-color="#e8b4d8"
           }
         }
 
-        // Exact world-space ground plane Y: prefer model-viewer's exact contact shadow plane Y, else Toe/Ankle!
-        let soleY = 0;
-        if (scene.shadow && typeof scene.shadow.getWorldPosition === 'function') {
-          const sp = new Vec3Ctor();
-          scene.shadow.getWorldPosition(sp);
-          if (Number.isFinite(sp.y)) soleY = sp.y;
-        } else if (toeL && toeR) {
-          const tL = new Vec3Ctor().setFromMatrixPosition(toeL.matrixWorld);
-          const tR = new Vec3Ctor().setFromMatrixPosition(toeR.matrixWorld);
-          soleY = Math.min(tL.y, tR.y) - 0.026;
-        } else if (ankleL && ankleR) {
-          const pL = new Vec3Ctor().setFromMatrixPosition(ankleL.matrixWorld);
-          const pR = new Vec3Ctor().setFromMatrixPosition(ankleR.matrixWorld);
-          soleY = Math.min(pL.y, pR.y) - 0.105;
-        }
+        const fixedAnchor = get3dStageFloorLocalAnchor(el, scene, floorHost, Vec3Ctor);
+        disc.position.copy(fixedAnchor);
+        disc.renderOrder = 1;
+        disc.visible = (stage3dFloorTheme !== 'stage-none');
+        floorHost.add(disc);
 
         const floorInfo = {
           el, scene, needsRender, floorHost,
           mesh: disc, tex, canvas, baseQuat, upAxis,
-          ankleL, ankleR, toeL, toeR, hipBone,
-          soleY, spin: 0, Vec3Ctor,
-          tmpPos: new Vec3Ctor(),
-          snappedFrames: 0
+          fixedAnchor, spin: 0, Vec3Ctor
         };
-        compute3dStageFloorWorldPos(floorInfo, floorInfo.tmpPos);
-        if (typeof floorHost.worldToLocal === 'function') {
-          floorHost.worldToLocal(floorInfo.tmpPos);
-        }
-        disc.position.copy(floorInfo.tmpPos);
-        disc.renderOrder = 1;
-        disc.visible = (stage3dFloorTheme !== 'stage-none');
-        floorHost.add(disc);
         stage3dFloorMap.set(el, floorInfo);
 
         if (isPrimary) {
@@ -19375,7 +19365,8 @@ data-color="#e8b4d8"
       if (!el) return { scene: null, needsRender: null };
       let needsRender = null;
       const syms = Object.getOwnPropertySymbols(el);
-      let foundScene = null;
+      let modelScene = null;
+      let fallbackScene = null;
       for (const s of syms) {
         const val = el[s];
         if (!val) continue;
@@ -19383,14 +19374,16 @@ data-color="#e8b4d8"
           needsRender = val.bind(el);
         }
         if (typeof val === 'object') {
-          if (typeof val.traverse === 'function' && (val.isScene || Array.isArray(val.children))) {
-            foundScene = val;
-          } else if (val.scene && typeof val.scene.traverse === 'function') {
-            foundScene = val.scene;
+          if (val.isScene && (val.target || val.shadow) && typeof val.traverse === 'function') {
+            modelScene = val;
+          } else if (!fallbackScene && typeof val.traverse === 'function' && (val.isScene || Array.isArray(val.children))) {
+            fallbackScene = val;
+          } else if (!fallbackScene && val.scene && typeof val.scene.traverse === 'function') {
+            fallbackScene = val.scene;
           }
         }
       }
-      return { scene: foundScene, needsRender };
+      return { scene: modelScene || fallbackScene, needsRender };
     }
 
     function stripAnimatedSpringTracks(el, scene) {
@@ -20047,29 +20040,12 @@ data-color="#e8b4d8"
         }
       }
 
-      // Live per-viewer 3D stage ring: keep EVERY slot (Single/Duo/Trio) dead-center under live ankles
-      // (fixes Cheval Summer seated-Pose <-> standing-Idle offset!) & smoothly spin holo/concert ring.
+      // Live per-viewer 3D stage ring: keep EVERY slot (Single/Duo/Trio) locked rock-solid at its fixed
+      // model-local ground anchor (never drifts on pan/zoom/camera-target/anim) & gently spin holo ring.
       const floorInfo = stage3dFloorMap.get(el);
       if (floorInfo && floorInfo.mesh && floorInfo.mesh.visible) {
-        const { mesh, floorHost, baseQuat, upAxis, tmpPos } = floorInfo;
-        if (compute3dStageFloorWorldPos(floorInfo, tmpPos)) {
-          if (typeof floorHost.worldToLocal === 'function') floorHost.worldToLocal(tmpPos);
-          const dx = tmpPos.x - mesh.position.x;
-          const dy = tmpPos.y - mesh.position.y;
-          const dz = tmpPos.z - mesh.position.z;
-          const distSq = dx * dx + dy * dy + dz * dz;
-          if (floorInfo.snappedFrames < 4) {
-            mesh.position.copy(tmpPos);
-            floorInfo.snappedFrames += 1;
-            anyMoved = true;
-          } else if (distSq > 1e-6) {
-            const trackAlpha = 1 - Math.exp(-dt * 12);
-            mesh.position.x += dx * trackAlpha;
-            mesh.position.y += dy * trackAlpha;
-            mesh.position.z += dz * trackAlpha;
-            anyMoved = true;
-          }
-        }
+        const { mesh, baseQuat, upAxis, fixedAnchor } = floorInfo;
+        if (fixedAnchor) mesh.position.copy(fixedAnchor);
         if (baseQuat && upAxis && q1 && (stage3dFloorTheme === 'stage-holo' || stage3dConcertMode)) {
           floorInfo.spin += dt * (stage3dConcertMode ? 0.36 : 0.12);
           if (ctx.isPrimary) stage3dFloorSpin = floorInfo.spin;
@@ -20107,19 +20083,8 @@ data-color="#e8b4d8"
             stepOneSpringContext(ctx, dt, tSec, totalWind, windShift);
           } else {
             const floorInfo = stage3dFloorMap.get(el);
-            if (floorInfo && floorInfo.mesh && floorInfo.mesh.visible && compute3dStageFloorWorldPos(floorInfo, floorInfo.tmpPos)) {
-              if (typeof floorInfo.floorHost.worldToLocal === 'function') floorInfo.floorHost.worldToLocal(floorInfo.tmpPos);
-              const dx = floorInfo.tmpPos.x - floorInfo.mesh.position.x;
-              const dy = floorInfo.tmpPos.y - floorInfo.mesh.position.y;
-              const dz = floorInfo.tmpPos.z - floorInfo.mesh.position.z;
-              if (dx * dx + dy * dy + dz * dz > 1e-6) {
-                const a = 1 - Math.exp(-dt * 12);
-                floorInfo.mesh.position.x += dx * a;
-                floorInfo.mesh.position.y += dy * a;
-                floorInfo.mesh.position.z += dz * a;
-                if (typeof ctx.scene.queueRender === 'function') ctx.scene.queueRender();
-                else if (ctx.needsRender) ctx.needsRender();
-              }
+            if (floorInfo && floorInfo.mesh && floorInfo.fixedAnchor) {
+              floorInfo.mesh.position.copy(floorInfo.fixedAnchor);
             }
           }
         }
