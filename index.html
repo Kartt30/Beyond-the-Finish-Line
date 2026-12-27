@@ -12853,7 +12853,7 @@ data-color="#e8b4d8"
                 <button type="button" class="stage3d-slot-tag" id="stage3dSlotTag0" data-slot="0">① CHEVAL GRAND</button>
                 <model-viewer
                   id="umaModelViewer"
-                  src="assets/models/cheval_grand_race.glb?v=anim40"
+                  src="assets/models/cheval_grand_race.glb?v=anim41"
                   alt="Cheval Grand 3D Model"
                   camera-controls
                   autoplay
@@ -18442,9 +18442,9 @@ data-color="#e8b4d8"
 
     /* ── 21. 3D UMA MUSUME MODEL VIEWER (GOOGLE MODEL-VIEWER) ── */
     const GALLERY_3D_MODELS = {
-      chevalRace:        { label: 'CHEVAL GRAND • RACEWEAR',        outfitName: 'Racewear',        charId: 'cheval',       charName: 'CHEVAL GRAND',   url: 'assets/models/cheval_grand_race.glb?v=anim40' },
-      chevalCasual:      { label: 'CHEVAL GRAND • CASUAL',          outfitName: 'Casual',          charId: 'cheval',       charName: 'CHEVAL GRAND',   url: 'assets/models/cheval_grand_casual.glb?v=anim40' },
-      chevalSummer:      { label: 'CHEVAL GRAND • SUMMER',          outfitName: 'Summer Swimsuit', charId: 'cheval',       charName: 'CHEVAL GRAND',   url: 'assets/models/cheval_grand_summer.glb?v=anim40' },
+      chevalRace:        { label: 'CHEVAL GRAND • RACEWEAR',        outfitName: 'Racewear',        charId: 'cheval',       charName: 'CHEVAL GRAND',   url: 'assets/models/cheval_grand_race.glb?v=anim41' },
+      chevalCasual:      { label: 'CHEVAL GRAND • CASUAL',          outfitName: 'Casual',          charId: 'cheval',       charName: 'CHEVAL GRAND',   url: 'assets/models/cheval_grand_casual.glb?v=anim41' },
+      chevalSummer:      { label: 'CHEVAL GRAND • SUMMER',          outfitName: 'Summer Swimsuit', charId: 'cheval',       charName: 'CHEVAL GRAND',   url: 'assets/models/cheval_grand_summer.glb?v=anim41' },
       tachyonRace:       { label: 'AGNES TACHYON • RACEWEAR',       outfitName: 'Racewear',        charId: 'tachyon',      charName: 'AGNES TACHYON',  url: 'assets/models/tachyon_race.glb?v=anim38' },
       tachyonSigma:      { label: 'AGNES TACHYON • SIGMA',          outfitName: 'Alt • Sigma',     charId: 'tachyon',      charName: 'AGNES TACHYON',  url: 'assets/models/tachyon_sigma.glb?v=anim38' },
       tachyonSummer:     { label: 'AGNES TACHYON • SUMMER',         outfitName: 'Summer Lab',      charId: 'tachyon',      charName: 'AGNES TACHYON',  url: 'assets/models/tachyon_summer.glb?v=anim38' },
@@ -18753,7 +18753,7 @@ data-color="#e8b4d8"
     function apply3dAnimationToEl(el, isInitialLoad = false) {
       if (!el) return;
       const avail = Array.isArray(el.availableAnimations) ? el.availableAnimations : [];
-      const isChevalSummerSeated = (el.getAttribute('src') || '').includes('cheval_grand_summer.glb?v=anim40');
+      const isChevalSummerSeated = (el.getAttribute('src') || '').includes('cheval_grand_summer.glb?v=anim41');
       if (!active3dAnim || active3dAnim === 'Pose') {
         if (avail.includes('Pose')) {
           // Smooth 850ms sit-down crossfade for Cheval Summer seated beach pose, 580ms silky crossfade for all other models!
@@ -19390,7 +19390,7 @@ data-color="#e8b4d8"
       // CRITICAL FIX: Remove any keyframed Sp_* (hair/bust/cloth) tracks from AnimationClips so
       // Three.js AnimationMixer NEVER overwrites real-time spin/wind/bounce spring physics!
       // (Tail & Ear tracks are intentionally preserved!)
-      const isChevalSummerEl = !!(el && (el.getAttribute('src') || '').includes('cheval_grand_summer.glb?v=anim40'));
+      const isChevalSummerEl = !!(el && (el.getAttribute('src') || '').includes('cheval_grand_summer.glb?v=anim41'));
       const isSpringTrack = (trackName, clipName) => {
         if (!trackName || /Tail|Ear|Eye|Mouth|Cheek|Eyebrow|Handle|_end_/i.test(trackName)) return false;
         // Preserve Blender floor-draped hoodie hem (Sp_Si_Jacket*) ONLY inside Cheval Summer seated Pose!
@@ -19744,8 +19744,9 @@ data-color="#e8b4d8"
           max2  = Math.min(0.072, 0.046 + seg * 0.012);
         }
 
+        const restOutward = Math.max(0, dirW.dot(radialW));
         const entry = {
-          bone, kind, seg, isLeaf, isTubularCuff, bustSide, parentSpring,
+          bone, kind, seg, isLeaf, isTubularCuff, bustSide, parentSpring, restOutward,
           dirW: dirW.clone(),
           baseQuat: bone.quaternion.clone(),
           axis1L, axis2L,
@@ -19782,7 +19783,7 @@ data-color="#e8b4d8"
     }
 
     function stepOneSpringContext(ctx, dt, tSec, totalWind, windShift) {
-      const { el, scene, needsRender, springBones: bones, hipBone, headBone, q1, q2, v1 } = ctx;
+      const { el, scene, needsRender, springBones: bones, hipBone, headBone, chestBone, q1, q2, v1 } = ctx;
       if (!el || !scene) return;
       if (!el.getAttribute('src')) return;
 
@@ -19922,7 +19923,7 @@ data-color="#e8b4d8"
       const curAnimName = el.animationName || el.getAttribute('animation-name') || '';
       const isPoseAnim = (curAnimName === 'Pose');
       const poseDyn = isPoseAnim ? 1.18 : 1.0;
-      const isSeatedJacketPose = (el.getAttribute('src') || '').includes('cheval_grand_summer.glb?v=anim40') && isPoseAnim;
+      const isSeatedJacketPose = (el.getAttribute('src') || '').includes('cheval_grand_summer.glb?v=anim41') && isPoseAnim;
 
       for (let i = 0; i < bones.length; i++) {
         const s = bones[i];
@@ -19977,46 +19978,61 @@ data-color="#e8b4d8"
             ? (stage3dHeadpatPulse * (0.21 + s.seg * 0.048) * Math.sin(tSec * 12 - s.seg * 0.72))
             : (stage3dHeadpatPulse * (s.kind === 'cape' || s.kind === 'jacket' ? 0.16 : (s.kind === 'hood' ? 0.16 : (s.kind === 'cord' ? 0.15 : 0.10))) * Math.sin(tSec * 9.0 - s.seg * 0.6))) * bMul;
 
-          // V16 Real-World 3D Gravity Plumb-Line Projection (Pitch + Sideways Roll!) across Hair, Cape, Veil, Hood, Jacket, Skirt, Cord & Sleeves!
+          // V16.2 True Body-Relative Gravity Plumb-Line Projection!
+          // CRITICAL FIX: Always read torso/head root (NOT downward-pointing parent spring bone!) so multi-segment
+          // capes/mantles NEVER get fake +0.65 upward lift turning them into bat wings!
           let gravSag = 0;
           let gravRoll = 0;
-          if ((isSilkFlow || s.kind === 'hood' || s.kind === 'skirt' || s.kind === 'cord' || (s.kind === 'sleeve' && !s.isTubularCuff)) && s.bone.parent && typeof s.bone.parent.getWorldQuaternion === 'function') {
-            s.bone.parent.getWorldQuaternion(q1);
+          const gravRefBone = (s.kind === 'hair' || s.kind === 'veil' || s.kind === 'hood')
+            ? (headBone || chestBone || hipBone)
+            : (chestBone || hipBone);
+          if ((isSilkFlow || s.kind === 'hood' || s.kind === 'skirt' || s.kind === 'cord' || (s.kind === 'sleeve' && !s.isTubularCuff)) && gravRefBone && typeof gravRefBone.getWorldQuaternion === 'function') {
+            gravRefBone.getWorldQuaternion(q1);
             const upX = 2 * (q1.x * q1.y + q1.w * q1.z);
             const upZ = 2 * (q1.y * q1.z - q1.w * q1.x);
-            const leanPitch = Math.max(-0.65, Math.min(0.65, upZ));
-            const leanRoll  = Math.max(-0.58, Math.min(0.58, upX));
-            const gStrength = s.kind === 'cord' ? 0.52
-              : (s.kind === 'veil' ? (0.28 + s.seg * 0.085)
-                : (s.kind === 'cape' ? (0.26 + s.seg * 0.075)
-                  : (s.kind === 'hair' ? (0.20 + s.seg * 0.075)
-                    : (s.kind === 'jacket' || s.kind === 'sleeve' ? (0.22 + s.seg * 0.065)
-                      : (s.kind === 'skirt' ? (0.16 + s.seg * 0.045) : (0.18 + s.seg * 0.052))))));
+            const leanPitch = Math.max(-0.45, Math.min(0.45, upZ));
+            const leanRoll  = Math.max(-0.45, Math.min(0.45, upX));
+            const gStrength = s.kind === 'cord' ? 0.42
+              : (s.kind === 'veil' ? (0.20 + s.seg * 0.05)
+                : (s.kind === 'cape' ? (0.14 + s.seg * 0.03)
+                  : (s.kind === 'hair' ? (0.18 + s.seg * 0.055)
+                    : (s.kind === 'jacket' || s.kind === 'sleeve' ? (0.16 + s.seg * 0.04)
+                      : (s.kind === 'skirt' ? (0.12 + s.seg * 0.03) : (0.14 + s.seg * 0.035))))));
             gravSag  = leanPitch * gStrength * poseDyn;
-            gravRoll = -leanRoll * (gStrength * 0.78) * poseDyn;
+            gravRoll = -leanRoll * (gStrength * 0.65) * poseDyn;
           }
+          // Natural downward gravity drape for capes whose rest pose flares outward (e.g. Cheval Racewear mantle!):
+          // Pulls flared shoulder capes sleekly DOWNWARD at rest/slow orbit, and billows out ONLY on fast spin/wind!
+          const capeGravityDrape = (s.kind === 'cape' && s.restOutward > 0.14)
+            ? (-s.restOutward * (s.seg === 0 ? 0.34 : (s.seg === 1 ? 0.28 : 0.14)))
+            : 0;
 
           const spinScale = (s.kind === 'collar' || s.isTubularCuff) ? 0.22
-            : (s.kind === 'skirt' ? 0.42 : (s.kind === 'hood' ? 0.44 : (s.kind === 'jacket' || s.kind === 'sleeve' ? 0.52 : 0.58)));
+            : (s.kind === 'skirt' ? 0.42 : (s.kind === 'hood' ? 0.44 : (s.kind === 'jacket' || s.kind === 'sleeve' ? 0.52 : 0.54)));
           const directSwirl = (effOmega * spinScale + effAlpha * 0.055) * s.gain1 * bMul + gustSwirl * s.gain1 + ambientLife + bodyCouple * poseDyn + gravRoll + patRipple;
-          const flareSpin = Math.min(1.45, absOmega * 0.28 + absOmega * absOmega * 0.036) * bMul;
-          const directFlare = (flareSpin + gustFlare + vertCouple * bMul * poseDyn + Math.abs(vPhi) * 0.085) * s.gain2 + gravSag + Math.abs(patRipple) * 0.36;
+          // Capes only lift centrifugally when actively spun faster than gentle turntable (>0.45 rad/s)!
+          const effSpinFlareOmega = s.kind === 'cape' ? Math.max(0, absOmega - 0.45) : absOmega;
+          const flareSpin = Math.min(1.45, effSpinFlareOmega * 0.26 + effSpinFlareOmega * effSpinFlareOmega * 0.036) * bMul;
+          const effGustFlare = s.kind === 'cape' ? (gustFlare * 0.35) : gustFlare;
+          const directFlare = (flareSpin + effGustFlare + vertCouple * bMul * poseDyn + Math.abs(vPhi) * 0.085) * s.gain2 + gravSag + capeGravityDrape + Math.abs(patRipple) * 0.28;
 
           // V16 Silky Parent-to-Child Traveling S-Wave Coupling (Supple Follow-Through + Velocity Whip on Capes/Coats/Skirts/Hair!)
           if (p) {
             const aCoup = (s.kind === 'collar') ? 0.16
-              : (s.kind === 'skirt' ? 0.24 : (s.kind === 'hood' || s.kind === 'jacket' || s.kind === 'sleeve' ? 0.31 : 0.36));
+              : (s.kind === 'cape' ? 0.22
+                : (s.kind === 'skirt' ? 0.24 : (s.kind === 'hood' || s.kind === 'jacket' || s.kind === 'sleeve' ? 0.31 : 0.36)));
             const vCoup = (s.kind === 'collar') ? 0.05
-              : (s.kind === 'skirt' ? 0.082 : (s.kind === 'hood' || s.kind === 'jacket' || s.kind === 'sleeve' ? 0.105 : 0.125));
+              : (s.kind === 'cape' ? 0.075
+                : (s.kind === 'skirt' ? 0.082 : (s.kind === 'hood' || s.kind === 'jacket' || s.kind === 'sleeve' ? 0.105 : 0.125)));
             target1 = p.a1 * aCoup + p.v1 * vCoup + directSwirl;
-            target2 = p.a2 * (aCoup * 0.86) + p.v2 * (vCoup * 0.88) + directFlare;
+            target2 = p.a2 * (aCoup * 0.80) + p.v2 * (vCoup * 0.85) + directFlare;
           } else {
             target1 = directSwirl;
             target2 = directFlare;
           }
           target1 = Math.max(-s.max1, Math.min(s.max1, target1));
           const minFlare = (s.kind === 'skirt' || s.kind === 'collar') ? -0.010
-            : (s.kind === 'cape' ? -0.18
+            : (s.kind === 'cape' ? -0.34
               : ((s.kind === 'hair' || s.kind === 'veil' || s.kind === 'cord') ? -0.16 : -0.09));
           target2 = Math.max(minFlare, Math.min(s.max2, target2));
         }
