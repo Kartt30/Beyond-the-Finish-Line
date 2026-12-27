@@ -19453,8 +19453,8 @@ data-color="#e8b4d8"
       ptrTotalMove += Math.hypot(dx, dy);
       lastPtrX = e.clientX;
       lastPtrY = e.clientY;
-      dragSpinPulse = Math.max(-22, Math.min(22, dragSpinPulse * 0.56 + dx * 0.34));
-      dragPitchPulse = Math.max(-14, Math.min(14, dragPitchPulse * 0.56 + dy * 0.24));
+      dragSpinPulse = Math.max(-4, Math.min(4, dragSpinPulse * 0.45 + dx * 0.04));
+      dragPitchPulse = Math.max(-3, Math.min(3, dragPitchPulse * 0.45 + dy * 0.03));
     });
     window.addEventListener('pointerup', (e) => {
       if (isPointerDragging3d) {
@@ -19574,11 +19574,28 @@ data-color="#e8b4d8"
           continue;
         }
 
-        const segMatch = name.match(/_(\d{2})(?:_\d+)?$/);
-        const seg = segMatch ? Math.min(6, parseInt(segMatch[1], 10)) : 0;
-        candidates.push({ bone, name, kind, seg });
+        const segMatch = name.match(/(?:_seg|_)(\d{2})(?:_\d+)?$/i);
+        const seg = segMatch ? Math.min(8, parseInt(segMatch[1], 10)) : 0;
+        let depth = 0, curP = bone.parent;
+        while (curP && curP.isBone && /^Sp_/i.test(curP.name || '') && depth < 12) {
+          depth++;
+          curP = curP.parent;
+        }
+        candidates.push({ bone, name, kind, seg: Math.max(seg, depth), depth });
       }
-      candidates.sort((a, b) => a.seg - b.seg);
+      candidates.sort((a, b) => (a.depth - b.depth) || (a.seg - b.seg));
+
+      // V17 Anti-Parachute Chain-Length Analyzer: count total bones in each contiguous Sp_* chain
+      // so 5-7 bone capes/skirts/coats NEVER stack 6 x 15° = +90° upward parachute lift!
+      const candBoneSet = new Set(candidates.map((c) => c.bone));
+      const rootOf = new Map();
+      const chainLenMap = new Map();
+      for (const item of candidates) {
+        let r = item.bone;
+        while (r.parent && candBoneSet.has(r.parent)) r = r.parent;
+        rootOf.set(item.bone, r);
+        chainLenMap.set(r, (chainLenMap.get(r) || 0) + 1);
+      }
 
       const boneToSpring = new Map();
       const ctxBones = [];
@@ -19693,58 +19710,69 @@ data-color="#e8b4d8"
           max1  = Math.min(0.25, 0.155 + seg * 0.034);
           max2  = Math.min(0.19, 0.115 + seg * 0.026);
         } else if (isCape) {
-          // V16.1 Luxury Weighted Silk Jubah / Mantles (Cheval Race, Kitasan Anime, Rudolf, Fuji): graceful downward drape + silky swirl, ZERO bat-wing outward lift!
-          stiff = Math.max(13, 25 - seg * 2.8);
-          damp  = Math.max(2.25, 3.25 - seg * 0.24);
-          gain1 = 0.21 + seg * 0.055;
-          gain2 = 0.085 + seg * 0.022;
-          max1  = Math.min(0.32, 0.18 + seg * 0.036);
-          max2  = Math.min(0.15, 0.075 + seg * 0.018);
+          // V17 Weighted-Gravity Silk Jubah / Mantles: stays sleekly draped on drag, gentle trailing sway, ZERO parachute lift!
+          stiff = Math.max(16, 30 - seg * 2.4);
+          damp  = Math.max(3.2, 4.4 - seg * 0.20);
+          gain1 = 0.14 + seg * 0.032;
+          gain2 = 0.042 + seg * 0.012;
+          max1  = Math.min(0.24, 0.13 + seg * 0.025);
+          max2  = Math.min(0.085, 0.045 + seg * 0.010);
         } else if (isJacket) {
-          // V16 Soft Draping Coats, Lab Coats & Open Jackets (Tachyon Race/Sigma, Cheval Casual/Summer, Oguri Anime)!
-          stiff = Math.max(11, 24 - seg * 3.6);
-          damp  = Math.max(1.95, 3.1 - seg * 0.28);
-          gain1 = 0.22 + seg * 0.068;
-          gain2 = 0.15 + seg * 0.046;
-          max1  = Math.min(0.34, 0.19 + seg * 0.044);
-          max2  = Math.min(0.25, 0.14 + seg * 0.032);
+          // V17 Grounded Draping Coats, Lab Coats & Open Jackets: realistic fabric weight, ZERO sudden flip-up on drag!
+          stiff = Math.max(16, 30 - seg * 2.8);
+          damp  = Math.max(3.0, 4.2 - seg * 0.22);
+          gain1 = 0.14 + seg * 0.035;
+          gain2 = 0.052 + seg * 0.014;
+          max1  = Math.min(0.24, 0.13 + seg * 0.028);
+          max2  = Math.min(0.095, 0.050 + seg * 0.012);
         } else if (isCord) {
           // V16 Weightless pendulum ribbons, ties, drawstrings, belts & charms!
           stiff = Math.max(9.5, 20 - seg * 3.0);
           damp  = Math.max(1.65, 2.5 - seg * 0.24);
-          gain1 = 0.28 + seg * 0.075;
-          gain2 = 0.19 + seg * 0.052;
-          max1  = Math.min(0.42, 0.24 + seg * 0.052);
-          max2  = Math.min(0.30, 0.17 + seg * 0.038);
+          gain1 = 0.24 + seg * 0.060;
+          gain2 = 0.12 + seg * 0.032;
+          max1  = Math.min(0.36, 0.20 + seg * 0.042);
+          max2  = Math.min(0.20, 0.11 + seg * 0.025);
         } else if (isSkirt) {
-          // V16 Supple Flowing Skirt & Coat-Skirt Pleats: fluid wave, ZERO cardboard stiffness, ZERO poke-through!
-          stiff = Math.max(14, 28 - seg * 4.0);
-          damp  = Math.max(2.2, 3.5 - seg * 0.30);
-          gain1 = 0.19 + seg * 0.052;
-          gain2 = 0.125 + seg * 0.036;
-          max1  = Math.min(0.26, 0.155 + seg * 0.034);
-          max2  = Math.min(0.195, 0.115 + seg * 0.026);
+          // V17 Gravity-Weighted Skirt & Coat-Skirt Pleats: supple horizontal wave, ZERO parachute lift on orbit/drag!
+          stiff = Math.max(18, 34 - seg * 3.0);
+          damp  = Math.max(3.3, 4.6 - seg * 0.24);
+          gain1 = 0.13 + seg * 0.028;
+          gain2 = 0.045 + seg * 0.012;
+          max1  = Math.min(0.20, 0.115 + seg * 0.022);
+          max2  = Math.min(0.085, 0.045 + seg * 0.010);
         } else if (isSleeve) {
           if (isTubularCuff) {
             // Softly responsive wrist cuffs (still wrapped cleanly on wrist without clipping!)
-            stiff = 52; damp = 5.2; gain1 = 0.075; gain2 = 0.052; max1 = 0.095; max2 = 0.072;
+            stiff = 52; damp = 5.2; gain1 = 0.065; gain2 = 0.035; max1 = 0.085; max2 = 0.050;
           } else {
-            // V16 Flowing furisode kimono, bell & oversized lab-coat sleeves: soft silky drape!
-            stiff = Math.max(12, 25 - seg * 3.5);
-            damp  = Math.max(2.0, 3.1 - seg * 0.28);
-            gain1 = 0.22 + seg * 0.060;
-            gain2 = 0.145 + seg * 0.042;
-            max1  = Math.min(0.32, 0.185 + seg * 0.040);
-            max2  = Math.min(0.23, 0.135 + seg * 0.030);
+            // V17 Flowing furisode kimono, bell & oversized lab-coat sleeves: soft silky gravity drape!
+            stiff = Math.max(14, 28 - seg * 3.0);
+            damp  = Math.max(2.6, 3.8 - seg * 0.22);
+            gain1 = 0.17 + seg * 0.042;
+            gain2 = 0.075 + seg * 0.020;
+            max1  = Math.min(0.26, 0.15 + seg * 0.030);
+            max2  = Math.min(0.13, 0.070 + seg * 0.016);
           }
         } else {
           // Structured Collars, Shoulder Armor & Gloves: clean micro-flex without clipping neck/chest!
           stiff = Math.max(46, 68 - seg * 6.0);
           damp  = Math.max(4.8, 6.4 - seg * 0.42);
           gain1 = 0.058 + seg * 0.018;
-          gain2 = 0.042 + seg * 0.014;
+          gain2 = 0.032 + seg * 0.010;
           max1  = Math.min(0.092, 0.058 + seg * 0.014);
-          max2  = Math.min(0.072, 0.046 + seg * 0.012);
+          max2  = Math.min(0.058, 0.036 + seg * 0.010);
+        }
+
+        // Apply per-chain angle budget so multi-segment capes/skirts/coats NEVER multiply upward lift across 4-7 bones!
+        const chainLen = chainLenMap.get(rootOf.get(bone)) || 1;
+        if ((isCape || isSkirt || isJacket || isHood || isSleeve) && chainLen > 1) {
+          const flareBudget = 1.0 / Math.pow(chainLen, 0.62);
+          const swirlBudget = 1.0 / Math.pow(chainLen, 0.35);
+          gain2 *= flareBudget;
+          max2  *= flareBudget;
+          gain1 *= swirlBudget;
+          max1  *= swirlBudget;
         }
 
         const restOutward = Math.max(0, dirW.dot(radialW));
@@ -19809,8 +19837,9 @@ data-color="#e8b4d8"
         } catch (_) {}
       }
 
-      omega = Math.max(-20, Math.min(20, omega - dragSpinPulse * 0.65));
-      vPhi = Math.max(-14, Math.min(14, vPhi + dragPitchPulse * 0.48));
+      // V17 Clean True-Orbit Velocity (NO 3x double-counting dragSpinPulse shock spikes!)
+      omega = Math.max(-10, Math.min(10, omega - dragSpinPulse * 0.12));
+      vPhi = Math.max(-8, Math.min(8, vPhi + dragPitchPulse * 0.10));
 
       let bodyAccY = 0, hipSwayVel = 0, chestAccY = 0;
       if (hipBone) {
@@ -19889,8 +19918,8 @@ data-color="#e8b4d8"
       const rawBustAccY = Math.abs(chestAccY) > Math.abs(bodyAccY) ? chestAccY : bodyAccY;
       const rawBustVelY = Math.abs(ctx.prevChestVy || 0) > Math.abs(ctx.prevHipVy || 0) ? (ctx.prevChestVy || 0) : (ctx.prevHipVy || 0);
       // V12 Full 12-Channel Frame-Rate-Independent EMA Velocity Filter (zero jitter from 30Hz to 360Hz!)
-      const vAlpha = 1 - Math.exp(-dt * 24);
-      const camAlpha = 1 - Math.exp(-dt * 30);
+      const vAlpha = 1 - Math.exp(-dt * 18);
+      const camAlpha = 1 - Math.exp(-dt * 11);
       ctx.emaChestYawVel  = (ctx.emaChestYawVel  || 0) + (chestYawVel  - (ctx.emaChestYawVel  || 0)) * vAlpha;
       ctx.emaChestYawAcc  = (ctx.emaChestYawAcc  || 0) + (chestYawAcc  - (ctx.emaChestYawAcc  || 0)) * vAlpha;
       ctx.emaHeadYawVel   = (ctx.emaHeadYawVel   || 0) + (headYawVel   - (ctx.emaHeadYawVel   || 0)) * vAlpha;
@@ -20002,41 +20031,49 @@ data-color="#e8b4d8"
                     : (s.kind === 'jacket' || s.kind === 'sleeve' ? (0.16 + s.seg * 0.04)
                       : (s.kind === 'skirt' ? (0.12 + s.seg * 0.03) : (0.14 + s.seg * 0.035))))));
             gravSag  = leanPitch * gStrength * poseDyn;
-            gravRoll = -leanRoll * (gStrength * 0.65) * poseDyn;
+            // Gravity pulls heavy cloth (capes, skirts, coats) DOWN — never pushes them upward!
+            if (s.kind === 'cape' || s.kind === 'skirt' || s.kind === 'jacket' || s.kind === 'hood') {
+              gravSag = Math.min(0.012, gravSag);
+            }
+            gravRoll = -leanRoll * (gStrength * 0.55) * poseDyn;
           }
-          // Natural downward gravity drape for capes whose rest pose flares outward (e.g. Cheval Racewear mantle!):
-          // Pulls flared shoulder capes sleekly DOWNWARD at rest/slow orbit, and billows out ONLY on fast spin/wind!
+          // Natural downward gravity drape for capes/skirts whose rest pose flares outward:
           const capeGravityDrape = (s.kind === 'cape' && s.restOutward > 0.14)
-            ? (-s.restOutward * (s.seg === 0 ? 0.34 : (s.seg === 1 ? 0.28 : 0.14)))
+            ? (-s.restOutward * (s.seg === 0 ? 0.30 : (s.seg === 1 ? 0.22 : 0.10)))
             : 0;
 
-          const spinScale = (s.kind === 'collar' || s.isTubularCuff) ? 0.22
-            : (s.kind === 'skirt' ? 0.42 : (s.kind === 'hood' ? 0.44 : (s.kind === 'jacket' || s.kind === 'sleeve' ? 0.52 : 0.54)));
-          const directSwirl = (effOmega * spinScale + effAlpha * 0.055) * s.gain1 * bMul + gustSwirl * s.gain1 + ambientLife + bodyCouple * poseDyn + gravRoll + patRipple;
-          // Capes only lift centrifugally when actively spun faster than gentle turntable (>0.45 rad/s)!
-          const effSpinFlareOmega = s.kind === 'cape' ? Math.max(0, absOmega - 0.45) : absOmega;
-          const flareSpin = Math.min(1.45, effSpinFlareOmega * 0.26 + effSpinFlareOmega * effSpinFlareOmega * 0.036) * bMul;
-          const effGustFlare = s.kind === 'cape' ? (gustFlare * 0.35) : gustFlare;
-          const directFlare = (flareSpin + effGustFlare + vertCouple * bMul * poseDyn + Math.abs(vPhi) * 0.085) * s.gain2 + gravSag + capeGravityDrape + Math.abs(patRipple) * 0.28;
+          const isHeavyCloth = (s.kind === 'cape' || s.kind === 'skirt' || s.kind === 'jacket' || s.kind === 'hood');
+          const spinScale = (s.kind === 'collar' || s.isTubularCuff) ? 0.16
+            : (s.kind === 'skirt' ? 0.22 : (s.kind === 'cape' ? 0.26 : (s.kind === 'hood' || s.kind === 'jacket' || s.kind === 'sleeve' ? 0.28 : 0.44)));
+          const directSwirl = (effOmega * spinScale + effAlpha * 0.025) * s.gain1 * bMul + gustSwirl * s.gain1 + ambientLife + bodyCouple * poseDyn + gravRoll + patRipple;
+          // V17 Anti-Parachute Deadzone: gentle camera drag (<= 2.2 rad/s) NEVER lifts capes/skirts/coats upward!
+          // Only fast whip-spins (> 2.2 rad/s) create gentle, realistic hem billow!
+          const effSpinFlareOmega = isHeavyCloth ? Math.max(0, absOmega - 2.2) : Math.max(0, absOmega - 0.8);
+          const flareSpin = isHeavyCloth
+            ? Math.min(0.65, effSpinFlareOmega * 0.085 + effSpinFlareOmega * effSpinFlareOmega * 0.012) * bMul
+            : Math.min(1.10, effSpinFlareOmega * 0.18 + effSpinFlareOmega * effSpinFlareOmega * 0.024) * bMul;
+          const effGustFlare = isHeavyCloth ? (gustFlare * 0.28) : gustFlare;
+          const pitchLift = isHeavyCloth ? 0 : (Math.abs(vPhi) * 0.032);
+          const directFlare = (flareSpin + effGustFlare + vertCouple * bMul * poseDyn * (isHeavyCloth ? 0.45 : 1.0) + pitchLift) * s.gain2 + gravSag + capeGravityDrape + Math.abs(patRipple) * (isHeavyCloth ? 0.10 : 0.22);
 
-          // V16 Silky Parent-to-Child Traveling S-Wave Coupling (Supple Follow-Through + Velocity Whip on Capes/Coats/Skirts/Hair!)
+          // V17 Silky Horizontal S-Wave Coupling with strictly damped Vertical Flare (ZERO chain parachute snowballing!)
           if (p) {
-            const aCoup = (s.kind === 'collar') ? 0.16
-              : (s.kind === 'cape' ? 0.22
-                : (s.kind === 'skirt' ? 0.24 : (s.kind === 'hood' || s.kind === 'jacket' || s.kind === 'sleeve' ? 0.31 : 0.36)));
-            const vCoup = (s.kind === 'collar') ? 0.05
-              : (s.kind === 'cape' ? 0.075
-                : (s.kind === 'skirt' ? 0.082 : (s.kind === 'hood' || s.kind === 'jacket' || s.kind === 'sleeve' ? 0.105 : 0.125)));
+            const aCoup = (s.kind === 'collar') ? 0.14
+              : (isHeavyCloth ? 0.18 : (s.kind === 'sleeve' ? 0.24 : 0.34));
+            const vCoup = (s.kind === 'collar') ? 0.04
+              : (isHeavyCloth ? 0.045 : (s.kind === 'sleeve' ? 0.075 : 0.11));
+            const aCoup2 = isHeavyCloth ? 0.08 : (aCoup * 0.72);
+            const vCoup2 = isHeavyCloth ? 0.02 : (vCoup * 0.75);
             target1 = p.a1 * aCoup + p.v1 * vCoup + directSwirl;
-            target2 = p.a2 * (aCoup * 0.80) + p.v2 * (vCoup * 0.85) + directFlare;
+            target2 = p.a2 * aCoup2 + p.v2 * vCoup2 + directFlare;
           } else {
             target1 = directSwirl;
             target2 = directFlare;
           }
           target1 = Math.max(-s.max1, Math.min(s.max1, target1));
-          const minFlare = (s.kind === 'skirt' || s.kind === 'collar') ? -0.010
-            : (s.kind === 'cape' ? -0.34
-              : ((s.kind === 'hair' || s.kind === 'veil' || s.kind === 'cord') ? -0.16 : -0.09));
+          const minFlare = (s.kind === 'skirt' || s.kind === 'collar') ? -0.025
+            : (s.kind === 'cape' ? -0.30
+              : ((s.kind === 'hair' || s.kind === 'veil' || s.kind === 'cord') ? -0.14 : -0.06));
           target2 = Math.max(minFlare, Math.min(s.max2, target2));
         }
 
