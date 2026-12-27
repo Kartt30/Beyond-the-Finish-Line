@@ -18449,10 +18449,10 @@ data-color="#e8b4d8"
       tachyonSigma:      { label: 'AGNES TACHYON • SIGMA',          outfitName: 'Alt • Sigma',     charId: 'tachyon',      charName: 'AGNES TACHYON',  url: 'assets/models/tachyon_sigma.glb?v=anim57' },
       tachyonSummer:     { label: 'AGNES TACHYON • SUMMER',         outfitName: 'Summer Lab',      charId: 'tachyon',      charName: 'AGNES TACHYON',  url: 'assets/models/tachyon_summer.glb?v=anim56' },
       tachyonCasual:     { label: 'AGNES TACHYON • CASUAL',         outfitName: 'Casual',          charId: 'tachyon',      charName: 'AGNES TACHYON',  url: 'assets/models/tachyon_casual.glb?v=anim56' },
-      cafeRace:          { label: 'MANHATTAN CAFE • RACEWEAR',      outfitName: 'Racewear',        charId: 'cafe',         charName: 'MANHATTAN CAFE', url: 'assets/models/cafe_race.glb?v=anim53' },
-      cafeValentine:     { label: 'MANHATTAN CAFE • VALENTINE',     outfitName: 'Willow-Green',    charId: 'cafe',         charName: 'MANHATTAN CAFE', url: 'assets/models/cafe_valentine.glb?v=anim51' },
-      cafeWedding:       { label: 'MANHATTAN CAFE • ETHEREAL ROSE', outfitName: 'Ethereal Rose',   charId: 'cafe',         charName: 'MANHATTAN CAFE', url: 'assets/models/cafe_wedding.glb?v=anim51' },
-      cafeCasual:        { label: 'MANHATTAN CAFE • CASUAL',        outfitName: 'Casual',          charId: 'cafe',         charName: 'MANHATTAN CAFE', url: 'assets/models/cafe_casual.glb?v=anim52' },
+      cafeRace:          { label: 'MANHATTAN CAFE • RACEWEAR',      outfitName: 'Racewear',        charId: 'cafe',         charName: 'MANHATTAN CAFE', url: 'assets/models/cafe_race.glb?v=anim61' },
+      cafeValentine:     { label: 'MANHATTAN CAFE • VALENTINE',     outfitName: 'Willow-Green',    charId: 'cafe',         charName: 'MANHATTAN CAFE', url: 'assets/models/cafe_valentine.glb?v=anim61' },
+      cafeWedding:       { label: 'MANHATTAN CAFE • ETHEREAL ROSE', outfitName: 'Ethereal Rose',   charId: 'cafe',         charName: 'MANHATTAN CAFE', url: 'assets/models/cafe_wedding.glb?v=anim61' },
+      cafeCasual:        { label: 'MANHATTAN CAFE • CASUAL',        outfitName: 'Casual',          charId: 'cafe',         charName: 'MANHATTAN CAFE', url: 'assets/models/cafe_casual.glb?v=anim61' },
       almondRace:        { label: 'ALMOND EYE • RACEWEAR',          outfitName: 'Racewear',        charId: 'almond',       charName: 'ALMOND EYE',     url: 'assets/models/almond_eye_race.glb?v=anim45' },
       almondCasual:      { label: 'ALMOND EYE • CASUAL',            outfitName: 'Casual',          charId: 'almond',       charName: 'ALMOND EYE',     url: 'assets/models/almond_eye_casual.glb?v=anim45' },
       dreamRace:         { label: 'DREAM JOURNEY • RACEWEAR',       outfitName: 'Racewear',        charId: 'dream',        charName: 'DREAM JOURNEY',  url: 'assets/models/dream_journey_race.glb?v=anim45' },
@@ -19649,6 +19649,7 @@ data-color="#e8b4d8"
         }
 
         const isHair = kind === 'hair';
+        const isFrontBang = isHair && (radialW.z > 0.14 || /Hair[012]_|HairF|Maegami/i.test(name));
         const isBust = kind === 'bust';
         const isHood = kind === 'hood';
         const isVeil = kind === 'veil';
@@ -19685,6 +19686,14 @@ data-color="#e8b4d8"
           gain2 = seg === 0 ? 0.06 : 0.025;
           max1  = seg === 0 ? 0.045 : 0.022;
           max2  = seg === 0 ? 0.026 : 0.014;
+        } else if (isFrontBang) {
+          // V18.2 Front-Bangs Face-Collision Shield: soft delicate side breeze, ZERO backward clipping into face/nose/cheeks!
+          stiff = seg === 0 ? 84 : 74;
+          damp  = seg === 0 ? 6.2 : 5.4;
+          gain1 = seg === 0 ? 0.05 : 0.085;
+          gain2 = seg === 0 ? 0.04 : 0.055;
+          max1  = seg === 0 ? 0.045 : 0.080;
+          max2  = seg === 0 ? 0.065 : 0.11;
         } else if (isHair) {
           // V14 Scalp-locked root (seg 0) -> ultra-silky unbound flowing ("terurai") S-wave hair whip on seg 1..6!
           stiff = seg === 0 ? 58 : Math.max(11, 31 - seg * 4.8);
@@ -19777,7 +19786,7 @@ data-color="#e8b4d8"
 
         const restOutward = Math.max(0, dirW.dot(radialW));
         const entry = {
-          bone, kind, seg, isLeaf, isTubularCuff, bustSide, parentSpring, restOutward,
+          bone, kind, seg, isLeaf, isTubularCuff, isFrontBang, bustSide, parentSpring, restOutward,
           dirW: dirW.clone(),
           baseQuat: bone.quaternion.clone(),
           axis1L, axis2L,
@@ -20071,9 +20080,10 @@ data-color="#e8b4d8"
             target2 = directFlare;
           }
           target1 = Math.max(-s.max1, Math.min(s.max1, target1));
-          const minFlare = (s.kind === 'skirt' || s.kind === 'collar') ? -0.025
-            : (s.kind === 'cape' ? -0.30
-              : ((s.kind === 'hair' || s.kind === 'veil' || s.kind === 'cord') ? -0.14 : -0.06));
+          const minFlare = s.isFrontBang ? 0.015
+            : ((s.kind === 'skirt' || s.kind === 'collar') ? -0.025
+              : (s.kind === 'cape' ? -0.30
+                : ((s.kind === 'hair' || s.kind === 'veil' || s.kind === 'cord') ? -0.14 : -0.06)));
           target2 = Math.max(minFlare, Math.min(s.max2, target2));
         }
 
