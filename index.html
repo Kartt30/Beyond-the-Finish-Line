@@ -12853,7 +12853,7 @@ data-color="#e8b4d8"
                 <button type="button" class="stage3d-slot-tag" id="stage3dSlotTag0" data-slot="0">① CHEVAL GRAND</button>
                 <model-viewer
                   id="umaModelViewer"
-                  src="assets/models/cheval_grand_race.glb?v=anim39"
+                  src="assets/models/cheval_grand_race.glb?v=anim40"
                   alt="Cheval Grand 3D Model"
                   camera-controls
                   autoplay
@@ -18442,9 +18442,9 @@ data-color="#e8b4d8"
 
     /* ── 21. 3D UMA MUSUME MODEL VIEWER (GOOGLE MODEL-VIEWER) ── */
     const GALLERY_3D_MODELS = {
-      chevalRace:        { label: 'CHEVAL GRAND • RACEWEAR',        outfitName: 'Racewear',        charId: 'cheval',       charName: 'CHEVAL GRAND',   url: 'assets/models/cheval_grand_race.glb?v=anim39' },
-      chevalCasual:      { label: 'CHEVAL GRAND • CASUAL',          outfitName: 'Casual',          charId: 'cheval',       charName: 'CHEVAL GRAND',   url: 'assets/models/cheval_grand_casual.glb?v=anim39' },
-      chevalSummer:      { label: 'CHEVAL GRAND • SUMMER',          outfitName: 'Summer Swimsuit', charId: 'cheval',       charName: 'CHEVAL GRAND',   url: 'assets/models/cheval_grand_summer.glb?v=anim39' },
+      chevalRace:        { label: 'CHEVAL GRAND • RACEWEAR',        outfitName: 'Racewear',        charId: 'cheval',       charName: 'CHEVAL GRAND',   url: 'assets/models/cheval_grand_race.glb?v=anim40' },
+      chevalCasual:      { label: 'CHEVAL GRAND • CASUAL',          outfitName: 'Casual',          charId: 'cheval',       charName: 'CHEVAL GRAND',   url: 'assets/models/cheval_grand_casual.glb?v=anim40' },
+      chevalSummer:      { label: 'CHEVAL GRAND • SUMMER',          outfitName: 'Summer Swimsuit', charId: 'cheval',       charName: 'CHEVAL GRAND',   url: 'assets/models/cheval_grand_summer.glb?v=anim40' },
       tachyonRace:       { label: 'AGNES TACHYON • RACEWEAR',       outfitName: 'Racewear',        charId: 'tachyon',      charName: 'AGNES TACHYON',  url: 'assets/models/tachyon_race.glb?v=anim38' },
       tachyonSigma:      { label: 'AGNES TACHYON • SIGMA',          outfitName: 'Alt • Sigma',     charId: 'tachyon',      charName: 'AGNES TACHYON',  url: 'assets/models/tachyon_sigma.glb?v=anim38' },
       tachyonSummer:     { label: 'AGNES TACHYON • SUMMER',         outfitName: 'Summer Lab',      charId: 'tachyon',      charName: 'AGNES TACHYON',  url: 'assets/models/tachyon_summer.glb?v=anim38' },
@@ -18753,7 +18753,7 @@ data-color="#e8b4d8"
     function apply3dAnimationToEl(el, isInitialLoad = false) {
       if (!el) return;
       const avail = Array.isArray(el.availableAnimations) ? el.availableAnimations : [];
-      const isChevalSummerSeated = (el.getAttribute('src') || '').includes('cheval_grand_summer.glb?v=anim39');
+      const isChevalSummerSeated = (el.getAttribute('src') || '').includes('cheval_grand_summer.glb?v=anim40');
       if (!active3dAnim || active3dAnim === 'Pose') {
         if (avail.includes('Pose')) {
           // Smooth 850ms sit-down crossfade for Cheval Summer seated beach pose, 580ms silky crossfade for all other models!
@@ -19390,7 +19390,7 @@ data-color="#e8b4d8"
       // CRITICAL FIX: Remove any keyframed Sp_* (hair/bust/cloth) tracks from AnimationClips so
       // Three.js AnimationMixer NEVER overwrites real-time spin/wind/bounce spring physics!
       // (Tail & Ear tracks are intentionally preserved!)
-      const isChevalSummerEl = !!(el && (el.getAttribute('src') || '').includes('cheval_grand_summer.glb?v=anim39'));
+      const isChevalSummerEl = !!(el && (el.getAttribute('src') || '').includes('cheval_grand_summer.glb?v=anim40'));
       const isSpringTrack = (trackName, clipName) => {
         if (!trackName || /Tail|Ear|Eye|Mouth|Cheek|Eyebrow|Handle|_end_/i.test(trackName)) return false;
         // Preserve Blender floor-draped hoodie hem (Sp_Si_Jacket*) ONLY inside Cheval Summer seated Pose!
@@ -19690,13 +19690,13 @@ data-color="#e8b4d8"
           max1  = Math.min(0.25, 0.155 + seg * 0.034);
           max2  = Math.min(0.19, 0.115 + seg * 0.026);
         } else if (isCape) {
-          // V16 Ultra-Fluid Hero Jubah / Mantles / Cloaks (Cheval Race, Kitasan Anime, Rudolf, Fuji, Satono L'Arc): supple silk S-wave!
-          stiff = Math.max(8.5, 21 - seg * 3.4);
-          damp  = Math.max(1.75, 2.85 - seg * 0.28);
-          gain1 = 0.29 + seg * 0.085;
-          gain2 = 0.20 + seg * 0.058;
-          max1  = Math.min(0.46, 0.26 + seg * 0.055);
-          max2  = Math.min(0.34, 0.19 + seg * 0.040);
+          // V16.1 Luxury Weighted Silk Jubah / Mantles (Cheval Race, Kitasan Anime, Rudolf, Fuji): graceful downward drape + silky swirl, ZERO bat-wing outward lift!
+          stiff = Math.max(13, 25 - seg * 2.8);
+          damp  = Math.max(2.25, 3.25 - seg * 0.24);
+          gain1 = 0.21 + seg * 0.055;
+          gain2 = 0.085 + seg * 0.022;
+          max1  = Math.min(0.32, 0.18 + seg * 0.036);
+          max2  = Math.min(0.15, 0.075 + seg * 0.018);
         } else if (isJacket) {
           // V16 Soft Draping Coats, Lab Coats & Open Jackets (Tachyon Race/Sigma, Cheval Casual/Summer, Oguri Anime)!
           stiff = Math.max(11, 24 - seg * 3.6);
@@ -19922,7 +19922,7 @@ data-color="#e8b4d8"
       const curAnimName = el.animationName || el.getAttribute('animation-name') || '';
       const isPoseAnim = (curAnimName === 'Pose');
       const poseDyn = isPoseAnim ? 1.18 : 1.0;
-      const isSeatedJacketPose = (el.getAttribute('src') || '').includes('cheval_grand_summer.glb?v=anim39') && isPoseAnim;
+      const isSeatedJacketPose = (el.getAttribute('src') || '').includes('cheval_grand_summer.glb?v=anim40') && isPoseAnim;
 
       for (let i = 0; i < bones.length; i++) {
         const s = bones[i];
@@ -20016,7 +20016,8 @@ data-color="#e8b4d8"
           }
           target1 = Math.max(-s.max1, Math.min(s.max1, target1));
           const minFlare = (s.kind === 'skirt' || s.kind === 'collar') ? -0.010
-            : ((s.kind === 'hair' || s.kind === 'veil' || s.kind === 'cord') ? -0.16 : -0.09);
+            : (s.kind === 'cape' ? -0.18
+              : ((s.kind === 'hair' || s.kind === 'veil' || s.kind === 'cord') ? -0.16 : -0.09));
           target2 = Math.max(minFlare, Math.min(s.max2, target2));
         }
 
