@@ -1570,59 +1570,247 @@
       width: 100%;
     }
 
-    /* LEFT STAGE: Pure White (Light) / Midnight Navy (Night Mode) + Dual -22.5deg Character-Color Diagonal Stripes */
+    /* LEFT STAGE: Luminous Animated Showcase Stage (Light & Night Mode) + Multi-Layer Parallax, Rays, Orbital Rings & Sparkles */
     #characterModal .character-modal-left {
+      --mx: 0;
+      --my: 0;
       width: 100%;
       min-height: 820px;
-      padding: 112px 32px 44px 56px;
-      background: var(--modal-stage-bg, #ffffff);
+      padding: 106px 28px 34px 48px;
+      background:
+        radial-gradient(circle at 50% 44%, color-mix(in srgb, var(--char-main) 14%, #ffffff) 0%, #f6f9ff 56%, #ebf2ff 100%);
       position: relative;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
-      gap: 20px;
+      gap: 14px;
       overflow: hidden;
     }
     #characterModal .character-modal-left::before { display: none; }
     .char-diag-stripe-top {
       position: absolute;
       top: -18%; left: -36%; right: -36%;
-      height: 56%;
-      background: var(--char-main);
+      height: 57%;
+      background: linear-gradient(
+        118deg,
+        var(--char-main) 0%,
+        color-mix(in srgb, var(--char-main) 78%, #ffffff) 48%,
+        var(--char-main) 100%
+      );
+      border-bottom: 5px solid rgba(255, 255, 255, 0.72);
+      box-shadow: 0 18px 42px color-mix(in srgb, var(--char-main) 32%, transparent);
       transform-origin: center center;
-      transform: rotate(-22.5deg) translateY(-16%);
+      transform: rotate(-22.5deg) translateY(-16%) translate3d(calc(var(--mx) * -8px), calc(var(--my) * -6px), 0);
       z-index: 0;
       pointer-events: none;
+      overflow: hidden;
       transition: background 0.35s ease;
+    }
+    .char-diag-stripe-top::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(100deg, transparent 20%, rgba(255, 255, 255, 0.32) 48%, transparent 72%);
+      transform: translateX(-120%);
+      animation: charStripeSheen 7.5s ease-in-out infinite;
     }
     .char-diag-stripe-bot {
       position: absolute;
       left: -36%; right: -36%;
       bottom: -8%;
       height: 195px;
-      background: var(--char-sub);
+      background: linear-gradient(
+        115deg,
+        var(--char-sub) 0%,
+        color-mix(in srgb, var(--char-sub) 76%, #ffffff) 52%,
+        var(--char-sub) 100%
+      );
+      border-top: 4px solid rgba(255, 255, 255, 0.75);
+      box-shadow: 0 -10px 30px color-mix(in srgb, var(--char-sub) 26%, transparent);
       transform-origin: center center;
-      transform: rotate(-22.5deg) translateY(8%);
+      transform: rotate(-22.5deg) translateY(8%) translate3d(calc(var(--mx) * 8px), calc(var(--my) * 6px), 0);
       z-index: 0;
       pointer-events: none;
       transition: background 0.35s ease;
+    }
+    @keyframes charStripeSheen {
+      0%, 58% { transform: translateX(-120%); }
+      100% { transform: translateX(130%); }
     }
     #characterModal .modal-horseshoe-bg {
       z-index: 1;
       opacity: 0.14;
       background-size: 98px 98px;
+      animation: modalHorseshoeDrift 30s linear infinite;
+    }
+    @keyframes modalHorseshoeDrift {
+      0% { background-position: 0 0; }
+      100% { background-position: 196px -196px; }
+    }
+    /* Diagonal Volumetric Stage Light Rays */
+    .char-stage-rays {
+      position: absolute;
+      inset: -12%;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        linear-gradient(126deg, transparent 14%, rgba(255, 255, 255, 0.34) 24%, transparent 34%),
+        linear-gradient(126deg, transparent 48%, color-mix(in srgb, var(--char-main) 20%, #ffffff) 58%, transparent 70%),
+        linear-gradient(126deg, transparent 74%, rgba(255, 255, 255, 0.24) 82%, transparent 90%);
+      animation: charRayBreathe 8s ease-in-out infinite alternate;
+      transform: translate3d(calc(var(--mx) * -10px), calc(var(--my) * -6px), 0);
+    }
+    @keyframes charRayBreathe {
+      0% { opacity: 0.48; }
+      100% { opacity: 0.92; }
+    }
+    /* Rotating Tracen Starlight Orbital Rings & Radiant Backlight Halo */
+    .char-stage-halo {
+      position: absolute;
+      left: 50%; top: 47%;
+      width: min(500px, 84%);
+      aspect-ratio: 1 / 1;
+      transform: translate(-50%, -50%) translate3d(calc(var(--mx) * -14px), calc(var(--my) * -10px), 0);
+      z-index: 1;
+      pointer-events: none;
+      border-radius: 50%;
+      background: radial-gradient(
+        circle,
+        color-mix(in srgb, var(--char-main) 24%, rgba(255, 255, 255, 0.85)) 0%,
+        color-mix(in srgb, var(--char-sub) 18%, transparent) 44%,
+        transparent 72%
+      );
+    }
+    .char-stage-ring {
+      position: absolute;
+      inset: 6%;
+      border-radius: 50%;
+      border: 2px dashed color-mix(in srgb, var(--char-main) 44%, rgba(255, 255, 255, 0.65));
+      animation: charRingSpin 42s linear infinite;
+    }
+    .char-stage-ring.inner {
+      inset: 17%;
+      border: 1.5px solid color-mix(in srgb, var(--char-sub) 55%, rgba(255, 255, 255, 0.7));
+      border-left-color: transparent;
+      border-right-color: transparent;
+      animation: charRingSpinRev 26s linear infinite;
+    }
+    @keyframes charRingSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes charRingSpinRev { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+    /* Drifting Starlight Sparkles & Bokeh Orbs */
+    .char-stage-particles {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .char-stage-particles span {
+      position: absolute;
+      bottom: -18px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #ffffff 0%, color-mix(in srgb, var(--char-main) 65%, #ffffff) 62%, transparent 100%);
+      box-shadow: 0 0 12px color-mix(in srgb, var(--char-main) 60%, #ffffff);
+      opacity: 0;
+      animation: charSparkFloat var(--dur, 9s) ease-in-out var(--del, 0s) infinite;
+    }
+    .char-stage-particles span.star {
+      border-radius: 0;
+      clip-path: polygon(50% 0%, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0% 50%, 38% 38%);
+      background: linear-gradient(135deg, #ffffff, #fef08a);
+    }
+    @keyframes charSparkFloat {
+      0%   { transform: translateY(0) translateX(0) scale(0.5) rotate(0deg); opacity: 0; }
+      18%  { opacity: 0.88; }
+      78%  { opacity: 0.65; }
+      100% { transform: translateY(-640px) translateX(var(--dx, 18px)) scale(1.15) rotate(140deg); opacity: 0; }
+    }
+    /* Grounded Radiant Stage Pedestal Halo under Feet */
+    .char-stage-floor-glow {
+      position: absolute;
+      left: 50%; bottom: 18px;
+      width: min(360px, 74%);
+      height: 54px;
+      transform: translateX(-50%);
+      border-radius: 50%;
+      background: radial-gradient(
+        ellipse at center,
+        color-mix(in srgb, var(--char-main) 34%, transparent) 0%,
+        color-mix(in srgb, var(--char-sub) 18%, transparent) 52%,
+        transparent 76%
+      );
+      border: 1.5px solid color-mix(in srgb, var(--char-main) 30%, transparent);
+      box-shadow: 0 0 28px color-mix(in srgb, var(--char-main) 26%, transparent);
+      z-index: 1;
+      pointer-events: none;
+      animation: charFloorPulse 4.6s ease-in-out infinite alternate;
+    }
+    @keyframes charFloorPulse {
+      0% { transform: translateX(-50%) scale(0.97); opacity: 0.78; }
+      100% { transform: translateX(-50%) scale(1.03); opacity: 1; }
+    }
+    /* Light-Burst Outfit Swap Flash */
+    .char-stage-flash {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      pointer-events: none;
+      background: radial-gradient(circle at 50% 48%, rgba(255,255,255,0.88) 0%, color-mix(in srgb, var(--char-main) 28%, transparent) 46%, transparent 72%);
+      opacity: 0;
+    }
+    .char-stage-flash.pop { animation: charStageFlashPop 0.52s cubic-bezier(0.22, 1, 0.36, 1); }
+    @keyframes charStageFlashPop {
+      0% { opacity: 0.82; transform: scale(0.86); }
+      100% { opacity: 0; transform: scale(1.18); }
+    }
+    /* Floating 3D Blender / 2D Art Mode Switcher */
+    .char-stage-mode-switch {
+      position: absolute;
+      top: 94px; right: 22px;
+      z-index: 25;
+      display: none;
+      align-items: center;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 999px;
+      background: rgba(15, 23, 48, 0.88);
+      backdrop-filter: blur(12px);
+      border: 1.5px solid rgba(255, 255, 255, 0.52);
+      box-shadow: 0 8px 24px rgba(10, 18, 44, 0.34);
+    }
+    .char-stage-mode-switch.show { display: inline-flex; }
+    .char-stage-mode-btn {
+      border: none;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.82);
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 11.5px;
+      letter-spacing: 0.04em;
+      padding: 6px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      white-space: nowrap;
+    }
+    .char-stage-mode-btn:hover { color: #ffffff; background: rgba(255, 255, 255, 0.12); }
+    .char-stage-mode-btn.active {
+      background: linear-gradient(135deg, var(--char-main), color-mix(in srgb, var(--char-main) 68%, #2a5dfa));
+      color: #ffffff;
+      box-shadow: 0 4px 14px color-mix(in srgb, var(--char-main) 50%, rgba(0, 0, 0, 0.3));
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55);
     }
     #characterModal .modal-vertical-quote { display: none; }
 
-    /* Pure 2D Official Standing Art Stage (NO 3D directly on front visual!) */
+    /* Dual-Mode Showcase Stage: Fluid 2D Live Motion + Seamless 60fps Blender 3D Live! */
     .char-official-stage {
       position: relative;
-      z-index: 2;
+      z-index: 3;
       width: 100%;
       flex: 1 0 auto;
       min-height: 490px;
-      max-height: 740px;
+      max-height: 700px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1630,22 +1818,122 @@
     }
     #characterModal #modalCharacterImg {
       position: relative;
-      z-index: 2;
+      z-index: 3;
       width: auto;
       max-width: 92%;
       height: auto;
-      max-height: min(74vh, 720px);
+      max-height: min(68vh, 660px);
       object-fit: contain;
       border-radius: 0;
-      filter: drop-shadow(0 10px 22px rgba(15, 23, 42, 0.15));
-      transition: opacity 0.32s cubic-bezier(0.25, 1, 0.5, 1), transform 0.36s cubic-bezier(0.25, 1, 0.5, 1);
+      transform-origin: 50% 94%;
+      filter: drop-shadow(0 16px 28px rgba(15, 23, 42, 0.22));
+      transition: opacity 0.34s cubic-bezier(0.22, 1, 0.36, 1), filter 0.34s ease;
+      animation: uma2dLiveBreath 5.2s ease-in-out infinite;
+      will-change: transform, opacity;
+    }
+    @keyframes uma2dLiveBreath {
+      0%, 100% {
+        transform: translate3d(calc(var(--mx) * 8px), 0px, 0) scale(1, 1) rotate(-0.32deg);
+      }
+      40% {
+        transform: translate3d(calc(var(--mx) * 8px), -6px, 0) scale(0.996, 1.013) rotate(0.38deg);
+      }
+      72% {
+        transform: translate3d(calc(var(--mx) * 8px), -2px, 0) scale(1.003, 1.004) rotate(0.10deg);
+      }
     }
     #characterModal #modalCharacterImg.is-swapping {
       opacity: 0;
-      transform: scale(0.97) translateY(6px);
+      animation: none;
+      transform: scale(0.94) translateY(14px);
     }
     .char-official-3d-wrap {
-      display: none !important;
+      display: none;
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      height: min(64vh, 575px);
+      min-height: 460px;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .char-official-3d-wrap.active {
+      display: flex;
+      animation: modal3dStageIn 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes modal3dStageIn {
+      from { opacity: 0; transform: scale(0.96) translateY(10px); }
+      to   { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    #modal3dPreview {
+      width: 100%;
+      height: 100%;
+      flex: 1 1 auto;
+      background: transparent;
+      --poster-color: transparent;
+      --progress-bar-color: var(--char-main);
+      --progress-bar-height: 3px;
+    }
+    .character-modal-left.is-3d-live .char-stage-floor-glow {
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+    .char-official-3d-controls {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      margin-top: -12px;
+      z-index: 6;
+      max-width: 100%;
+    }
+    .char-official-3d-outfits,
+    .char-official-3d-pills {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 5px;
+      padding: 5px 8px;
+      border-radius: 999px;
+      background: rgba(15, 23, 48, 0.78);
+      backdrop-filter: blur(12px);
+      border: 1.5px solid rgba(255, 255, 255, 0.32);
+      box-shadow: 0 8px 22px rgba(8, 14, 34, 0.28);
+    }
+    .char-official-3d-outfits:empty { display: none; }
+    .char-3d-mini-pill {
+      border: none;
+      background: rgba(255, 255, 255, 0.12);
+      color: #edf4ff;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 11px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+      white-space: nowrap;
+    }
+    .char-3d-mini-pill:hover {
+      background: rgba(255, 255, 255, 0.24);
+      transform: translateY(-1px);
+    }
+    .char-3d-mini-pill.active {
+      background: linear-gradient(135deg, var(--char-main), #2a5dfa);
+      color: #ffffff;
+      box-shadow: 0 3px 12px color-mix(in srgb, var(--char-main) 50%, rgba(0,0,0,0.3));
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+    }
+    .char-3d-drag-hint {
+      font-family: var(--font-display);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: rgba(255, 255, 255, 0.76);
+      padding: 0 6px;
+      user-select: none;
     }
 
     /* OFFICIAL UMAMUSUME.JP "VISUAL CHANGE" CIRCULAR OUTFIT BAR */
@@ -1708,9 +1996,13 @@
       line-height: 1;
       user-select: none;
     }
-    .outfits-triple-chev span:nth-child(1) { opacity: 0.36; }
-    .outfits-triple-chev span:nth-child(2) { opacity: 0.64; }
-    .outfits-triple-chev span:nth-child(3) { opacity: 1; }
+    .outfits-triple-chev span:nth-child(1) { opacity: 0.36; animation: chevWave 1.8s ease-in-out 0s infinite; }
+    .outfits-triple-chev span:nth-child(2) { opacity: 0.64; animation: chevWave 1.8s ease-in-out 0.2s infinite; }
+    .outfits-triple-chev span:nth-child(3) { opacity: 1; animation: chevWave 1.8s ease-in-out 0.4s infinite; }
+    @keyframes chevWave {
+      0%, 100% { opacity: 0.32; transform: translateX(0); }
+      50% { opacity: 1; transform: translateX(3px); }
+    }
     .outfits-thumbs-track {
       display: flex;
       align-items: flex-start;
@@ -2253,13 +2545,35 @@
       color: #eaf0ff !important;
     }
     body.dark-mode #characterModal .character-modal-left {
-      --modal-stage-bg: #111b36;
-      background: #111b36 !important;
+      --modal-stage-bg: #0e1730;
+      background:
+        radial-gradient(circle at 50% 42%, color-mix(in srgb, var(--char-main) 20%, #16244b) 0%, #0e1730 58%, #080e22 100%) !important;
     }
     body.dark-mode #characterModal .char-diag-stripe-top,
     body.dark-mode #characterModal .char-diag-stripe-bot {
+      opacity: 0.30;
+      filter: saturate(1.25);
+      border-color: rgba(165, 200, 255, 0.32);
+    }
+    body.dark-mode #characterModal .char-stage-rays {
       opacity: 0.24;
-      filter: saturate(1.2);
+      mix-blend-mode: screen;
+    }
+    body.dark-mode #characterModal .char-stage-halo {
+      background: radial-gradient(
+        circle,
+        color-mix(in srgb, var(--char-main) 34%, transparent) 0%,
+        color-mix(in srgb, var(--char-sub) 18%, transparent) 46%,
+        transparent 72%
+      );
+    }
+    body.dark-mode #characterModal .char-stage-floor-glow {
+      background: radial-gradient(
+        ellipse at center,
+        color-mix(in srgb, var(--char-main) 46%, transparent) 0%,
+        color-mix(in srgb, var(--char-sub) 22%, transparent) 52%,
+        transparent 78%
+      );
     }
     body.dark-mode #characterModal .char-official-profile dt,
     body.dark-mode #characterModal .stat-chevron-label,
@@ -14028,29 +14342,66 @@ data-color="#e8b4d8"
           <div class="char-diag-stripe-top" aria-hidden="true"></div>
           <div class="char-diag-stripe-bot" aria-hidden="true"></div>
           <div class="modal-horseshoe-bg" aria-hidden="true"></div>
+          <div class="char-stage-rays" aria-hidden="true"></div>
+          <div class="char-stage-halo" aria-hidden="true">
+            <span class="char-stage-ring"></span>
+            <span class="char-stage-ring inner"></span>
+          </div>
+          <div class="char-stage-particles" aria-hidden="true">
+            <span class="star" style="left:12%;width:12px;height:12px;--dur:8.5s;--del:-1.2s;--dx:24px;"></span>
+            <span style="left:24%;width:9px;height:9px;--dur:10.5s;--del:-3.6s;--dx:-16px;"></span>
+            <span class="star" style="left:36%;width:15px;height:15px;--dur:9.2s;--del:-5.1s;--dx:18px;"></span>
+            <span style="left:48%;width:7px;height:7px;--dur:7.8s;--del:-2.4s;--dx:-20px;"></span>
+            <span class="star" style="left:62%;width:13px;height:13px;--dur:11s;--del:-4.2s;--dx:26px;"></span>
+            <span style="left:74%;width:10px;height:10px;--dur:8.9s;--del:-6.0s;--dx:-14px;"></span>
+            <span class="star" style="left:85%;width:14px;height:14px;--dur:9.8s;--del:-0.8s;--dx:-22px;"></span>
+            <span style="left:18%;width:6px;height:6px;--dur:7.2s;--del:-4.7s;--dx:14px;"></span>
+            <span style="left:55%;width:8px;height:8px;--dur:12s;--del:-7.5s;--dx:-18px;"></span>
+            <span class="star" style="left:79%;width:11px;height:11px;--dur:8.1s;--del:-2.9s;--dx:16px;"></span>
+          </div>
+          <div class="char-stage-flash" id="modalStageFlash" aria-hidden="true"></div>
           <div class="modal-vertical-quote" id="modalVerticalQuote"></div>
 
+          <div class="char-stage-mode-switch" id="modalStageModeSwitch" aria-label="Visual Mode Switch">
+            <button type="button" class="char-stage-mode-btn active" id="modalMode3dBtn">🧊 3D Live</button>
+            <button type="button" class="char-stage-mode-btn" id="modalMode2dBtn">🖼 2D Art</button>
+          </div>
+
           <div class="char-official-stage">
+            <div class="char-stage-floor-glow" aria-hidden="true"></div>
             <img id="modalCharacterImg" src="" alt="" />
             <div class="char-official-3d-wrap" id="modal3dWrap">
               <model-viewer
                 id="modal3dPreview"
                 alt="3D Outfit Preview"
                 camera-controls
-                auto-rotate
-                rotation-per-second="14deg"
-                camera-orbit="0deg 82deg 108%"
-                camera-target="0m 0.78m 0m"
-                shadow-intensity="0.55"
-                exposure="1.05"
-                interaction-prompt="none"
                 autoplay
+                animation-name="Idle"
+                animation-crossfade-duration="580"
+                interpolation-decay="120"
+                auto-rotate
+                auto-rotate-delay="0"
+                rotation-per-second="10deg"
+                camera-orbit="0deg 82deg 106%"
+                camera-target="0m 0.78m 0m"
+                min-camera-orbit="auto 18deg auto"
+                max-camera-orbit="auto 94deg auto"
+                shadow-intensity="0.45"
+                shadow-softness="1"
+                tone-mapping="neutral"
+                exposure="1.06"
+                environment-image="neutral"
+                interaction-prompt="none"
               ></model-viewer>
-              <div class="char-official-3d-pills" id="modal3dAnimPills">
-                <button type="button" class="char-3d-mini-pill active" data-m3anim="Idle">✨ Idle</button>
-                <button type="button" class="char-3d-mini-pill" data-m3anim="Cheer">💃 Cheer</button>
-                <button type="button" class="char-3d-mini-pill" data-m3anim="Wink">😉 Wink</button>
-                <button type="button" class="char-3d-mini-pill" data-m3anim="Pose">🧍 Pose</button>
+              <div class="char-official-3d-controls">
+                <div class="char-official-3d-outfits" id="modal3dOutfitPills"></div>
+                <div class="char-official-3d-pills" id="modal3dAnimPills">
+                  <button type="button" class="char-3d-mini-pill active" data-m3anim="Idle">✨ Idle</button>
+                  <button type="button" class="char-3d-mini-pill" data-m3anim="Cheer">💃 Cheer</button>
+                  <button type="button" class="char-3d-mini-pill" data-m3anim="Wink">😉 Wink</button>
+                  <button type="button" class="char-3d-mini-pill" data-m3anim="Pose">🧍 Pose</button>
+                  <span class="char-3d-drag-hint">🖱 Drag 360&deg;</span>
+                </div>
               </div>
             </div>
           </div>
@@ -15376,18 +15727,60 @@ data-color="#e8b4d8"
     modalDlIconBtn?.addEventListener('click', () => downloadOfficialCharAsset('icon'));
     modalDlBannerBtn?.addEventListener('click', () => downloadOfficialCharAsset('banner'));
 
-    function setModal3dMode(active, glbUrl, label) {
+    const modalStageModeSwitch = document.getElementById('modalStageModeSwitch');
+    const modalMode3dBtn = document.getElementById('modalMode3dBtn');
+    const modalMode2dBtn = document.getElementById('modalMode2dBtn');
+    const modal3dOutfitPills = document.getElementById('modal3dOutfitPills');
+    const modalStageFlash = document.getElementById('modalStageFlash');
+    let activeModal3dCharId = '';
+    let activeModal3dKey = '';
+    let activeModal3dAnim = 'Idle';
+
+    function triggerModalStageFlash() {
+      if (!modalStageFlash) return;
+      modalStageFlash.classList.remove('pop');
+      void modalStageFlash.offsetWidth;
+      modalStageFlash.classList.add('pop');
+    }
+
+    function applyModal3dAnimation(el, animName) {
+      if (!el) return;
+      const avail = Array.isArray(el.availableAnimations) ? el.availableAnimations : [];
+      const isChevalSummer = (el.getAttribute('src') || '').includes('cheval_grand_summer.glb');
+      const target = avail.includes(animName) ? animName : (avail.includes('Idle') ? 'Idle' : (avail[0] || ''));
+      if (target) {
+        el.setAttribute('animation-crossfade-duration', (isChevalSummer && target === 'Pose') ? '850' : '580');
+        el.setAttribute('interpolation-decay', (isChevalSummer && target === 'Pose') ? '150' : '120');
+        el.setAttribute('animation-name', target);
+        el.animationName = target;
+        if (typeof el.play === 'function') el.play({ repetitions: Infinity });
+      }
+      if (isChevalSummer && target === 'Pose') {
+        el.setAttribute('camera-target', '0m 0.42m 0m');
+        el.setAttribute('camera-orbit', '-18deg 80deg 84%');
+      } else {
+        el.setAttribute('camera-target', '0m 0.78m 0m');
+        el.setAttribute('camera-orbit', '0deg 82deg 106%');
+      }
+    }
+
+    function setModal3dMode(active, glbUrl, label, accentColor) {
       if (!modal3dWrap || !modal3dPreview) return;
+      if (modalMode3dBtn) modalMode3dBtn.classList.toggle('active', !!active);
+      if (modalMode2dBtn) modalMode2dBtn.classList.toggle('active', !active);
+      if (modalLeftPanel) modalLeftPanel.classList.toggle('is-3d-live', !!active);
       if (active && glbUrl) {
         modalImg.style.display = 'none';
         modal3dWrap.classList.add('active');
+        if (accentColor) modal3dPreview.dataset.charColor = accentColor;
         if (modal3dPreview.getAttribute('src') !== glbUrl) {
           modal3dPreview.setAttribute('src', glbUrl);
+        } else {
+          applyModal3dAnimation(modal3dPreview, activeModal3dAnim || 'Idle');
         }
         modal3dPreview.setAttribute('alt', label || '3D Outfit');
-        modal3dPreview.setAttribute('animation-name', 'Idle');
         document.querySelectorAll('#modal3dAnimPills .char-3d-mini-pill').forEach((b) => {
-          b.classList.toggle('active', b.getAttribute('data-m3anim') === 'Idle');
+          b.classList.toggle('active', b.getAttribute('data-m3anim') === (activeModal3dAnim || 'Idle'));
         });
       } else {
         modal3dWrap.classList.remove('active');
@@ -15396,17 +15789,70 @@ data-color="#e8b4d8"
       }
     }
 
+    function loadModal3dOutfitKey(key, accentColor) {
+      const gApi = window.UMA_3D_GALLERY_API;
+      const m = gApi && gApi.models && gApi.models[key];
+      if (!m) return false;
+      activeModal3dKey = key;
+      activeModal3dAnim = 'Idle';
+      if (modal3dOutfitPills) {
+        modal3dOutfitPills.querySelectorAll('.char-3d-mini-pill').forEach((b) => {
+          b.classList.toggle('active', b.getAttribute('data-m3key') === key);
+        });
+      }
+      triggerModalStageFlash();
+      setModal3dMode(true, m.url, m.label, accentColor || modal3dPreview?.dataset?.charColor || '#38bdf8');
+      return true;
+    }
+
     document.querySelectorAll('#modal3dAnimPills .char-3d-mini-pill').forEach((btn) => {
       btn.addEventListener('click', () => {
         const anim = btn.getAttribute('data-m3anim') || 'Idle';
+        activeModal3dAnim = anim;
         document.querySelectorAll('#modal3dAnimPills .char-3d-mini-pill').forEach((b) => b.classList.toggle('active', b === btn));
-        if (modal3dPreview) {
-          modal3dPreview.setAttribute('animation-name', anim);
-          modal3dPreview.animationName = anim;
-          if (typeof modal3dPreview.play === 'function') modal3dPreview.play({ repetitions: Infinity });
-        }
+        applyModal3dAnimation(modal3dPreview, anim);
       });
     });
+
+    modalMode3dBtn?.addEventListener('click', () => {
+      const gApi = window.UMA_3D_GALLERY_API;
+      const keys = (activeModal3dCharId && gApi && gApi.outfitsByChar && gApi.outfitsByChar[activeModal3dCharId]) || [];
+      if (!keys.length) return;
+      const key = keys.includes(activeModal3dKey) ? activeModal3dKey : keys[0];
+      loadModal3dOutfitKey(key);
+    });
+
+    modalMode2dBtn?.addEventListener('click', () => {
+      triggerModalStageFlash();
+      setModal3dMode(false);
+    });
+
+    // Smooth Mouse-Tracking Depth Parallax on Character Modal Left Stage
+    if (modalLeftPanel) {
+      let targetMx = 0, targetMy = 0, curMx = 0, curMy = 0, pRaf = 0;
+      const tickModalParallax = () => {
+        curMx += (targetMx - curMx) * 0.08;
+        curMy += (targetMy - curMy) * 0.08;
+        modalLeftPanel.style.setProperty('--mx', curMx.toFixed(4));
+        modalLeftPanel.style.setProperty('--my', curMy.toFixed(4));
+        if (Math.abs(targetMx - curMx) > 0.001 || Math.abs(targetMy - curMy) > 0.001) {
+          pRaf = requestAnimationFrame(tickModalParallax);
+        } else {
+          pRaf = 0;
+        }
+      };
+      modalLeftPanel.addEventListener('pointermove', (ev) => {
+        const r = modalLeftPanel.getBoundingClientRect();
+        if (!r.width || !r.height) return;
+        targetMx = ((ev.clientX - r.left) / r.width - 0.5) * 2;
+        targetMy = ((ev.clientY - r.top) / r.height - 0.5) * 2;
+        if (!pRaf) pRaf = requestAnimationFrame(tickModalParallax);
+      });
+      modalLeftPanel.addEventListener('pointerleave', () => {
+        targetMx = 0; targetMy = 0;
+        if (!pRaf) pRaf = requestAnimationFrame(tickModalParallax);
+      });
+    }
 
     function setUrlHash(hashValue) {
       try {
@@ -15592,6 +16038,7 @@ data-color="#e8b4d8"
             btn.addEventListener('click', () => {
               modalOutfitsList.querySelectorAll('.outfit-circle-item').forEach((b) => b.classList.remove('active'));
               btn.classList.add('active');
+              triggerModalStageFlash();
               setModal3dMode(false);
               if (modalImg.src !== it.src) {
                 modalImg.classList.add('is-swapping');
@@ -15599,7 +16046,7 @@ data-color="#e8b4d8"
                 modalImg.alt = `${rawName} — ${it.label}`;
                 const doneSwap = () => modalImg.classList.remove('is-swapping');
                 modalImg.onload = doneSwap;
-                setTimeout(doneSwap, 160);
+                setTimeout(doneSwap, 180);
               }
             });
             modalOutfitsList.appendChild(btn);
@@ -15639,6 +16086,33 @@ data-color="#e8b4d8"
       const cardLink = card.querySelector('.content a');
       modalDetailBtn.href = cardLink ? cardLink.getAttribute('href') : '#';
       const modal3dBtn = document.getElementById('modalView3dBtn');
+      const gApi = window.UMA_3D_GALLERY_API;
+      const modal3dKeys = (target3dId && gApi && gApi.outfitsByChar && gApi.outfitsByChar[target3dId]) || [];
+      activeModal3dCharId = target3dId || '';
+      activeModal3dKey = modal3dKeys[0] || '';
+      activeModal3dAnim = 'Idle';
+      if (modalStageModeSwitch && modal3dOutfitPills) {
+        modal3dOutfitPills.innerHTML = '';
+        if (modal3dKeys.length) {
+          modalStageModeSwitch.classList.add('show');
+          modal3dKeys.forEach((k, idx) => {
+            const m = gApi.models[k];
+            if (!m) return;
+            const ob = document.createElement('button');
+            ob.type = 'button';
+            ob.className = 'char-3d-mini-pill' + (idx === 0 ? ' active' : '');
+            ob.setAttribute('data-m3key', k);
+            ob.textContent = `👗 ${m.outfitName}`;
+            ob.addEventListener('click', () => loadModal3dOutfitKey(k, mainAccent));
+            modal3dOutfitPills.appendChild(ob);
+          });
+          // Auto-launch 60fps Blender 3D Live showcase on open for all 63 Blender-rigged Umas!
+          loadModal3dOutfitKey(modal3dKeys[0], mainAccent);
+        } else {
+          modalStageModeSwitch.classList.remove('show');
+          setModal3dMode(false);
+        }
+      }
       const jumpTo3dStage = () => {
         closeCharacterModal();
         switchPage('stage3d', true);
@@ -15647,9 +16121,8 @@ data-color="#e8b4d8"
       };
       if (modal3dBtn) {
         if (target3dId) {
-          const gApi = window.UMA_3D_GALLERY_API;
-          const cnt3d = (gApi && gApi.outfitsByChar && gApi.outfitsByChar[target3dId]) ? gApi.outfitsByChar[target3dId].length : 0;
-          modal3dBtn.textContent = cnt3d > 1 ? `🧊 3D STAGE (${cnt3d} OUTFITS)` : '🧊 3D STAGE VIEW';
+          const cnt3d = modal3dKeys.length;
+          modal3dBtn.textContent = cnt3d > 1 ? `🧊 FULL 3D STAGE (${cnt3d} OUTFITS)` : '🧊 FULL 3D STAGE VIEW';
           modal3dBtn.style.display = 'inline-flex';
           modal3dBtn.onclick = jumpTo3dStage;
         } else {
@@ -19002,13 +19475,8 @@ data-color="#e8b4d8"
     }
     document.getElementById('modal3dPreview')?.addEventListener('load', (e) => {
       const el = e.currentTarget;
-      const avail = Array.isArray(el.availableAnimations) ? el.availableAnimations : [];
-      const targetAnim = avail.includes('Idle') ? 'Idle' : (avail[0] || '');
-      if (targetAnim) {
-        el.setAttribute('animation-name', targetAnim);
-        el.animationName = targetAnim;
-        if (typeof el.play === 'function') el.play({ repetitions: Infinity });
-      }
+      applyModal3dAnimation(el, activeModal3dAnim || 'Idle');
+      init3dSpringPhysics(el);
     });
 
     let active3dKey = 'chevalRace';
@@ -19393,6 +19861,9 @@ data-color="#e8b4d8"
     }
 
     function get3dOshiColorForEl(el) {
+      if (el && el.id === 'modal3dPreview') {
+        return el.dataset.charColor || '#38bdf8';
+      }
       let slotIdx = 0;
       if (el === mvEl2) slotIdx = 1;
       else if (el === mvEl3) slotIdx = 2;
@@ -20481,7 +20952,10 @@ data-color="#e8b4d8"
       springRafId = requestAnimationFrame(step3dSpringPhysics);
       if (!springContexts.size) return;
       const pageEl = document.getElementById('page-stage3d');
-      if (pageEl && pageEl.style.display === 'none') return;
+      const stageVisible = !pageEl || pageEl.style.display !== 'none';
+      const modal3dEl = document.getElementById('modal3dPreview');
+      const modal3dActive = !!(modal3dEl && modal3dWrap && modal3dWrap.classList.contains('active') && characterModal && characterModal.style.display === 'flex');
+      if (!stageVisible && !modal3dActive) return;
 
       const dt = Math.min(0.033, Math.max(0.001, (now - springLastTs) / 1000));
       springLastTs = now;
@@ -20490,13 +20964,15 @@ data-color="#e8b4d8"
       const totalWind = stage3dWindStrength + stage3dWindBurst * 2.4;
       const windShift = 0.22 * Math.sin(tSec * 0.42) + 0.12 * Math.cos(tSec * 0.88);
       const windFxEl = document.getElementById('stage3dWindFx');
-      if (windFxEl) windFxEl.classList.toggle('active', stage3dPhysicsEnabled && totalWind > 0.65);
+      if (windFxEl) windFxEl.classList.toggle('active', stageVisible && stage3dPhysicsEnabled && totalWind > 0.65);
 
-      const activeSet = new Set(getActive3dViewers());
+      const activeSet = new Set(stageVisible ? getActive3dViewers() : []);
+      if (modal3dActive) activeSet.add(modal3dEl);
       for (const [el, ctx] of springContexts.entries()) {
         if (activeSet.has(el)) {
-          if (stage3dPhysicsEnabled && !stage3dIsPaused) {
-            stepOneSpringContext(ctx, dt * Math.max(0.25, stage3dAnimSpeed), tSec, totalWind, windShift);
+          const isModalViewer = (el === modal3dEl);
+          if (stage3dPhysicsEnabled && (isModalViewer || !stage3dIsPaused)) {
+            stepOneSpringContext(ctx, dt * (isModalViewer ? 1 : Math.max(0.25, stage3dAnimSpeed)), tSec, isModalViewer ? 0.24 : totalWind, windShift);
           } else {
             const floorInfo = stage3dFloorMap.get(el);
             if (floorInfo && floorInfo.mesh && floorInfo.fixedAnchor) {
