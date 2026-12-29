@@ -1852,8 +1852,8 @@
       position: relative;
       z-index: 3;
       width: 100%;
-      height: min(64vh, 575px);
-      min-height: 460px;
+      height: min(70vh, 640px);
+      min-height: 520px;
       flex-direction: column;
       align-items: center;
       justify-content: center;
@@ -1876,17 +1876,21 @@
       --progress-bar-height: 3px;
     }
     .character-modal-left.is-3d-live .char-stage-floor-glow {
-      opacity: 0;
-      transition: opacity 0.25s ease;
+      display: none !important;
     }
     .char-official-3d-controls {
+      position: absolute;
+      bottom: 6px;
+      left: 50%;
+      transform: translateX(-50%);
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 6px;
-      margin-top: -12px;
       z-index: 6;
-      max-width: 100%;
+      width: max-content;
+      max-width: 96%;
+      pointer-events: auto;
     }
     .char-official-3d-outfits,
     .char-official-3d-pills {
@@ -14382,11 +14386,11 @@ data-color="#e8b4d8"
                 auto-rotate
                 auto-rotate-delay="0"
                 rotation-per-second="10deg"
-                camera-orbit="0deg 82deg 106%"
-                camera-target="0m 0.78m 0m"
+                camera-orbit="0deg 78deg 134%"
+                camera-target="0m 0.56m 0m"
                 min-camera-orbit="auto 18deg auto"
                 max-camera-orbit="auto 94deg auto"
-                shadow-intensity="0.45"
+                shadow-intensity="0"
                 shadow-softness="1"
                 tone-mapping="neutral"
                 exposure="1.06"
@@ -15756,11 +15760,11 @@ data-color="#e8b4d8"
         if (typeof el.play === 'function') el.play({ repetitions: Infinity });
       }
       if (isChevalSummer && target === 'Pose') {
-        el.setAttribute('camera-target', '0m 0.42m 0m');
-        el.setAttribute('camera-orbit', '-18deg 80deg 84%');
+        el.setAttribute('camera-target', '0m 0.56m 0m');
+        el.setAttribute('camera-orbit', '-10deg 78deg 134%');
       } else {
-        el.setAttribute('camera-target', '0m 0.78m 0m');
-        el.setAttribute('camera-orbit', '0deg 82deg 106%');
+        el.setAttribute('camera-target', '0m 0.56m 0m');
+        el.setAttribute('camera-orbit', '0deg 78deg 134%');
       }
     }
 
@@ -19205,7 +19209,7 @@ data-color="#e8b4d8"
     const GALLERY_3D_MODELS = {
       chevalRace:        { label: 'CHEVAL GRAND • RACEWEAR',        outfitName: 'Racewear',        charId: 'cheval',       charName: 'CHEVAL GRAND',   url: 'assets/models/cheval_grand_race.glb?v=v65cheval5' },
       chevalCasual:      { label: 'CHEVAL GRAND • CASUAL',          outfitName: 'Casual',          charId: 'cheval',       charName: 'CHEVAL GRAND',   url: 'assets/models/cheval_grand_casual.glb?v=v65cheval5' },
-      chevalSummer:      { label: 'CHEVAL GRAND • SUMMER',          outfitName: 'Summer Swimsuit', charId: 'cheval',       charName: 'CHEVAL GRAND',   url: 'assets/models/cheval_grand_summer.glb?v=v65cheval5' },
+      chevalSummer:      { label: 'CHEVAL GRAND • SUMMER',          outfitName: 'Summer Swimsuit', charId: 'cheval',       charName: 'CHEVAL GRAND',   url: 'assets/models/cheval_grand_summer.glb?v=v65cheval7' },
       tachyonRace:       { label: 'AGNES TACHYON • RACEWEAR',       outfitName: 'Racewear',        charId: 'tachyon',      charName: 'AGNES TACHYON',  url: 'assets/models/tachyon_race.glb?v=loopfix1' },
       tachyonSigma:      { label: 'AGNES TACHYON • SIGMA',          outfitName: 'Alt • Sigma',     charId: 'tachyon',      charName: 'AGNES TACHYON',  url: 'assets/models/tachyon_sigma.glb?v=loopfix1' },
       tachyonSummer:     { label: 'AGNES TACHYON • SUMMER',         outfitName: 'Summer Lab',      charId: 'tachyon',      charName: 'AGNES TACHYON',  url: 'assets/models/tachyon_summer.glb?v=loopfix1' },
@@ -19533,7 +19537,7 @@ data-color="#e8b4d8"
     function apply3dAnimationToEl(el, isInitialLoad = false) {
       if (!el) return;
       const avail = Array.isArray(el.availableAnimations) ? el.availableAnimations : [];
-      const isChevalSummerSeated = (el.getAttribute('src') || '').includes('cheval_grand_summer.glb');
+      const isChevalSummerSeated = false;
       if (!active3dAnim || active3dAnim === 'Pose') {
         if (avail.includes('Pose')) {
           // Smooth 850ms sit-down crossfade for Cheval Summer seated beach pose, 580ms silky crossfade for all other models!
@@ -19850,8 +19854,17 @@ data-color="#e8b4d8"
         ctx.stroke();
       }
 
-      // Soft inner center stance guide ring
+      // Soft inner center stance guide ring + gentle circular contact shadow (no square shadow-box artifacts!)
       ctx.shadowBlur = 0;
+      const cShad = ctx.createRadialGradient(C, C, 4, C, C, R * 0.42);
+      cShad.addColorStop(0, 'rgba(15, 23, 42, 0.24)');
+      cShad.addColorStop(0.55, 'rgba(15, 23, 42, 0.09)');
+      cShad.addColorStop(1, 'rgba(15, 23, 42, 0)');
+      ctx.fillStyle = cShad;
+      ctx.beginPath();
+      ctx.arc(C, C, R * 0.42, 0, Math.PI * 2);
+      ctx.fill();
+
       ctx.strokeStyle = 'rgba(255,255,255,0.26)';
       ctx.lineWidth = 2;
       ctx.beginPath();
@@ -19892,33 +19905,55 @@ data-color="#e8b4d8"
       }
     }
 
-    function get3dStageFloorLocalAnchor(el, scene, floorHost, Vec3Ctor) {
-      // Lock the altar permanently in model-local (scene.target) coordinates so panning,
-      // zooming, camera presets, and Summer-seated -> standing switches can NEVER drift or float it!
+    function get3dStageFloorLocalAnchor(el, scene, floorHost, Vec3Ctor, toeL, toeR) {
+      // Base floor anchor from model-viewer's shadow/boundingBox (exact 0.000m soles for standard GLBs!)
+      let baseAnchor = null;
       if (scene && scene.shadow && scene.shadow.parent === floorHost && scene.shadow.position) {
         const sp = scene.shadow.position;
         if (Number.isFinite(sp.x) && Number.isFinite(sp.y) && Number.isFinite(sp.z)) {
-          return new Vec3Ctor(sp.x, sp.y + 0.002, sp.z);
+          baseAnchor = new Vec3Ctor(sp.x, sp.y + 0.004, sp.z);
         }
       }
-      if (scene && scene.boundingBox && scene.boundingBox.min && scene.boundingBox.max) {
+      if (!baseAnchor && scene && scene.boundingBox && scene.boundingBox.min && scene.boundingBox.max) {
         const mn = scene.boundingBox.min;
         const mx = scene.boundingBox.max;
         if (Number.isFinite(mn.x) && Number.isFinite(mn.y) && Number.isFinite(mn.z) &&
             Number.isFinite(mx.x) && Number.isFinite(mx.z)) {
-          return new Vec3Ctor(0.5 * (mn.x + mx.x), mn.y + 0.002, 0.5 * (mn.z + mx.z));
+          baseAnchor = new Vec3Ctor(0.5 * (mn.x + mx.x), mn.y + 0.004, 0.5 * (mn.z + mx.z));
         }
       }
-      if (el && typeof el.getBoundingBoxCenter === 'function' && typeof el.getDimensions === 'function') {
+      if (!baseAnchor && el && typeof el.getBoundingBoxCenter === 'function' && typeof el.getDimensions === 'function') {
         try {
           const c = el.getBoundingBoxCenter();
           const d = el.getDimensions();
           if (c && d && Number.isFinite(c.x) && Number.isFinite(c.y) && Number.isFinite(c.z) && Number.isFinite(d.y)) {
-            return new Vec3Ctor(c.x, (c.y - d.y * 0.5) + 0.002, c.z);
+            baseAnchor = new Vec3Ctor(c.x, (c.y - d.y * 0.5) + 0.004, c.z);
           }
         } catch (_) {}
       }
-      return new Vec3Ctor(0, 0.002, 0);
+      if (!baseAnchor) baseAnchor = new Vec3Ctor(0, 0.004, 0);
+
+      // Guard against negative-Y props (canes, bows, scepters) dragging boundingBox/shadow below real soles:
+      // compare against actual live Toe_L/R bone height in floorHost space!
+      if ((toeL || toeR) && floorHost && typeof floorHost.worldToLocal === 'function') {
+        try {
+          floorHost.updateMatrixWorld(true);
+          let minToeY = Infinity;
+          [toeL, toeR].forEach((tb) => {
+            if (!tb || typeof tb.getWorldPosition !== 'function') return;
+            tb.updateMatrixWorld(true);
+            const wp = new Vec3Ctor();
+            tb.getWorldPosition(wp);
+            floorHost.worldToLocal(wp);
+            if (Number.isFinite(wp.y) && wp.y < minToeY) minToeY = wp.y;
+          });
+          // Toe bone sits ~0.02–0.04m above sole; if baseAnchor is >0.10m below toes, snap up to true sole!
+          if (Number.isFinite(minToeY) && (minToeY - baseAnchor.y) > 0.10) {
+            baseAnchor.y = minToeY - 0.028;
+          }
+        } catch (_) {}
+      }
+      return baseAnchor;
     }
 
     function init3dStageFloorMesh(targetEl, scene, sampleMesh, hipBone, ankleL, ankleR, toeL, toeR, needsRender) {
@@ -20009,6 +20044,9 @@ data-color="#e8b4d8"
           map: tex,
           transparent: true,
           depthWrite: false,
+          polygonOffset: true,
+          polygonOffsetFactor: -2,
+          polygonOffsetUnits: -2,
           side: 2
         });
         if ('toneMapped' in mat) mat.toneMapped = false;
@@ -20042,11 +20080,20 @@ data-color="#e8b4d8"
           }
         }
 
-        const fixedAnchor = get3dStageFloorLocalAnchor(el, scene, floorHost, Vec3Ctor);
+        const fixedAnchor = get3dStageFloorLocalAnchor(el, scene, floorHost, Vec3Ctor, toeL, toeR);
         disc.position.copy(fixedAnchor);
-        disc.renderOrder = 1;
+        disc.renderOrder = 2;
         disc.visible = (stage3dFloorTheme !== 'stage-none');
         floorHost.add(disc);
+
+        // Keep model-viewer's shadow plane aligned under real soles (on #stage3d) and hidden on #modal3dPreview
+        if (scene && scene.shadow) {
+          if (el && el.id === 'modal3dPreview') {
+            scene.shadow.visible = false;
+          } else if (scene.shadow.parent === floorHost && scene.shadow.position) {
+            scene.shadow.position.y = fixedAnchor.y - 0.006;
+          }
+        }
 
         const floorInfo = {
           el, scene, needsRender, floorHost,
