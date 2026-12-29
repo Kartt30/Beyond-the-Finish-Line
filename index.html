@@ -1546,12 +1546,12 @@
       width: 100%;
     }
 
-    /* LEFT STAGE: Pure White + Dual -22.5deg Character-Color Diagonal Stripes + Floating Horseshoes */
+    /* LEFT STAGE: Pure White (Light) / Midnight Navy (Night Mode) + Dual -22.5deg Character-Color Diagonal Stripes */
     #characterModal .character-modal-left {
       width: 100%;
       min-height: 820px;
       padding: 112px 32px 44px 56px;
-      background: #ffffff !important;
+      background: var(--modal-stage-bg, #ffffff);
       position: relative;
       display: flex;
       flex-direction: column;
@@ -2219,13 +2219,111 @@
     .char-return-btn::after  { right: -22px; bottom: -22px; background: rgba(15, 23, 42, 0.18); }
     .char-return-btn:hover { transform: scale(0.96); filter: brightness(1.06); }
 
-    /* Keep Official Bright Gallery Aesthetic Clean Even When Site Dark Mode Is Active */
-    body.dark-mode #characterModal.character-modal,
-    body.dark-mode #characterModal .character-modal-content {
-      background: #f6f7fe !important;
+    /* Complete High-Contrast Night Turf Dark Mode Theme for Official Character Modal */
+    body.dark-mode #characterModal.character-modal {
+      background: rgba(6, 10, 24, 0.88) !important;
     }
-    body.dark-mode .char-official-footer {
-      background: linear-gradient(180deg, rgba(255,255,255,0.6) 0%, #f1f3fc 100%) !important;
+    body.dark-mode #characterModal .character-modal-content {
+      background: #0f172e !important;
+      border-color: rgba(110, 148, 255, 0.32) !important;
+      color: #eaf0ff !important;
+    }
+    body.dark-mode #characterModal .character-modal-left {
+      --modal-stage-bg: #111b36;
+      background: #111b36 !important;
+    }
+    body.dark-mode #characterModal .char-official-topbar {
+      background: linear-gradient(180deg, rgba(13, 21, 44, 0.94) 0%, rgba(13, 21, 44, 0) 100%);
+    }
+    body.dark-mode #characterModal .char-official-crumb {
+      background: rgba(20, 30, 56, 0.88);
+      border: 1px solid rgba(110, 148, 255, 0.28);
+      border-radius: 999px;
+      padding: 4px 12px;
+      color: #c8d5f2;
+    }
+    body.dark-mode #characterModal .char-official-crumb button,
+    body.dark-mode #characterModal .char-official-crumb span {
+      color: #dbe6ff;
+    }
+    body.dark-mode #characterModal .character-close {
+      background: #1c2a4d !important;
+      border-color: #4f7cff !important;
+      color: #ffffff !important;
+    }
+    body.dark-mode #characterModal .character-close:hover {
+      background: var(--uma-blue) !important;
+    }
+    body.dark-mode #characterModal .outfit-circle-avatar {
+      background: #182547 !important;
+    }
+    body.dark-mode #characterModal .outfit-circle-item.active .outfit-circle-avatar {
+      box-shadow: 0 0 0 3px #111b36, 0 0 0 5.5px var(--char-sub);
+    }
+    body.dark-mode #characterModal .character-modal-right {
+      background:
+        linear-gradient(142deg, rgba(79, 124, 255, 0.12) 0%, transparent 45%, rgba(100, 195, 193, 0.08) 100%),
+        #141e38 !important;
+      color: #eaf0ff !important;
+    }
+    body.dark-mode #characterModal .char-official-en-sub {
+      color: #9fb3df !important;
+    }
+    body.dark-mode #characterModal .character-modal-right h2 {
+      color: #ffffff !important;
+    }
+    body.dark-mode #characterModal .char-official-va-text {
+      color: #dbe6ff !important;
+    }
+    body.dark-mode #characterModal .character-modal-right .quote {
+      background: rgba(25, 39, 74, 0.85) !important;
+      border-left: 4px solid var(--char-main) !important;
+      border-radius: 0 10px 10px 0 !important;
+      padding: 10px 14px !important;
+      color: #f4f7ff !important;
+    }
+    body.dark-mode #characterModal .char-official-profile dd {
+      color: #e6eeff !important;
+    }
+    body.dark-mode #characterModal .character-modal-right .desc {
+      color: #cfdcf7 !important;
+      border-color: rgba(110, 148, 255, 0.35) !important;
+    }
+    body.dark-mode #characterModal .modal-fav-btn {
+      background: #1c2a4d !important;
+      border-color: #3a5294 !important;
+      color: #eef4ff !important;
+    }
+    body.dark-mode #characterModal .modal-fav-btn:hover {
+      background: #253868 !important;
+      border-color: #6b93ff !important;
+      color: #ffffff !important;
+    }
+    body.dark-mode #characterModal .modal-fav-btn.active {
+      background: #4f3a0a !important;
+      border-color: #ffc833 !important;
+      color: #ffe285 !important;
+    }
+    body.dark-mode #characterModal .bar {
+      background: #23335e !important;
+    }
+    body.dark-mode #characterModal .stat-rank-val {
+      background: #1e2d54 !important;
+      color: #ffffff !important;
+    }
+    body.dark-mode #characterModal .char-official-dl-btn {
+      background: #1c2a4d !important;
+      border-color: #4f7cff !important;
+      color: #eaf0ff !important;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+    }
+    body.dark-mode #characterModal .char-official-dl-btn:hover {
+      background: var(--char-main) !important;
+      color: #ffffff !important;
+    }
+    body.dark-mode #characterModal .char-official-footer {
+      background: linear-gradient(180deg, #121c36 0%, #0d152a 100%) !important;
+      border-top-color: rgba(110, 148, 255, 0.25) !important;
     }
 
     /* Mobile & Tablet Responsive Official Stack (<= 960px) */
@@ -2778,6 +2876,7 @@
 
     /* NIGHT TURF (DARK MODE) */
     body.dark-mode {
+      color-scheme: dark;
       --uma-bg: #0b1122;
       --uma-card: #141e38;
       --uma-text: #eaf0ff;
@@ -2786,6 +2885,86 @@
       --uma-border: rgba(110, 148, 255, 0.24);
       background-color: #0b1122;
       color: #eaf0ff;
+    }
+    body.dark-mode ::-webkit-scrollbar { width: 9px; height: 9px; }
+    body.dark-mode ::-webkit-scrollbar-track { background: #0e1730; border-radius: 999px; }
+    body.dark-mode ::-webkit-scrollbar-thumb { background: #2c4175; border-radius: 999px; border: 2px solid #0e1730; }
+    body.dark-mode ::-webkit-scrollbar-thumb:hover { background: #4464b0; }
+    body.dark-mode .mobile-drawer {
+      background: linear-gradient(155deg, #0f1b3d 0%, #091026 100%) !important;
+      padding-bottom: 98px;
+    }
+    body.dark-mode .mobile-drawer__link {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(110, 148, 255, 0.22);
+      color: #eaf0ff;
+    }
+    body.dark-mode .mobile-drawer__link.active {
+      background: linear-gradient(135deg, #2a5dfa, #4f7cff) !important;
+      color: #ffffff !important;
+      border-color: rgba(147, 197, 253, 0.65) !important;
+      box-shadow: 0 6px 18px rgba(42, 93, 250, 0.42);
+    }
+    body.dark-mode .support-header {
+      background: #141e38 !important;
+      color: #eaf0ff !important;
+      border-color: rgba(110, 148, 255, 0.25);
+      box-shadow: 0 8px 24px rgba(4, 8, 24, 0.45);
+    }
+    body.dark-mode .support-header p { color: #c8d5f2 !important; }
+    body.dark-mode .card-media-wrap,
+    body.dark-mode .support-card img,
+    body.dark-mode .support-no-img {
+      background: linear-gradient(150deg, #1a274a 0%, #111a33 100%) !important;
+      border-bottom-color: rgba(110, 148, 255, 0.18);
+    }
+    body.dark-mode .char-tooltip-body {
+      background: #141e38 !important;
+      border-top-color: rgba(110, 148, 255, 0.24) !important;
+    }
+    body.dark-mode .favorite-btn {
+      background: rgba(16, 25, 50, 0.90) !important;
+      border-color: rgba(110, 148, 255, 0.42) !important;
+      color: #dbe6ff !important;
+    }
+    body.dark-mode .favorite-btn.active {
+      background: rgba(79, 58, 10, 0.94) !important;
+      color: #ffd54f !important;
+      border-color: #ffc833 !important;
+    }
+    body.dark-mode .uma-vertical-name {
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85), 0 0 2px rgba(0, 0, 0, 0.75);
+      box-shadow: inset 0 0 0 999px rgba(8, 14, 34, 0.28);
+    }
+    body.dark-mode .compare-subtab-btn:not(.active) {
+      background: #182547;
+      color: #dbe6ff;
+      border-color: #2f4378;
+    }
+    body.dark-mode .cmp-preset-pill {
+      background: #1e2d54;
+      color: #ffd29d;
+      border-color: rgba(251, 146, 60, 0.42);
+    }
+    body.dark-mode .cmp-preset-pill:hover {
+      background: #f97316;
+      color: #ffffff;
+    }
+    .stage3d-ctrl-group input[type="range"] { background: #cbd8f7; border-radius: 999px; }
+    body.dark-mode input[type="range"].music-range,
+    body.dark-mode .stage3d-ctrl-group input[type="range"] {
+      background: #233563 !important;
+      accent-color: #5b8cff;
+      border-radius: 999px;
+    }
+    /* Bottom clearance so floating #musicWidget & #btnGoTop never occlude interactive controls */
+    .mobile-drawer { padding-bottom: 98px; }
+    .roster-section, .subpage-wrap, #page-stage3d { padding-bottom: 96px !important; }
+    @media (max-width: 720px) {
+      .music-widget { bottom: 10px !important; left: 10px !important; max-width: calc(100vw - 86px); }
+      .music-bar-pill { padding: 4px 7px; gap: 4px; }
+      .music-play-main { max-width: 155px; font-size: 11px; padding: 5px 9px; }
+      .btn-gotop { bottom: 10px !important; right: 10px !important; }
     }
     body.dark-mode .site-header { background: rgba(13, 20, 42, 0.96); }
     body.dark-mode .site-header__title { color: #f0f5ff; }
@@ -12954,7 +13133,7 @@ data-color="#e8b4d8"
             <!-- TAB 1: CHARACTER & OUTFIT PICKER -->
             <div class="stage3d-ctrl-pane active" id="stage3dPaneUma" data-stab-pane="uma">
               <div class="stage3d-ctrl-group">
-                <span class="stage3d-ctrl-label">⭐ Select Character (<span id="stage3dModelCount">16</span>)</span>
+                <span class="stage3d-ctrl-label">⭐ Select Character (<span id="stage3dModelCount">63</span>)</span>
                 <input type="search" id="stage3dCharSearch" class="stage3d-search-input" placeholder="🔍 Search 3D character..." autocomplete="off" />
                 <div id="stage3dEmptySearch" style="display:none;font-size:12px;font-weight:700;color:var(--uma-muted);padding:8px 4px;text-align:center;">No matching 3D character found.</div>
                 <div class="stage3d-model-cards" id="stage3dModelCards" style="max-height:280px;">
@@ -13475,12 +13654,12 @@ data-color="#e8b4d8"
 
               <div class="stage3d-ctrl-group">
                 <span class="stage3d-ctrl-label">🌬️ Ambient Breeze: <strong id="stage3dWindVal">0.15</strong></span>
-                <input type="range" id="stage3dWindRange" min="0" max="2" step="0.05" value="0.15" class="music-range" style="background:#cbd8f7;" />
+                <input type="range" id="stage3dWindRange" min="0" max="2" step="0.05" value="0.15" class="music-range" />
               </div>
 
               <div class="stage3d-ctrl-group">
                 <span class="stage3d-ctrl-label">🔄 Turntable Speed: <strong id="stage3dSpinVal">12&deg;/s</strong></span>
-                <input type="range" id="stage3dSpinRange" min="0" max="60" step="2" value="12" class="music-range" style="background:#cbd8f7;" />
+                <input type="range" id="stage3dSpinRange" min="0" max="60" step="2" value="12" class="music-range" />
               </div>
 
               <div class="stage3d-divider"></div>
@@ -13518,9 +13697,9 @@ data-color="#e8b4d8"
                   <button type="button" class="stage3d-color-swatch" data-rim="#10b981" style="background:#10b981;" title="Emerald Turf"></button>
                   <input type="color" id="stage3dRimColor" class="stage3d-color-input" value="#38bdf8" title="Custom Rim Color" />
                 </div>
-                <input type="range" id="stage3dRimRange" min="0" max="100" step="2" value="32" class="music-range" style="background:#cbd8f7;margin-top:4px;" />
+                <input type="range" id="stage3dRimRange" min="0" max="100" step="2" value="32" class="music-range" style="margin-top:4px;" />
                 <span class="stage3d-ctrl-label" style="margin-top:4px;">💡 Brightness: <strong id="stage3dExpVal">1.05</strong></span>
-                <input type="range" id="stage3dExpRange" min="0.5" max="1.8" step="0.05" value="1.05" class="music-range" style="background:#cbd8f7;" />
+                <input type="range" id="stage3dExpRange" min="0.5" max="1.8" step="0.05" value="1.05" class="music-range" />
               </div>
 
               <div class="stage3d-divider"></div>
@@ -15192,7 +15371,7 @@ data-color="#e8b4d8"
       characterModal.style.setProperty('--char-main', mainAccent);
       characterModal.style.setProperty('--char-sub', subAccent);
       if (modalLeftPanel) {
-        modalLeftPanel.style.background = '#ffffff';
+        modalLeftPanel.style.background = '';
       }
 
       modalName.textContent = rawName;
@@ -15222,7 +15401,15 @@ data-color="#e8b4d8"
       const revealModalImg = () => modalImg.classList.remove('is-swapping');
       modalImg.classList.add('is-swapping');
       modalImg.onload = revealModalImg;
-      modalImg.onerror = () => { modalImg.src = thumbFallback; revealModalImg(); };
+      modalImg.onerror = () => {
+        if (thumbFallback && modalImg.getAttribute('src') !== thumbFallback) {
+          modalImg.src = thumbFallback;
+        } else {
+          modalImg.onerror = null;
+          modalImg.src = '1.png';
+        }
+        revealModalImg();
+      };
       modalImg.src = mainImgUrl;
       modalImg.alt = rawName;
       setTimeout(revealModalImg, 550);
@@ -18695,6 +18882,20 @@ data-color="#e8b4d8"
       models: GALLERY_3D_MODELS,
       outfitsByChar: GALLERY_3D_CHAR_OUTFITS
     };
+    // Auto-sync 3D character counter badge & per-character outfit counts dynamically!
+    (function sync3dRosterBadges() {
+      const cards = document.querySelectorAll('#stage3dModelCards .stage3d-model-card');
+      const cntEl = document.getElementById('stage3dModelCount');
+      if (cntEl && cards.length) cntEl.textContent = String(cards.length);
+      cards.forEach((btn) => {
+        const cid = btn.getAttribute('data-char-id');
+        const list = cid && GALLERY_3D_CHAR_OUTFITS[cid];
+        const sm = btn.querySelector('small');
+        if (sm && Array.isArray(list) && list.length) {
+          sm.textContent = `${list.length} ${list.length === 1 ? 'Outfit' : 'Outfits'} Available`;
+        }
+      });
+    })();
     if (typeof window.__refreshOpenCharacterOutfits === 'function') {
       window.__refreshOpenCharacterOutfits();
     }
