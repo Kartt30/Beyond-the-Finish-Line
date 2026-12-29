@@ -12853,7 +12853,7 @@ data-color="#e8b4d8"
                 <button type="button" class="stage3d-slot-tag" id="stage3dSlotTag0" data-slot="0">① CHEVAL GRAND</button>
                 <model-viewer
                   id="umaModelViewer"
-                  src="assets/models/cheval_grand_race.glb?v=anim60"
+                  src="assets/models/cheval_grand_race.glb?v=loopfix1"
                   alt="Cheval Grand 3D Model"
                   camera-controls
                   autoplay
@@ -13256,7 +13256,7 @@ data-color="#e8b4d8"
                   <img src="https://umamusu.wiki/w/images/e/e2/Fine_Motion_%28Main%29.png" alt="Fine Motion" onerror="this.src='1.png'" />
                   <div>
                     <strong>FINE MOTION</strong>
-                    <small>3 Outfits Available</small>
+                    <small>4 Outfits Available</small>
                   </div>
                 </button>
                 <button type="button" class="stage3d-model-card" data-char-id="goldcity">
@@ -18442,188 +18442,189 @@ data-color="#e8b4d8"
 
     /* ── 21. 3D UMA MUSUME MODEL VIEWER (GOOGLE MODEL-VIEWER) ── */
     const GALLERY_3D_MODELS = {
-      chevalRace:        { label: 'CHEVAL GRAND • RACEWEAR',        outfitName: 'Racewear',        charId: 'cheval',       charName: 'CHEVAL GRAND',   url: 'assets/models/cheval_grand_race.glb?v=anim60' },
-      chevalCasual:      { label: 'CHEVAL GRAND • CASUAL',          outfitName: 'Casual',          charId: 'cheval',       charName: 'CHEVAL GRAND',   url: 'assets/models/cheval_grand_casual.glb?v=anim60' },
-      chevalSummer:      { label: 'CHEVAL GRAND • SUMMER',          outfitName: 'Summer Swimsuit', charId: 'cheval',       charName: 'CHEVAL GRAND',   url: 'assets/models/cheval_grand_summer.glb?v=anim60' },
-      tachyonRace:       { label: 'AGNES TACHYON • RACEWEAR',       outfitName: 'Racewear',        charId: 'tachyon',      charName: 'AGNES TACHYON',  url: 'assets/models/tachyon_race.glb?v=anim66' },
-      tachyonSigma:      { label: 'AGNES TACHYON • SIGMA',          outfitName: 'Alt • Sigma',     charId: 'tachyon',      charName: 'AGNES TACHYON',  url: 'assets/models/tachyon_sigma.glb?v=anim67' },
-      tachyonSummer:     { label: 'AGNES TACHYON • SUMMER',         outfitName: 'Summer Lab',      charId: 'tachyon',      charName: 'AGNES TACHYON',  url: 'assets/models/tachyon_summer.glb?v=anim66' },
-      tachyonCasual:     { label: 'AGNES TACHYON • CASUAL',         outfitName: 'Casual',          charId: 'tachyon',      charName: 'AGNES TACHYON',  url: 'assets/models/tachyon_casual.glb?v=anim67' },
-      cafeRace:          { label: 'MANHATTAN CAFE • RACEWEAR',      outfitName: 'Racewear',        charId: 'cafe',         charName: 'MANHATTAN CAFE', url: 'assets/models/cafe_race.glb?v=anim61' },
-      cafeValentine:     { label: 'MANHATTAN CAFE • VALENTINE',     outfitName: 'Willow-Green',    charId: 'cafe',         charName: 'MANHATTAN CAFE', url: 'assets/models/cafe_valentine.glb?v=anim61' },
-      cafeWedding:       { label: 'MANHATTAN CAFE • ETHEREAL ROSE', outfitName: 'Ethereal Rose',   charId: 'cafe',         charName: 'MANHATTAN CAFE', url: 'assets/models/cafe_wedding.glb?v=anim61' },
-      cafeCasual:        { label: 'MANHATTAN CAFE • CASUAL',        outfitName: 'Casual',          charId: 'cafe',         charName: 'MANHATTAN CAFE', url: 'assets/models/cafe_casual.glb?v=anim61' },
-      almondRace:        { label: 'ALMOND EYE • RACEWEAR',          outfitName: 'Racewear',        charId: 'almond',       charName: 'ALMOND EYE',     url: 'assets/models/almond_eye_race.glb?v=anim71' },
-      almondCasual:      { label: 'ALMOND EYE • CASUAL',            outfitName: 'Casual',          charId: 'almond',       charName: 'ALMOND EYE',     url: 'assets/models/almond_eye_casual.glb?v=anim72' },
-      dreamRace:         { label: 'DREAM JOURNEY • RACEWEAR',       outfitName: 'Racewear',        charId: 'dream',        charName: 'DREAM JOURNEY',  url: 'assets/models/dream_journey_race.glb?v=anim70' },
-      dreamCasual:       { label: 'DREAM JOURNEY • CASUAL',         outfitName: 'Casual',          charId: 'dream',        charName: 'DREAM JOURNEY',  url: 'assets/models/dream_journey_casual.glb?v=anim70' },
-      dreamXmas:         { label: 'DREAM JOURNEY • CHRISTMAS',      outfitName: 'Christmas',       charId: 'dream',        charName: 'DREAM JOURNEY',  url: 'assets/models/dream_journey_xmas.glb?v=anim70' },
-      oguriRace:         { label: 'OGURI CAP • RACEWEAR',           outfitName: 'Racewear',        charId: 'oguri',        charName: 'OGURI CAP',      url: 'assets/models/oguri_cap_race.glb?v=anim63' },
-      oguriAnime:        { label: 'OGURI CAP • CINDERELLA GRAY',    outfitName: 'Cinderella Gray', charId: 'oguri',        charName: 'OGURI CAP',      url: 'assets/models/oguri_cap_anime.glb?v=anim64' },
-      oguriCasual:       { label: 'OGURI CAP • CASUAL',             outfitName: 'Casual',          charId: 'oguri',        charName: 'OGURI CAP',      url: 'assets/models/oguri_cap_casual.glb?v=anim63' },
-      oguriXmas:         { label: 'OGURI CAP • CHRISTMAS',          outfitName: 'Christmas',       charId: 'oguri',        charName: 'OGURI CAP',      url: 'assets/models/oguri_cap_christmas.glb?v=anim64' },
-      teioRace:          { label: 'TOKAI TEIO • RACEWEAR',          outfitName: 'Racewear',        charId: 'teio',         charName: 'TOKAI TEIO',     url: 'assets/models/tokai_teio_race.glb?v=anim62' },
-      teioAnime:         { label: 'TOKAI TEIO • ANIME',             outfitName: 'Anime Collab',    charId: 'teio',         charName: 'TOKAI TEIO',     url: 'assets/models/tokai_teio_anime.glb?v=anim62' },
-      teioCasual:        { label: 'TOKAI TEIO • CASUAL',            outfitName: 'Casual',          charId: 'teio',         charName: 'TOKAI TEIO',     url: 'assets/models/tokai_teio_casual.glb?v=anim62' },
-      teioFestival:      { label: 'TOKAI TEIO • FESTIVAL',          outfitName: 'Festival',        charId: 'teio',         charName: 'TOKAI TEIO',     url: 'assets/models/tokai_teio_festival.glb?v=anim62' },
-      suzukaRace:        { label: 'SILENCE SUZUKA • RACEWEAR',      outfitName: 'Racewear',        charId: 'suzuka',       charName: 'SILENCE SUZUKA', url: 'assets/models/silence_suzuka_race.glb?v=anim28' },
-      suzukaCasual:      { label: 'SILENCE SUZUKA • CASUAL',        outfitName: 'Casual',          charId: 'suzuka',       charName: 'SILENCE SUZUKA', url: 'assets/models/silence_suzuka_casual.glb?v=anim30' },
-      suzukaSummer:      { label: 'SILENCE SUZUKA • SUMMER',        outfitName: 'Summer Swimsuit', charId: 'suzuka',       charName: 'SILENCE SUZUKA', url: 'assets/models/silence_suzuka_summer.glb?v=anim28' },
-      goldshipRace:      { label: 'GOLD SHIP • RACEWEAR',           outfitName: 'Racewear',        charId: 'goldship',     charName: 'GOLD SHIP',      url: 'assets/models/gold_ship_race.glb?v=anim28' },
-      goldshipCasual:    { label: 'GOLD SHIP • CASUAL',             outfitName: 'Casual',          charId: 'goldship',     charName: 'GOLD SHIP',      url: 'assets/models/gold_ship_casual.glb?v=anim31' },
-      goldshipSummer:    { label: 'GOLD SHIP • SUMMER',             outfitName: 'Summer Swimsuit', charId: 'goldship',     charName: 'GOLD SHIP',      url: 'assets/models/gold_ship_summer.glb?v=anim28' },
-      goldshipLarc:      { label: 'GOLD SHIP • PROJECT L\'ARC',     outfitName: 'Project L\'Arc',  charId: 'goldship',     charName: 'GOLD SHIP',      url: 'assets/models/gold_ship_larc.glb?v=anim28' },
-      goldshipKfc:       { label: 'GOLD SHIP • KFC COLLAB',         outfitName: 'KFC Collab',      charId: 'goldship',     charName: 'GOLD SHIP',      url: 'assets/models/gold_ship_kfc.glb?v=anim31' },
-      foreveryoungRace:  { label: 'FOREVER YOUNG • RACEWEAR',       outfitName: 'Racewear',        charId: 'foreveryoung', charName: 'FOREVER YOUNG',  url: 'assets/models/forever_young_race.glb?v=anim28' },
-      fujiRace:          { label: 'FUJI KISEKI • RACEWEAR',         outfitName: 'Racewear',        charId: 'fujikiseki',   charName: 'FUJI KISEKI',    url: 'assets/models/fuji_kiseki_race.glb?v=anim28' },
-      fujiCasual:        { label: 'FUJI KISEKI • CASUAL',           outfitName: 'Casual',          charId: 'fujikiseki',   charName: 'FUJI KISEKI',    url: 'assets/models/fuji_kiseki_casual.glb?v=anim28' },
-      fujiBallroom:      { label: 'FUJI KISEKI • BALLROOM',         outfitName: 'Ballroom',        charId: 'fujikiseki',   charName: 'FUJI KISEKI',    url: 'assets/models/fuji_kiseki_ballroom.glb?v=anim28' },
-      fujiCheer:         { label: 'FUJI KISEKI • CHEERLEADER',      outfitName: 'Cheerleader',     charId: 'fujikiseki',   charName: 'FUJI KISEKI',    url: 'assets/models/fuji_kiseki_cheerleader.glb?v=anim28' },
-      kitasanRace:       { label: 'KITASAN BLACK • RACEWEAR',       outfitName: 'Racewear',        charId: 'kitasan',      charName: 'KITASAN BLACK',  url: 'assets/models/kitasan_black_race.glb?v=anim28' },
-      kitasanAnime:      { label: 'KITASAN BLACK • ANIME',          outfitName: 'Anime Collab',    charId: 'kitasan',      charName: 'KITASAN BLACK',  url: 'assets/models/kitasan_black_anime.glb?v=anim28' },
-      kitasanCasual:     { label: 'KITASAN BLACK • CASUAL',         outfitName: 'Casual',          charId: 'kitasan',      charName: 'KITASAN BLACK',  url: 'assets/models/kitasan_black_casual.glb?v=anim28' },
-      kitasanNewYear:    { label: 'KITASAN BLACK • NEW YEAR',       outfitName: 'New Year',        charId: 'kitasan',      charName: 'KITASAN BLACK',  url: 'assets/models/kitasan_black_new_year.glb?v=anim28' },
-      riceRace:          { label: 'RICE SHOWER • RACEWEAR',         outfitName: 'Racewear',        charId: 'riceshower',   charName: 'RICE SHOWER',    url: 'assets/models/rice_shower_race.glb?v=anim64' },
-      riceCasual:        { label: 'RICE SHOWER • CASUAL',           outfitName: 'Casual',          charId: 'riceshower',   charName: 'RICE SHOWER',    url: 'assets/models/rice_shower_casual.glb?v=anim65' },
-      riceHalloween:     { label: 'RICE SHOWER • HALLOWEEN',        outfitName: 'Halloween',       charId: 'riceshower',   charName: 'RICE SHOWER',    url: 'assets/models/rice_shower_halloween.glb?v=anim64' },
-      riceFestival:      { label: 'RICE SHOWER • FOOD FESTIVAL',    outfitName: 'Food Festival',   charId: 'riceshower',   charName: 'RICE SHOWER',    url: 'assets/models/rice_shower_festival.glb?v=anim65' },
-      satonoRace:        { label: 'SATONO DIAMOND • RACEWEAR',      outfitName: 'Racewear',        charId: 'satono',       charName: 'SATONO DIAMOND', url: 'assets/models/satono_diamond_race.glb?v=anim28' },
-      satonoCasual:      { label: 'SATONO DIAMOND • CASUAL',        outfitName: 'Casual',          charId: 'satono',       charName: 'SATONO DIAMOND', url: 'assets/models/satono_diamond_casual.glb?v=anim29' },
-      satonoNewYear:     { label: 'SATONO DIAMOND • NEW YEAR',      outfitName: 'New Year',        charId: 'satono',       charName: 'SATONO DIAMOND', url: 'assets/models/satono_diamond_new_year.glb?v=anim28' },
-      satonoLarc:        { label: 'SATONO DIAMOND • PROJECT L\'ARC', outfitName: 'Project L\'Arc', charId: 'satono',       charName: 'SATONO DIAMOND', url: 'assets/models/satono_diamond_larc.glb?v=anim28' },
-      staygoldRace:      { label: 'STAY GOLD • RACEWEAR',           outfitName: 'Racewear',        charId: 'staygold',     charName: 'STAY GOLD',      url: 'assets/models/stay_gold_race.glb?v=anim28' },
-      staygoldCasual:    { label: 'STAY GOLD • CASUAL',             outfitName: 'Casual',          charId: 'staygold',     charName: 'STAY GOLD',      url: 'assets/models/stay_gold_casual.glb?v=anim30' },
-      rudolfRace:        { label: 'SYMBOLI RUDOLF • RACEWEAR',      outfitName: 'Racewear',        charId: 'rudolf',       charName: 'SYMBOLI RUDOLF', url: 'assets/models/symboli_rudolf_race.glb?v=anim28' },
-      rudolfCasual:      { label: 'SYMBOLI RUDOLF • CASUAL',        outfitName: 'Casual',          charId: 'rudolf',       charName: 'SYMBOLI RUDOLF', url: 'assets/models/symboli_rudolf_casual.glb?v=anim28' },
-      rudolfFestival:    { label: 'SYMBOLI RUDOLF • FESTIVAL',      outfitName: 'Festival',        charId: 'rudolf',       charName: 'SYMBOLI RUDOLF', url: 'assets/models/symboli_rudolf_festival.glb?v=anim28' },
-      rudolfHalloween:   { label: 'SYMBOLI RUDOLF • HALLOWEEN',     outfitName: 'Halloween',       charId: 'rudolf',       charName: 'SYMBOLI RUDOLF', url: 'assets/models/symboli_rudolf_halloween.glb?v=anim28' },
-      specialweekRace:   { label: 'SPECIAL WEEK • COMMANDER ALT',   outfitName: 'Commander Alt',   charId: 'specialweek',  charName: 'SPECIAL WEEK',   url: 'assets/models/special_week_race.glb?v=anim59' },
-      mcqueenRace:       { label: 'MEJIRO MCQUEEN • RACEWEAR',      outfitName: 'Racewear',        charId: 'mcqueen',      charName: 'MEJIRO MCQUEEN', url: 'assets/models/mejiro_mcqueen_race.glb?v=anim73' },
-      daiwascarletRace:  { label: 'DAIWA SCARLET • RACEWEAR',       outfitName: 'Racewear',        charId: 'daiwascarlet', charName: 'DAIWA SCARLET',  url: 'assets/models/daiwa_scarlet_race.glb?v=anim37' },
-      tmoperaoRace:      { label: 'T.M. OPERA O • RACEWEAR',        outfitName: 'Racewear',        charId: 'tmoperao',     charName: 'T.M OPERA O',    url: 'assets/models/tm_opera_o_race.glb?v=anim37' },
-      haruuraraRace:     { label: 'HARU URARA • RACEWEAR',          outfitName: 'Racewear',        charId: 'haruurara',    charName: 'HARU URARA',     url: 'assets/models/haru_urara_race.glb?v=anim37' },
-      gentildonnaRace:   { label: 'GENTILDONNA • RACEWEAR',         outfitName: 'Racewear',        charId: 'gentildonna',  charName: 'GENTILDONNA',    url: 'assets/models/gentildonna_race.glb?v=anim68' },
-      gentildonnaGala:   { label: 'GENTILDONNA • GALA DRESS',       outfitName: 'Gala Dress',      charId: 'gentildonna',  charName: 'GENTILDONNA',    url: 'assets/models/gentildonna_gala.glb?v=anim68' },
-      maruzenskyRace:    { label: 'MARUZENSKY • RACEWEAR',          outfitName: 'Racewear',        charId: 'maruzensky',   charName: 'MARUZENSKY',     url: 'assets/models/maruzensky_race.glb?v=anim37' },
-      grasswonderRace:   { label: 'GRASS WONDER • RACEWEAR',        outfitName: 'Racewear',        charId: 'grasswonder',  charName: 'GRASS WONDER',   url: 'assets/models/grass_wonder_race.glb?v=anim37' },
-      elcondorpasaRace:  { label: 'EL CONDOR PASA • RACEWEAR',      outfitName: 'Racewear',        charId: 'elcondorpasa', charName: 'EL CONDOR PASA', url: 'assets/models/el_condor_pasa_race.glb?v=anim37' },
-      nicenatureRace:    { label: 'NICE NATURE • RACEWEAR',         outfitName: 'Racewear',        charId: 'nicenature',   charName: 'NICE NATURE',    url: 'assets/models/nice_nature_race.glb?v=anim37' },
-      naritabrianRace:   { label: 'NARITA BRIAN • RACEWEAR',        outfitName: 'Racewear',        charId: 'naritabrian',  charName: 'NARITA BRIAN',   url: 'assets/models/narita_brian_race.glb?v=anim37' },
-      tamamocrossRace:   { label: 'TAMAMO CROSS • RACEWEAR',        outfitName: 'Racewear',        charId: 'tamamocross',  charName: 'TAMAMO CROSS',   url: 'assets/models/tamamo_cross_race.glb?v=anim37' },
-      duramenteRace:     { label: 'DURAMENTE • RACEWEAR',           outfitName: 'Racewear',        charId: 'duramente',    charName: 'DURAMENTE',      url: 'assets/models/duramente_race.glb?v=anim37' },
-      junglepocketRace:  { label: 'JUNGLE POCKET • RACEWEAR',       outfitName: 'Racewear',        charId: 'junglepocket', charName: 'JUNGLE POCKET',  url: 'assets/models/jungle_pocket_race.glb?v=anim37' },
-      eishinflashRace:   { label: 'EISHIN FLASH • RACEWEAR',        outfitName: 'Racewear',        charId: 'eishinflash',  charName: 'EISHIN FLASH',   url: 'assets/models/eishin_flash_race.glb?v=anim37' },
-      seiunskyRace:      { label: 'SEIUN SKY • RACEWEAR',           outfitName: 'Racewear',        charId: 'seiunsky',     charName: 'SEIUN SKY',      url: 'assets/models/seiun_sky_race.glb?v=anim37' },
-      mamboRace:         { label: 'MATIKANETANNHAUSER • RACEWEAR',  outfitName: 'Racewear',        charId: 'mambo',        charName: 'MATIKANE TANHAUSER', url: 'assets/models/matikanetannhauser_race.glb?v=anim32' },
-      currenchanRace:    { label: 'CURREN CHAN • RACEWEAR',         outfitName: 'Racewear',        charId: 'currenchan',   charName: 'CURREN CHAN',    url: 'assets/models/curren_chan_race.glb?v=anim32' },
-      astonmachanRace:   { label: 'ASTON MACHAN • RACEWEAR',        outfitName: 'Racewear',        charId: 'astonmachan',  charName: 'ASTON MACHAN',   url: 'assets/models/aston_machan_race.glb?v=anim32' },
-      twinturboRace:     { label: 'TWIN TURBO • RACEWEAR',          outfitName: 'Racewear',        charId: 'twinturbo',    charName: 'TWIN TURBO',     url: 'assets/models/twin_turbo_race.glb?v=anim32' },
-      agnesdigitalRace:  { label: 'AGNES DIGITAL • RACEWEAR',       outfitName: 'Racewear',        charId: 'agnesdigital', charName: 'AGNES DIGITAL',  url: 'assets/models/agnes_digital_race.glb?v=anim32' },
-      biwahayahideRace:  { label: 'BIWA HAYAHIDE • RACEWEAR',       outfitName: 'Racewear',        charId: 'biwahayahide', charName: 'BIWA HAYAHIDE',  url: 'assets/models/biwa_hayahide_race.glb?v=anim32' },
-      naritataishinRace: { label: 'NARITA TAISHIN • RACEWEAR',      outfitName: 'Racewear',        charId: 'naritataishin',charName: 'NARITA TAISHIN', url: 'assets/models/narita_taishin_race.glb?v=anim32' },
-      airgrooveRace:     { label: 'AIR GROOVE • RACEWEAR',          outfitName: 'Racewear',        charId: 'airgroove',    charName: 'AIR GROOVE',     url: 'assets/models/air_groove_race.glb?v=anim32' },
-      taikishuttleRace:  { label: 'TAIKI SHUTTLE • RACEWEAR',       outfitName: 'Racewear',        charId: 'taikishuttle', charName: 'TAIKI SHUTTLE',  url: 'assets/models/taiki_shuttle_race.glb?v=anim32' },
-      meishodotoRace:    { label: 'MEISHO DOTO • RACEWEAR',         outfitName: 'Racewear',        charId: 'meishodoto',   charName: 'MEISHO DOTO',    url: 'assets/models/meisho_doto_race.glb?v=anim32' },
-      finemotionRace:    { label: 'FINE MOTION • RACEWEAR',         outfitName: 'Racewear',        charId: 'finemotion',   charName: 'FINE MOTION',    url: 'assets/models/fine_motion_race.glb?v=anim32' },
-      goldcityRace:      { label: 'GOLD CITY • RACEWEAR',           outfitName: 'Racewear',        charId: 'goldcity',     charName: 'GOLD CITY',      url: 'assets/models/gold_city_race.glb?v=anim32' },
-      hishiamazonRace:   { label: 'HISHI AMAZON • RACEWEAR',        outfitName: 'Racewear',        charId: 'hishiamazon',  charName: 'HISHI AMAZON',   url: 'assets/models/hishi_amazon_race.glb?v=anim32' },
-      mrcbRace:          { label: 'MR. C.B. • RACEWEAR',            outfitName: 'Racewear',        charId: 'mrcb',         charName: 'MR C.B.',        url: 'assets/models/mr_cb_race.glb?v=anim32' },
-      symbolikrissRace:  { label: 'SYMBOLI KRIS S • RACEWEAR',      outfitName: 'Racewear',        charId: 'symbolikriss', charName: 'SYMBOLI KRIS S', url: 'assets/models/symboli_kris_s_race.glb?v=anim32' },
-      admirevegaRace:    { label: 'ADMIRE VEGA • RACEWEAR',         outfitName: 'Racewear',        charId: 'admirevega',   charName: 'ADMIRE VEGA',    url: 'assets/models/admire_vega_race.glb?v=anim32' },
-      naritatoproadRace: { label: 'NARITA TOP ROAD • RACEWEAR',     outfitName: 'Racewear',        charId: 'naritatoproad',charName: 'NARITA TOP ROAD',url: 'assets/models/narita_top_road_race.glb?v=anim32' },
-      mejiroardanRace:   { label: 'MEJIRO ARDAN • RACEWEAR',        outfitName: 'Racewear',        charId: 'mejiroardan',  charName: 'MEJIRO ARDAN',   url: 'assets/models/mejiro_ardan_race.glb?v=anim32' },
-      mejirodoberRace:   { label: 'MEJIRO DOBER • RACEWEAR',        outfitName: 'Racewear',        charId: 'mejirodober',  charName: 'MEJIRO DOBER',   url: 'assets/models/mejiro_dober_race.glb?v=anim32' },
-      chronogenesisRace: { label: 'CHRONO GENESIS • RACEWEAR',      outfitName: 'Racewear',        charId: 'chronogenesis',charName: 'CHRONO GENESIS', url: 'assets/models/chrono_genesis_race.glb?v=anim32' },
-      specialweekOrigRace:{ label: 'SPECIAL WEEK • RACEWEAR',       outfitName: 'Racewear',        charId: 'specialweek',  charName: 'SPECIAL WEEK',   url: 'assets/models/special_week_orig_race.glb?v=anim59' },
-      specialweekSummer: { label: 'SPECIAL WEEK • SUMMER',          outfitName: 'Summer Swimsuit', charId: 'specialweek',  charName: 'SPECIAL WEEK',   url: 'assets/models/special_week_summer.glb?v=anim59' },
-      mcqueenSummer:     { label: 'MEJIRO MCQUEEN • SUMMER',        outfitName: 'Summer Swimsuit', charId: 'mcqueen',      charName: 'MEJIRO MCQUEEN', url: 'assets/models/mejiro_mcqueen_summer.glb?v=anim73' },
-      daiwascarletXmas:  { label: 'DAIWA SCARLET • CHRISTMAS',      outfitName: 'Christmas',       charId: 'daiwascarlet', charName: 'DAIWA SCARLET',  url: 'assets/models/daiwa_scarlet_christmas.glb?v=anim37' },
-      maruzenskySummer:  { label: 'MARUZENSKY • SUMMER',            outfitName: 'Summer Swimsuit', charId: 'maruzensky',   charName: 'MARUZENSKY',     url: 'assets/models/maruzensky_summer.glb?v=anim37' },
-      currenchanWedding: { label: 'CURREN CHAN • WEDDING',          outfitName: 'Wedding Dress',   charId: 'currenchan',   charName: 'CURREN CHAN',    url: 'assets/models/curren_chan_wedding.glb?v=anim33' },
-      orfevreRace:       { label: 'ORFEVRE • RACEWEAR',             outfitName: 'Racewear',        charId: 'orfevre',      charName: 'ORFEVRE',        url: 'assets/models/orfevre_race.glb?v=anim33' },
-      stillinloveRace:   { label: 'STILL IN LOVE • RACEWEAR',       outfitName: 'Racewear',        charId: 'stillinlove',  charName: 'STILL IN LOVE',  url: 'assets/models/still_in_love_race.glb?v=anim33' },
-      supercreekRace:    { label: 'SUPER CREEK • RACEWEAR',         outfitName: 'Racewear',        charId: 'supercreek',   charName: 'SUPER CREEK',    url: 'assets/models/super_creek_race.glb?v=anim33' },
-      supercreekHallow:  { label: 'SUPER CREEK • HALLOWEEN',        outfitName: 'Halloween Mummy', charId: 'supercreek',   charName: 'SUPER CREEK',    url: 'assets/models/super_creek_halloween.glb?v=anim33' },
-      mihonobourbonRace: { label: 'MIHONO BOURBON • RACEWEAR',      outfitName: 'Racewear',        charId: 'mihonobourbon',charName: 'MIHONO BOURBON', url: 'assets/models/mihono_bourbon_race.glb?v=anim33' },
-      mayanotopgunHall:  { label: 'MAYANO TOP GUN • HALLOWEEN',     outfitName: 'Halloween',       charId: 'mayanotopgun', charName: 'MAYANO TOP GUN', url: 'assets/models/mayano_top_gun_halloween.glb?v=anim33' },
-      bakushinRace:      { label: 'SAKURA BAKUSHIN O • RACEWEAR',   outfitName: 'Racewear',        charId: 'sakurabakushino',charName: 'SAKURA BAKUSHIN O', url: 'assets/models/sakura_bakushin_o_race.glb?v=anim33' },
-      bakushinAlt:       { label: 'SAKURA BAKUSHIN O • ALT',        outfitName: 'Alt • Festival',  charId: 'sakurabakushino',charName: 'SAKURA BAKUSHIN O', url: 'assets/models/sakura_bakushin_o_alt.glb?v=anim33' },
-      taninogimletRace:  { label: 'TANINO GIMLET • RACEWEAR',       outfitName: 'Racewear',        charId: 'taninogimlet', charName: 'TANINO GIMLET',  url: 'assets/models/tanino_gimlet_race.glb?v=anim33' },
-      vodkaRace:         { label: 'VODKA • RACEWEAR',               outfitName: 'Racewear',        charId: 'vodka',        charName: 'VODKA',          url: 'assets/models/vodka_race.glb?v=anim33' },
-      vodkaXmas:         { label: 'VODKA • CHRISTMAS',              outfitName: 'Christmas',       charId: 'vodka',        charName: 'VODKA',          url: 'assets/models/vodka_christmas.glb?v=anim33' },
-      vodkaCasual:       { label: 'VODKA • CASUAL',                 outfitName: 'Casual',          charId: 'vodka',        charName: 'VODKA',          url: 'assets/models/vodka_casual.glb?v=anim33' },
-      vivlosRace:        { label: 'VIVLOS • RACEWEAR',              outfitName: 'Racewear',        charId: 'vivlos',       charName: 'VIVLOS',         url: 'assets/models/vivlos_race.glb?v=anim33' },
-      vivlosSummer:      { label: 'VIVLOS • SUMMER',                outfitName: 'Summer Swimsuit', charId: 'vivlos',       charName: 'VIVLOS',         url: 'assets/models/vivlos_summer.glb?v=anim33' },
-      verxinaRace:       { label: 'VERXINA • RACEWEAR',             outfitName: 'Racewear',        charId: 'verxina',      charName: 'VERXINA',        url: 'assets/models/verxina_race.glb?v=anim33' },
-      verxinaCasual:     { label: 'VERXINA • CASUAL',               outfitName: 'Casual',          charId: 'verxina',      charName: 'VERXINA',        url: 'assets/models/verxina_casual.glb?v=anim33' },
-      winningticketRace: { label: 'WINNING TICKET • RACEWEAR',      outfitName: 'Racewear',        charId: 'winningticket',charName: 'WINING TICKET',  url: 'assets/models/winning_ticket_race.glb?v=anim33' },
-      winningticketSteam:{ label: 'WINNING TICKET • STEAMPUNK',     outfitName: 'Steampunk',       charId: 'winningticket',charName: 'WINING TICKET',  url: 'assets/models/winning_ticket_steampunk.glb?v=anim33' },
-      mcqueenAnime:      { label: 'MEJIRO MCQUEEN • ANIME',         outfitName: 'Anime Collab',    charId: 'mcqueen',      charName: 'MEJIRO MCQUEEN', url: 'assets/models/mejiro_mcqueen_anime.glb?v=anim73' },
-      tmoperaoNewYear:   { label: 'T.M. OPERA O • NEW YEAR',        outfitName: 'New Year',        charId: 'tmoperao',     charName: 'T.M OPERA O',    url: 'assets/models/tm_opera_o_new_year.glb?v=anim37' },
-      haruuraraNewYear:  { label: 'HARU URARA • NEW YEAR',          outfitName: 'New Year',        charId: 'haruurara',    charName: 'HARU URARA',     url: 'assets/models/haru_urara_new_year.glb?v=anim37' },
-      maruzenskyNewYear: { label: 'MARUZENSKY • NEW YEAR',          outfitName: 'New Year',        charId: 'maruzensky',   charName: 'MARUZENSKY',     url: 'assets/models/maruzensky_new_year.glb?v=anim37' },
-      grasswonderNewYear:{ label: 'GRASS WONDER • NEW YEAR',        outfitName: 'New Year',        charId: 'grasswonder',  charName: 'GRASS WONDER',   url: 'assets/models/grass_wonder_new_year.glb?v=anim37' },
-      nicenatureCheer:   { label: 'NICE NATURE • CHEERLEADER',      outfitName: 'Cheerleader',     charId: 'nicenature',   charName: 'NICE NATURE',    url: 'assets/models/nice_nature_cheerleader.glb?v=anim37' },
-      nicenatureNewYear: { label: 'NICE NATURE • NEW YEAR',         outfitName: 'New Year',        charId: 'nicenature',   charName: 'NICE NATURE',    url: 'assets/models/nice_nature_new_year.glb?v=anim37' },
-      tamamocrossFest:   { label: 'TAMAMO CROSS • FESTIVAL',        outfitName: 'Festival',        charId: 'tamamocross',  charName: 'TAMAMO CROSS',   url: 'assets/models/tamamo_cross_festival.glb?v=anim37' },
-      duramenteHallow:   { label: 'DURAMENTE • HALLOWEEN',          outfitName: 'Halloween',       charId: 'duramente',    charName: 'DURAMENTE',      url: 'assets/models/duramente_halloween.glb?v=anim37' },
-      junglepocketCheer: { label: 'JUNGLE POCKET • CHEERLEADER',    outfitName: 'Cheerleader',     charId: 'junglepocket', charName: 'JUNGLE POCKET',  url: 'assets/models/jungle_pocket_cheerleader.glb?v=anim37' },
-      eishinflashSummer: { label: 'EISHIN FLASH • SUMMER',          outfitName: 'Summer Swimsuit', charId: 'eishinflash',  charName: 'EISHIN FLASH',   url: 'assets/models/eishin_flash_summer.glb?v=anim37' },
-      eishinflashVal:    { label: 'EISHIN FLASH • VALENTINE',       outfitName: 'Valentine',       charId: 'eishinflash',  charName: 'EISHIN FLASH',   url: 'assets/models/eishin_flash_valentines.glb?v=anim37' },
-      seiunskySummer:    { label: 'SEIUN SKY • SUMMER',             outfitName: 'Summer Swimsuit', charId: 'seiunsky',     charName: 'SEIUN SKY',      url: 'assets/models/seiun_sky_summer.glb?v=anim37' },
-      seiunskyBallroom:  { label: 'SEIUN SKY • BALLROOM',           outfitName: 'Ballroom',        charId: 'seiunsky',     charName: 'SEIUN SKY',      url: 'assets/models/seiun_sky_ballroom.glb?v=anim37' },
-      mamboSports:       { label: 'MATIKANETANNHAUSER • SPORTS',    outfitName: 'Sports Festival', charId: 'mambo',        charName: 'MATIKANE TANHAUSER', url: 'assets/models/matikanetannhauser_sports_festival.glb?v=anim34' },
-      astonmachanVal:    { label: 'ASTON MACHAN • VALENTINE',       outfitName: 'Valentine',       charId: 'astonmachan',  charName: 'ASTON MACHAN',   url: 'assets/models/aston_machan_valentine.glb?v=anim34' },
-      twinturboTrack:    { label: 'TWIN TURBO • TRACKSUIT',         outfitName: 'Tracksuit',       charId: 'twinturbo',    charName: 'TWIN TURBO',     url: 'assets/models/twin_turbo_tracksuit.glb?v=anim34' },
-      agnesdigitalHall:  { label: 'AGNES DIGITAL • HALLOWEEN',      outfitName: 'Halloween',       charId: 'agnesdigital', charName: 'AGNES DIGITAL',  url: 'assets/models/agnes_digital_halloween.glb?v=anim34' },
-      biwahayahideXmas:  { label: 'BIWA HAYAHIDE • CHRISTMAS',      outfitName: 'Christmas',       charId: 'biwahayahide', charName: 'BIWA HAYAHIDE',  url: 'assets/models/biwa_hayahide_christmas.glb?v=anim34' },
-      naritataishinSteam:{ label: 'NARITA TAISHIN • STEAMPUNK',     outfitName: 'Steampunk',       charId: 'naritataishin',charName: 'NARITA TAISHIN', url: 'assets/models/narita_taishin_steampunk.glb?v=anim34' },
-      airgrooveHallow:   { label: 'AIR GROOVE • HALLOWEEN',         outfitName: 'Halloween',       charId: 'airgroove',    charName: 'AIR GROOVE',     url: 'assets/models/air_groove_halloween.glb?v=anim34' },
-      taikishuttleVal:   { label: 'TAIKI SHUTTLE • VALENTINE',      outfitName: 'Valentine',       charId: 'taikishuttle', charName: 'TAIKI SHUTTLE',  url: 'assets/models/taiki_shuttle_valentine.glb?v=anim34' },
-      finemotionWedding: { label: 'FINE MOTION • WEDDING',          outfitName: 'Wedding Dress',   charId: 'finemotion',   charName: 'FINE MOTION',    url: 'assets/models/fine_motion_wedding.glb?v=anim34' },
-      goldcityFest:      { label: 'GOLD CITY • FESTIVAL',           outfitName: 'Festival',        charId: 'goldcity',     charName: 'GOLD CITY',      url: 'assets/models/gold_city_festival.glb?v=anim34' },
-      hishiamazonWedding:{ label: 'HISHI AMAZON • WEDDING',         outfitName: 'Wedding Dress',   charId: 'hishiamazon',  charName: 'HISHI AMAZON',   url: 'assets/models/hishi_amazon_wedding.glb?v=anim34' },
-      symbolikrissHallow:{ label: 'SYMBOLI KRIS S • HALLOWEEN',     outfitName: 'Halloween',       charId: 'symbolikriss', charName: 'SYMBOLI KRIS S', url: 'assets/models/symboli_kris_s_halloween.glb?v=anim34' },
-      admirevegaWedding: { label: 'ADMIRE VEGA • WEDDING',          outfitName: 'Wedding Dress',   charId: 'admirevega',   charName: 'ADMIRE VEGA',    url: 'assets/models/admire_vega_wedding.glb?v=anim34' },
-      naritatoproadXmas: { label: 'NARITA TOP ROAD • CHRISTMAS',    outfitName: 'Christmas',       charId: 'naritatoproad',charName: 'NARITA TOP ROAD',url: 'assets/models/narita_top_road_christmas.glb?v=anim34' },
-      mejiroardanBall:   { label: 'MEJIRO ARDAN • BALLROOM',        outfitName: 'Ballroom',        charId: 'mejiroardan',  charName: 'MEJIRO ARDAN',   url: 'assets/models/mejiro_ardan_ballroom.glb?v=anim34' },
-      specialweekCasual: { label: 'SPECIAL WEEK • CASUAL',          outfitName: 'Casual',          charId: 'specialweek',  charName: 'SPECIAL WEEK',   url: 'assets/models/special_week_casual.glb?v=anim59' },
-      mcqueenCasual:     { label: 'MEJIRO MCQUEEN • CASUAL',        outfitName: 'Casual',          charId: 'mcqueen',      charName: 'MEJIRO MCQUEEN', url: 'assets/models/mejiro_mcqueen_casual.glb?v=anim73' },
-      daiwascarletCasual:{ label: 'DAIWA SCARLET • CASUAL',         outfitName: 'Casual',          charId: 'daiwascarlet', charName: 'DAIWA SCARLET',  url: 'assets/models/daiwa_scarlet_casual.glb?v=anim37' },
-      tmoperaoCasual:    { label: 'T.M. OPERA O • CASUAL',          outfitName: 'Casual',          charId: 'tmoperao',     charName: 'T.M OPERA O',    url: 'assets/models/tm_opera_o_casual.glb?v=anim37' },
-      haruuraraCasual:   { label: 'HARU URARA • CASUAL',            outfitName: 'Casual',          charId: 'haruurara',    charName: 'HARU URARA',     url: 'assets/models/haru_urara_casual.glb?v=anim37' },
-      gentildonnaCasual: { label: 'GENTILDONNA • CASUAL',           outfitName: 'Casual',          charId: 'gentildonna',  charName: 'GENTILDONNA',    url: 'assets/models/gentildonna_casual.glb?v=anim68' },
-      maruzenskyCasual:  { label: 'MARUZENSKY • CASUAL',            outfitName: 'Casual',          charId: 'maruzensky',   charName: 'MARUZENSKY',     url: 'assets/models/maruzensky_casual.glb?v=anim37' },
-      grasswonderCasual: { label: 'GRASS WONDER • CASUAL',          outfitName: 'Casual',          charId: 'grasswonder',  charName: 'GRASS WONDER',   url: 'assets/models/grass_wonder_casual.glb?v=anim37' },
-      elcondorpasaCasual:{ label: 'EL CONDOR PASA • CASUAL',        outfitName: 'Casual',          charId: 'elcondorpasa', charName: 'EL CONDOR PASA', url: 'assets/models/el_condor_pasa_casual.glb?v=anim37' },
-      nicenatureCasual:  { label: 'NICE NATURE • CASUAL',           outfitName: 'Casual',          charId: 'nicenature',   charName: 'NICE NATURE',    url: 'assets/models/nice_nature_casual.glb?v=anim37' },
-      naritabrianCasual: { label: 'NARITA BRIAN • CASUAL',          outfitName: 'Casual',          charId: 'naritabrian',  charName: 'NARITA BRIAN',   url: 'assets/models/narita_brian_casual.glb?v=anim37' },
-      tamamocrossCasual: { label: 'TAMAMO CROSS • CASUAL',          outfitName: 'Casual',          charId: 'tamamocross',  charName: 'TAMAMO CROSS',   url: 'assets/models/tamamo_cross_casual.glb?v=anim37' },
-      duramenteCasual:   { label: 'DURAMENTE • CASUAL',             outfitName: 'Casual',          charId: 'duramente',    charName: 'DURAMENTE',      url: 'assets/models/duramente_casual.glb?v=anim37' },
-      junglepocketCasual:{ label: 'JUNGLE POCKET • CASUAL',         outfitName: 'Casual',          charId: 'junglepocket', charName: 'JUNGLE POCKET',  url: 'assets/models/jungle_pocket_casual.glb?v=anim37' },
-      eishinflashCasual: { label: 'EISHIN FLASH • CASUAL',          outfitName: 'Casual',          charId: 'eishinflash',  charName: 'EISHIN FLASH',   url: 'assets/models/eishin_flash_casual.glb?v=anim37' },
-      seiunskyCasual:    { label: 'SEIUN SKY • CASUAL',             outfitName: 'Casual',          charId: 'seiunsky',     charName: 'SEIUN SKY',      url: 'assets/models/seiun_sky_casual.glb?v=anim37' },
-      mamboCasual:       { label: 'MATIKANETANNHAUSER • CASUAL',    outfitName: 'Casual',          charId: 'mambo',        charName: 'MATIKANE TANHAUSER', url: 'assets/models/matikanetannhauser_casual.glb?v=anim35' },
-      currenchanCasual:  { label: 'CURREN CHAN • CASUAL',           outfitName: 'Casual',          charId: 'currenchan',   charName: 'CURREN CHAN',    url: 'assets/models/curren_chan_casual.glb?v=anim35' },
-      vivlosCasual:      { label: 'VIVLOS • CASUAL',                outfitName: 'Casual',          charId: 'vivlos',       charName: 'VIVLOS',         url: 'assets/models/vivlos_casual.glb?v=anim35' },
-      meishodotoCasual:  { label: 'MEISHO DOTO • CASUAL',           outfitName: 'Casual',          charId: 'meishodoto',   charName: 'MEISHO DOTO',    url: 'assets/models/meisho_doto_casual.glb?v=anim35' },
-      astonmachanCasual: { label: 'ASTON MACHAN • CASUAL',          outfitName: 'Casual',          charId: 'astonmachan',  charName: 'ASTON MACHAN',   url: 'assets/models/aston_machan_casual.glb?v=anim36' },
-      twinturboCasual:   { label: 'TWIN TURBO • CASUAL',            outfitName: 'Casual',          charId: 'twinturbo',    charName: 'TWIN TURBO',     url: 'assets/models/twin_turbo_casual.glb?v=anim36' },
-      agnesdigitalCasual:{ label: 'AGNES DIGITAL • CASUAL',         outfitName: 'Casual',          charId: 'agnesdigital', charName: 'AGNES DIGITAL',  url: 'assets/models/agnes_digital_casual.glb?v=anim36' },
-      biwahayahideCasual:{ label: 'BIWA HAYAHIDE • CASUAL',         outfitName: 'Casual',          charId: 'biwahayahide', charName: 'BIWA HAYAHIDE',  url: 'assets/models/biwa_hayahide_casual.glb?v=anim36' },
-      naritataishinCasual:{ label: 'NARITA TAISHIN • CASUAL',       outfitName: 'Casual',          charId: 'naritataishin',charName: 'NARITA TAISHIN', url: 'assets/models/narita_taishin_casual.glb?v=anim36' },
-      airgrooveCasual:   { label: 'AIR GROOVE • CASUAL',            outfitName: 'Casual',          charId: 'airgroove',    charName: 'AIR GROOVE',     url: 'assets/models/air_groove_casual.glb?v=anim36' },
-      taikishuttleCasual:{ label: 'TAIKI SHUTTLE • CASUAL',         outfitName: 'Casual',          charId: 'taikishuttle', charName: 'TAIKI SHUTTLE',  url: 'assets/models/taiki_shuttle_casual.glb?v=anim36' },
-      finemotionCasual:  { label: 'FINE MOTION • CASUAL',           outfitName: 'Casual',          charId: 'finemotion',   charName: 'FINE MOTION',    url: 'assets/models/fine_motion_casual.glb?v=anim36' },
-      goldcityCasual:    { label: 'GOLD CITY • CASUAL',             outfitName: 'Casual',          charId: 'goldcity',     charName: 'GOLD CITY',      url: 'assets/models/gold_city_casual.glb?v=anim36' },
-      hishiamazonCasual: { label: 'HISHI AMAZON • CASUAL',          outfitName: 'Casual',          charId: 'hishiamazon',  charName: 'HISHI AMAZON',   url: 'assets/models/hishi_amazon_casual.glb?v=anim36' },
-      mrcbCasual:        { label: 'MR. C.B. • CASUAL',              outfitName: 'Casual',          charId: 'mrcb',         charName: 'MR C.B.',        url: 'assets/models/mr_cb_casual.glb?v=anim36' },
-      symbolikrissCasual:{ label: 'SYMBOLI KRIS S • CASUAL',        outfitName: 'Casual',          charId: 'symbolikriss', charName: 'SYMBOLI KRIS S', url: 'assets/models/symboli_kris_s_casual.glb?v=anim36' },
-      admirevegaCasual:  { label: 'ADMIRE VEGA • CASUAL',           outfitName: 'Casual',          charId: 'admirevega',   charName: 'ADMIRE VEGA',    url: 'assets/models/admire_vega_casual.glb?v=anim36' },
-      mejiroardanCasual: { label: 'MEJIRO ARDAN • CASUAL',          outfitName: 'Casual',          charId: 'mejiroardan',  charName: 'MEJIRO ARDAN',   url: 'assets/models/mejiro_ardan_casual.glb?v=anim36' },
-      mejirodoberCasual: { label: 'MEJIRO DOBER • CASUAL',          outfitName: 'Casual',          charId: 'mejirodober',  charName: 'MEJIRO DOBER',   url: 'assets/models/mejiro_dober_casual.glb?v=anim36' },
-      chronogenesisCasual:{ label: 'CHRONO GENESIS • CASUAL',       outfitName: 'Casual',          charId: 'chronogenesis',charName: 'CHRONO GENESIS', url: 'assets/models/chrono_genesis_casual.glb?v=anim36' },
-      winningticketCasual:{ label: 'WINNING TICKET • CASUAL',       outfitName: 'Casual',          charId: 'winningticket',charName: 'WINING TICKET',  url: 'assets/models/winning_ticket_casual.glb?v=anim36' }
+      chevalRace:        { label: 'CHEVAL GRAND • RACEWEAR',        outfitName: 'Racewear',        charId: 'cheval',       charName: 'CHEVAL GRAND',   url: 'assets/models/cheval_grand_race.glb?v=v65cheval' },
+      chevalCasual:      { label: 'CHEVAL GRAND • CASUAL',          outfitName: 'Casual',          charId: 'cheval',       charName: 'CHEVAL GRAND',   url: 'assets/models/cheval_grand_casual.glb?v=v65cheval' },
+      chevalSummer:      { label: 'CHEVAL GRAND • SUMMER',          outfitName: 'Summer Swimsuit', charId: 'cheval',       charName: 'CHEVAL GRAND',   url: 'assets/models/cheval_grand_summer.glb?v=v65cheval' },
+      tachyonRace:       { label: 'AGNES TACHYON • RACEWEAR',       outfitName: 'Racewear',        charId: 'tachyon',      charName: 'AGNES TACHYON',  url: 'assets/models/tachyon_race.glb?v=loopfix1' },
+      tachyonSigma:      { label: 'AGNES TACHYON • SIGMA',          outfitName: 'Alt • Sigma',     charId: 'tachyon',      charName: 'AGNES TACHYON',  url: 'assets/models/tachyon_sigma.glb?v=loopfix1' },
+      tachyonSummer:     { label: 'AGNES TACHYON • SUMMER',         outfitName: 'Summer Lab',      charId: 'tachyon',      charName: 'AGNES TACHYON',  url: 'assets/models/tachyon_summer.glb?v=loopfix1' },
+      tachyonCasual:     { label: 'AGNES TACHYON • CASUAL',         outfitName: 'Casual',          charId: 'tachyon',      charName: 'AGNES TACHYON',  url: 'assets/models/tachyon_casual.glb?v=loopfix1' },
+      cafeRace:          { label: 'MANHATTAN CAFE • RACEWEAR',      outfitName: 'Racewear',        charId: 'cafe',         charName: 'MANHATTAN CAFE', url: 'assets/models/cafe_race.glb?v=loopfix1' },
+      cafeValentine:     { label: 'MANHATTAN CAFE • VALENTINE',     outfitName: 'Willow-Green',    charId: 'cafe',         charName: 'MANHATTAN CAFE', url: 'assets/models/cafe_valentine.glb?v=loopfix1' },
+      cafeWedding:       { label: 'MANHATTAN CAFE • ETHEREAL ROSE', outfitName: 'Ethereal Rose',   charId: 'cafe',         charName: 'MANHATTAN CAFE', url: 'assets/models/cafe_wedding.glb?v=loopfix1' },
+      cafeCasual:        { label: 'MANHATTAN CAFE • CASUAL',        outfitName: 'Casual',          charId: 'cafe',         charName: 'MANHATTAN CAFE', url: 'assets/models/cafe_casual.glb?v=loopfix1' },
+      almondRace:        { label: 'ALMOND EYE • RACEWEAR',          outfitName: 'Racewear',        charId: 'almond',       charName: 'ALMOND EYE',     url: 'assets/models/almond_eye_race.glb?v=loopfix1' },
+      almondCasual:      { label: 'ALMOND EYE • CASUAL',            outfitName: 'Casual',          charId: 'almond',       charName: 'ALMOND EYE',     url: 'assets/models/almond_eye_casual.glb?v=loopfix2' },
+      dreamRace:         { label: 'DREAM JOURNEY • RACEWEAR',       outfitName: 'Racewear',        charId: 'dream',        charName: 'DREAM JOURNEY',  url: 'assets/models/dream_journey_race.glb?v=loopfix1' },
+      dreamCasual:       { label: 'DREAM JOURNEY • CASUAL',         outfitName: 'Casual',          charId: 'dream',        charName: 'DREAM JOURNEY',  url: 'assets/models/dream_journey_casual.glb?v=loopfix1' },
+      dreamXmas:         { label: 'DREAM JOURNEY • CHRISTMAS',      outfitName: 'Christmas',       charId: 'dream',        charName: 'DREAM JOURNEY',  url: 'assets/models/dream_journey_xmas.glb?v=loopfix1' },
+      oguriRace:         { label: 'OGURI CAP • RACEWEAR',           outfitName: 'Racewear',        charId: 'oguri',        charName: 'OGURI CAP',      url: 'assets/models/oguri_cap_race.glb?v=loopfix1' },
+      oguriAnime:        { label: 'OGURI CAP • CINDERELLA GRAY',    outfitName: 'Cinderella Gray', charId: 'oguri',        charName: 'OGURI CAP',      url: 'assets/models/oguri_cap_anime.glb?v=loopfix1' },
+      oguriCasual:       { label: 'OGURI CAP • CASUAL',             outfitName: 'Casual',          charId: 'oguri',        charName: 'OGURI CAP',      url: 'assets/models/oguri_cap_casual.glb?v=loopfix1' },
+      oguriXmas:         { label: 'OGURI CAP • CHRISTMAS',          outfitName: 'Christmas',       charId: 'oguri',        charName: 'OGURI CAP',      url: 'assets/models/oguri_cap_christmas.glb?v=loopfix1' },
+      teioRace:          { label: 'TOKAI TEIO • RACEWEAR',          outfitName: 'Racewear',        charId: 'teio',         charName: 'TOKAI TEIO',     url: 'assets/models/tokai_teio_race.glb?v=loopfix1' },
+      teioAnime:         { label: 'TOKAI TEIO • ANIME',             outfitName: 'Anime Collab',    charId: 'teio',         charName: 'TOKAI TEIO',     url: 'assets/models/tokai_teio_anime.glb?v=loopfix1' },
+      teioCasual:        { label: 'TOKAI TEIO • CASUAL',            outfitName: 'Casual',          charId: 'teio',         charName: 'TOKAI TEIO',     url: 'assets/models/tokai_teio_casual.glb?v=loopfix1' },
+      teioFestival:      { label: 'TOKAI TEIO • FESTIVAL',          outfitName: 'Festival',        charId: 'teio',         charName: 'TOKAI TEIO',     url: 'assets/models/tokai_teio_festival.glb?v=loopfix1' },
+      suzukaRace:        { label: 'SILENCE SUZUKA • RACEWEAR',      outfitName: 'Racewear',        charId: 'suzuka',       charName: 'SILENCE SUZUKA', url: 'assets/models/silence_suzuka_race.glb?v=v6suzuka' },
+      suzukaCasual:      { label: 'SILENCE SUZUKA • CASUAL',        outfitName: 'Casual',          charId: 'suzuka',       charName: 'SILENCE SUZUKA', url: 'assets/models/silence_suzuka_casual.glb?v=v6suzuka' },
+      suzukaSummer:      { label: 'SILENCE SUZUKA • SUMMER',        outfitName: 'Summer Swimsuit', charId: 'suzuka',       charName: 'SILENCE SUZUKA', url: 'assets/models/silence_suzuka_summer.glb?v=v6suzuka' },
+      goldshipRace:      { label: 'GOLD SHIP • RACEWEAR',           outfitName: 'Racewear',        charId: 'goldship',     charName: 'GOLD SHIP',      url: 'assets/models/gold_ship_race.glb?v=v65golshi' },
+      goldshipCasual:    { label: 'GOLD SHIP • CASUAL',             outfitName: 'Casual',          charId: 'goldship',     charName: 'GOLD SHIP',      url: 'assets/models/gold_ship_casual.glb?v=v65golshi' },
+      goldshipSummer:    { label: 'GOLD SHIP • SUMMER',             outfitName: 'Summer Swimsuit', charId: 'goldship',     charName: 'GOLD SHIP',      url: 'assets/models/gold_ship_summer.glb?v=v65golshi' },
+      goldshipLarc:      { label: 'GOLD SHIP • PROJECT L\'ARC',     outfitName: 'Project L\'Arc',  charId: 'goldship',     charName: 'GOLD SHIP',      url: 'assets/models/gold_ship_larc.glb?v=v65golshi' },
+      goldshipKfc:       { label: 'GOLD SHIP • KFC COLLAB',         outfitName: 'KFC Collab',      charId: 'goldship',     charName: 'GOLD SHIP',      url: 'assets/models/gold_ship_kfc.glb?v=v65golshi' },
+      foreveryoungRace:  { label: 'FOREVER YOUNG • RACEWEAR',       outfitName: 'Racewear',        charId: 'foreveryoung', charName: 'FOREVER YOUNG',  url: 'assets/models/forever_young_race.glb?v=loopfix1' },
+      fujiRace:          { label: 'FUJI KISEKI • RACEWEAR',         outfitName: 'Racewear',        charId: 'fujikiseki',   charName: 'FUJI KISEKI',    url: 'assets/models/fuji_kiseki_race.glb?v=v65fuji' },
+      fujiCasual:        { label: 'FUJI KISEKI • CASUAL',           outfitName: 'Casual',          charId: 'fujikiseki',   charName: 'FUJI KISEKI',    url: 'assets/models/fuji_kiseki_casual.glb?v=v65fuji' },
+      fujiBallroom:      { label: 'FUJI KISEKI • BALLROOM',         outfitName: 'Ballroom',        charId: 'fujikiseki',   charName: 'FUJI KISEKI',    url: 'assets/models/fuji_kiseki_ballroom.glb?v=v65fuji' },
+      fujiCheer:         { label: 'FUJI KISEKI • CHEERLEADER',      outfitName: 'Cheerleader',     charId: 'fujikiseki',   charName: 'FUJI KISEKI',    url: 'assets/models/fuji_kiseki_cheerleader.glb?v=v65fuji' },
+      kitasanRace:       { label: 'KITASAN BLACK • RACEWEAR',       outfitName: 'Racewear',        charId: 'kitasan',      charName: 'KITASAN BLACK',  url: 'assets/models/kitasan_black_race.glb?v=loopfix1' },
+      kitasanAnime:      { label: 'KITASAN BLACK • ANIME',          outfitName: 'Anime Collab',    charId: 'kitasan',      charName: 'KITASAN BLACK',  url: 'assets/models/kitasan_black_anime.glb?v=loopfix1' },
+      kitasanCasual:     { label: 'KITASAN BLACK • CASUAL',         outfitName: 'Casual',          charId: 'kitasan',      charName: 'KITASAN BLACK',  url: 'assets/models/kitasan_black_casual.glb?v=loopfix1' },
+      kitasanNewYear:    { label: 'KITASAN BLACK • NEW YEAR',       outfitName: 'New Year',        charId: 'kitasan',      charName: 'KITASAN BLACK',  url: 'assets/models/kitasan_black_new_year.glb?v=loopfix1' },
+      riceRace:          { label: 'RICE SHOWER • RACEWEAR',         outfitName: 'Racewear',        charId: 'riceshower',   charName: 'RICE SHOWER',    url: 'assets/models/rice_shower_race.glb?v=loopfix1' },
+      riceCasual:        { label: 'RICE SHOWER • CASUAL',           outfitName: 'Casual',          charId: 'riceshower',   charName: 'RICE SHOWER',    url: 'assets/models/rice_shower_casual.glb?v=loopfix1' },
+      riceHalloween:     { label: 'RICE SHOWER • HALLOWEEN',        outfitName: 'Halloween',       charId: 'riceshower',   charName: 'RICE SHOWER',    url: 'assets/models/rice_shower_halloween.glb?v=loopfix1' },
+      riceFestival:      { label: 'RICE SHOWER • FOOD FESTIVAL',    outfitName: 'Food Festival',   charId: 'riceshower',   charName: 'RICE SHOWER',    url: 'assets/models/rice_shower_festival.glb?v=loopfix1' },
+      satonoRace:        { label: 'SATONO DIAMOND • RACEWEAR',      outfitName: 'Racewear',        charId: 'satono',       charName: 'SATONO DIAMOND', url: 'assets/models/satono_diamond_race.glb?v=loopfix1' },
+      satonoCasual:      { label: 'SATONO DIAMOND • CASUAL',        outfitName: 'Casual',          charId: 'satono',       charName: 'SATONO DIAMOND', url: 'assets/models/satono_diamond_casual.glb?v=loopfix1' },
+      satonoNewYear:     { label: 'SATONO DIAMOND • NEW YEAR',      outfitName: 'New Year',        charId: 'satono',       charName: 'SATONO DIAMOND', url: 'assets/models/satono_diamond_new_year.glb?v=loopfix1' },
+      satonoLarc:        { label: 'SATONO DIAMOND • PROJECT L\'ARC', outfitName: 'Project L\'Arc', charId: 'satono',       charName: 'SATONO DIAMOND', url: 'assets/models/satono_diamond_larc.glb?v=loopfix1' },
+      staygoldRace:      { label: 'STAY GOLD • RACEWEAR',           outfitName: 'Racewear',        charId: 'staygold',     charName: 'STAY GOLD',      url: 'assets/models/stay_gold_race.glb?v=loopfix1' },
+      staygoldCasual:    { label: 'STAY GOLD • CASUAL',             outfitName: 'Casual',          charId: 'staygold',     charName: 'STAY GOLD',      url: 'assets/models/stay_gold_casual.glb?v=loopfix1' },
+      rudolfRace:        { label: 'SYMBOLI RUDOLF • RACEWEAR',      outfitName: 'Racewear',        charId: 'rudolf',       charName: 'SYMBOLI RUDOLF', url: 'assets/models/symboli_rudolf_race.glb?v=v65rudolf' },
+      rudolfCasual:      { label: 'SYMBOLI RUDOLF • CASUAL',        outfitName: 'Casual',          charId: 'rudolf',       charName: 'SYMBOLI RUDOLF', url: 'assets/models/symboli_rudolf_casual.glb?v=v65rudolf2' },
+      rudolfFestival:    { label: 'SYMBOLI RUDOLF • FESTIVAL',      outfitName: 'Festival',        charId: 'rudolf',       charName: 'SYMBOLI RUDOLF', url: 'assets/models/symboli_rudolf_festival.glb?v=v65rudolf' },
+      rudolfHalloween:   { label: 'SYMBOLI RUDOLF • HALLOWEEN',     outfitName: 'Halloween',       charId: 'rudolf',       charName: 'SYMBOLI RUDOLF', url: 'assets/models/symboli_rudolf_halloween.glb?v=v65rudolf' },
+      specialweekRace:   { label: 'SPECIAL WEEK • COMMANDER ALT',   outfitName: 'Commander Alt',   charId: 'specialweek',  charName: 'SPECIAL WEEK',   url: 'assets/models/special_week_race.glb?v=loopfix1' },
+      mcqueenRace:       { label: 'MEJIRO MCQUEEN • RACEWEAR',      outfitName: 'Racewear',        charId: 'mcqueen',      charName: 'MEJIRO MCQUEEN', url: 'assets/models/mejiro_mcqueen_race.glb?v=loopfix1' },
+      daiwascarletRace:  { label: 'DAIWA SCARLET • RACEWEAR',       outfitName: 'Racewear',        charId: 'daiwascarlet', charName: 'DAIWA SCARLET',  url: 'assets/models/daiwa_scarlet_race.glb?v=loopfix1' },
+      tmoperaoRace:      { label: 'T.M. OPERA O • RACEWEAR',        outfitName: 'Racewear',        charId: 'tmoperao',     charName: 'T.M OPERA O',    url: 'assets/models/tm_opera_o_race.glb?v=loopfix1' },
+      haruuraraRace:     { label: 'HARU URARA • RACEWEAR',          outfitName: 'Racewear',        charId: 'haruurara',    charName: 'HARU URARA',     url: 'assets/models/haru_urara_race.glb?v=loopfix1' },
+      gentildonnaRace:   { label: 'GENTILDONNA • RACEWEAR',         outfitName: 'Racewear',        charId: 'gentildonna',  charName: 'GENTILDONNA',    url: 'assets/models/gentildonna_race.glb?v=loopfix1' },
+      gentildonnaGala:   { label: 'GENTILDONNA • GALA DRESS',       outfitName: 'Gala Dress',      charId: 'gentildonna',  charName: 'GENTILDONNA',    url: 'assets/models/gentildonna_gala.glb?v=loopfix1' },
+      maruzenskyRace:    { label: 'MARUZENSKY • RACEWEAR',          outfitName: 'Racewear',        charId: 'maruzensky',   charName: 'MARUZENSKY',     url: 'assets/models/maruzensky_race.glb?v=v65maru' },
+      grasswonderRace:   { label: 'GRASS WONDER • RACEWEAR',        outfitName: 'Racewear',        charId: 'grasswonder',  charName: 'GRASS WONDER',   url: 'assets/models/grass_wonder_race.glb?v=loopfix1' },
+      elcondorpasaRace:  { label: 'EL CONDOR PASA • RACEWEAR',      outfitName: 'Racewear',        charId: 'elcondorpasa', charName: 'EL CONDOR PASA', url: 'assets/models/el_condor_pasa_race.glb?v=loopfix1' },
+      nicenatureRace:    { label: 'NICE NATURE • RACEWEAR',         outfitName: 'Racewear',        charId: 'nicenature',   charName: 'NICE NATURE',    url: 'assets/models/nice_nature_race.glb?v=loopfix1' },
+      naritabrianRace:   { label: 'NARITA BRIAN • RACEWEAR',        outfitName: 'Racewear',        charId: 'naritabrian',  charName: 'NARITA BRIAN',   url: 'assets/models/narita_brian_race.glb?v=loopfix1' },
+      tamamocrossRace:   { label: 'TAMAMO CROSS • RACEWEAR',        outfitName: 'Racewear',        charId: 'tamamocross',  charName: 'TAMAMO CROSS',   url: 'assets/models/tamamo_cross_race.glb?v=v65tamamo' },
+      duramenteRace:     { label: 'DURAMENTE • RACEWEAR',           outfitName: 'Racewear',        charId: 'duramente',    charName: 'DURAMENTE',      url: 'assets/models/duramente_race.glb?v=loopfix1' },
+      junglepocketRace:  { label: 'JUNGLE POCKET • RACEWEAR',       outfitName: 'Racewear',        charId: 'junglepocket', charName: 'JUNGLE POCKET',  url: 'assets/models/jungle_pocket_race.glb?v=loopfix1' },
+      eishinflashRace:   { label: 'EISHIN FLASH • RACEWEAR',        outfitName: 'Racewear',        charId: 'eishinflash',  charName: 'EISHIN FLASH',   url: 'assets/models/eishin_flash_race.glb?v=loopfix1' },
+      seiunskyRace:      { label: 'SEIUN SKY • RACEWEAR',           outfitName: 'Racewear',        charId: 'seiunsky',     charName: 'SEIUN SKY',      url: 'assets/models/seiun_sky_race.glb?v=loopfix1' },
+      mamboRace:         { label: 'MATIKANETANNHAUSER • RACEWEAR',  outfitName: 'Racewear',        charId: 'mambo',        charName: 'MATIKANE TANHAUSER', url: 'assets/models/matikanetannhauser_race.glb?v=loopfix1' },
+      currenchanRace:    { label: 'CURREN CHAN • RACEWEAR',         outfitName: 'Racewear',        charId: 'currenchan',   charName: 'CURREN CHAN',    url: 'assets/models/curren_chan_race.glb?v=loopfix1' },
+      astonmachanRace:   { label: 'ASTON MACHAN • RACEWEAR',        outfitName: 'Racewear',        charId: 'astonmachan',  charName: 'ASTON MACHAN',   url: 'assets/models/aston_machan_race.glb?v=loopfix1' },
+      twinturboRace:     { label: 'TWIN TURBO • RACEWEAR',          outfitName: 'Racewear',        charId: 'twinturbo',    charName: 'TWIN TURBO',     url: 'assets/models/twin_turbo_race.glb?v=loopfix1' },
+      agnesdigitalRace:  { label: 'AGNES DIGITAL • RACEWEAR',       outfitName: 'Racewear',        charId: 'agnesdigital', charName: 'AGNES DIGITAL',  url: 'assets/models/agnes_digital_race.glb?v=loopfix1' },
+      biwahayahideRace:  { label: 'BIWA HAYAHIDE • RACEWEAR',       outfitName: 'Racewear',        charId: 'biwahayahide', charName: 'BIWA HAYAHIDE',  url: 'assets/models/biwa_hayahide_race.glb?v=loopfix1' },
+      naritataishinRace: { label: 'NARITA TAISHIN • RACEWEAR',      outfitName: 'Racewear',        charId: 'naritataishin',charName: 'NARITA TAISHIN', url: 'assets/models/narita_taishin_race.glb?v=loopfix1' },
+      airgrooveRace:     { label: 'AIR GROOVE • RACEWEAR',          outfitName: 'Racewear',        charId: 'airgroove',    charName: 'AIR GROOVE',     url: 'assets/models/air_groove_race.glb?v=loopfix1' },
+      taikishuttleRace:  { label: 'TAIKI SHUTTLE • RACEWEAR',       outfitName: 'Racewear',        charId: 'taikishuttle', charName: 'TAIKI SHUTTLE',  url: 'assets/models/taiki_shuttle_race.glb?v=loopfix1' },
+      meishodotoRace:    { label: 'MEISHO DOTO • RACEWEAR',         outfitName: 'Racewear',        charId: 'meishodoto',   charName: 'MEISHO DOTO',    url: 'assets/models/meisho_doto_race.glb?v=loopfix1' },
+      finemotionRace:    { label: 'FINE MOTION • RACEWEAR',         outfitName: 'Racewear',        charId: 'finemotion',   charName: 'FINE MOTION',    url: 'assets/models/fine_motion_race.glb?v=v65fm' },
+      goldcityRace:      { label: 'GOLD CITY • RACEWEAR',           outfitName: 'Racewear',        charId: 'goldcity',     charName: 'GOLD CITY',      url: 'assets/models/gold_city_race.glb?v=loopfix1' },
+      hishiamazonRace:   { label: 'HISHI AMAZON • RACEWEAR',        outfitName: 'Racewear',        charId: 'hishiamazon',  charName: 'HISHI AMAZON',   url: 'assets/models/hishi_amazon_race.glb?v=loopfix1' },
+      mrcbRace:          { label: 'MR. C.B. • RACEWEAR',            outfitName: 'Racewear',        charId: 'mrcb',         charName: 'MR C.B.',        url: 'assets/models/mr_cb_race.glb?v=loopfix1' },
+      symbolikrissRace:  { label: 'SYMBOLI KRIS S • RACEWEAR',      outfitName: 'Racewear',        charId: 'symbolikriss', charName: 'SYMBOLI KRIS S', url: 'assets/models/symboli_kris_s_race.glb?v=loopfix1' },
+      admirevegaRace:    { label: 'ADMIRE VEGA • RACEWEAR',         outfitName: 'Racewear',        charId: 'admirevega',   charName: 'ADMIRE VEGA',    url: 'assets/models/admire_vega_race.glb?v=v65ayabe' },
+      naritatoproadRace: { label: 'NARITA TOP ROAD • RACEWEAR',     outfitName: 'Racewear',        charId: 'naritatoproad',charName: 'NARITA TOP ROAD',url: 'assets/models/narita_top_road_race.glb?v=loopfix1' },
+      mejiroardanRace:   { label: 'MEJIRO ARDAN • RACEWEAR',        outfitName: 'Racewear',        charId: 'mejiroardan',  charName: 'MEJIRO ARDAN',   url: 'assets/models/mejiro_ardan_race.glb?v=loopfix1' },
+      mejirodoberRace:   { label: 'MEJIRO DOBER • RACEWEAR',        outfitName: 'Racewear',        charId: 'mejirodober',  charName: 'MEJIRO DOBER',   url: 'assets/models/mejiro_dober_race.glb?v=loopfix1' },
+      chronogenesisRace: { label: 'CHRONO GENESIS • RACEWEAR',      outfitName: 'Racewear',        charId: 'chronogenesis',charName: 'CHRONO GENESIS', url: 'assets/models/chrono_genesis_race.glb?v=loopfix1' },
+      specialweekOrigRace:{ label: 'SPECIAL WEEK • RACEWEAR',       outfitName: 'Racewear',        charId: 'specialweek',  charName: 'SPECIAL WEEK',   url: 'assets/models/special_week_orig_race.glb?v=loopfix1' },
+      specialweekSummer: { label: 'SPECIAL WEEK • SUMMER',          outfitName: 'Summer Swimsuit', charId: 'specialweek',  charName: 'SPECIAL WEEK',   url: 'assets/models/special_week_summer.glb?v=loopfix1' },
+      mcqueenSummer:     { label: 'MEJIRO MCQUEEN • SUMMER',        outfitName: 'Summer Swimsuit', charId: 'mcqueen',      charName: 'MEJIRO MCQUEEN', url: 'assets/models/mejiro_mcqueen_summer.glb?v=loopfix1' },
+      daiwascarletXmas:  { label: 'DAIWA SCARLET • CHRISTMAS',      outfitName: 'Christmas',       charId: 'daiwascarlet', charName: 'DAIWA SCARLET',  url: 'assets/models/daiwa_scarlet_christmas.glb?v=loopfix1' },
+      maruzenskySummer:  { label: 'MARUZENSKY • SUMMER',            outfitName: 'Summer Swimsuit', charId: 'maruzensky',   charName: 'MARUZENSKY',     url: 'assets/models/maruzensky_summer.glb?v=v65maru' },
+      currenchanWedding: { label: 'CURREN CHAN • WEDDING',          outfitName: 'Wedding Dress',   charId: 'currenchan',   charName: 'CURREN CHAN',    url: 'assets/models/curren_chan_wedding.glb?v=loopfix1' },
+      orfevreRace:       { label: 'ORFEVRE • RACEWEAR',             outfitName: 'Racewear',        charId: 'orfevre',      charName: 'ORFEVRE',        url: 'assets/models/orfevre_race.glb?v=loopfix1' },
+      stillinloveRace:   { label: 'STILL IN LOVE • RACEWEAR',       outfitName: 'Racewear',        charId: 'stillinlove',  charName: 'STILL IN LOVE',  url: 'assets/models/still_in_love_race.glb?v=loopfix1' },
+      supercreekRace:    { label: 'SUPER CREEK • RACEWEAR',         outfitName: 'Racewear',        charId: 'supercreek',   charName: 'SUPER CREEK',    url: 'assets/models/super_creek_race.glb?v=loopfix1' },
+      supercreekHallow:  { label: 'SUPER CREEK • HALLOWEEN',        outfitName: 'Halloween Mummy', charId: 'supercreek',   charName: 'SUPER CREEK',    url: 'assets/models/super_creek_halloween.glb?v=loopfix1' },
+      mihonobourbonRace: { label: 'MIHONO BOURBON • RACEWEAR',      outfitName: 'Racewear',        charId: 'mihonobourbon',charName: 'MIHONO BOURBON', url: 'assets/models/mihono_bourbon_race.glb?v=loopfix1' },
+      mayanotopgunHall:  { label: 'MAYANO TOP GUN • HALLOWEEN',     outfitName: 'Halloween',       charId: 'mayanotopgun', charName: 'MAYANO TOP GUN', url: 'assets/models/mayano_top_gun_halloween.glb?v=loopfix1' },
+      bakushinRace:      { label: 'SAKURA BAKUSHIN O • RACEWEAR',   outfitName: 'Racewear',        charId: 'sakurabakushino',charName: 'SAKURA BAKUSHIN O', url: 'assets/models/sakura_bakushin_o_race.glb?v=loopfix1' },
+      bakushinAlt:       { label: 'SAKURA BAKUSHIN O • ALT',        outfitName: 'Alt • Festival',  charId: 'sakurabakushino',charName: 'SAKURA BAKUSHIN O', url: 'assets/models/sakura_bakushin_o_alt.glb?v=loopfix1' },
+      taninogimletRace:  { label: 'TANINO GIMLET • RACEWEAR',       outfitName: 'Racewear',        charId: 'taninogimlet', charName: 'TANINO GIMLET',  url: 'assets/models/tanino_gimlet_race.glb?v=loopfix1' },
+      vodkaRace:         { label: 'VODKA • RACEWEAR',               outfitName: 'Racewear',        charId: 'vodka',        charName: 'VODKA',          url: 'assets/models/vodka_race.glb?v=loopfix1' },
+      vodkaXmas:         { label: 'VODKA • CHRISTMAS',              outfitName: 'Christmas',       charId: 'vodka',        charName: 'VODKA',          url: 'assets/models/vodka_christmas.glb?v=loopfix1' },
+      vodkaCasual:       { label: 'VODKA • CASUAL',                 outfitName: 'Casual',          charId: 'vodka',        charName: 'VODKA',          url: 'assets/models/vodka_casual.glb?v=loopfix1' },
+      vivlosRace:        { label: 'VIVLOS • RACEWEAR',              outfitName: 'Racewear',        charId: 'vivlos',       charName: 'VIVLOS',         url: 'assets/models/vivlos_race.glb?v=loopfix1' },
+      vivlosSummer:      { label: 'VIVLOS • SUMMER',                outfitName: 'Summer Swimsuit', charId: 'vivlos',       charName: 'VIVLOS',         url: 'assets/models/vivlos_summer.glb?v=loopfix1' },
+      verxinaRace:       { label: 'VERXINA • RACEWEAR',             outfitName: 'Racewear',        charId: 'verxina',      charName: 'VERXINA',        url: 'assets/models/verxina_race.glb?v=loopfix1' },
+      verxinaCasual:     { label: 'VERXINA • CASUAL',               outfitName: 'Casual',          charId: 'verxina',      charName: 'VERXINA',        url: 'assets/models/verxina_casual.glb?v=loopfix1' },
+      winningticketRace: { label: 'WINNING TICKET • RACEWEAR',      outfitName: 'Racewear',        charId: 'winningticket',charName: 'WINING TICKET',  url: 'assets/models/winning_ticket_race.glb?v=loopfix1' },
+      winningticketSteam:{ label: 'WINNING TICKET • STEAMPUNK',     outfitName: 'Steampunk',       charId: 'winningticket',charName: 'WINING TICKET',  url: 'assets/models/winning_ticket_steampunk.glb?v=loopfix1' },
+      mcqueenAnime:      { label: 'MEJIRO MCQUEEN • ANIME',         outfitName: 'Anime Collab',    charId: 'mcqueen',      charName: 'MEJIRO MCQUEEN', url: 'assets/models/mejiro_mcqueen_anime.glb?v=loopfix1' },
+      tmoperaoNewYear:   { label: 'T.M. OPERA O • NEW YEAR',        outfitName: 'New Year',        charId: 'tmoperao',     charName: 'T.M OPERA O',    url: 'assets/models/tm_opera_o_new_year.glb?v=loopfix1' },
+      haruuraraNewYear:  { label: 'HARU URARA • NEW YEAR',          outfitName: 'New Year',        charId: 'haruurara',    charName: 'HARU URARA',     url: 'assets/models/haru_urara_new_year.glb?v=loopfix1' },
+      maruzenskyNewYear: { label: 'MARUZENSKY • NEW YEAR',          outfitName: 'New Year',        charId: 'maruzensky',   charName: 'MARUZENSKY',     url: 'assets/models/maruzensky_new_year.glb?v=v65maru' },
+      grasswonderNewYear:{ label: 'GRASS WONDER • NEW YEAR',        outfitName: 'New Year',        charId: 'grasswonder',  charName: 'GRASS WONDER',   url: 'assets/models/grass_wonder_new_year.glb?v=loopfix1' },
+      nicenatureCheer:   { label: 'NICE NATURE • CHEERLEADER',      outfitName: 'Cheerleader',     charId: 'nicenature',   charName: 'NICE NATURE',    url: 'assets/models/nice_nature_cheerleader.glb?v=loopfix1' },
+      nicenatureNewYear: { label: 'NICE NATURE • NEW YEAR',         outfitName: 'New Year',        charId: 'nicenature',   charName: 'NICE NATURE',    url: 'assets/models/nice_nature_new_year.glb?v=loopfix1' },
+      tamamocrossFest:   { label: 'TAMAMO CROSS • FESTIVAL',        outfitName: 'Festival',        charId: 'tamamocross',  charName: 'TAMAMO CROSS',   url: 'assets/models/tamamo_cross_festival.glb?v=v65tamamo' },
+      duramenteHallow:   { label: 'DURAMENTE • HALLOWEEN',          outfitName: 'Halloween',       charId: 'duramente',    charName: 'DURAMENTE',      url: 'assets/models/duramente_halloween.glb?v=loopfix1' },
+      junglepocketCheer: { label: 'JUNGLE POCKET • CHEERLEADER',    outfitName: 'Cheerleader',     charId: 'junglepocket', charName: 'JUNGLE POCKET',  url: 'assets/models/jungle_pocket_cheerleader.glb?v=loopfix1' },
+      eishinflashSummer: { label: 'EISHIN FLASH • SUMMER',          outfitName: 'Summer Swimsuit', charId: 'eishinflash',  charName: 'EISHIN FLASH',   url: 'assets/models/eishin_flash_summer.glb?v=loopfix1' },
+      eishinflashVal:    { label: 'EISHIN FLASH • VALENTINE',       outfitName: 'Valentine',       charId: 'eishinflash',  charName: 'EISHIN FLASH',   url: 'assets/models/eishin_flash_valentines.glb?v=loopfix1' },
+      seiunskySummer:    { label: 'SEIUN SKY • SUMMER',             outfitName: 'Summer Swimsuit', charId: 'seiunsky',     charName: 'SEIUN SKY',      url: 'assets/models/seiun_sky_summer.glb?v=loopfix1' },
+      seiunskyBallroom:  { label: 'SEIUN SKY • BALLROOM',           outfitName: 'Ballroom',        charId: 'seiunsky',     charName: 'SEIUN SKY',      url: 'assets/models/seiun_sky_ballroom.glb?v=loopfix1' },
+      mamboSports:       { label: 'MATIKANETANNHAUSER • SPORTS',    outfitName: 'Sports Festival', charId: 'mambo',        charName: 'MATIKANE TANHAUSER', url: 'assets/models/matikanetannhauser_sports_festival.glb?v=loopfix1' },
+      astonmachanVal:    { label: 'ASTON MACHAN • VALENTINE',       outfitName: 'Valentine',       charId: 'astonmachan',  charName: 'ASTON MACHAN',   url: 'assets/models/aston_machan_valentine.glb?v=loopfix1' },
+      twinturboTrack:    { label: 'TWIN TURBO • TRACKSUIT',         outfitName: 'Tracksuit',       charId: 'twinturbo',    charName: 'TWIN TURBO',     url: 'assets/models/twin_turbo_tracksuit.glb?v=loopfix1' },
+      agnesdigitalHall:  { label: 'AGNES DIGITAL • HALLOWEEN',      outfitName: 'Halloween',       charId: 'agnesdigital', charName: 'AGNES DIGITAL',  url: 'assets/models/agnes_digital_halloween.glb?v=loopfix1' },
+      biwahayahideXmas:  { label: 'BIWA HAYAHIDE • CHRISTMAS',      outfitName: 'Christmas',       charId: 'biwahayahide', charName: 'BIWA HAYAHIDE',  url: 'assets/models/biwa_hayahide_christmas.glb?v=loopfix1' },
+      naritataishinSteam:{ label: 'NARITA TAISHIN • STEAMPUNK',     outfitName: 'Steampunk',       charId: 'naritataishin',charName: 'NARITA TAISHIN', url: 'assets/models/narita_taishin_steampunk.glb?v=loopfix1' },
+      airgrooveHallow:   { label: 'AIR GROOVE • HALLOWEEN',         outfitName: 'Halloween',       charId: 'airgroove',    charName: 'AIR GROOVE',     url: 'assets/models/air_groove_halloween.glb?v=loopfix1' },
+      taikishuttleVal:   { label: 'TAIKI SHUTTLE • VALENTINE',      outfitName: 'Valentine',       charId: 'taikishuttle', charName: 'TAIKI SHUTTLE',  url: 'assets/models/taiki_shuttle_valentine.glb?v=loopfix1' },
+      finemotionWedding: { label: 'FINE MOTION • WEDDING',          outfitName: 'Wedding Dress',   charId: 'finemotion',   charName: 'FINE MOTION',    url: 'assets/models/fine_motion_wedding.glb?v=v65fm' },
+      finemotionKimono:  { label: 'FINE MOTION • CRIMSON KIMONO',   outfitName: 'Crimson Kimono',  charId: 'finemotion',   charName: 'FINE MOTION',    url: 'assets/models/fine_motion_kimono.glb?v=v65fm' },
+      goldcityFest:      { label: 'GOLD CITY • FESTIVAL',           outfitName: 'Festival',        charId: 'goldcity',     charName: 'GOLD CITY',      url: 'assets/models/gold_city_festival.glb?v=loopfix1' },
+      hishiamazonWedding:{ label: 'HISHI AMAZON • WEDDING',         outfitName: 'Wedding Dress',   charId: 'hishiamazon',  charName: 'HISHI AMAZON',   url: 'assets/models/hishi_amazon_wedding.glb?v=loopfix1' },
+      symbolikrissHallow:{ label: 'SYMBOLI KRIS S • HALLOWEEN',     outfitName: 'Halloween',       charId: 'symbolikriss', charName: 'SYMBOLI KRIS S', url: 'assets/models/symboli_kris_s_halloween.glb?v=loopfix1' },
+      admirevegaWedding: { label: 'ADMIRE VEGA • WEDDING',          outfitName: 'Wedding Dress',   charId: 'admirevega',   charName: 'ADMIRE VEGA',    url: 'assets/models/admire_vega_wedding.glb?v=v65ayabe' },
+      naritatoproadXmas: { label: 'NARITA TOP ROAD • CHRISTMAS',    outfitName: 'Christmas',       charId: 'naritatoproad',charName: 'NARITA TOP ROAD',url: 'assets/models/narita_top_road_christmas.glb?v=loopfix1' },
+      mejiroardanBall:   { label: 'MEJIRO ARDAN • BALLROOM',        outfitName: 'Ballroom',        charId: 'mejiroardan',  charName: 'MEJIRO ARDAN',   url: 'assets/models/mejiro_ardan_ballroom.glb?v=loopfix1' },
+      specialweekCasual: { label: 'SPECIAL WEEK • CASUAL',          outfitName: 'Casual',          charId: 'specialweek',  charName: 'SPECIAL WEEK',   url: 'assets/models/special_week_casual.glb?v=loopfix1' },
+      mcqueenCasual:     { label: 'MEJIRO MCQUEEN • CASUAL',        outfitName: 'Casual',          charId: 'mcqueen',      charName: 'MEJIRO MCQUEEN', url: 'assets/models/mejiro_mcqueen_casual.glb?v=loopfix1' },
+      daiwascarletCasual:{ label: 'DAIWA SCARLET • CASUAL',         outfitName: 'Casual',          charId: 'daiwascarlet', charName: 'DAIWA SCARLET',  url: 'assets/models/daiwa_scarlet_casual.glb?v=loopfix1' },
+      tmoperaoCasual:    { label: 'T.M. OPERA O • CASUAL',          outfitName: 'Casual',          charId: 'tmoperao',     charName: 'T.M OPERA O',    url: 'assets/models/tm_opera_o_casual.glb?v=loopfix1' },
+      haruuraraCasual:   { label: 'HARU URARA • CASUAL',            outfitName: 'Casual',          charId: 'haruurara',    charName: 'HARU URARA',     url: 'assets/models/haru_urara_casual.glb?v=loopfix1' },
+      gentildonnaCasual: { label: 'GENTILDONNA • CASUAL',           outfitName: 'Casual',          charId: 'gentildonna',  charName: 'GENTILDONNA',    url: 'assets/models/gentildonna_casual.glb?v=loopfix1' },
+      maruzenskyCasual:  { label: 'MARUZENSKY • CASUAL',            outfitName: 'Casual',          charId: 'maruzensky',   charName: 'MARUZENSKY',     url: 'assets/models/maruzensky_casual.glb?v=v65maru' },
+      grasswonderCasual: { label: 'GRASS WONDER • CASUAL',          outfitName: 'Casual',          charId: 'grasswonder',  charName: 'GRASS WONDER',   url: 'assets/models/grass_wonder_casual.glb?v=loopfix1' },
+      elcondorpasaCasual:{ label: 'EL CONDOR PASA • CASUAL',        outfitName: 'Casual',          charId: 'elcondorpasa', charName: 'EL CONDOR PASA', url: 'assets/models/el_condor_pasa_casual.glb?v=loopfix1' },
+      nicenatureCasual:  { label: 'NICE NATURE • CASUAL',           outfitName: 'Casual',          charId: 'nicenature',   charName: 'NICE NATURE',    url: 'assets/models/nice_nature_casual.glb?v=loopfix1' },
+      naritabrianCasual: { label: 'NARITA BRIAN • CASUAL',          outfitName: 'Casual',          charId: 'naritabrian',  charName: 'NARITA BRIAN',   url: 'assets/models/narita_brian_casual.glb?v=loopfix1' },
+      tamamocrossCasual: { label: 'TAMAMO CROSS • CASUAL',          outfitName: 'Casual',          charId: 'tamamocross',  charName: 'TAMAMO CROSS',   url: 'assets/models/tamamo_cross_casual.glb?v=loopfix1' },
+      duramenteCasual:   { label: 'DURAMENTE • CASUAL',             outfitName: 'Casual',          charId: 'duramente',    charName: 'DURAMENTE',      url: 'assets/models/duramente_casual.glb?v=loopfix1' },
+      junglepocketCasual:{ label: 'JUNGLE POCKET • CASUAL',         outfitName: 'Casual',          charId: 'junglepocket', charName: 'JUNGLE POCKET',  url: 'assets/models/jungle_pocket_casual.glb?v=loopfix1' },
+      eishinflashCasual: { label: 'EISHIN FLASH • CASUAL',          outfitName: 'Casual',          charId: 'eishinflash',  charName: 'EISHIN FLASH',   url: 'assets/models/eishin_flash_casual.glb?v=loopfix1' },
+      seiunskyCasual:    { label: 'SEIUN SKY • CASUAL',             outfitName: 'Casual',          charId: 'seiunsky',     charName: 'SEIUN SKY',      url: 'assets/models/seiun_sky_casual.glb?v=loopfix1' },
+      mamboCasual:       { label: 'MATIKANETANNHAUSER • CASUAL',    outfitName: 'Casual',          charId: 'mambo',        charName: 'MATIKANE TANHAUSER', url: 'assets/models/matikanetannhauser_casual.glb?v=loopfix1' },
+      currenchanCasual:  { label: 'CURREN CHAN • CASUAL',           outfitName: 'Casual',          charId: 'currenchan',   charName: 'CURREN CHAN',    url: 'assets/models/curren_chan_casual.glb?v=loopfix1' },
+      vivlosCasual:      { label: 'VIVLOS • CASUAL',                outfitName: 'Casual',          charId: 'vivlos',       charName: 'VIVLOS',         url: 'assets/models/vivlos_casual.glb?v=loopfix1' },
+      meishodotoCasual:  { label: 'MEISHO DOTO • CASUAL',           outfitName: 'Casual',          charId: 'meishodoto',   charName: 'MEISHO DOTO',    url: 'assets/models/meisho_doto_casual.glb?v=loopfix1' },
+      astonmachanCasual: { label: 'ASTON MACHAN • CASUAL',          outfitName: 'Casual',          charId: 'astonmachan',  charName: 'ASTON MACHAN',   url: 'assets/models/aston_machan_casual.glb?v=loopfix1' },
+      twinturboCasual:   { label: 'TWIN TURBO • CASUAL',            outfitName: 'Casual',          charId: 'twinturbo',    charName: 'TWIN TURBO',     url: 'assets/models/twin_turbo_casual.glb?v=loopfix1' },
+      agnesdigitalCasual:{ label: 'AGNES DIGITAL • CASUAL',         outfitName: 'Casual',          charId: 'agnesdigital', charName: 'AGNES DIGITAL',  url: 'assets/models/agnes_digital_casual.glb?v=loopfix1' },
+      biwahayahideCasual:{ label: 'BIWA HAYAHIDE • CASUAL',         outfitName: 'Casual',          charId: 'biwahayahide', charName: 'BIWA HAYAHIDE',  url: 'assets/models/biwa_hayahide_casual.glb?v=loopfix1' },
+      naritataishinCasual:{ label: 'NARITA TAISHIN • CASUAL',       outfitName: 'Casual',          charId: 'naritataishin',charName: 'NARITA TAISHIN', url: 'assets/models/narita_taishin_casual.glb?v=loopfix1' },
+      airgrooveCasual:   { label: 'AIR GROOVE • CASUAL',            outfitName: 'Casual',          charId: 'airgroove',    charName: 'AIR GROOVE',     url: 'assets/models/air_groove_casual.glb?v=loopfix1' },
+      taikishuttleCasual:{ label: 'TAIKI SHUTTLE • CASUAL',         outfitName: 'Casual',          charId: 'taikishuttle', charName: 'TAIKI SHUTTLE',  url: 'assets/models/taiki_shuttle_casual.glb?v=loopfix1' },
+      finemotionCasual:  { label: 'FINE MOTION • CASUAL',           outfitName: 'Casual',          charId: 'finemotion',   charName: 'FINE MOTION',    url: 'assets/models/fine_motion_casual.glb?v=v65fm' },
+      goldcityCasual:    { label: 'GOLD CITY • CASUAL',             outfitName: 'Casual',          charId: 'goldcity',     charName: 'GOLD CITY',      url: 'assets/models/gold_city_casual.glb?v=loopfix1' },
+      hishiamazonCasual: { label: 'HISHI AMAZON • CASUAL',          outfitName: 'Casual',          charId: 'hishiamazon',  charName: 'HISHI AMAZON',   url: 'assets/models/hishi_amazon_casual.glb?v=loopfix1' },
+      mrcbCasual:        { label: 'MR. C.B. • CASUAL',              outfitName: 'Casual',          charId: 'mrcb',         charName: 'MR C.B.',        url: 'assets/models/mr_cb_casual.glb?v=loopfix1' },
+      symbolikrissCasual:{ label: 'SYMBOLI KRIS S • CASUAL',        outfitName: 'Casual',          charId: 'symbolikriss', charName: 'SYMBOLI KRIS S', url: 'assets/models/symboli_kris_s_casual.glb?v=loopfix1' },
+      admirevegaCasual:  { label: 'ADMIRE VEGA • CASUAL',           outfitName: 'Casual',          charId: 'admirevega',   charName: 'ADMIRE VEGA',    url: 'assets/models/admire_vega_casual.glb?v=v65ayabe' },
+      mejiroardanCasual: { label: 'MEJIRO ARDAN • CASUAL',          outfitName: 'Casual',          charId: 'mejiroardan',  charName: 'MEJIRO ARDAN',   url: 'assets/models/mejiro_ardan_casual.glb?v=loopfix1' },
+      mejirodoberCasual: { label: 'MEJIRO DOBER • CASUAL',          outfitName: 'Casual',          charId: 'mejirodober',  charName: 'MEJIRO DOBER',   url: 'assets/models/mejiro_dober_casual.glb?v=loopfix1' },
+      chronogenesisCasual:{ label: 'CHRONO GENESIS • CASUAL',       outfitName: 'Casual',          charId: 'chronogenesis',charName: 'CHRONO GENESIS', url: 'assets/models/chrono_genesis_casual.glb?v=loopfix1' },
+      winningticketCasual:{ label: 'WINNING TICKET • CASUAL',       outfitName: 'Casual',          charId: 'winningticket',charName: 'WINING TICKET',  url: 'assets/models/winning_ticket_casual.glb?v=loopfix1' }
     };
     const GALLERY_3D_CHAR_OUTFITS = {
       cheval:       ['chevalRace', 'chevalCasual', 'chevalSummer'],
@@ -18668,7 +18669,7 @@ data-color="#e8b4d8"
       airgroove:    ['airgrooveRace', 'airgrooveCasual', 'airgrooveHallow'],
       taikishuttle: ['taikishuttleRace', 'taikishuttleCasual', 'taikishuttleVal'],
       meishodoto:   ['meishodotoRace', 'meishodotoCasual'],
-      finemotion:   ['finemotionRace', 'finemotionCasual', 'finemotionWedding'],
+      finemotion:   ['finemotionRace', 'finemotionCasual', 'finemotionWedding', 'finemotionKimono'],
       goldcity:     ['goldcityRace', 'goldcityCasual', 'goldcityFest'],
       hishiamazon:  ['hishiamazonRace', 'hishiamazonCasual', 'hishiamazonWedding'],
       mrcb:         ['mrcbRace', 'mrcbCasual'],
@@ -19803,6 +19804,7 @@ data-color="#e8b4d8"
         el, scene, needsRender, isPrimary,
         springBones: ctxBones,
         hipBone: hipB, headBone: headB, chestBone: chestB,
+        prevAnimTime: null, prevAnimName: null, wrapCooldown: 0,
         prevOrbitTheta: null, prevOrbitPhi: null, prevSpinOmega: 0,
         prevHipY: null, prevHipVy: 0, prevHeadX: null, prevHeadY: null, prevHeadVx: 0, prevHeadVy: 0,
         prevHeadYaw: null, prevHeadPitch: null, prevChestX: null, prevChestY: null, prevChestVy: 0,
@@ -19826,6 +19828,24 @@ data-color="#e8b4d8"
       const { el, scene, needsRender, springBones: bones, hipBone, headBone, chestBone, q1, q2, v1 } = ctx;
       if (!el || !scene) return;
       if (!el.getAttribute('src')) return;
+
+      // V19 Loop-Wrap & Animation-Switch Spike Guard: prevent fake derivative kicks when clip wraps or changes!
+      const liveAnimName = el.animationName || el.getAttribute('animation-name') || '';
+      const liveAnimTime = (typeof el.currentTime === 'number' && Number.isFinite(el.currentTime)) ? el.currentTime : null;
+      const animSwitched = (ctx.prevAnimName !== null && ctx.prevAnimName !== liveAnimName);
+      const animWrapped = (liveAnimTime !== null && ctx.prevAnimTime !== null && liveAnimTime < ctx.prevAnimTime - 0.08);
+      ctx.prevAnimName = liveAnimName;
+      ctx.prevAnimTime = liveAnimTime;
+      if (animSwitched || animWrapped) {
+        ctx.wrapCooldown = 2;
+        ctx.prevHipY = null; ctx.prevHipVy = 0;
+        ctx.prevChestX = null; ctx.prevChestY = null; ctx.prevChestVy = 0;
+        ctx.prevChestYaw = null; ctx.prevChestYawVel = 0;
+        ctx.prevHeadX = null; ctx.prevHeadY = null; ctx.prevHeadVx = 0; ctx.prevHeadVy = 0;
+        ctx.prevHeadYaw = null; ctx.prevHeadPitch = null;
+      }
+      const skipBodyDeriv = (ctx.wrapCooldown > 0);
+      if (ctx.wrapCooldown > 0) ctx.wrapCooldown--;
 
       let omega = 0, vPhi = 0, alphaSpin = 0;
       if (typeof el.getCameraOrbit === 'function') {
@@ -19853,15 +19873,17 @@ data-color="#e8b4d8"
       let bodyAccY = 0, hipSwayVel = 0, chestAccY = 0;
       if (hipBone) {
         const curHipY = hipBone.position.y;
-        if (ctx.prevHipY !== null) {
+        if (!skipBodyDeriv && ctx.prevHipY !== null && Math.abs(curHipY - ctx.prevHipY) < 0.08) {
           const vy = (curHipY - ctx.prevHipY) / dt;
           bodyAccY = Math.max(-22, Math.min(22, (vy - ctx.prevHipVy) / dt));
           ctx.prevHipVy = vy;
+        } else {
+          ctx.prevHipVy = 0;
         }
         ctx.prevHipY = curHipY;
         if (v1 && hipBone.matrixWorld) {
           v1.setFromMatrixPosition(hipBone.matrixWorld);
-          if (ctx.prevChestX !== null) {
+          if (!skipBodyDeriv && ctx.prevChestX !== null && Math.abs(v1.x - ctx.prevChestX) < 0.08) {
             hipSwayVel = Math.max(-12, Math.min(12, (v1.x - ctx.prevChestX) / dt));
           }
           ctx.prevChestX = v1.x;
@@ -19871,10 +19893,12 @@ data-color="#e8b4d8"
       const rotRefBone = ctx.chestBone || hipBone;
       if (ctx.chestBone && v1 && ctx.chestBone.matrixWorld) {
         v1.setFromMatrixPosition(ctx.chestBone.matrixWorld);
-        if (ctx.prevChestY !== null) {
+        if (!skipBodyDeriv && ctx.prevChestY !== null && Math.abs(v1.y - ctx.prevChestY) < 0.08) {
           const cvy = (v1.y - ctx.prevChestY) / dt;
           chestAccY = Math.max(-22, Math.min(22, (cvy - ctx.prevChestVy) / dt));
           ctx.prevChestVy = cvy;
+        } else {
+          ctx.prevChestVy = 0;
         }
         ctx.prevChestY = v1.y;
       }
@@ -19883,26 +19907,33 @@ data-color="#e8b4d8"
       if (rotRefBone && typeof rotRefBone.getWorldQuaternion === 'function') {
         rotRefBone.getWorldQuaternion(q1);
         const cYaw = Math.atan2(2 * (q1.w * q1.y + q1.x * q1.z), 1 - 2 * (q1.y * q1.y + q1.z * q1.z));
-        if (ctx.prevChestYaw !== null) {
+        if (!skipBodyDeriv && ctx.prevChestYaw !== null) {
           let dCy = cYaw - ctx.prevChestYaw;
           while (dCy > Math.PI) dCy -= Math.PI * 2;
           while (dCy < -Math.PI) dCy += Math.PI * 2;
-          chestYawVel = Math.max(-14, Math.min(14, dCy / dt));
-          chestYawAcc = Math.max(-45, Math.min(45, (chestYawVel - (ctx.prevChestYawVel || 0)) / dt));
-          ctx.prevChestYawVel = chestYawVel;
+          if (Math.abs(dCy) < 0.35) {
+            chestYawVel = Math.max(-14, Math.min(14, dCy / dt));
+            chestYawAcc = Math.max(-45, Math.min(45, (chestYawVel - (ctx.prevChestYawVel || 0)) / dt));
+            ctx.prevChestYawVel = chestYawVel;
+          } else {
+            ctx.prevChestYawVel = 0;
+          }
         }
         ctx.prevChestYaw = cYaw;
       }
       let headSwayVel = 0, headAccY = 0, headYawVel = 0, headPitchVel = 0;
       if (headBone && v1 && headBone.matrixWorld) {
         v1.setFromMatrixPosition(headBone.matrixWorld);
-        if (ctx.prevHeadX !== null) {
+        if (!skipBodyDeriv && ctx.prevHeadX !== null && Math.abs(v1.x - ctx.prevHeadX) < 0.08 && Math.abs(v1.y - ctx.prevHeadY) < 0.08) {
           const hvx = (v1.x - ctx.prevHeadX) / dt;
           const hvy = (v1.y - ctx.prevHeadY) / dt;
           headSwayVel = Math.max(-12, Math.min(12, hvx - ctx.prevHeadVx * 0.20));
           headAccY = Math.max(-20, Math.min(20, (hvy - ctx.prevHeadVy) / dt));
           ctx.prevHeadVx = hvx;
           ctx.prevHeadVy = hvy;
+        } else {
+          ctx.prevHeadVx = 0;
+          ctx.prevHeadVy = 0;
         }
         ctx.prevHeadX = v1.x;
         ctx.prevHeadY = v1.y;
@@ -19911,13 +19942,13 @@ data-color="#e8b4d8"
           const hYaw = Math.atan2(2 * (q1.w * q1.y + q1.x * q1.z), 1 - 2 * (q1.y * q1.y + q1.z * q1.z));
           const sinP = Math.max(-1, Math.min(1, 2 * (q1.w * q1.x - q1.z * q1.y)));
           const hPitch = Math.asin(sinP);
-          if (ctx.prevHeadYaw !== null) {
+          if (!skipBodyDeriv && ctx.prevHeadYaw !== null) {
             let dHy = hYaw - ctx.prevHeadYaw;
             while (dHy > Math.PI) dHy -= Math.PI * 2;
             while (dHy < -Math.PI) dHy += Math.PI * 2;
-            headYawVel = Math.max(-14, Math.min(14, dHy / dt));
+            if (Math.abs(dHy) < 0.35) headYawVel = Math.max(-14, Math.min(14, dHy / dt));
           }
-          if (ctx.prevHeadPitch !== null) {
+          if (!skipBodyDeriv && ctx.prevHeadPitch !== null && Math.abs(hPitch - ctx.prevHeadPitch) < 0.35) {
             headPitchVel = Math.max(-12, Math.min(12, (hPitch - ctx.prevHeadPitch) / dt));
           }
           ctx.prevHeadYaw = hYaw;
