@@ -83,9 +83,14 @@
   let stdChars = [];
   let tracks = DEFAULT_TRACKS.slice();
 
-  // Universal Dance Data (loaded from assets/dances/peakjoy_universal.json)
-  let danceData = null;
-  let danceDataPromise = null;
+  // Multi-Dance Universal Library (all Blender-baked 60fps World-Space Delta JSONs!)
+  const DANCE_FILES = {
+    PeakJoy:     { url: 'assets/dances/peakjoy_universal.json?v=1',    label: '💃 Peak Joy',            bpm: 120 },
+    HolidayClub: { url: 'assets/dances/reel2_club_universal.json?v=1', label: '🎄 Last Christmas Club', bpm: 112 }
+  };
+  const danceCache = {};       // danceId -> parsed JSON
+  const dancePromises = {};    // danceId -> Promise
+  let standbyBaseData = null;  // Shared Standby Polos pose (loaded from PeakJoy)
   const danceRigs = new Map(); // mvEl -> rigCtx
 
   const state = {
@@ -161,20 +166,35 @@
   function toast(msg) { if (typeof window.showToast === 'function') window.showToast(msg); }
 
   /* ========================================================================
-     1. UNIVERSAL BLENDER-BAKED DANCE LOADER & WORLD-SPACE DELTA RETARGETER
+     1. UNIVERSAL BLENDER-BAKED DANCE LOADER, RETARGETER & LIVE SPRING PHYSICS
      ======================================================================== */
-  function loadUniversalDanceData() {
-    if (danceData) return Promise.resolve(danceData);
-    if (!danceDataPromise) {
-      danceDataPromise = fetch('assets/dances/peakjoy_universal.json?v=1')
+  function loadUniversalDanceData(danceId) {
+    const id = danceId && DANCE_FILES[danceId] ? danceId : 'PeakJoy';
+    if (danceCache[id]) return Promise.resolve(danceCache[id]);
+    if (!dancePromises[id]) {
+      dancePromises[id] = fetch(DANCE_FILES[id].url)
         .then((r) => r.ok ? r.json() : null)
         .then((json) => {
-          danceData = json;
+          if (json) {
+            danceCache[id] = json;
+            if (json.standby && !standbyBaseData) standbyBaseData = json.standby;
+          }
           return json;
         })
         .catch(() => null);
     }
-    return danceDataPromise;
+    // Always ensure standby pose from PeakJoy is also cached
+    if (id !== 'PeakJoy' && !standbyBaseData && !dancePromises.PeakJoy) {
+      loadUniversalDanceData('PeakJoy');
+    }
+    return dancePromises[id];
+  }
+
+  function getActiveDanceJson() {
+    if (state.activeDance !== 'standby' && danceCache[state.activeDance]) {
+      return danceCache[state.activeDance];
+    }
+    return danceCache.PeakJoy || danceCache.HolidayClub || null;
   }
 
   function getMvThreeScene(mvEl) {
@@ -352,8 +372,36 @@
       }
     });
 
-    // Pause model-viewer's built-in AnimationMixer so Standby Polos & PeakJoy have 100% clean bone control!
+    // Pause model-viewer's built-in AnimationMixer so Standby Polos & Universal Dances have 100% clean bone control!
     try { if (typeof mvEl.pause === 'function') mvEl.pause(); } catch (_) {}
+
+    // Discover ALL secondary spring physics bones (Hair, Bangs, Twin-tails, Coat, Skirt, Ribbons, Sleeves, Bust!)
+    const springBones = [];
+    const canonSet = new Set(canonMap.values());
+    for (let i = 0; i < bones.length; i++) {
+      const b = bones[i];
+      if (!b || canonSet.has(b) || /_end_|Handle|Eye|Mouth|Cheek|Eyebrow|Prop_|FX_/i.test(b.name)) continue;
+      let kind = null;
+      if (/^Sp_He_/i.test(b.name)) kind = 'hair';
+      else if (/^Sp_Hi_(Coat|Skirt|Belt|Tail|Sash|Back|Front|Side)/i.test(b.name) || /^Sp_Hi_/i.test(b.name)) kind = 'cloth';
+      else if (/^Sp_(Ch|Ne)_/i.test(b.name)) kind = 'ribbon';
+      else if (/^Sp_(El|Ar)_/i.test(b.name)) kind = 'sleeve';
+      else if (/^(Bust|Mune|Sp_Ch_Bust)/i.test(b.name)) kind = 'bust';
+      if (!kind) continue;
+
+      const mTier = b.name.match(/_0(\d)/);
+      const tier = mTier ? Math.min(5, parseInt(mTier[1], 10)) : 0;
+      const sideSign = /_L(_|$)/i.test(b.name) ? 1 : (/_R(_|$)/i.test(b.name) ? -1 : 0);
+      springBones.push({
+        bone: b,
+        kind,
+        tier,
+        sideSign,
+        restQ: b.quaternion.clone(),
+        ax: 0, az: 0, vx: 0, vz: 0,
+        phase: i * 0.43 + tier * 0.52
+      });
+    }
 
     const ctx = {
       mvEl, scene, needsRender,
@@ -362,7 +410,8 @@
       bindQuatMap, parentRestQCache,
       hipBone, hipRestLocalPos, hipParOrigin, hipBindPos, hipParentMatInv, hipParentQuat, tgtHipH,
       morphMeshes,
-      // Reusable scratch math objects (zero GC churn @ 60fps!)
+      springBones,
+      prevHipX: 0, prevHipY: 0, prevHipYaw: 0,
       tmpQ1: new QuatCtor(),
       tmpQ2: new QuatCtor(),
       tmpQ3: new QuatCtor(),
@@ -373,32 +422,34 @@
     };
 
     danceRigs.set(mvEl, ctx);
-    applyPoseToRig(ctx, state.danceClock, state.danceBlend);
+    applyPoseToRig(ctx, state.danceClock, state.danceBlend, 0.016);
     return ctx;
   }
 
-  function applyPoseToRig(ctx, danceTimeSec, danceBlend) {
-    if (!ctx || !danceData) return;
+  function applyPoseToRig(ctx, danceTimeSec, danceBlend, dt) {
+    const activeData = getActiveDanceJson();
+    const standbyObj = standbyBaseData || (activeData && activeData.standby);
+    if (!ctx || !activeData || !standbyObj) return;
     const {
       scene, needsRender, canonMap, activeOrder, bindQuatMap, parentRestQCache,
       hipBone, hipRestLocalPos, hipParOrigin, hipBindPos, hipParentMatInv, hipParentQuat, tgtHipH,
-      morphMeshes, tmpQ1, tmpQ2, tmpQ3, tmpQ4, tmpV1, tmpV2, liveQMap
+      morphMeshes, springBones, tmpQ1, tmpQ2, tmpQ3, tmpQ4, tmpV1, tmpV2, liveQMap
     } = ctx;
 
-    const N = danceData.samples;
-    const dur = danceData.duration || 8.0;
+    const N = activeData.samples;
+    const dur = activeData.duration || 8.0;
     const u = (((danceTimeSec % dur) + dur) % dur) / dur;
     const fExact = u * N;
     const i0 = Math.floor(fExact) % N;
     const i1 = (i0 + 1) % N;
     const alpha = fExact - Math.floor(fExact);
 
-    const standbyQ = danceData.standby.q;
-    const standbyHip = danceData.standby.hip;
-    const danceQ = danceData.q;
-    const danceHip = danceData.hip;
+    const standbyQ = standbyObj.q;
+    const standbyHip = standbyObj.hip;
+    const danceQ = activeData.q;
+    const danceHip = activeData.hip;
 
-    // 1. Interpolate Hip displacement (Standby Polos <-> PeakJoy)
+    // 1. Interpolate Hip displacement (Standby Polos <-> Active Dance)
     const h0 = danceHip[i0];
     const h1 = danceHip[i1];
     const dx = standbyHip[0] * (1 - danceBlend) + (h0[0] + (h1[0] - h0[0]) * alpha) * danceBlend;
@@ -415,57 +466,102 @@
     liveQMap.clear();
     if (hipBone.parent) liveQMap.set(hipBone.parent, hipParentQuat);
 
+    let liveHipYaw = 0;
     for (let k = 0; k < activeOrder.length; k++) {
       const cname = activeOrder[k];
       const bone = canonMap.get(cname);
       const restQ = bindQuatMap.get(bone);
       if (!bone || !restQ) continue;
 
-      // Standby delta quaternion
       const sq = standbyQ[cname];
       if (sq) tmpQ1.set(sq[0], sq[1], sq[2], sq[3]);
       else tmpQ1.identity();
 
-      // PeakJoy SLERP delta quaternion
       if (danceBlend > 0.001 && danceQ[cname]) {
         const dq0 = danceQ[cname][i0];
         const dq1 = danceQ[cname][i1];
         tmpQ2.set(dq0[0], dq0[1], dq0[2], dq0[3]);
         tmpQ3.set(dq1[0], dq1[1], dq1[2], dq1[3]);
         tmpQ2.slerp(tmpQ3, alpha);
-        if (danceBlend < 0.999) {
-          tmpQ1.slerp(tmpQ2, danceBlend);
-        } else {
-          tmpQ1.copy(tmpQ2);
-        }
+        if (danceBlend < 0.999) tmpQ1.slerp(tmpQ2, danceBlend);
+        else tmpQ1.copy(tmpQ2);
       }
 
-      // Desired skeleton-space world orientation: Q_des = dQ_world * Q_rest
-      const desWorldQ = tmpQ4.copy(tmpQ1).multiply(restQ).normalize();
+      if (cname === 'Hip') {
+        // Approximate yaw angle in radians from Hip world delta quaternion Y-component
+        liveHipYaw = 2.0 * Math.atan2(tmpQ1.y, tmpQ1.w);
+      }
 
-      // Parent live skeleton-space world orientation
+      const desWorldQ = tmpQ4.copy(tmpQ1).multiply(restQ).normalize();
       let parWorldQ = null;
       if (bone.parent) {
         parWorldQ = liveQMap.get(bone.parent) || bindQuatMap.get(bone.parent) || parentRestQCache.get(bone.parent);
       }
 
       if (parWorldQ) {
-        // Local quaternion = inv(parentWorldQ) * desWorldQ
         tmpQ2.copy(parWorldQ).invert().multiply(desWorldQ).normalize();
         bone.quaternion.copy(tmpQ2);
       } else {
         bone.quaternion.copy(desWorldQ);
       }
 
-      // Store copy of live world quaternion for downstream child bones
       const stored = bone._jbLiveQ || (bone._jbLiveQ = new ctx.QuatCtor());
       stored.copy(desWorldQ);
       liveQMap.set(bone, stored);
     }
 
-    // 3. Apply joyful facial morphs (soft calm smile in Standby -> bright smiling/wink/singing in PeakJoy!)
-    if (morphMeshes.length && danceData.morphs) {
-      const mData = danceData.morphs;
+    // 3. REAL-TIME LIVE SECONDARY SPRING PHYSICS (Hair, Coat, Skirt, Ribbons, Sleeves & Bust!)
+    if (springBones && springBones.length && dt > 0.0005) {
+      const safeDt = Math.min(0.033, dt);
+      const velX = Math.max(-2.4, Math.min(2.4, (dx - ctx.prevHipX) / safeDt));
+      const velY = Math.max(-2.4, Math.min(2.4, (dy - ctx.prevHipY) / safeDt));
+      const velYaw = Math.max(-7.5, Math.min(7.5, (liveHipYaw - ctx.prevHipYaw) / safeDt));
+      ctx.prevHipX = dx;
+      ctx.prevHipY = dy;
+      ctx.prevHipYaw = liveHipYaw;
+
+      const xAxis = tmpV1.set(1, 0, 0);
+      const zAxis = tmpV2.set(0, 0, 1);
+      const windWave = Math.sin(fxTime * 2.1) * 0.025 + Math.cos(fxTime * 3.4) * 0.015;
+
+      for (let si = 0; si < springBones.length; si++) {
+        const sp = springBones[si];
+        // Kind-specific physical tuning (stiffness k, damping d, impulse gain)
+        let kStiff = 46, dDamp = 6.2, gLat = 0.24, gVert = 0.26, gYaw = 0.14, lim = 0.42;
+        if (sp.kind === 'hair') {
+          kStiff = 52 - sp.tier * 5; dDamp = 5.6; gLat = 0.30; gVert = 0.28; gYaw = 0.18; lim = 0.48;
+        } else if (sp.kind === 'cloth') {
+          kStiff = 38 - sp.tier * 4; dDamp = 5.2; gLat = 0.26; gVert = 0.34; gYaw = 0.22; lim = 0.52;
+        } else if (sp.kind === 'ribbon') {
+          kStiff = 58; dDamp = 5.0; gLat = 0.34; gVert = 0.30; gYaw = 0.20; lim = 0.50;
+        } else if (sp.kind === 'sleeve') {
+          kStiff = 48; dDamp = 6.5; gLat = 0.22; gVert = 0.24; gYaw = 0.14; lim = 0.36;
+        } else if (sp.kind === 'bust') {
+          kStiff = 88; dDamp = 8.4; gLat = 0.08; gVert = 0.16; gYaw = 0.06; lim = 0.16;
+        }
+
+        const tierAmp = 0.72 + sp.tier * 0.28;
+        const flareOut = (sp.kind === 'cloth' ? (Math.abs(velYaw) * 0.09 + Math.max(0, -velY) * 0.28) : 0);
+        const targetX = (velY * -gVert + flareOut + windWave * Math.sin(fxTime * 2.8 + sp.phase)) * tierAmp;
+        const targetZ = (-velX * gLat - velYaw * gYaw + windWave * Math.cos(fxTime * 2.4 + sp.phase)) * tierAmp;
+
+        // 2nd-order damped harmonic spring integration
+        const forceX = (targetX - sp.ax) * kStiff - sp.vx * dDamp;
+        const forceZ = (targetZ - sp.az) * kStiff - sp.vz * dDamp;
+        sp.vx += forceX * safeDt;
+        sp.vz += forceZ * safeDt;
+        sp.ax = Math.max(-lim, Math.min(lim, sp.ax + sp.vx * safeDt));
+        sp.az = Math.max(-lim, Math.min(lim, sp.az + sp.vz * safeDt));
+
+        tmpQ1.setFromAxisAngle(xAxis, sp.ax);
+        tmpQ2.setFromAxisAngle(zAxis, sp.az);
+        sp.bone.quaternion.copy(sp.restQ).multiply(tmpQ1).multiply(tmpQ2).normalize();
+      }
+    }
+
+    // 4. Apply joyful facial morphs (soft calm smile in Standby -> bright smiling/wink/singing in Dance!)
+    if (morphMeshes.length && activeData.morphs) {
+      const mData = activeData.morphs;
       for (let mi = 0; mi < morphMeshes.length; mi++) {
         const mesh = morphMeshes[mi];
         const dict = mesh.morphTargetDictionary;
@@ -637,16 +733,17 @@
 
   function setDanceMode(danceId) {
     state.activeDance = danceId;
-    if (danceId === 'PeakJoy') {
+    if (danceId !== 'standby' && DANCE_FILES[danceId]) {
       state.danceClock = 0.0;
-      loadUniversalDanceData().then(() => {
+      const meta = DANCE_FILES[danceId];
+      loadUniversalDanceData(danceId).then(() => {
         getViewerEls().forEach((mv, idx) => {
           if (idx < getVisibleSlotCount() && mv && !danceRigs.has(mv)) {
             initUniversalDanceRig(mv);
           }
         });
       });
-      toast('💃 Peak Joy Dance dimulai — sinkron & 100% polos!');
+      toast(`${meta.label} dimulai — sinkron, 100% polos & fisika aktif!`);
     } else {
       state.groove = 'off';
       applyBackdropAndFxUI();
@@ -735,7 +832,8 @@
     if (pill) pill.classList.toggle('is-hidden', !state.showHudPill);
 
     const bgMeta = BACKDROP_META[state.backdrop] || BACKDROP_META.disco;
-    const danceLabel = state.activeDance === 'PeakJoy' ? '💃 Peak Joy' : '🧍 Standby Polos';
+    const danceMeta = DANCE_FILES[state.activeDance];
+    const danceLabel = danceMeta ? danceMeta.label : '🧍 Standby Polos';
     if (topBadge) {
       topBadge.textContent = `${bgMeta.emoji} ${bgMeta.name} • ${danceLabel}`;
     }
@@ -1395,26 +1493,29 @@
     lastTs = now;
     fxTime += dt;
 
-    // 1. Step Universal 60fps Blender Dance (Standby Polos <-> PeakJoy smooth SLERP!)
-    const targetBlend = state.activeDance === 'PeakJoy' ? 1.0 : 0.0;
+    // 1. Step Universal 60fps Blender Dance (Standby Polos <-> Active Dance smooth SLERP!) + Live Spring Physics!
+    const isDancing = (state.activeDance !== 'standby' && !!DANCE_FILES[state.activeDance]);
+    const targetBlend = isDancing ? 1.0 : 0.0;
     const blendSpeed = 2.8;
     if (state.danceBlend < targetBlend) state.danceBlend = Math.min(1.0, state.danceBlend + dt * blendSpeed);
     else if (state.danceBlend > targetBlend) state.danceBlend = Math.max(0.0, state.danceBlend - dt * blendSpeed);
 
+    const activeData = getActiveDanceJson();
     if (state.danceBlend > 0.001) {
       const tr = getCurrentTrack();
-      const speedScale = state.isPlaying && tr ? Math.max(0.85, Math.min(1.25, (tr.bpm || 120) / 120)) : 1.0;
+      const baseBpm = (activeData && activeData.bpm) || 120;
+      const speedScale = state.isPlaying && tr ? Math.max(0.85, Math.min(1.22, (tr.bpm || baseBpm) / baseBpm)) : 1.0;
       state.danceClock += dt * speedScale;
     }
 
-    if (danceData && state.hasEnteredStage) {
+    if (activeData && state.hasEnteredStage) {
       const viewers = getViewerEls();
       const count = getVisibleSlotCount();
       for (let i = 0; i < count; i++) {
         const mv = viewers[i];
         const rig = mv ? danceRigs.get(mv) : null;
         if (rig) {
-          applyPoseToRig(rig, state.danceClock, state.danceBlend);
+          applyPoseToRig(rig, state.danceClock, state.danceBlend, dt);
         }
       }
     }
@@ -2230,7 +2331,8 @@
     if (!initialized) {
       buildStandardCatalog();
       loadSavedYouTubeTracks();
-      loadUniversalDanceData();
+      loadUniversalDanceData('PeakJoy');
+      loadUniversalDanceData('HolidayClub');
       applyStandardBadgeCount();
       renderSetupPicker();
       renderUmaGrid();
