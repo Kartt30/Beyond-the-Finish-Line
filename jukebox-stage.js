@@ -412,6 +412,7 @@
       morphMeshes,
       springBones,
       prevHipX: 0, prevHipY: 0, prevHipYaw: 0,
+      smVelX: 0, smVelY: 0, smVelYaw: 0,
       tmpQ1: new QuatCtor(),
       tmpQ2: new QuatCtor(),
       tmpQ3: new QuatCtor(),
@@ -510,42 +511,51 @@
       liveQMap.set(bone, stored);
     }
 
-    // 3. REAL-TIME LIVE SECONDARY SPRING PHYSICS (Hair, Coat, Skirt, Ribbons, Sleeves & Bust!)
+    // 3. REALISTIC GRAVITY-WEIGHTED SECONDARY SPRING PHYSICS (Subtle, natural Hair, Coat, Skirt & Ribbon sway!)
     if (springBones && springBones.length && dt > 0.0005) {
       const safeDt = Math.min(0.033, dt);
-      const velX = Math.max(-2.4, Math.min(2.4, (dx - ctx.prevHipX) / safeDt));
-      const velY = Math.max(-2.4, Math.min(2.4, (dy - ctx.prevHipY) / safeDt));
-      const velYaw = Math.max(-7.5, Math.min(7.5, (liveHipYaw - ctx.prevHipYaw) / safeDt));
+      const rawVelX = Math.max(-1.6, Math.min(1.6, (dx - ctx.prevHipX) / safeDt));
+      const rawVelY = Math.max(-1.6, Math.min(1.6, (dy - ctx.prevHipY) / safeDt));
+      const rawVelYaw = Math.max(-4.0, Math.min(4.0, (liveHipYaw - ctx.prevHipYaw) / safeDt));
       ctx.prevHipX = dx;
       ctx.prevHipY = dy;
       ctx.prevHipYaw = liveHipYaw;
 
+      // Smooth low-pass velocity filter so cloth & hair never twitch or fly wildly
+      const lp = 1.0 - Math.exp(-7.5 * safeDt);
+      ctx.smVelX += (rawVelX - ctx.smVelX) * lp;
+      ctx.smVelY += (rawVelY - ctx.smVelY) * lp;
+      ctx.smVelYaw += (rawVelYaw - ctx.smVelYaw) * lp;
+      const velX = ctx.smVelX;
+      const velY = ctx.smVelY;
+      const velYaw = ctx.smVelYaw;
+
       const xAxis = tmpV1.set(1, 0, 0);
       const zAxis = tmpV2.set(0, 0, 1);
-      const windWave = Math.sin(fxTime * 2.1) * 0.025 + Math.cos(fxTime * 3.4) * 0.015;
+      const windWave = Math.sin(fxTime * 1.8) * 0.006 + Math.cos(fxTime * 2.9) * 0.004;
 
       for (let si = 0; si < springBones.length; si++) {
         const sp = springBones[si];
-        // Kind-specific physical tuning (stiffness k, damping d, impulse gain)
-        let kStiff = 46, dDamp = 6.2, gLat = 0.24, gVert = 0.26, gYaw = 0.14, lim = 0.42;
+        // Realistic gravity-weighted tuning: small per-bone angles (~4-7 deg) so multi-segment coats/skirts
+        // sway naturally (~12-18 deg total at hem) and NEVER flare out like umbrellas!
+        let kStiff = 68, dDamp = 11.5, gLat = 0.045, gVert = 0.035, gYaw = 0.024, lim = 0.09;
         if (sp.kind === 'hair') {
-          kStiff = 52 - sp.tier * 5; dDamp = 5.6; gLat = 0.30; gVert = 0.28; gYaw = 0.18; lim = 0.48;
+          kStiff = 64; dDamp = 10.5; gLat = 0.068; gVert = 0.052; gYaw = 0.034; lim = 0.13;
         } else if (sp.kind === 'cloth') {
-          kStiff = 38 - sp.tier * 4; dDamp = 5.2; gLat = 0.26; gVert = 0.34; gYaw = 0.22; lim = 0.52;
+          kStiff = 72; dDamp = 13.0; gLat = 0.040; gVert = 0.032; gYaw = 0.022; lim = 0.088;
         } else if (sp.kind === 'ribbon') {
-          kStiff = 58; dDamp = 5.0; gLat = 0.34; gVert = 0.30; gYaw = 0.20; lim = 0.50;
+          kStiff = 68; dDamp = 10.8; gLat = 0.062; gVert = 0.046; gYaw = 0.030; lim = 0.115;
         } else if (sp.kind === 'sleeve') {
-          kStiff = 48; dDamp = 6.5; gLat = 0.22; gVert = 0.24; gYaw = 0.14; lim = 0.36;
+          kStiff = 76; dDamp = 12.2; gLat = 0.042; gVert = 0.036; gYaw = 0.020; lim = 0.085;
         } else if (sp.kind === 'bust') {
-          kStiff = 88; dDamp = 8.4; gLat = 0.08; gVert = 0.16; gYaw = 0.06; lim = 0.16;
+          kStiff = 125; dDamp = 14.5; gLat = 0.014; gVert = 0.038; gYaw = 0.008; lim = 0.042;
         }
 
-        const tierAmp = 0.72 + sp.tier * 0.28;
-        const flareOut = (sp.kind === 'cloth' ? (Math.abs(velYaw) * 0.09 + Math.max(0, -velY) * 0.28) : 0);
-        const targetX = (velY * -gVert + flareOut + windWave * Math.sin(fxTime * 2.8 + sp.phase)) * tierAmp;
-        const targetZ = (-velX * gLat - velYaw * gYaw + windWave * Math.cos(fxTime * 2.4 + sp.phase)) * tierAmp;
+        // Gentle root-to-tip taper capped at 1.0 so chained coat/hair segments stay cohesive
+        const tierAmp = Math.min(1.0, 0.58 + sp.tier * 0.14);
+        const targetX = (velY * -gVert + windWave * Math.sin(fxTime * 2.2 + sp.phase)) * tierAmp;
+        const targetZ = (-velX * gLat - velYaw * gYaw + windWave * Math.cos(fxTime * 1.9 + sp.phase)) * tierAmp;
 
-        // 2nd-order damped harmonic spring integration
         const forceX = (targetX - sp.ax) * kStiff - sp.vx * dDamp;
         const forceZ = (targetZ - sp.az) * kStiff - sp.vz * dDamp;
         sp.vx += forceX * safeDt;
