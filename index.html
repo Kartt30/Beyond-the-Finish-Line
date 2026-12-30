@@ -781,8 +781,50 @@
     .filter-btn-secret { background: #1d1536; color: #ffd700; border-color: #6b4cd6; }
     .filter-btn-secret:hover { background: #2e1f56; color: #ffe45e; border-color: #ffd700; }
     .filter-btn-secret.active { background: linear-gradient(135deg, #ffd700, #ff9900); color: #1c102e; border-color: #ffd700; }
+    .filter-btn-3d { background: #eaf6ff; color: #0b57a4; border-color: #7cc4ff; }
+    .filter-btn-3d:hover { background: #d7eeff; border-color: #0284c7; color: #064588; }
+    .filter-btn-3d.active { background: linear-gradient(135deg, #0284c7, #2563eb); border-color: #38bdf8; color: #fff; box-shadow: 0 4px 12px rgba(2, 132, 199, 0.35); }
+    body.dark-mode .filter-btn-3d { background: #12294a; color: #7dd3fc; border-color: #1e4b85; }
+    body.dark-mode .filter-btn-3d:hover { background: #173663; border-color: #38bdf8; color: #e0f2fe; }
+    body.dark-mode .filter-btn-3d.active { background: linear-gradient(135deg, #0284c7, #2563eb); color: #fff; border-color: #38bdf8; }
     .filter-btn-voice.active { background: var(--uma-pink); border-color: var(--uma-pink); color: #fff; }
     .roster-status { font-size: 12.5px; font-weight: 700; color: var(--uma-muted); }
+
+    /* ── ACTIVE FILTER CHIPS BAR ── */
+    .active-filters-bar {
+      display: flex; align-items: center; flex-wrap: wrap; gap: 7px;
+      margin-top: 10px; padding-top: 10px;
+      border-top: 1px dashed rgba(42, 93, 250, 0.18);
+    }
+    .active-filters-bar:empty { display: none; }
+    .active-filter-chip {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 10px; border-radius: 999px;
+      background: #eef4ff; border: 1.5px solid #bdd0ff;
+      color: var(--uma-blue-deep); font-family: var(--font-display);
+      font-weight: 800; font-size: 11.5px; cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .active-filter-chip:hover { background: #dce8ff; border-color: var(--uma-blue); }
+    .active-filter-chip .afc-x {
+      font-size: 13px; line-height: 1; opacity: 0.72; font-weight: 900;
+    }
+    .active-filter-reset {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 4px 11px; border-radius: 999px;
+      background: #fff0f6; border: 1.5px solid #f7a8cb;
+      color: #be125c; font-family: var(--font-display);
+      font-weight: 900; font-size: 11.5px; cursor: pointer;
+      transition: all 0.18s ease; margin-left: auto;
+    }
+    .active-filter-reset:hover { background: #d81b78; border-color: #d81b78; color: #fff; }
+    body.dark-mode .active-filters-bar { border-top-color: rgba(110, 148, 255, 0.22); }
+    body.dark-mode .active-filter-chip { background: #192952; border-color: #35508f; color: #dbe7ff; }
+    body.dark-mode .active-filter-chip:hover { background: #22386e; border-color: #6b93ff; color: #fff; }
+    body.dark-mode .active-filter-reset { background: #3b1730; border-color: #9e2d65; color: #ffb3d9; }
+    body.dark-mode .active-filter-reset:hover { background: #d81b78; border-color: #ff66b2; color: #fff; }
+    body.dark-mode .search-clear { background: #26396b; color: #eef4ff; }
+    body.dark-mode .search-clear:hover { background: var(--uma-blue); color: #ffffff; }
 
     /* ── CHARACTER CARDS ── */
     .container {
@@ -844,6 +886,16 @@
       font-size: 10px; font-weight: 900; padding: 3px 8px; border-radius: 999px;
       z-index: 5; box-shadow: 0 2px 8px rgba(0,0,0,0.28);
       text-shadow: 0 1px 2px rgba(0,0,0,0.4);
+      pointer-events: none;
+    }
+    .card-3d-chip {
+      position: absolute; bottom: 8px; right: 32px;
+      background: linear-gradient(135deg, #0284c7, #2563eb); color: #fff;
+      font-family: var(--font-display); font-size: 9.5px; font-weight: 900;
+      letter-spacing: 0.04em; padding: 3px 7px; border-radius: 999px;
+      z-index: 5; border: 1px solid rgba(255,255,255,0.42);
+      box-shadow: 0 2px 8px rgba(2, 132, 199, 0.42);
+      text-shadow: 0 1px 2px rgba(0,0,0,0.45);
       pointer-events: none;
     }
 
@@ -1929,7 +1981,8 @@
       pointer-events: auto;
     }
     .char-official-3d-outfits,
-    .char-official-3d-pills {
+    .char-official-3d-pills,
+    .char-official-3d-cams {
       display: flex;
       align-items: center;
       justify-content: center;
@@ -5448,6 +5501,7 @@
             <div class="filter-pills">
               <button class="filter-btn active" data-filter="all">ALL</button>
               <button class="filter-btn" data-filter="favorites">★ FAVORITES</button>
+              <button class="filter-btn filter-btn-3d" data-filter="has3d" id="filterBtn3d">🧊 3D LIVE</button>
               <button class="filter-btn" data-filter="sprint">SPRINT</button>
               <button class="filter-btn" data-filter="mile">MILE</button>
               <button class="filter-btn" data-filter="medium">MEDIUM</button>
@@ -5458,6 +5512,7 @@
             </div>
             <div class="roster-status" id="rosterStatus">Showing 147 characters</div>
           </div>
+          <div class="active-filters-bar" id="activeFiltersBar" aria-live="polite"></div>
         </div>
 
         <div class="container" id="characterGrid">
@@ -14400,14 +14455,14 @@ data-color="#e8b4d8"
             <span class="crumb-cur" id="modalCrumbName">Character</span>
           </nav>
         </div>
-        <span class="character-close" id="charModalClose" title="Close">&times;</span>
+        <span class="character-close" id="charModalClose" title="Close (Esc)">&times;</span>
       </div>
 
       <!-- Edge Floating Prev / Next Character Arrows -->
-      <button type="button" class="char-edge-nav prev" id="modalPrevBtn" title="Previous Character" aria-label="Previous Character">
+      <button type="button" class="char-edge-nav prev" id="modalPrevBtn" title="Previous Character (←)" aria-label="Previous Character">
         <svg width="20" height="32" viewBox="0 0 20 32" fill="none"><path d="M16 3L4 16L16 29" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
-      <button type="button" class="char-edge-nav next" id="modalNextBtn" title="Next Character" aria-label="Next Character">
+      <button type="button" class="char-edge-nav next" id="modalNextBtn" title="Next Character (→)" aria-label="Next Character">
         <svg width="20" height="32" viewBox="0 0 20 32" fill="none"><path d="M4 3L16 16L4 29" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
 
@@ -14477,6 +14532,11 @@ data-color="#e8b4d8"
                   <button type="button" class="char-3d-mini-pill" data-m3anim="Wink">😉 Wink</button>
                   <button type="button" class="char-3d-mini-pill" data-m3anim="Pose">🧍 Pose</button>
                   <span class="char-3d-drag-hint">🖱 Drag 360&deg;</span>
+                </div>
+                <div class="char-official-3d-cams" id="modal3dCamPills" aria-label="3D Camera Presets">
+                  <button type="button" class="char-3d-mini-pill active" data-m3cam="full">🧍 Full Body</button>
+                  <button type="button" class="char-3d-mini-pill" data-m3cam="face">😊 Face Zoom</button>
+                  <button type="button" class="char-3d-mini-pill" data-m3cam="reset">↺ Reset</button>
                 </div>
               </div>
             </div>
@@ -14854,6 +14914,7 @@ data-color="#e8b4d8"
     }
 
     const allCards = Array.from(document.querySelectorAll('#characterGrid .card'));
+    let total3dCardsCount = 0;
     allCards.forEach((card, idx) => {
       card.dataset.origIndex = String(idx);
       card.dataset.slug = toSlug(card.dataset.name);
@@ -14861,9 +14922,17 @@ data-color="#e8b4d8"
       if (cardImgEl) card.dataset.thumbImg = cardImgEl.getAttribute('src') || '';
       const v = card.dataset.voice || '';
       card.dataset.hasVoice = isValidVoice(v) ? '1' : '0';
+      const nmKey = (card.dataset.name || '').toUpperCase().trim();
+      const has3d = Boolean(CHAR_NAME_TO_3D_ID[nmKey]);
+      card.dataset.has3d = has3d ? '1' : '0';
+      if (has3d) total3dCardsCount++;
     });
+    const filterBtn3dEl = document.getElementById('filterBtn3d');
+    if (filterBtn3dEl && total3dCardsCount > 0) {
+      filterBtn3dEl.textContent = `🧊 3D LIVE (${total3dCardsCount})`;
+    }
 
-    /* ── 1. ENHANCE CARDS WITH VERTICAL STRIP & VOICE BADGE ── */
+    /* ── 1. ENHANCE CARDS WITH VERTICAL STRIP, VOICE & 3D BADGE ── */
     allCards.forEach((card) => {
       const color = card.dataset.color || '#2a5dfa';
       card.style.setProperty('--color-main', color);
@@ -14885,6 +14954,12 @@ data-color="#e8b4d8"
           vChip.className = 'card-voice-chip';
           vChip.textContent = '🔊 VOICE';
           wrap.appendChild(vChip);
+        }
+        if (card.dataset.has3d === '1') {
+          const dChip = document.createElement('span');
+          dChip.className = 'card-3d-chip';
+          dChip.textContent = '🧊 3D';
+          wrap.appendChild(dChip);
         }
         img.addEventListener('error', () => {
           img.style.objectFit = 'contain';
@@ -14977,6 +15052,8 @@ data-color="#e8b4d8"
 
         if (currentFilter === 'favorites') {
           if (!favorites.includes(origIdx)) return false;
+        } else if (currentFilter === 'has3d') {
+          if (card.dataset.has3d !== '1') return false;
         } else if (currentFilter === 'voice') {
           if (card.dataset.hasVoice !== '1') return false;
         } else if (currentFilter === 'sprint') {
@@ -15047,7 +15124,82 @@ data-color="#e8b4d8"
           ? '0 characters found'
           : `Showing ${start + 1}–${Math.min(end, total)} of ${total} characters`;
       }
+      renderActiveFilterChips();
       buildPagination(totalPages, total);
+    }
+
+    function renderActiveFilterChips() {
+      const bar = document.getElementById('activeFiltersBar');
+      if (!bar) return;
+      bar.innerHTML = '';
+      const chips = [];
+      const filterNames = {
+        favorites: '★ Favorites', has3d: '🧊 3D Live', sprint: 'Sprint', mile: 'Mile',
+        medium: 'Medium', long: 'Long', dirt: 'Dirt', voice: '🔊 With Voice', secret: '⭐ Secret'
+      };
+      const sortNames = {
+        'name-asc': 'Name A→Z', 'name-desc': 'Name Z→A', 'speed-desc': 'Speed ↓',
+        'stamina-desc': 'Stamina ↓', 'power-desc': 'Power ↓', 'wit-desc': 'Wit ↓'
+      };
+      if (currentFilter && currentFilter !== 'all') {
+        chips.push({
+          label: filterNames[currentFilter] || currentFilter.toUpperCase(),
+          onRemove: () => {
+            currentFilter = 'all';
+            filterBtns.forEach((b) => b.classList.toggle('active', b.dataset.filter === 'all'));
+            applyFiltersAndPagination(1);
+          }
+        });
+      }
+      if (currentSearch.trim()) {
+        chips.push({
+          label: `Search: "${currentSearch.trim()}"`,
+          onRemove: () => {
+            currentSearch = '';
+            if (searchInput) searchInput.value = '';
+            if (searchClear) searchClear.classList.remove('show');
+            applyFiltersAndPagination(1);
+          }
+        });
+      }
+      if (currentSort && currentSort !== 'default') {
+        chips.push({
+          label: `Sort: ${sortNames[currentSort] || currentSort}`,
+          onRemove: () => {
+            currentSort = 'default';
+            if (sortSelect) sortSelect.value = 'default';
+            applyFiltersAndPagination(1);
+          }
+        });
+      }
+      for (const statKey of ['speed', 'stamina', 'power', 'wit']) {
+        const minReq = statMinFilters[statKey];
+        if (minReq && minReq !== 'any') {
+          chips.push({
+            label: `${statKey.toUpperCase()} ${minReq}+`,
+            onRemove: () => {
+              statMinFilters[statKey] = 'any';
+              syncStatFilterDialogUI();
+              applyFiltersAndPagination(1);
+            }
+          });
+        }
+      }
+      if (!chips.length) return;
+      chips.forEach((c) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'active-filter-chip';
+        btn.innerHTML = `<span>${c.label}</span><span class="afc-x">&times;</span>`;
+        btn.addEventListener('click', c.onRemove);
+        bar.appendChild(btn);
+      });
+      const rst = document.createElement('button');
+      rst.type = 'button';
+      rst.className = 'active-filter-reset';
+      rst.textContent = '↺ Reset All';
+      rst.addEventListener('click', () => window.resetFilters());
+      bar.appendChild(rst);
     }
 
     function buildPagination(totalPages, totalItems) {
@@ -15874,6 +16026,10 @@ data-color="#e8b4d8"
       if (!m) return false;
       activeModal3dKey = key;
       activeModal3dAnim = 'Idle';
+      activeModal3dCam = 'full';
+      document.querySelectorAll('#modal3dCamPills .char-3d-mini-pill').forEach((b) => {
+        b.classList.toggle('active', b.getAttribute('data-m3cam') === 'full');
+      });
       if (modal3dOutfitPills) {
         modal3dOutfitPills.querySelectorAll('.char-3d-mini-pill').forEach((b) => {
           b.classList.toggle('active', b.getAttribute('data-m3key') === key);
@@ -15884,12 +16040,46 @@ data-color="#e8b4d8"
       return true;
     }
 
+    let activeModal3dCam = 'full';
+
+    function applyModal3dCameraPreset(preset) {
+      if (!modal3dPreview) return;
+      const mode = (preset === 'reset') ? 'full' : (preset || 'full');
+      activeModal3dCam = mode;
+      // Snappy yet silky camera glide (~400ms) + always reset turntable yaw to 0 so Face Zoom ALWAYS faces front!
+      modal3dPreview.setAttribute('interpolation-decay', '55');
+      if (typeof modal3dPreview.resetTurntableRotation === 'function') {
+        try { modal3dPreview.resetTurntableRotation(0); } catch (_) {}
+      }
+      if (mode === 'face') {
+        modal3dPreview.removeAttribute('auto-rotate');
+        modal3dPreview.setAttribute('camera-target', '0m 1.32m 0m');
+        modal3dPreview.setAttribute('camera-orbit', '6deg 80deg 44%');
+      } else {
+        modal3dPreview.setAttribute('auto-rotate', '');
+        const isChevalSummerPose = (modal3dPreview.getAttribute('src') || '').includes('cheval_grand_summer.glb') && activeModal3dAnim === 'Pose';
+        modal3dPreview.setAttribute('camera-target', '0m 0.56m 0m');
+        modal3dPreview.setAttribute('camera-orbit', isChevalSummerPose ? '-10deg 78deg 134%' : '0deg 78deg 134%');
+      }
+      document.querySelectorAll('#modal3dCamPills .char-3d-mini-pill').forEach((b) => {
+        const cm = b.getAttribute('data-m3cam');
+        b.classList.toggle('active', cm === mode);
+      });
+    }
+
     document.querySelectorAll('#modal3dAnimPills .char-3d-mini-pill').forEach((btn) => {
       btn.addEventListener('click', () => {
         const anim = btn.getAttribute('data-m3anim') || 'Idle';
         activeModal3dAnim = anim;
         document.querySelectorAll('#modal3dAnimPills .char-3d-mini-pill').forEach((b) => b.classList.toggle('active', b === btn));
         applyModal3dAnimation(modal3dPreview, anim);
+        if (activeModal3dCam === 'face') applyModal3dCameraPreset('face');
+      });
+    });
+
+    document.querySelectorAll('#modal3dCamPills .char-3d-mini-pill').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        applyModal3dCameraPreset(btn.getAttribute('data-m3cam') || 'full');
       });
     });
 
@@ -16526,6 +16716,18 @@ data-color="#e8b4d8"
         closeVideoModal();
         closeMobileMenu();
         playlistPopover?.classList.remove('open');
+        return;
+      }
+      const tag = (e.target && e.target.tagName) ? e.target.tagName.toUpperCase() : '';
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || e.target?.isContentEditable) return;
+      if (characterModal && characterModal.style.display === 'flex') {
+        if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          stepModalCard(-1);
+        } else if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          stepModalCard(1);
+        }
       }
     });
 
