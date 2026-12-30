@@ -17,7 +17,7 @@
   <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,600;0,700;0,800;0,900;1,700;1,800;1,900&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="jukebox-stage.css?v=2" />
+  <link rel="stylesheet" href="jukebox-stage.css?v=3" />
   <style>
     :root {
       --uma-blue: #2a5dfa;
@@ -14291,6 +14291,7 @@ data-color="#e8b4d8"
             <button type="button" class="jb-mode-btn" data-jbmode="daily" role="tab">🎲 Daily Uma Roll</button>
           </div>
           <div class="jb-top-actions">
+            <button type="button" class="jb-chip-btn pink-active" id="jbReopenSetupBtn">🎭 Pilih Uma</button>
             <div class="jb-ctrl-row" id="jbRatioBtns" style="gap:5px;">
               <button type="button" class="jb-chip-btn active" data-ratio="wide">🖥️ 16:9 Stage</button>
               <button type="button" class="jb-chip-btn" data-ratio="reels">📱 9:16 Reels</button>
@@ -14435,11 +14436,57 @@ data-color="#e8b4d8"
 
               <button type="button" class="jb-exit-clean-btn" id="jbExitCleanBtn">✕ Exit Clean UI</button>
 
+              <!-- INITIAL SETUP PICKER OVERLAY (USER PICKS UMA FIRST -> POLOS & DIEM!) -->
+              <div class="jb-setup-overlay" id="jbSetupOverlay">
+                <div class="jb-setup-modal">
+                  <div class="jb-setup-head">
+                    <div>
+                      <div class="jb-setup-kicker">STEP 1 • PILIH UMA STANDAR (POLOS)</div>
+                      <h3 class="jb-setup-title">Pilih Uma untuk Panggung Jukebox</h3>
+                    </div>
+                    <span class="jb-setup-count" id="jbSetupStdBadge">14 Standard V7.2–V7.5</span>
+                  </div>
+
+                  <div class="jb-ctrl-row" style="justify-content:center;">
+                    <span class="jb-ctrl-label" style="color:#f9a8d4;">Formasi:</span>
+                    <div class="jb-ctrl-row" id="jbSetupFormBtns">
+                      <button type="button" class="jb-chip-btn" data-form="solo">👤 Solo</button>
+                      <button type="button" class="jb-chip-btn active" data-form="duo">👥 Duo Concert</button>
+                      <button type="button" class="jb-chip-btn" data-form="trio">🌟 Trio Live</button>
+                    </div>
+                  </div>
+
+                  <div class="jb-setup-slots" id="jbSetupSlotsRow"></div>
+
+                  <div class="jb-setup-grid" id="jbSetupUmaGrid"></div>
+
+                  <div class="jb-setup-footer">
+                    <div class="jb-setup-hint">Model tampil <strong>100% polos (tanpa prop)</strong> &amp; <strong>diem (standby)</strong> dulu — lalu pencet tombol joget <strong>Peak Joy</strong> buat mulai dance!</div>
+                    <button type="button" class="jb-roll-btn" id="jbStartStageBtn">✨ Masuk Panggung (Polos &amp; Standby)</button>
+                  </div>
+                </div>
+              </div>
+
               <!-- REEL 1 STYLE BOTTOM INFO PILL -->
               <div class="jb-reel-hud-pill" id="jbReelHudPill">
                 <div class="jb-reel-hud-line1" id="jbReelHudLine1">Agnes Tachyon · Racewear  /  Manhattan Cafe · Racewear</div>
                 <div class="jb-reel-hud-line2" id="jbReelHudLine2">♪ Mpoi (Classic Theme)</div>
               </div>
+            </div>
+          </div>
+
+          <!-- QUICK DANCE ACTION BAR (DIEM STANDBY -> CLICK DANCE!) -->
+          <div class="jb-dance-bar" id="jbDanceBar">
+            <div class="jb-ctrl-row">
+              <span class="jb-ctrl-label">🕺 Pilih Jogetan:</span>
+              <div class="jb-ctrl-row" id="jbDanceBtns">
+                <button type="button" class="jb-chip-btn active" data-dance="standby">🧍 Diem (Standby Polos)</button>
+                <button type="button" class="jb-chip-btn pink-active" data-dance="PeakJoy">💃 Peak Joy (Umadle Party)</button>
+              </div>
+            </div>
+            <div class="jb-ctrl-row">
+              <button type="button" class="jb-chip-btn pink-active" id="jbQuickMusicToggleBtn">▶ Play Musik</button>
+              <button type="button" class="jb-chip-btn" id="jbQuickYtShortcutBtn">▶️ Lagu YouTube</button>
             </div>
           </div>
 
@@ -14554,6 +14601,21 @@ data-color="#e8b4d8"
                   🖼️ Custom Album Cover
                   <input type="file" id="jbUploadCoverInput" accept="image/*" style="display:none;" />
                 </label>
+              </div>
+              <!-- YOUTUBE SONG LOADER -->
+              <div class="jb-yt-box">
+                <div class="jb-yt-box__head">
+                  <strong>▶️ Tambah / Putar Lagu dari YouTube</strong>
+                  <span class="jb-yt-status" id="jbYtStatusBadge">Paste link YouTube apa saja → otomatis jadi cover Jukebox &amp; audio!</span>
+                </div>
+                <div class="jb-yt-form">
+                  <input type="text" id="jbYtUrlInput" class="jb-yt-input" placeholder="Paste link YouTube (contoh: https://youtu.be/... atau youtube.com/watch?v=...)" />
+                  <input type="text" id="jbYtTitleInput" class="jb-yt-input jb-yt-input--title" placeholder="Judul lagu (opsional, otomatis dari YT)" />
+                  <button type="button" class="jb-chip-btn pink-active active" id="jbYtAddBtn">▶️ Putar YouTube</button>
+                </div>
+                <div class="jb-yt-player-wrap" id="jbYtPlayerWrap" aria-hidden="true">
+                  <div id="jbYtPlayerHost"></div>
+                </div>
               </div>
             </div>
 
@@ -22638,6 +22700,6 @@ data-color="#e8b4d8"
     };
   })();
   </script>
-  <script src="jukebox-stage.js?v=2"></script>
+  <script src="jukebox-stage.js?v=6"></script>
 </body>
 </html>

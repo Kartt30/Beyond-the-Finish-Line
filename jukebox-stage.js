@@ -1,16 +1,23 @@
 /* ==========================================================================
-   UMA JUKEBOX & CONCERT STAGE ENGINE (jukebox-stage.js)
-   Strictly uses V7.2-V7.5 Standard 3D Uma Models (auto-detected)
+   UMA JUKEBOX & CONCERT STAGE ENGINE V3 (jukebox-stage.js)
+   - Strictly uses V7.2-V7.5 Standard 3D Uma Models (auto-detected)
+   - Initial Setup Picker ("Pilih Uma dulu") -> Polos (0 props) & Standby Diem!
+   - Universal 60fps Blender-Baked "Peak Joy" Dance via World-Space Delta Retargeting
+   - Full YouTube Song Loader (Official YouTube IFrame API + Auto HD Cover + Auto Title)
    ========================================================================== */
 (function () {
   'use strict';
 
   const STD_VERSION_RE = /[?&]v=v(7\d)[a-z0-9]*/i;
+  const YT_STORE_KEY = 'umaJukeboxYtTracks_v1';
+
+  // Non-body prop & FX mesh node names to hide cleanly for 100% POLOS Jukebox stage!
+  const PROP_MESH_RE = /(Prop|CasualProp|FX_|StarFX|SplashFX|SteamFX|TeaFX|ValFX|WedFX|CasFX|RaceFX|AnimFX|FestFX|XmasFX|HallFX|BallFX|CheerFX|MagicFX|ShowFX|BookFX|SigmaFX|SummerFX|SumFX|LarcFX|YakiSteam|KfcSteam|Stars3D|Spark3D|Baseball|SwimRing|Flask|SummerDrink|Teacup|EspressoMug|ChocoBox|Bouquet|TakeawayCup|ChibiPlush|DiaPlush|Compass|Journal|Lantern|Onigiri|Cake|Hachimi|TeioFan|SuzukaSoda|Yakisoba|WaterGun|KfcBucket|KfcDrumstick|ShowCane|CardFan|MasqMask|Pom[LR]|MagicRose|BlueRose|LarcRose|Storybook|Pumpkin|Brioche|HarvestBasket|Saucer|RingoAme|KitaSensu|Icosphere)/i;
 
   function parseStdVersion(url) {
     const m = String(url || '').match(STD_VERSION_RE);
     if (!m) return null;
-    const code = m[1]; // e.g. '75', '74', '73', '72'
+    const code = m[1];
     return 'V' + code[0] + '.' + code.slice(1);
   }
 
@@ -18,27 +25,25 @@
     return !!(m && m.url && STD_VERSION_RE.test(m.url));
   }
 
-  // Built-in tracks available in the repository
   const DEFAULT_TRACKS = [
-    { id: 'mpoi',    title: 'Mpoi (Classic Theme)',       artist: 'Uma Jukebox Mix', src: 'mpoi.mp3',                bpm: 132, cover: '1.png', vibe: 'Pop' },
-    { id: 'gacha',   title: 'Uma Musume OST - Gacha',     artist: 'Tracen Academy',  src: 'ost-uma-gacha-menu.mp3',  bpm: 124, cover: '1.png', vibe: 'Bright' },
-    { id: 'uma',     title: 'UMA Classic Theme',          artist: 'Winning Live',    src: 'UMA.mp3',                 bpm: 128, cover: '1.png', vibe: 'Hype' },
-    { id: 'tachyon', title: 'Agnes Tachyon — Lab Mix',    artist: 'Character Voice', src: 'tachyon.mp3',             bpm: 126, cover: '1.png', vibe: 'Electro' },
-    { id: 'cafe',    title: 'Manhattan Cafe — Midnight',  artist: 'Character Voice', src: 'cafe.mp3',                bpm: 118, cover: '1.png', vibe: 'Chill' },
-    { id: 'teio',    title: 'Tokai Teio — Peak Joy',      artist: 'Character Voice', src: 'teio.mp3',                bpm: 134, cover: '1.png', vibe: 'Cheer' },
-    { id: 'golshi',  title: 'Gold Ship — Chaos Anthem',   artist: 'Character Voice', src: 'goldship.mp3',            bpm: 138, cover: '1.png', vibe: 'Party' },
-    { id: 'kitasan', title: 'Kitasan Black — Festival',   artist: 'Character Voice', src: 'KITASAN.mp3',             bpm: 130, cover: '1.png', vibe: 'Festival' }
+    { id: 'mpoi',    type: 'audio', title: 'Mpoi (Classic Theme)',       artist: 'Uma Jukebox Mix', src: 'mpoi.mp3',                bpm: 132, cover: '1.png', vibe: 'Pop' },
+    { id: 'gacha',   type: 'audio', title: 'Uma Musume OST - Gacha',     artist: 'Tracen Academy',  src: 'ost-uma-gacha-menu.mp3',  bpm: 124, cover: '1.png', vibe: 'Bright' },
+    { id: 'uma',     type: 'audio', title: 'UMA Classic Theme',          artist: 'Winning Live',    src: 'UMA.mp3',                 bpm: 128, cover: '1.png', vibe: 'Hype' },
+    { id: 'tachyon', type: 'audio', title: 'Agnes Tachyon — Lab Mix',    artist: 'Character Voice', src: 'tachyon.mp3',             bpm: 126, cover: '1.png', vibe: 'Electro' },
+    { id: 'cafe',    type: 'audio', title: 'Manhattan Cafe — Midnight',  artist: 'Character Voice', src: 'cafe.mp3',                bpm: 118, cover: '1.png', vibe: 'Chill' },
+    { id: 'teio',    type: 'audio', title: 'Tokai Teio — Peak Joy',      artist: 'Character Voice', src: 'teio.mp3',                bpm: 134, cover: '1.png', vibe: 'Cheer' },
+    { id: 'golshi',  type: 'audio', title: 'Gold Ship — Chaos Anthem',   artist: 'Character Voice', src: 'goldship.mp3',            bpm: 138, cover: '1.png', vibe: 'Party' },
+    { id: 'kitasan', type: 'audio', title: 'Kitasan Black — Festival',   artist: 'Character Voice', src: 'KITASAN.mp3',             bpm: 130, cover: '1.png', vibe: 'Festival' }
   ];
 
-  // Iconic presets strictly using Standard V7.2-V7.5 Umas
   const ICONIC_PRESETS = [
-    { id: 'tachyonCafe',  label: '🧪☕ Tachyon × Cafe',    mode: 'duo',  slots: ['tachyonRace', 'cafeRace'],               bg: 'disco',   jukebox: true,  lasers: true,  snow: true  },
-    { id: 'chevalSatono', label: '⚓💎 Cheval × Satono',   mode: 'duo',  slots: ['chevalRace', 'satonoRace'],              bg: 'disco',   jukebox: true,  lasers: true,  snow: false },
-    { id: 'kitasanSatono',label: '🔥⚡ Kitasan × Satono',  mode: 'duo',  slots: ['kitasanRace', 'satonoNewYear'],          bg: 'live',    jukebox: true,  lasers: true,  snow: false },
-    { id: 'teioSuzuka',   label: '👑🌿 Teio × Suzuka',     mode: 'duo',  slots: ['teioRace', 'suzukaRace'],                bg: 'raceday', jukebox: true,  lasers: false, snow: false },
-    { id: 'chevalAlmond', label: '⚓👑 Cheval × Almond',   mode: 'duo',  slots: ['chevalCasual', 'almondCasual'],          bg: 'karaoke', jukebox: true,  lasers: true,  snow: false },
-    { id: 'golshiRice',   label: '🚢🌹 Golshi × Rice',     mode: 'duo',  slots: ['goldshipRace', 'riceHalloween'],         bg: 'winter',  jukebox: true,  lasers: true,  snow: true  },
-    { id: 'trioStars',    label: '🌟 Trio Concert',        mode: 'trio', slots: ['chevalRace', 'teioRace', 'goldshipRace'], bg: 'live',   jukebox: true,  lasers: true,  snow: false }
+    { id: 'teioSuzuka',   label: '👑🌿 Teio × Suzuka',     mode: 'duo',  slots: ['teioRace', 'suzukaRace'],                 bg: 'disco',   jukebox: true, lasers: true,  snow: false },
+    { id: 'tachyonCafe',  label: '🧪☕ Tachyon × Cafe',    mode: 'duo',  slots: ['tachyonRace', 'cafeRace'],                bg: 'disco',   jukebox: true, lasers: true,  snow: true  },
+    { id: 'chevalSatono', label: '⚓💎 Cheval × Satono',   mode: 'duo',  slots: ['chevalRace', 'satonoRace'],               bg: 'disco',   jukebox: true, lasers: true,  snow: false },
+    { id: 'kitasanSatono',label: '🔥⚡ Kitasan × Satono',  mode: 'duo',  slots: ['kitasanRace', 'satonoNewYear'],           bg: 'live',    jukebox: true, lasers: true,  snow: false },
+    { id: 'chevalAlmond', label: '⚓👑 Cheval × Almond',   mode: 'duo',  slots: ['chevalCasual', 'almondCasual'],           bg: 'karaoke', jukebox: true, lasers: true,  snow: false },
+    { id: 'golshiRice',   label: '🚢🌹 Golshi × Rice',     mode: 'duo',  slots: ['goldshipRace', 'riceHalloween'],          bg: 'winter',  jukebox: true, lasers: true,  snow: true  },
+    { id: 'trioStars',    label: '🌟 Trio Concert',        mode: 'trio', slots: ['teioRace', 'chevalRace', 'goldshipRace'], bg: 'live',    jukebox: true, lasers: true,  snow: false }
   ];
 
   const BACKDROP_META = {
@@ -50,27 +55,53 @@
   };
 
   const GROOVE_META = {
-    off:     { name: 'Pure Blender',   emoji: '✨' },
+    off:     { name: 'Natural Floor',  emoji: '✨' },
     bounce:  { name: 'Beat Bounce',    emoji: '🥁' },
     groove:  { name: 'Concert Groove', emoji: '💃' },
     party:   { name: 'Party Jump',     emoji: '🚀' }
   };
 
+  // Canonical topological order (parents strictly before children!)
+  const CANON_ORDER = [
+    'Hip', 'Waist', 'Spine', 'Chest', 'Neck', 'Head',
+    'Ear_01_L', 'Ear_02_L', 'Ear_03_L', 'Ear_01_R', 'Ear_02_R', 'Ear_03_R',
+    'Shoulder_L', 'Arm_L', 'Elbow_L', 'ArmRoll_L', 'Wrist_L',
+    'Index_01_L', 'Index_02_L', 'Index_03_L', 'Middle_01_L', 'Middle_02_L', 'Middle_03_L',
+    'Ring_01_L', 'Ring_02_L', 'Ring_03_L', 'Pinky_01_L', 'Pinky_02_L', 'Pinky_03_L',
+    'Thumb_01_L', 'Thumb_02_L', 'Thumb_03_L',
+    'Shoulder_R', 'Arm_R', 'Elbow_R', 'ArmRoll_R', 'Wrist_R',
+    'Index_01_R', 'Index_02_R', 'Index_03_R', 'Middle_01_R', 'Middle_02_R', 'Middle_03_R',
+    'Ring_01_R', 'Ring_02_R', 'Ring_03_R', 'Pinky_01_R', 'Pinky_02_R', 'Pinky_03_R',
+    'Thumb_01_R', 'Thumb_02_R', 'Thumb_03_R',
+    'Thigh_L', 'Knee_L', 'Ankle_L', 'Toe_L',
+    'Thigh_R', 'Knee_R', 'Ankle_R', 'Toe_R',
+    'Tail_01', 'Tail_02', 'Tail_03', 'Tail_04', 'Tail_05'
+  ];
+
   let initialized = false;
   let stdModels = {};
-  let stdChars = []; // [{ charId, charName, version, keys: [...] }]
+  let stdChars = [];
   let tracks = DEFAULT_TRACKS.slice();
 
-  // Live state
+  // Universal Dance Data (loaded from assets/dances/peakjoy_universal.json)
+  let danceData = null;
+  let danceDataPromise = null;
+  const danceRigs = new Map(); // mvEl -> rigCtx
+
   const state = {
-    pageMode: 'free',         // 'free' | 'daily'
-    formation: 'duo',         // 'solo' | 'duo' | 'trio'
-    activeSlot: 0,            // 0 | 1 | 2
-    slotKeys: ['tachyonRace', 'cafeRace', 'chevalRace'],
-    anim: 'Idle',             // 'Idle' | 'Cheer' | 'Wink' | 'Pose'
-    backdrop: 'disco',        // 'disco' | 'raceday' | 'live' | 'winter' | 'karaoke'
-    ratio: 'wide',            // 'wide' | 'reels'
-    groove: 'groove',         // 'off' | 'bounce' | 'groove' | 'party'
+    pageMode: 'free',
+    setupOpen: true,          // Initial prompt: user picks Uma(s) first!
+    hasEnteredStage: false,
+    formation: 'duo',
+    activeSlot: 0,
+    slotKeys: ['teioRace', 'chevalRace', 'satonoRace'],
+    activeDance: 'standby',   // 'standby' (Polos & Diem!) | 'PeakJoy' (Universal Blender Dance!)
+    danceBlend: 0.0,          // Smooth 0..1 SLERP blend between Standby Polos & PeakJoy
+    danceClock: 0.0,
+    anim: 'Idle',             // Fallback clip only if user explicitly selects Cheer/Wink/Pose
+    backdrop: 'disco',
+    ratio: 'wide',
+    groove: 'off',            // Off during Standby Diem; optional extra beat-bounce during dance!
     cleanUi: false,
     showJukebox: true,
     showHudPill: true,
@@ -91,12 +122,18 @@
     launchBoost: [0, 0, 0]
   };
 
-  // Audio & Web Audio API Beat Analyser
+  // HTML5 Audio + Web Audio API Beat Analyser
   let audioEl = null;
   let audioCtx = null;
   let analyser = null;
   let freqData = null;
   let audioConnected = false;
+
+  // YouTube IFrame Player API
+  let ytApiLoaded = false;
+  let ytPlayer = null;
+  let ytPlayerReady = false;
+  let ytPendingVideoId = null;
 
   // FX Canvas & Particles
   let rafId = null;
@@ -112,7 +149,6 @@
   let mediaRecorder = null;
   let recordedChunks = [];
   let recordCanvas = null;
-  let recordCtx = null;
   let recordRaf = null;
   let isRecording = false;
   let recordStartTs = 0;
@@ -122,11 +158,336 @@
   let dailyCountdownTimer = null;
 
   function qs(id) { return document.getElementById(id); }
+  function toast(msg) { if (typeof window.showToast === 'function') window.showToast(msg); }
 
-  function toast(msg) {
-    if (typeof window.showToast === 'function') window.showToast(msg);
+  /* ========================================================================
+     1. UNIVERSAL BLENDER-BAKED DANCE LOADER & WORLD-SPACE DELTA RETARGETER
+     ======================================================================== */
+  function loadUniversalDanceData() {
+    if (danceData) return Promise.resolve(danceData);
+    if (!danceDataPromise) {
+      danceDataPromise = fetch('assets/dances/peakjoy_universal.json?v=1')
+        .then((r) => r.ok ? r.json() : null)
+        .then((json) => {
+          danceData = json;
+          return json;
+        })
+        .catch(() => null);
+    }
+    return danceDataPromise;
   }
 
+  function getMvThreeScene(mvEl) {
+    if (!mvEl) return { scene: null, needsRender: null };
+    let needsRender = null;
+    let modelScene = null;
+    let fallbackScene = null;
+    for (const s of Object.getOwnPropertySymbols(mvEl)) {
+      const val = mvEl[s];
+      if (!val) continue;
+      if (typeof val === 'function' && /needsRender|queueRender/i.test(s.description || '')) {
+        needsRender = val.bind(mvEl);
+      }
+      if (typeof val === 'object') {
+        if (val.isScene && (val.target || val.shadow) && typeof val.traverse === 'function') {
+          modelScene = val;
+        } else if (!fallbackScene && typeof val.traverse === 'function' && (val.isScene || Array.isArray(val.children))) {
+          fallbackScene = val;
+        } else if (!fallbackScene && val.scene && typeof val.scene.traverse === 'function') {
+          fallbackScene = val.scene;
+        }
+      }
+    }
+    return { scene: modelScene || fallbackScene, needsRender };
+  }
+
+  function stripStageProps(scene) {
+    if (!scene) return;
+    scene.traverse((obj) => {
+      if (!obj || !obj.name) return;
+      if (PROP_MESH_RE.test(obj.name)) {
+        // Never hide primary body meshes or finger Ring_01..03 bones!
+        if (/^(Ring|Index|Middle|Pinky|Thumb)_0\d_[LR]/i.test(obj.name)) return;
+        if (obj.isMesh || obj.isGroup || obj.type === 'Object3D') {
+          obj.visible = false;
+        }
+      }
+    });
+  }
+
+  function matchCanonicalBone(allBones, cname) {
+    // Handle Tail_01..05 mapping to both PMX `Tail_01..05` and Unity `Tail_Ctrl` + `Sp_Hi_Tail0_B_00..03`
+    if (cname.startsWith('Tail_0')) {
+      const num = parseInt(cname.slice(6), 10);
+      const pmxRe = new RegExp(`^Tail_0${num}(_\\d+)?$`);
+      const foundPmx = allBones.find((b) => pmxRe.test(b.name));
+      if (foundPmx) return foundPmx;
+      if (num === 1) {
+        const ctrl = allBones.find((b) => /^Tail_Ctrl(_\d+)?$/.test(b.name));
+        if (ctrl) return ctrl;
+      }
+      const uIdx = num - 2;
+      if (uIdx >= 0) {
+        const uRe = new RegExp(`^Sp_Hi_Tail0_B_0${uIdx}(_\\d+)?$`);
+        const foundU = allBones.find((b) => uRe.test(b.name));
+        if (foundU) return foundU;
+      }
+      return null;
+    }
+    const re = new RegExp(`^${cname}(_\\d+)?$`);
+    return allBones.find((b) => re.test(b.name)) || null;
+  }
+
+  function initUniversalDanceRig(mvEl) {
+    if (!mvEl) return null;
+    const { scene, needsRender } = getMvThreeScene(mvEl);
+    if (!scene) return null;
+
+    // 1. Always hide all props & FX meshes -> 100% POLOS!
+    stripStageProps(scene);
+
+    // 2. Find primary SkinnedMesh with skeleton & morph targets
+    let primarySkinned = null;
+    let maxBones = 0;
+    const morphMeshes = [];
+    scene.traverse((o) => {
+      if (o && o.isSkinnedMesh && o.skeleton && o.skeleton.bones) {
+        if (o.skeleton.bones.length > maxBones) {
+          maxBones = o.skeleton.bones.length;
+          primarySkinned = o;
+        }
+      }
+      if (o && o.isMesh && o.morphTargetDictionary && o.morphTargetInfluences) {
+        morphMeshes.push(o);
+      }
+    });
+    if (!primarySkinned) return null;
+
+    const skel = primarySkinned.skeleton;
+    const bones = skel.bones;
+    const boneInverses = skel.boneInverses;
+    const boneToIdx = new Map();
+    bones.forEach((b, i) => boneToIdx.set(b, i));
+
+    const Mat4Ctor = primarySkinned.matrixWorld.constructor;
+    const QuatCtor = primarySkinned.quaternion.constructor;
+    const Vec3Ctor = primarySkinned.position.constructor;
+
+    // Find the glTF Y-up model root (right below model-viewer's scene.target / scene.pivot / scene)
+    // CRITICAL for Unity/Sketchfab GLBs (Satono, Kitasan, Forever Young) whose SkinnedMesh sits under a -90 deg X node!
+    scene.updateMatrixWorld(true);
+    let modelRoot = primarySkinned;
+    while (modelRoot.parent && modelRoot.parent !== scene && modelRoot.parent !== scene.target && modelRoot.parent !== scene.pivot) {
+      modelRoot = modelRoot.parent;
+    }
+    const rootHost = modelRoot.parent || scene;
+    const modelRootInv = new Mat4Ctor().copy(rootHost.matrixWorld).invert();
+    // Exact Three.js SkinnedMesh bind-pose formula:
+    //   M_bone_bind_world = primarySkinned.matrixWorld * primarySkinned.bindMatrixInverse * inv(boneInverses[i])
+    // Transforming by modelRootInv brings BOTH PMX & Unity/Sketchfab (-90X) rigs into exact glTF Y-up (+Z front) space!
+    const bindToModel = new Mat4Ctor()
+      .multiplyMatrices(modelRootInv, primarySkinned.matrixWorld)
+      .multiply(primarySkinned.bindMatrixInverse);
+
+    // Compute exact Bind-Pose World Matrix in true glTF Y-up (+Z front) model space!
+    const bindMatMap = new Map();
+    const bindQuatMap = new Map();
+    const bindPosMap = new Map();
+    for (let i = 0; i < bones.length; i++) {
+      if (!boneInverses[i]) continue;
+      const mBindMesh = new Mat4Ctor().copy(boneInverses[i]).invert();
+      const mBind = new Mat4Ctor().multiplyMatrices(bindToModel, mBindMesh);
+      const pos = new Vec3Ctor();
+      const quat = new QuatCtor();
+      const scl = new Vec3Ctor();
+      mBind.decompose(pos, quat, scl);
+      quat.normalize();
+      bindMatMap.set(bones[i], mBind);
+      bindQuatMap.set(bones[i], quat);
+      bindPosMap.set(bones[i], pos);
+    }
+
+    // Map canonical names -> actual Bone objects in topological order
+    const canonMap = new Map();
+    const activeOrder = [];
+    CANON_ORDER.forEach((cname) => {
+      const b = matchCanonicalBone(bones, cname);
+      if (b && bindQuatMap.has(b)) {
+        canonMap.set(cname, b);
+        activeOrder.push(cname);
+      }
+    });
+
+    const hipBone = canonMap.get('Hip');
+    const toeBone = canonMap.get('Toe_L') || canonMap.get('Ankle_L');
+    if (!hipBone) return null;
+
+    // Compute exact Hip height in true glTF Y-up model space & Hip parent transform (handles both 0.01/1.0 scale AND -90X Unity roots!)
+    const hipBindPos = bindPosMap.get(hipBone);
+    const toeBindPos = toeBone ? bindPosMap.get(toeBone) : new Vec3Ctor(0, 0.04, 0);
+    const tgtHipH = Math.max(0.45, hipBindPos.y - toeBindPos.y);
+
+    const hipParentMatInModel = hipBone.parent
+      ? new Mat4Ctor().multiplyMatrices(modelRootInv, hipBone.parent.matrixWorld)
+      : new Mat4Ctor();
+    const hipParentPos = new Vec3Ctor();
+    const hipParentQuat = new QuatCtor();
+    const hipParentScl = new Vec3Ctor();
+    hipParentMatInModel.decompose(hipParentPos, hipParentQuat, hipParentScl);
+    hipParentQuat.normalize();
+    const hipParentMatInv = new Mat4Ctor().copy(hipParentMatInModel).invert();
+    // Capture Hip's exact grounded local position & pure 3x3 linear offset origin (zero model-viewer centering drift!)
+    const hipRestLocalPos = hipBone.position.clone();
+    const hipParOrigin = new Vec3Ctor(0, 0, 0).applyMatrix4(hipParentMatInv);
+
+    // Pre-cache static model-space rotation for any non-canonical intermediate parent
+    const parentRestQCache = new Map();
+    activeOrder.forEach((cname) => {
+      const b = canonMap.get(cname);
+      if (b && b.parent && !bindQuatMap.has(b.parent)) {
+        const mp = new Mat4Ctor().multiplyMatrices(modelRootInv, b.parent.matrixWorld);
+        const p = new Vec3Ctor(), q = new QuatCtor(), sc = new Vec3Ctor();
+        mp.decompose(p, q, sc);
+        parentRestQCache.set(b.parent, q.normalize());
+      }
+    });
+
+    // Pause model-viewer's built-in AnimationMixer so Standby Polos & PeakJoy have 100% clean bone control!
+    try { if (typeof mvEl.pause === 'function') mvEl.pause(); } catch (_) {}
+
+    const ctx = {
+      mvEl, scene, needsRender,
+      Mat4Ctor, QuatCtor, Vec3Ctor,
+      canonMap, activeOrder,
+      bindQuatMap, parentRestQCache,
+      hipBone, hipRestLocalPos, hipParOrigin, hipBindPos, hipParentMatInv, hipParentQuat, tgtHipH,
+      morphMeshes,
+      // Reusable scratch math objects (zero GC churn @ 60fps!)
+      tmpQ1: new QuatCtor(),
+      tmpQ2: new QuatCtor(),
+      tmpQ3: new QuatCtor(),
+      tmpQ4: new QuatCtor(),
+      tmpV1: new Vec3Ctor(),
+      tmpV2: new Vec3Ctor(),
+      liveQMap: new Map()
+    };
+
+    danceRigs.set(mvEl, ctx);
+    applyPoseToRig(ctx, state.danceClock, state.danceBlend);
+    return ctx;
+  }
+
+  function applyPoseToRig(ctx, danceTimeSec, danceBlend) {
+    if (!ctx || !danceData) return;
+    const {
+      scene, needsRender, canonMap, activeOrder, bindQuatMap, parentRestQCache,
+      hipBone, hipRestLocalPos, hipParOrigin, hipBindPos, hipParentMatInv, hipParentQuat, tgtHipH,
+      morphMeshes, tmpQ1, tmpQ2, tmpQ3, tmpQ4, tmpV1, tmpV2, liveQMap
+    } = ctx;
+
+    const N = danceData.samples;
+    const dur = danceData.duration || 8.0;
+    const u = (((danceTimeSec % dur) + dur) % dur) / dur;
+    const fExact = u * N;
+    const i0 = Math.floor(fExact) % N;
+    const i1 = (i0 + 1) % N;
+    const alpha = fExact - Math.floor(fExact);
+
+    const standbyQ = danceData.standby.q;
+    const standbyHip = danceData.standby.hip;
+    const danceQ = danceData.q;
+    const danceHip = danceData.hip;
+
+    // 1. Interpolate Hip displacement (Standby Polos <-> PeakJoy)
+    const h0 = danceHip[i0];
+    const h1 = danceHip[i1];
+    const dx = standbyHip[0] * (1 - danceBlend) + (h0[0] + (h1[0] - h0[0]) * alpha) * danceBlend;
+    const dy = standbyHip[1] * (1 - danceBlend) + (h0[1] + (h1[1] - h0[1]) * alpha) * danceBlend;
+    const dz = standbyHip[2] * (1 - danceBlend) + (h0[2] + (h1[2] - h0[2]) * alpha) * danceBlend;
+
+    // Convert pure linear displacement (dx, dy, dz) * tgtHipH into Hip's parent local space -> 0.00mm vertical drift!
+    tmpV1.set(dx * tgtHipH, dy * tgtHipH, dz * tgtHipH)
+      .applyMatrix4(hipParentMatInv)
+      .sub(hipParOrigin);
+    hipBone.position.copy(hipRestLocalPos).add(tmpV1);
+
+    // 2. Traverse canonical bones top-down & apply exact World-Space Delta Retargeting!
+    liveQMap.clear();
+    if (hipBone.parent) liveQMap.set(hipBone.parent, hipParentQuat);
+
+    for (let k = 0; k < activeOrder.length; k++) {
+      const cname = activeOrder[k];
+      const bone = canonMap.get(cname);
+      const restQ = bindQuatMap.get(bone);
+      if (!bone || !restQ) continue;
+
+      // Standby delta quaternion
+      const sq = standbyQ[cname];
+      if (sq) tmpQ1.set(sq[0], sq[1], sq[2], sq[3]);
+      else tmpQ1.identity();
+
+      // PeakJoy SLERP delta quaternion
+      if (danceBlend > 0.001 && danceQ[cname]) {
+        const dq0 = danceQ[cname][i0];
+        const dq1 = danceQ[cname][i1];
+        tmpQ2.set(dq0[0], dq0[1], dq0[2], dq0[3]);
+        tmpQ3.set(dq1[0], dq1[1], dq1[2], dq1[3]);
+        tmpQ2.slerp(tmpQ3, alpha);
+        if (danceBlend < 0.999) {
+          tmpQ1.slerp(tmpQ2, danceBlend);
+        } else {
+          tmpQ1.copy(tmpQ2);
+        }
+      }
+
+      // Desired skeleton-space world orientation: Q_des = dQ_world * Q_rest
+      const desWorldQ = tmpQ4.copy(tmpQ1).multiply(restQ).normalize();
+
+      // Parent live skeleton-space world orientation
+      let parWorldQ = null;
+      if (bone.parent) {
+        parWorldQ = liveQMap.get(bone.parent) || bindQuatMap.get(bone.parent) || parentRestQCache.get(bone.parent);
+      }
+
+      if (parWorldQ) {
+        // Local quaternion = inv(parentWorldQ) * desWorldQ
+        tmpQ2.copy(parWorldQ).invert().multiply(desWorldQ).normalize();
+        bone.quaternion.copy(tmpQ2);
+      } else {
+        bone.quaternion.copy(desWorldQ);
+      }
+
+      // Store copy of live world quaternion for downstream child bones
+      const stored = bone._jbLiveQ || (bone._jbLiveQ = new ctx.QuatCtor());
+      stored.copy(desWorldQ);
+      liveQMap.set(bone, stored);
+    }
+
+    // 3. Apply joyful facial morphs (soft calm smile in Standby -> bright smiling/wink/singing in PeakJoy!)
+    if (morphMeshes.length && danceData.morphs) {
+      const mData = danceData.morphs;
+      for (let mi = 0; mi < morphMeshes.length; mi++) {
+        const mesh = morphMeshes[mi];
+        const dict = mesh.morphTargetDictionary;
+        const inf = mesh.morphTargetInfluences;
+        for (const mName in mData) {
+          const idx = dict[mName];
+          if (idx === undefined) continue;
+          const arr = mData[mName];
+          const vDance = arr[i0] + (arr[i1] - arr[i0]) * alpha;
+          const vStandby = (mName === 'にこり') ? 0.28 : 0.0;
+          inf[idx] = vStandby * (1 - danceBlend) + vDance * danceBlend;
+        }
+      }
+    }
+
+    if (typeof scene.queueRender === 'function') scene.queueRender();
+    else if (needsRender) needsRender();
+  }
+
+  /* ========================================================================
+     2. STANDARD ROSTER & SETUP PICKER FLOW
+     ======================================================================== */
   function buildStandardCatalog() {
     const api = window.UMA_3D_GALLERY_API;
     if (!api || !api.models || !api.outfitsByChar) return;
@@ -147,38 +508,151 @@
       });
     }
 
-    // Fallback safe slot keys if defaults ever change
     const allKeys = Object.keys(stdModels);
     if (allKeys.length) {
       state.slotKeys = state.slotKeys.map((k, i) => stdModels[k] ? k : allKeys[i % allKeys.length]);
     }
   }
 
-  function getViewerEls() {
-    return [qs('jbMv0'), qs('jbMv1'), qs('jbMv2')];
+  function loadSavedYouTubeTracks() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(YT_STORE_KEY) || '[]');
+      if (Array.isArray(saved) && saved.length) {
+        saved.forEach((t) => {
+          if (t && t.videoId && !tracks.some((x) => x.videoId === t.videoId)) {
+            tracks.unshift({
+              id: 'yt_' + t.videoId,
+              type: 'youtube',
+              videoId: t.videoId,
+              title: t.title || `YouTube (${t.videoId})`,
+              artist: 'YouTube Audio',
+              bpm: 126,
+              cover: `https://i.ytimg.com/vi/${t.videoId}/hqdefault.jpg`,
+              vibe: 'YouTube'
+            });
+          }
+        });
+      }
+    } catch (_) {}
   }
 
-  function getSlotEls() {
-    return [qs('jbSlot0'), qs('jbSlot1'), qs('jbSlot2')];
+  function saveYouTubeTracksToStorage() {
+    try {
+      const yts = tracks.filter((t) => t.type === 'youtube').map((t) => ({ videoId: t.videoId, title: t.title }));
+      localStorage.setItem(YT_STORE_KEY, JSON.stringify(yts.slice(0, 12)));
+    } catch (_) {}
   }
 
-  function getDancerWraps() {
-    return [qs('jbWrap0'), qs('jbWrap1'), qs('jbWrap2')];
-  }
-
-  function getVisibleSlotCount() {
-    return state.formation === 'solo' ? 1 : (state.formation === 'trio' ? 3 : 2);
-  }
-
-  function getCurrentTrack() {
-    return tracks[state.trackIdx] || tracks[0];
-  }
+  function getViewerEls() { return [qs('jbMv0'), qs('jbMv1'), qs('jbMv2')]; }
+  function getSlotEls() { return [qs('jbSlot0'), qs('jbSlot1'), qs('jbSlot2')]; }
+  function getDancerWraps() { return [qs('jbWrap0'), qs('jbWrap1'), qs('jbWrap2')]; }
+  function getVisibleSlotCount() { return state.formation === 'solo' ? 1 : (state.formation === 'trio' ? 3 : 2); }
+  function getCurrentTrack() { return tracks[state.trackIdx] || tracks[0]; }
 
   function applyStandardBadgeCount() {
-    const badge = qs('jbStdRosterBadge');
-    if (!badge) return;
     const outfitCount = Object.keys(stdModels).length;
-    badge.textContent = `★ ${stdChars.length} STANDARD UMAS • ${outfitCount} OUTFITS (V7.2–V7.5)`;
+    const badge = qs('jbStdRosterBadge');
+    if (badge) badge.textContent = `★ ${stdChars.length} STANDARD UMAS • ${outfitCount} OUTFITS (V7.2–V7.5)`;
+    const sBadge = qs('jbSetupStdBadge');
+    if (sBadge) sBadge.textContent = `${stdChars.length} Standard V7.2–V7.5`;
+  }
+
+  function renderSetupPicker() {
+    const slotsWrap = qs('jbSetupSlotsRow');
+    const grid = qs('jbSetupUmaGrid');
+    const count = getVisibleSlotCount();
+    if (state.activeSlot >= count) state.activeSlot = 0;
+
+    document.querySelectorAll('#jbSetupFormBtns .jb-chip-btn').forEach((b) => {
+      b.classList.toggle('active', b.getAttribute('data-form') === state.formation);
+    });
+
+    if (slotsWrap) {
+      slotsWrap.innerHTML = '';
+      const nums = ['① Left', '② Right', '③ Center'];
+      for (let i = 0; i < count; i++) {
+        const m = stdModels[state.slotKeys[i]];
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'jb-setup-slot-btn' + (i === state.activeSlot ? ' active' : '');
+        btn.textContent = `${nums[i]}: ${m ? m.charName : 'Pilih Uma'}`;
+        btn.addEventListener('click', () => {
+          state.activeSlot = i;
+          renderSetupPicker();
+        });
+        slotsWrap.appendChild(btn);
+      }
+    }
+
+    if (grid) {
+      grid.innerHTML = '';
+      const curModel = stdModels[state.slotKeys[state.activeSlot]];
+      const curCharId = curModel ? curModel.charId : '';
+      stdChars.forEach((ch) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'jb-setup-uma-btn' + (ch.charId === curCharId ? ' active' : '');
+        btn.innerHTML = `<strong>${ch.charName}</strong><small>${ch.version} • ${ch.keys.length} Outfit • Polos</small>`;
+        btn.addEventListener('click', () => {
+          state.slotKeys[state.activeSlot] = ch.keys[0];
+          // Auto-advance slot in Duo/Trio setup for super smooth picking!
+          if (count > 1 && state.activeSlot < count - 1) {
+            state.activeSlot += 1;
+          }
+          renderSetupPicker();
+        });
+        grid.appendChild(btn);
+      });
+    }
+  }
+
+  function enterStageFromSetup() {
+    state.setupOpen = false;
+    state.hasEnteredStage = true;
+    // Always start in POLOS & STANDBY DIEM until user clicks a dance button!
+    state.activeDance = 'standby';
+    state.danceBlend = 0.0;
+    state.groove = 'off';
+    const overlay = qs('jbSetupOverlay');
+    if (overlay) overlay.classList.add('is-hidden');
+    applyBackdropAndFxUI();
+    syncDanceButtonsUI();
+    syncFormationAndSlots();
+    toast('✨ Uma tampil polos & standby! Pencet 💃 Peak Joy buat mulai dance!');
+  }
+
+  function openSetupPicker() {
+    state.setupOpen = true;
+    const overlay = qs('jbSetupOverlay');
+    if (overlay) overlay.classList.remove('is-hidden');
+    renderSetupPicker();
+  }
+
+  function syncDanceButtonsUI() {
+    document.querySelectorAll('#jbDanceBtns .jb-chip-btn').forEach((b) => {
+      b.classList.toggle('active', b.getAttribute('data-dance') === state.activeDance);
+    });
+    updateReelHudPill();
+  }
+
+  function setDanceMode(danceId) {
+    state.activeDance = danceId;
+    if (danceId === 'PeakJoy') {
+      state.danceClock = 0.0;
+      loadUniversalDanceData().then(() => {
+        getViewerEls().forEach((mv, idx) => {
+          if (idx < getVisibleSlotCount() && mv && !danceRigs.has(mv)) {
+            initUniversalDanceRig(mv);
+          }
+        });
+      });
+      toast('💃 Peak Joy Dance dimulai — sinkron & 100% polos!');
+    } else {
+      state.groove = 'off';
+      applyBackdropAndFxUI();
+      toast('🧍 Mode Standby Polos (Diem)');
+    }
+    syncDanceButtonsUI();
   }
 
   function syncFormationAndSlots() {
@@ -209,9 +683,11 @@
         const nums = ['①', '②', '③'];
         pill.textContent = `${nums[idx]} ${m.charName}`;
       }
-      if (mv && visible && m) {
+      // Only load heavy 3D GLBs once user has entered the stage (or picked from drawer)
+      if (mv && visible && m && state.hasEnteredStage) {
         const curSrc = mv.getAttribute('src') || '';
         if (curSrc !== m.url) {
+          danceRigs.delete(mv);
           mv.setAttribute('src', m.url);
           mv.setAttribute('alt', m.label);
         }
@@ -224,7 +700,6 @@
     const jbUnit = qs('jbCenterMachine');
     if (jbUnit) jbUnit.classList.toggle('is-hidden', !state.showJukebox);
 
-    // Sync slot selector buttons & formation buttons
     document.querySelectorAll('#jbFormationBtns .jb-chip-btn').forEach((b) => {
       b.classList.toggle('active', b.getAttribute('data-form') === state.formation);
     });
@@ -237,7 +712,6 @@
     updateReelHudPill();
     renderUmaPickerActiveState();
     renderOutfitPillsForActiveSlot();
-    applyAnimationToAll();
   }
 
   function updateReelHudPill() {
@@ -261,27 +735,10 @@
     if (pill) pill.classList.toggle('is-hidden', !state.showHudPill);
 
     const bgMeta = BACKDROP_META[state.backdrop] || BACKDROP_META.disco;
-    const grMeta = GROOVE_META[state.groove] || GROOVE_META.groove;
+    const danceLabel = state.activeDance === 'PeakJoy' ? '💃 Peak Joy' : '🧍 Standby Polos';
     if (topBadge) {
-      topBadge.textContent = `${bgMeta.emoji} ${bgMeta.name} • ${grMeta.emoji} ${grMeta.name}`;
+      topBadge.textContent = `${bgMeta.emoji} ${bgMeta.name} • ${danceLabel}`;
     }
-  }
-
-  function applyAnimationToAll() {
-    const count = getVisibleSlotCount();
-    const viewers = getViewerEls();
-    for (let i = 0; i < count; i++) {
-      const mv = viewers[i];
-      if (!mv) continue;
-      mv.setAttribute('animation-name', state.anim);
-      try {
-        mv.animationName = state.anim;
-        if (typeof mv.play === 'function') mv.play();
-      } catch (_) {}
-    }
-    document.querySelectorAll('#jbAnimBtns .jb-chip-btn').forEach((b) => {
-      b.classList.toggle('active', b.getAttribute('data-anim') === state.anim);
-    });
   }
 
   function renderUmaGrid() {
@@ -298,12 +755,15 @@
           <span class="jb-uma-card__name">${ch.charName}</span>
           <span class="jb-uma-card__ver">${ch.version}</span>
         </div>
-        <div class="jb-uma-card__sub">${ch.keys.length} ${ch.keys.length === 1 ? 'Outfit' : 'Outfits'} • Standard</div>
+        <div class="jb-uma-card__sub">${ch.keys.length} ${ch.keys.length === 1 ? 'Outfit' : 'Outfits'} • Polos Ready</div>
       `;
       btn.addEventListener('click', () => {
         state.slotKeys[state.activeSlot] = ch.keys[0];
-        syncFormationAndSlots();
-        triggerSlotHop(state.activeSlot, 0.75);
+        if (!state.hasEnteredStage) {
+          enterStageFromSetup();
+        } else {
+          syncFormationAndSlots();
+        }
       });
       grid.appendChild(btn);
     });
@@ -338,7 +798,8 @@
       btn.textContent = m.outfitName;
       btn.addEventListener('click', () => {
         state.slotKeys[state.activeSlot] = k;
-        syncFormationAndSlots();
+        if (!state.hasEnteredStage) enterStageFromSetup();
+        else syncFormationAndSlots();
       });
       wrap.appendChild(btn);
     });
@@ -362,10 +823,13 @@
         state.showJukebox = p.jukebox;
         state.fx.lasers = p.lasers;
         state.fx.snow = p.snow;
+        state.setupOpen = false;
+        state.hasEnteredStage = true;
+        qs('jbSetupOverlay')?.classList.add('is-hidden');
         applyBackdropAndFxUI();
         syncFormationAndSlots();
         spawnConfettiBurst(60);
-        toast(`✨ Loaded ${p.label}!`);
+        toast(`✨ Loaded ${p.label} (Polos)!`);
       });
       wrap.appendChild(btn);
     });
@@ -412,8 +876,177 @@
   }
 
   /* ========================================================================
-     AUDIO ENGINE + WEB AUDIO API ANALYSER + TRACK LIST
+     3. AUDIO ENGINE + YOUTUBE IFRAME PLAYER API
      ======================================================================== */
+  function extractYouTubeId(raw) {
+    const str = String(raw || '').trim();
+    if (!str) return null;
+    if (/^[a-zA-Z0-9_-]{11}$/.test(str)) return str;
+    const patterns = [
+      /(?:youtube\.com\/watch\?.*v=|youtu\.be\/|youtube\.com\/embed\/|youtube\.com\/shorts\/|music\.youtube\.com\/watch\?.*v=)([a-zA-Z0-9_-]{11})/i
+    ];
+    for (const re of patterns) {
+      const m = str.match(re);
+      if (m) return m[1];
+    }
+    return null;
+  }
+
+  function ensureYouTubeApi() {
+    if (window.YT && window.YT.Player) {
+      initYouTubePlayer();
+      return;
+    }
+    if (ytApiLoaded) return;
+    ytApiLoaded = true;
+    const prevReady = window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady = function () {
+      if (typeof prevReady === 'function') prevReady();
+      initYouTubePlayer();
+    };
+    const tag = document.createElement('script');
+    tag.src = 'https://www.youtube.com/iframe_api';
+    document.head.appendChild(tag);
+  }
+
+  function initYouTubePlayer() {
+    if (ytPlayer || !window.YT || !window.YT.Player) return;
+    const host = qs('jbYtPlayerHost');
+    if (!host) return;
+    ytPlayer = new window.YT.Player('jbYtPlayerHost', {
+      height: '124',
+      width: '220',
+      videoId: ytPendingVideoId || '',
+      playerVars: {
+        autoplay: 1,
+        controls: 1,
+        rel: 0,
+        modestbranding: 1,
+        loop: 1,
+        playsinline: 1
+      },
+      events: {
+        onReady: () => {
+          ytPlayerReady = true;
+          try { ytPlayer.setVolume(Math.round(state.volume * 100)); } catch (_) {}
+          if (ytPendingVideoId) {
+            const vid = ytPendingVideoId;
+            ytPendingVideoId = null;
+            playYouTubeVideo(vid);
+          }
+        },
+        onStateChange: (ev) => {
+          if (!window.YT || !window.YT.PlayerState) return;
+          if (ev.data === window.YT.PlayerState.ENDED) {
+            try { ytPlayer.seekTo(0); ytPlayer.playVideo(); } catch (_) {}
+          } else if (ev.data === window.YT.PlayerState.PLAYING) {
+            state.isPlaying = true;
+            syncMusicDeckUI();
+          } else if (ev.data === window.YT.PlayerState.PAUSED) {
+            const cur = getCurrentTrack();
+            if (cur && cur.type === 'youtube') {
+              state.isPlaying = false;
+              syncMusicDeckUI();
+            }
+          }
+        }
+      }
+    });
+  }
+
+  function playYouTubeVideo(videoId) {
+    const wrap = qs('jbYtPlayerWrap');
+    if (wrap) wrap.classList.add('is-active');
+    if (audioEl && !audioEl.paused) {
+      try { audioEl.pause(); } catch (_) {}
+    }
+    const globalBgm = qs('bg-music');
+    if (globalBgm && !globalBgm.paused) {
+      try { globalBgm.pause(); } catch (_) {}
+    }
+
+    if (!ytPlayerReady || !ytPlayer) {
+      ytPendingVideoId = videoId;
+      ensureYouTubeApi();
+      state.isPlaying = true;
+      renderTrackList();
+      return;
+    }
+    try {
+      ytPlayer.loadVideoById(videoId);
+      ytPlayer.setVolume(Math.round(state.volume * 100));
+      ytPlayer.playVideo();
+      state.isPlaying = true;
+      renderTrackList();
+      spawnMusicNoteBurst(8);
+    } catch (_) {}
+  }
+
+  function pauseYouTubeVideo() {
+    if (ytPlayerReady && ytPlayer && typeof ytPlayer.pauseVideo === 'function') {
+      try { ytPlayer.pauseVideo(); } catch (_) {}
+    }
+  }
+
+  function addAndPlayYouTubeFromInput() {
+    const urlInput = qs('jbYtUrlInput');
+    const titleInput = qs('jbYtTitleInput');
+    const statusEl = qs('jbYtStatusBadge');
+    const rawUrl = urlInput ? urlInput.value.trim() : '';
+    const customTitle = titleInput ? titleInput.value.trim() : '';
+    const videoId = extractYouTubeId(rawUrl);
+
+    if (!videoId) {
+      if (statusEl) statusEl.textContent = '⚠️ Link YouTube tidak valid! Contoh: https://youtu.be/dQw4w9WgXcQ';
+      toast('⚠️ Paste link YouTube yang valid (youtube.com / youtu.be)!');
+      return;
+    }
+
+    const existingIdx = tracks.findIndex((t) => t.videoId === videoId);
+    const thumbUrl = `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`;
+
+    if (existingIdx !== -1) {
+      if (customTitle) tracks[existingIdx].title = customTitle;
+      selectJukeboxTrack(existingIdx, true);
+      if (statusEl) statusEl.textContent = `✅ Memutar YouTube: ${tracks[existingIdx].title}`;
+      return;
+    }
+
+    const newTrack = {
+      id: 'yt_' + videoId,
+      type: 'youtube',
+      videoId,
+      title: customTitle || `YouTube Music (${videoId})`,
+      artist: 'YouTube Audio',
+      bpm: 126,
+      cover: thumbUrl,
+      vibe: 'YouTube'
+    };
+    tracks.unshift(newTrack);
+    saveYouTubeTracksToStorage();
+    selectJukeboxTrack(0, true);
+    if (urlInput) urlInput.value = '';
+    if (titleInput) titleInput.value = '';
+    if (statusEl) statusEl.textContent = `✅ YouTube aktif! Cover Jukebox & HUD otomatis terpasang.`;
+    toast(`▶️ Memutar lagu YouTube di Uma Jukebox!`);
+
+    // Fetch real YouTube video title via noembed.com if user left title blank
+    if (!customTitle) {
+      fetch(`https://noembed.com/embed?url=https://www.youtube.com/watch?v=${videoId}`)
+        .then((r) => r.ok ? r.json() : null)
+        .then((data) => {
+          if (data && data.title) {
+            newTrack.title = data.title;
+            if (data.author_name) newTrack.artist = data.author_name;
+            saveYouTubeTracksToStorage();
+            renderTrackList();
+            if (statusEl) statusEl.textContent = `✅ Memutar: ${data.title}`;
+          }
+        })
+        .catch(() => {});
+    }
+  }
+
   function ensureAudioSetup() {
     if (!audioEl) {
       audioEl = document.createElement('audio');
@@ -450,7 +1083,8 @@
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'jb-chip-btn pink-active' + (idx === state.trackIdx ? ' active' : '');
-      btn.textContent = `${idx === state.trackIdx && state.isPlaying ? '🔊' : '♪'} ${t.title}`;
+      const icon = t.type === 'youtube' ? '▶️' : (idx === state.trackIdx && state.isPlaying ? '🔊' : '♪');
+      btn.textContent = `${icon} ${t.title}`;
       btn.addEventListener('click', () => selectJukeboxTrack(idx, true));
       wrap.appendChild(btn);
     });
@@ -462,6 +1096,7 @@
     const titleEl = qs('jbMusicDeckTitle');
     const subEl = qs('jbMusicDeckSub');
     const playBtn = qs('jbPlayPauseBtn');
+    const quickMusicBtn = qs('jbQuickMusicToggleBtn');
     const coverImg = qs('jbAlbumCoverImg');
     const jbUnit = qs('jbCenterMachine');
     const playOverlay = qs('jbPlayOverlayIcon');
@@ -469,6 +1104,10 @@
     if (titleEl && tr) titleEl.textContent = tr.title;
     if (subEl && tr) subEl.textContent = `${tr.artist} • ${tr.bpm} BPM • ${tr.vibe}`;
     if (playBtn) playBtn.textContent = state.isPlaying ? '⏸ Pause' : '▶ Play';
+    if (quickMusicBtn) {
+      quickMusicBtn.textContent = state.isPlaying ? '⏸ Pause Musik' : '▶ Play Musik';
+      quickMusicBtn.classList.toggle('active', state.isPlaying);
+    }
     if (playOverlay) playOverlay.textContent = state.isPlaying ? '⏸' : '▶';
     if (coverImg && tr) coverImg.src = tr.cover || '1.png';
     if (jbUnit) jbUnit.classList.toggle('is-playing', state.isPlaying);
@@ -477,9 +1116,23 @@
 
   function selectJukeboxTrack(idx, autoPlay) {
     state.trackIdx = (idx + tracks.length) % tracks.length;
-    ensureAudioSetup();
     const tr = getCurrentTrack();
-    if (audioEl && tr) {
+    if (!tr) return;
+
+    if (tr.type === 'youtube') {
+      if (autoPlay || state.isPlaying) {
+        playYouTubeVideo(tr.videoId);
+      } else {
+        renderTrackList();
+      }
+      return;
+    }
+
+    // Standard local/built-in audio track
+    pauseYouTubeVideo();
+    qs('jbYtPlayerWrap')?.classList.remove('is-active');
+    ensureAudioSetup();
+    if (audioEl) {
       audioEl.src = tr.src;
       if (autoPlay || state.isPlaying) {
         playJukeboxAudio();
@@ -490,10 +1143,14 @@
   }
 
   function playJukeboxAudio() {
-    ensureAudioSetup();
     const tr = getCurrentTrack();
-    if (!audioEl || !tr) return;
-    // Pause global site BGM so tracks never overlap
+    if (!tr) return;
+    if (tr.type === 'youtube') {
+      playYouTubeVideo(tr.videoId);
+      return;
+    }
+    pauseYouTubeVideo();
+    ensureAudioSetup();
     const globalBgm = qs('bg-music');
     if (globalBgm && !globalBgm.paused) {
       try { globalBgm.pause(); } catch (_) {}
@@ -515,6 +1172,7 @@
   }
 
   function pauseJukeboxAudio() {
+    pauseYouTubeVideo();
     if (audioEl && !audioEl.paused) {
       try { audioEl.pause(); } catch (_) {}
     }
@@ -528,7 +1186,7 @@
   }
 
   /* ========================================================================
-     FUN TOYS & TAP REACTIONS
+     4. FUN TOYS & TAP REACTIONS
      ======================================================================== */
   function spawnConfettiBurst(count) {
     const fg = qs('jbFgFxCanvas');
@@ -614,7 +1272,7 @@
   }
 
   /* ========================================================================
-     DUAL-CANVAS CONCERT FX LOOP (DISCO BALL, LASERS, SPOTLIGHTS, NOTES, SNOW)
+     5. 60FPS MAIN LOOP (UNIVERSAL BLENDER DANCE + DUAL-CANVAS CONCERT FX)
      ======================================================================== */
   function resizeFxCanvases() {
     const vp = qs('jbViewport');
@@ -647,19 +1305,17 @@
     const beatHz = bpm / 60;
     const synthPulse = Math.pow(0.5 + 0.5 * Math.sin(tSec * Math.PI * 2 * beatHz), 2.2);
 
-    if (state.isPlaying && analyser && freqData) {
+    if (state.isPlaying && tr && tr.type === 'audio' && analyser && freqData) {
       try {
         analyser.getByteFrequencyData(freqData);
         let sum = 0;
         const bins = Math.min(10, freqData.length);
         for (let i = 0; i < bins; i++) sum += freqData[i];
         const avg = sum / (bins * 255);
-        if (avg > 0.02) {
-          return Math.min(1, avg * 1.45);
-        }
+        if (avg > 0.02) return Math.min(1, avg * 1.45);
       } catch (_) {}
     }
-    return state.isPlaying ? synthPulse * 0.85 : synthPulse * 0.36;
+    return state.isPlaying ? synthPulse * 0.85 : (state.activeDance === 'PeakJoy' ? synthPulse * 0.55 : synthPulse * 0.22);
   }
 
   function drawDiscoBall(ctx, w, t, beat) {
@@ -667,7 +1323,6 @@
     const cy = 54;
     const R = Math.min(34, Math.max(22, w * 0.042));
 
-    // Hanging rod
     ctx.save();
     ctx.strokeStyle = 'rgba(226, 232, 240, 0.72)';
     ctx.lineWidth = 2.5;
@@ -676,7 +1331,6 @@
     ctx.lineTo(cx, cy - R);
     ctx.stroke();
 
-    // Outer glow
     const glow = ctx.createRadialGradient(cx, cy, R * 0.4, cx, cy, R * 2.4);
     glow.addColorStop(0, `rgba(255, 255, 255, ${0.32 + beat * 0.25})`);
     glow.addColorStop(0.5, 'rgba(244, 114, 182, 0.16)');
@@ -686,7 +1340,6 @@
     ctx.arc(cx, cy, R * 2.4, 0, Math.PI * 2);
     ctx.fill();
 
-    // Sphere base
     const sph = ctx.createRadialGradient(cx - R * 0.3, cy - R * 0.3, R * 0.1, cx, cy, R);
     sph.addColorStop(0, '#ffffff');
     sph.addColorStop(0.45, '#cbd5e1');
@@ -696,21 +1349,18 @@
     ctx.arc(cx, cy, R, 0, Math.PI * 2);
     ctx.fill();
 
-    // Mirrored rotating tiles clipped to sphere
     ctx.beginPath();
     ctx.arc(cx, cy, R, 0, Math.PI * 2);
     ctx.clip();
 
-    const rows = 6;
-    const cols = 10;
+    const rows = 6, cols = 10;
     const tileColors = ['#ffffff', '#e0f2fe', '#fbcfe8', '#fef08a', '#94a3b8'];
     for (let r = 0; r < rows; r++) {
       const y = cy - R + (r / rows) * (R * 2);
       const tileH = (R * 2) / rows - 1;
       for (let c = 0; c < cols; c++) {
         const ang = (c / cols) * Math.PI * 2 + t * 0.9;
-        const cosA = Math.cos(ang);
-        if (cosA < -0.1) continue;
+        if (Math.cos(ang) < -0.1) continue;
         const x = cx + Math.sin(ang) * R * 0.96 - 4;
         const shimmer = 0.35 + 0.65 * Math.pow(Math.max(0, Math.sin(ang * 2 + r * 1.1 + t * 2.4)), 2);
         ctx.fillStyle = tileColors[(r * 3 + c) % tileColors.length];
@@ -720,7 +1370,6 @@
     }
     ctx.restore();
 
-    // Bright specular star glints
     ctx.save();
     for (let i = 0; i < 4; i++) {
       const a = t * 1.3 + i * 1.57;
@@ -746,6 +1395,30 @@
     lastTs = now;
     fxTime += dt;
 
+    // 1. Step Universal 60fps Blender Dance (Standby Polos <-> PeakJoy smooth SLERP!)
+    const targetBlend = state.activeDance === 'PeakJoy' ? 1.0 : 0.0;
+    const blendSpeed = 2.8;
+    if (state.danceBlend < targetBlend) state.danceBlend = Math.min(1.0, state.danceBlend + dt * blendSpeed);
+    else if (state.danceBlend > targetBlend) state.danceBlend = Math.max(0.0, state.danceBlend - dt * blendSpeed);
+
+    if (state.danceBlend > 0.001) {
+      const tr = getCurrentTrack();
+      const speedScale = state.isPlaying && tr ? Math.max(0.85, Math.min(1.25, (tr.bpm || 120) / 120)) : 1.0;
+      state.danceClock += dt * speedScale;
+    }
+
+    if (danceData && state.hasEnteredStage) {
+      const viewers = getViewerEls();
+      const count = getVisibleSlotCount();
+      for (let i = 0; i < count; i++) {
+        const mv = viewers[i];
+        const rig = mv ? danceRigs.get(mv) : null;
+        if (rig) {
+          applyPoseToRig(rig, state.danceClock, state.danceBlend);
+        }
+      }
+    }
+
     resizeFxCanvases();
     const bgCanvas = qs('jbBgFxCanvas');
     const fgCanvas = qs('jbFgFxCanvas');
@@ -758,11 +1431,12 @@
     const beat = computeBeatEnergy(fxTime);
     currentBeatEnergy += (beat - currentBeatEnergy) * Math.min(1, dt * 14);
 
-    // 1. Update Jukebox Equalizer Bars & Beat Pulse
+    // 2. Update Jukebox Equalizer Bars & Beat Pulse
     const eqBars = document.querySelectorAll('#jbEqBars .jb-eq-bar');
     eqBars.forEach((bar, idx) => {
       let val = 0.22 + currentBeatEnergy * 0.78 * Math.abs(Math.sin(fxTime * 7.5 + idx * 0.78));
-      if (state.isPlaying && analyser && freqData && freqData.length > idx * 2) {
+      const tr = getCurrentTrack();
+      if (state.isPlaying && tr && tr.type === 'audio' && analyser && freqData && freqData.length > idx * 2) {
         val = Math.max(0.18, freqData[idx * 2] / 255);
       }
       bar.style.height = `${Math.round(4 + val * 18)}px`;
@@ -770,17 +1444,17 @@
 
     const jbUnit = qs('jbCenterMachine');
     if (jbUnit && state.showJukebox) {
-      const s = 1 + currentBeatEnergy * (state.groove === 'off' ? 0.015 : 0.048);
+      const s = 1 + currentBeatEnergy * (state.isPlaying || state.activeDance === 'PeakJoy' ? 0.045 : 0.01);
       jbUnit.style.transform = `scale(${s.toFixed(4)})`;
     }
 
     const floorGlow = qs('jbFloorGlow');
     if (floorGlow && state.fx.floorGlow) {
-      const fs = 1 + currentBeatEnergy * 0.06;
+      const fs = 1 + currentBeatEnergy * 0.055;
       floorGlow.style.transform = `translateX(-50%) scale(${fs.toFixed(4)})`;
     }
 
-    // 2. Drive Dancer Groove & Launch Physics
+    // 3. Optional extra stage wrapper bounce & Launch Hop
     const wraps = getDancerWraps();
     const count = getVisibleSlotCount();
     const tr = getCurrentTrack();
@@ -794,32 +1468,29 @@
       const launchY = -state.launchBoost[i] * 78;
 
       let tx = 0, ty = 0, rot = 0, scY = 1, scX = 1;
-      const phaseSign = (i === 1) ? -1 : 1; // Mirror-synced Duo sway!
+      const phaseSign = (i === 1) ? -1 : 1;
       if (state.groove === 'bounce') {
         const b = Math.abs(Math.sin(beatRad * 0.5));
         ty = -b * (8 + currentBeatEnergy * 12);
         scY = 1 + (b - 0.5) * 0.03;
-        scX = 1 - (b - 0.5) * 0.018;
       } else if (state.groove === 'groove') {
         const sway = Math.sin(beatRad * 0.5);
         const hop = Math.abs(Math.sin(beatRad));
-        tx = sway * 11 * phaseSign;
-        ty = -hop * (9 + currentBeatEnergy * 11);
-        rot = sway * 2.6 * phaseSign;
-        scY = 1 + (hop - 0.5) * 0.028;
+        tx = sway * 10 * phaseSign;
+        ty = -hop * (8 + currentBeatEnergy * 10);
+        rot = sway * 2.2 * phaseSign;
       } else if (state.groove === 'party') {
         const sway = Math.sin(beatRad * 0.5);
         const hop = Math.pow(Math.abs(Math.sin(beatRad)), 0.75);
-        tx = sway * 16 * phaseSign;
-        ty = -hop * (18 + currentBeatEnergy * 16);
-        rot = sway * 4.2 * phaseSign;
-        scY = 1 + (hop - 0.4) * 0.045;
+        tx = sway * 14 * phaseSign;
+        ty = -hop * (16 + currentBeatEnergy * 14);
+        rot = sway * 3.6 * phaseSign;
       }
       ty += launchY;
       wrap.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) rotate(${rot.toFixed(2)}deg) scale(${scX.toFixed(4)}, ${scY.toFixed(4)})`;
     }
 
-    // 3. Draw Background FX Canvas (Spotlights, Neon Lasers, Disco Wall Dots)
+    // 4. Background FX Canvas
     bg.clearRect(0, 0, w, h);
 
     if (state.fx.spotlights) {
@@ -851,7 +1522,6 @@
     }
 
     if (state.fx.lasers) {
-      // Exact Reel 2 (@anime_doodles_art) Criss-Crossing Pink & Cyan Neon Laser Beams!
       bg.save();
       bg.globalCompositeOperation = 'lighter';
       const sources = [
@@ -887,15 +1557,13 @@
     }
 
     if (state.fx.disco) {
-      // Swirling disco reflections across background wall
       bg.save();
       const dotCols = ['#fbcfe8', '#7dd3fc', '#fef08a', '#d8b4fe', '#ffffff'];
       for (let i = 0; i < 28; i++) {
         const px = ((i * 73 + fxTime * (34 + (i % 4) * 12)) % (w + 40)) - 20;
         const py = 50 + ((i * 41) % Math.max(80, h * 0.68)) + Math.sin(fxTime * 1.8 + i) * 12;
-        const alpha = 0.16 + 0.28 * Math.abs(Math.sin(fxTime * 2.5 + i));
         bg.fillStyle = dotCols[i % dotCols.length];
-        bg.globalAlpha = alpha;
+        bg.globalAlpha = 0.16 + 0.28 * Math.abs(Math.sin(fxTime * 2.5 + i));
         bg.beginPath();
         bg.arc(px, py, 2.2 + (i % 3) * 1.4, 0, Math.PI * 2);
         bg.fill();
@@ -903,16 +1571,13 @@
       bg.restore();
     }
 
-    // 4. Draw Foreground FX Canvas (Disco Ball, Music Notes, Snowflakes, Confetti)
+    // 5. Foreground FX Canvas
     fg.clearRect(0, 0, w, h);
 
-    if (state.fx.disco) {
-      drawDiscoBall(fg, w, fxTime, currentBeatEnergy);
-    }
+    if (state.fx.disco) drawDiscoBall(fg, w, fxTime, currentBeatEnergy);
 
-    // Floating Glowing Music Notes
     if (state.fx.notes) {
-      noteSpawnAccum += dt * (state.isPlaying ? 3.8 : 1.4);
+      noteSpawnAccum += dt * (state.isPlaying || state.activeDance === 'PeakJoy' ? 3.8 : 1.1);
       while (noteSpawnAccum >= 1) {
         noteSpawnAccum -= 1;
         spawnMusicNoteBurst(1);
@@ -927,10 +1592,7 @@
         n.x += (n.vx + Math.sin(fxTime * 3.2 + n.phase) * 26) * dt;
         n.y += n.vy * dt;
         n.life -= dt * 0.32;
-        if (n.life <= 0 || n.y < -30) {
-          notesPool.splice(i, 1);
-          continue;
-        }
+        if (n.life <= 0 || n.y < -30) { notesPool.splice(i, 1); continue; }
         fg.globalAlpha = Math.min(1, n.life * 1.4);
         fg.font = `900 ${Math.round(n.size)}px sans-serif`;
         fg.shadowColor = n.color;
@@ -941,7 +1603,6 @@
       fg.restore();
     }
 
-    // Falling Snowflakes (Reel 2 Holiday Snow!)
     if (state.fx.snow) {
       initSnowPool(w, h);
       fg.save();
@@ -962,7 +1623,6 @@
       fg.restore();
     }
 
-    // Confetti Burst
     if (confettiPool.length) {
       fg.save();
       for (let i = confettiPool.length - 1; i >= 0; i--) {
@@ -973,10 +1633,7 @@
         c.y += c.vy * dt;
         c.rot += c.vrot * dt;
         c.life -= dt * 0.34;
-        if (c.life <= 0 || c.y > h + 24) {
-          confettiPool.splice(i, 1);
-          continue;
-        }
+        if (c.life <= 0 || c.y > h + 24) { confettiPool.splice(i, 1); continue; }
         fg.save();
         fg.translate(c.x, c.y);
         fg.rotate(c.rot);
@@ -990,7 +1647,7 @@
   }
 
   /* ========================================================================
-     SNAPSHOT PNG & WEBM VIDEO COMPOSITOR
+     6. SNAPSHOT PNG & WEBM VIDEO COMPOSITOR
      ======================================================================== */
   function compositeStageToCanvas(outCanvas) {
     const vp = qs('jbViewport');
@@ -1001,37 +1658,24 @@
     const h = outCanvas.height;
     const ctx = outCanvas.getContext('2d');
 
-    // 1. Paint backdrop base
     const grad = ctx.createLinearGradient(0, 0, 0, h);
     if (state.backdrop === 'raceday') {
-      grad.addColorStop(0, '#6ec9ff');
-      grad.addColorStop(0.64, '#dcf5ff');
-      grad.addColorStop(0.645, '#4fb94c');
-      grad.addColorStop(1, '#2f9639');
+      grad.addColorStop(0, '#6ec9ff'); grad.addColorStop(0.64, '#dcf5ff');
+      grad.addColorStop(0.645, '#4fb94c'); grad.addColorStop(1, '#2f9639');
     } else if (state.backdrop === 'winter') {
-      grad.addColorStop(0, '#06132b');
-      grad.addColorStop(0.6, '#0e2447');
-      grad.addColorStop(1, '#081529');
+      grad.addColorStop(0, '#06132b'); grad.addColorStop(0.6, '#0e2447'); grad.addColorStop(1, '#081529');
     } else if (state.backdrop === 'karaoke') {
-      grad.addColorStop(0, '#120624');
-      grad.addColorStop(0.55, '#200a3d');
-      grad.addColorStop(1, '#0b071c');
+      grad.addColorStop(0, '#120624'); grad.addColorStop(0.55, '#200a3d'); grad.addColorStop(1, '#0b071c');
     } else if (state.backdrop === 'live') {
-      grad.addColorStop(0, '#0f102c');
-      grad.addColorStop(0.55, '#24184e');
-      grad.addColorStop(1, '#090d1e');
+      grad.addColorStop(0, '#0f102c'); grad.addColorStop(0.55, '#24184e'); grad.addColorStop(1, '#090d1e');
     } else {
-      grad.addColorStop(0, '#070917');
-      grad.addColorStop(0.56, '#10142d');
-      grad.addColorStop(1, '#070914');
+      grad.addColorStop(0, '#070917'); grad.addColorStop(0.56, '#10142d'); grad.addColorStop(1, '#070914');
     }
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, w, h);
 
-    // 2. Background FX Canvas
     if (bgCanvas) ctx.drawImage(bgCanvas, 0, 0, w, h);
 
-    // 3. Draw live <model-viewer> WebGL canvases
     const vpRect = vp.getBoundingClientRect();
     const scaleX = w / Math.max(1, vpRect.width);
     const scaleY = h / Math.max(1, vpRect.height);
@@ -1044,40 +1688,29 @@
         const mvCanvas = mv.shadowRoot && mv.shadowRoot.querySelector('canvas');
         if (mvCanvas && mvCanvas.width > 0 && mvCanvas.height > 0) {
           const r = mv.getBoundingClientRect();
-          const dx = (r.left - vpRect.left) * scaleX;
-          const dy = (r.top - vpRect.top) * scaleY;
-          const dw = r.width * scaleX;
-          const dh = r.height * scaleY;
-          ctx.drawImage(mvCanvas, dx, dy, dw, dh);
+          ctx.drawImage(mvCanvas, (r.left - vpRect.left) * scaleX, (r.top - vpRect.top) * scaleY, r.width * scaleX, r.height * scaleY);
         }
       } catch (_) {}
     }
 
-    // 4. Foreground FX Canvas
     if (fgCanvas) ctx.drawImage(fgCanvas, 0, 0, w, h);
 
-    // 5. Reel Bottom HUD Pill
     if (state.showHudPill) {
       const l1 = qs('jbReelHudLine1')?.textContent || '';
       const l2 = qs('jbReelHudLine2')?.textContent || '';
-      const pillW = Math.min(w - 48, 520);
-      const pillH = 54;
-      const px = (w - pillW) * 0.5;
-      const py = h - pillH - 18;
+      const pillW = Math.min(w - 48, 520), pillH = 54;
+      const px = (w - pillW) * 0.5, py = h - pillH - 18;
       ctx.save();
       ctx.fillStyle = 'rgba(9, 12, 26, 0.8)';
       ctx.strokeStyle = 'rgba(255, 255, 255, 0.25)';
       ctx.lineWidth = 1.5;
       ctx.beginPath();
       ctx.roundRect(px, py, pillW, pillH, 16);
-      ctx.fill();
-      ctx.stroke();
+      ctx.fill(); ctx.stroke();
       ctx.textAlign = 'center';
-      ctx.fillStyle = '#ffffff';
-      ctx.font = '800 14px Raleway, sans-serif';
+      ctx.fillStyle = '#ffffff'; ctx.font = '800 14px Raleway, sans-serif';
       ctx.fillText(l1, w * 0.5, py + 23);
-      ctx.fillStyle = '#f9a8d4';
-      ctx.font = '700 12.5px Raleway, sans-serif';
+      ctx.fillStyle = '#f9a8d4'; ctx.font = '700 12.5px Raleway, sans-serif';
       ctx.fillText(l2, w * 0.5, py + 41);
       ctx.restore();
     }
@@ -1120,22 +1753,17 @@
     recordCanvas = document.createElement('canvas');
     recordCanvas.width = Math.max(640, Math.round(vp.clientWidth));
     recordCanvas.height = Math.max(480, Math.round(vp.clientHeight));
-    recordCtx = recordCanvas.getContext('2d');
     recordedChunks = [];
 
     try {
       const stream = recordCanvas.captureStream(30);
       mediaRecorder = new MediaRecorder(stream, { mimeType: 'video/webm' });
-      mediaRecorder.ondataavailable = (ev) => {
-        if (ev.data && ev.data.size > 0) recordedChunks.push(ev.data);
-      };
+      mediaRecorder.ondataavailable = (ev) => { if (ev.data && ev.data.size > 0) recordedChunks.push(ev.data); };
       mediaRecorder.onstop = () => {
         const blob = new Blob(recordedChunks, { type: 'video/webm' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
-        a.href = url;
-        a.download = `uma-jukebox-reel-${Date.now()}.webm`;
-        a.click();
+        a.href = url; a.download = `uma-jukebox-reel-${Date.now()}.webm`; a.click();
         setTimeout(() => URL.revokeObjectURL(url), 4000);
         toast('🎬 WebM Concert Clip saved!');
       };
@@ -1151,10 +1779,7 @@
         const sec = Math.floor((performance.now() - recordStartTs) / 1000);
         const tEl = qs('jbRecTime');
         if (tEl) tEl.textContent = `REC 00:${String(sec).padStart(2, '0')}`;
-        if (sec >= 30) {
-          toggleRecordWebm();
-          return;
-        }
+        if (sec >= 30) { toggleRecordWebm(); return; }
         recordRaf = requestAnimationFrame(pump);
       };
       pump();
@@ -1165,7 +1790,7 @@
   }
 
   /* ========================================================================
-     DAILY UMA ROLL MODE (UMADLE DAILY TICKET — STRICTLY STANDARD UMAS!)
+     7. DAILY UMA ROLL MODE (UMADLE DAILY TICKET — STRICTLY STANDARD UMAS!)
      ======================================================================== */
   function getTodayKey() {
     const d = new Date();
@@ -1174,19 +1799,13 @@
 
   function hashSeed(str) {
     let h = 2166136261;
-    for (let i = 0; i < str.length; i++) {
-      h ^= str.charCodeAt(i);
-      h = Math.imul(h, 16777619);
-    }
+    for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
     return h >>> 0;
   }
 
   function seededRand(seed) {
     let s = seed >>> 0;
-    return () => {
-      s = (Math.imul(1664525, s) + 1013904223) >>> 0;
-      return s / 4294967296;
-    };
+    return () => { s = (Math.imul(1664525, s) + 1013904223) >>> 0; return s / 4294967296; };
   }
 
   function computeRollFromSeed(seedNum, isDaily) {
@@ -1199,16 +1818,13 @@
     const partnerKey = partnerPool[Math.floor(rand() * partnerPool.length)];
     const bgKeys = Object.keys(BACKDROP_META);
     const pickedBg = bgKeys[Math.floor(rand() * bgKeys.length)];
-    const grooveKeys = ['bounce', 'groove', 'party'];
-    const pickedGroove = grooveKeys[Math.floor(rand() * grooveKeys.length)];
     const pickedTrackIdx = Math.floor(rand() * tracks.length);
 
-    // Weighted 0-1000 Umadle Compatibility Score
-    const sUma = Math.round(145 + rand() * 85);       // / 230
-    const sTempo = Math.round(125 + rand() * 75);     // / 200
-    const sSong = Math.round(120 + rand() * 80);      // / 200
-    const sPers = Math.round(115 + rand() * 75);      // / 190
-    const sStyle = Math.round(110 + rand() * 70);     // / 180
+    const sUma = Math.round(145 + rand() * 85);
+    const sTempo = Math.round(125 + rand() * 75);
+    const sSong = Math.round(120 + rand() * 80);
+    const sPers = Math.round(115 + rand() * 75);
+    const sStyle = Math.round(110 + rand() * 70);
     const total = Math.min(1000, sUma + sTempo + sSong + sPers + sStyle);
     const rank = total >= 900 ? 'SS+' : total >= 820 ? 'S' : total >= 740 ? 'A+' : total >= 660 ? 'A' : 'B+';
 
@@ -1216,9 +1832,8 @@
       isDaily,
       dateKey: getTodayKey(),
       modelKey: pickedKey,
-      partnerKey: partnerKey === pickedKey ? allStdKeys[(allStdKeys.indexOf(pickedKey) + 1) % allStdKeys.length] : partnerKey,
+      partnerKey,
       backdrop: pickedBg,
-      groove: pickedGroove,
       trackIdx: pickedTrackIdx,
       total,
       rank,
@@ -1238,17 +1853,12 @@
     const m = stdModels[res.modelKey];
     const tr = tracks[res.trackIdx] || tracks[0];
     const bgM = BACKDROP_META[res.backdrop] || BACKDROP_META.disco;
-    const grM = GROOVE_META[res.groove] || GROOVE_META.groove;
     const ver = parseStdVersion(m.url) || 'V7.2';
 
     const mv = qs('jbDailyMv');
-    if (mv) {
-      mv.setAttribute('src', m.url);
-      mv.setAttribute('alt', m.label);
-    }
+    if (mv) { mv.setAttribute('src', m.url); mv.setAttribute('alt', m.label); }
     const barLabel = qs('jbDailyModelLabel');
     if (barLabel) barLabel.textContent = `⭐ ${m.charName} • ${m.outfitName} (${ver})`;
-
     const scoreEl = qs('jbTicketScore');
     if (scoreEl) scoreEl.textContent = String(res.total);
     const rankEl = qs('jbTicketRank');
@@ -1256,13 +1866,10 @@
     const tagEl = qs('jbTicketModeTag');
     if (tagEl) tagEl.textContent = res.isDaily ? `DAILY TICKET • ${res.dateKey}` : 'FREE REROLL TICKET';
 
-    const cUma = qs('jbComboUma');
-    const cOutfit = qs('jbComboOutfit');
-    const cStage = qs('jbComboStage');
-    const cTrack = qs('jbComboTrack');
+    const cUma = qs('jbComboUma'), cOutfit = qs('jbComboOutfit'), cStage = qs('jbComboStage'), cTrack = qs('jbComboTrack');
     if (cUma) cUma.textContent = `${m.charName} (${ver})`;
     if (cOutfit) cOutfit.textContent = m.outfitName;
-    if (cStage) cStage.textContent = `${bgM.emoji} ${bgM.name} · ${grM.name}`;
+    if (cStage) cStage.textContent = `${bgM.emoji} ${bgM.name} · Peak Joy`;
     if (cTrack) cTrack.textContent = `♪ ${tr.title}`;
 
     const barsWrap = qs('jbScoreBars');
@@ -1273,13 +1880,8 @@
         const row = document.createElement('div');
         row.className = 'jb-sbar-row';
         row.innerHTML = `
-          <div class="jb-sbar-top">
-            <span>${item.label}</span>
-            <span>${item.val} / ${item.max}</span>
-          </div>
-          <div class="jb-sbar-track">
-            <div class="jb-sbar-fill" style="width:${pct}%"></div>
-          </div>
+          <div class="jb-sbar-top"><span>${item.label}</span><span>${item.val} / ${item.max}</span></div>
+          <div class="jb-sbar-track"><div class="jb-sbar-fill" style="width:${pct}%"></div></div>
         `;
         barsWrap.appendChild(row);
       });
@@ -1293,29 +1895,21 @@
     try { saved = JSON.parse(localStorage.getItem(storeKey) || 'null'); } catch (_) {}
 
     if (forceFreeReroll) {
-      const seed = Math.floor(Math.random() * 0xffffffff);
-      renderDailyResult(computeRollFromSeed(seed, false));
+      renderDailyResult(computeRollFromSeed(Math.floor(Math.random() * 0xffffffff), false));
       toast('✨ Rolled a fresh Standard Uma combo!');
       return;
     }
 
-    const seed = hashSeed('UMA_JUKEBOX_DAILY_' + today);
-    const res = computeRollFromSeed(seed, true);
+    const res = computeRollFromSeed(hashSeed('UMA_JUKEBOX_DAILY_' + today), true);
     let streak = 1;
     if (saved && saved.lastDate) {
-      if (saved.lastDate === today) {
-        streak = saved.streak || 1;
-      } else {
-        const prev = new Date(saved.lastDate + 'T00:00:00');
-        const cur = new Date(today + 'T00:00:00');
-        const diffDays = Math.round((cur - prev) / 86400000);
+      if (saved.lastDate === today) streak = saved.streak || 1;
+      else {
+        const diffDays = Math.round((new Date(today + 'T00:00:00') - new Date(saved.lastDate + 'T00:00:00')) / 86400000);
         streak = diffDays === 1 ? (saved.streak || 0) + 1 : 1;
       }
     }
-    try {
-      localStorage.setItem(storeKey, JSON.stringify({ lastDate: today, streak }));
-    } catch (_) {}
-
+    try { localStorage.setItem(storeKey, JSON.stringify({ lastDate: today, streak })); } catch (_) {}
     const streakEl = qs('jbDailyStreak');
     if (streakEl) streakEl.textContent = `🔥 Streak: ${streak} ${streak === 1 ? 'Day' : 'Days'}`;
     renderDailyResult(res);
@@ -1335,28 +1929,78 @@
   }
 
   /* ========================================================================
-     EVENT BINDING & LIFECYCLE
+     8. EVENT BINDING & LIFECYCLE
      ======================================================================== */
+  function openDrawerTab(tabName) {
+    document.querySelectorAll('#jbDrawerTabs .jb-tab-btn').forEach((b) => {
+      b.classList.toggle('active', b.getAttribute('data-jbtab') === tabName);
+    });
+    document.querySelectorAll('#jbDrawer .jb-tab-pane').forEach((p) => {
+      p.classList.toggle('active', p.getAttribute('data-jbpane') === tabName);
+    });
+  }
+
   function bindEvents() {
+    // Model-Viewer load hook: strip props 100% POLOS + bind universal rig in Standby Diem!
+    getViewerEls().forEach((mv, idx) => {
+      if (!mv) return;
+      mv.addEventListener('load', () => {
+        loadUniversalDanceData().then(() => {
+          initUniversalDanceRig(mv);
+        });
+      });
+
+      let downX = 0, downY = 0, downT = 0;
+      mv.addEventListener('pointerdown', (ev) => {
+        downX = ev.clientX; downY = ev.clientY; downT = performance.now();
+      });
+      mv.addEventListener('pointerup', (ev) => {
+        if (performance.now() - downT < 260 && Math.hypot(ev.clientX - downX, ev.clientY - downY) < 9) {
+          spawnTapPop(ev.clientX, ev.clientY);
+          triggerSlotHop(idx, 0.85);
+          spawnMusicNoteBurst(3);
+        }
+      });
+    });
+
+    // Setup Overlay controls
+    document.querySelectorAll('#jbSetupFormBtns .jb-chip-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.formation = btn.getAttribute('data-form') || 'duo';
+        renderSetupPicker();
+      });
+    });
+    qs('jbStartStageBtn')?.addEventListener('click', enterStageFromSetup);
+    qs('jbReopenSetupBtn')?.addEventListener('click', openSetupPicker);
+
+    // Quick Dance Action Bar (Diem Standby <-> Peak Joy Dance!)
+    document.querySelectorAll('#jbDanceBtns .jb-chip-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (!state.hasEnteredStage) enterStageFromSetup();
+        const danceId = btn.getAttribute('data-dance') || 'standby';
+        setDanceMode(danceId);
+      });
+    });
+    qs('jbQuickMusicToggleBtn')?.addEventListener('click', toggleJukeboxAudio);
+    qs('jbQuickYtShortcutBtn')?.addEventListener('click', () => {
+      openDrawerTab('music');
+      qs('jbYtUrlInput')?.focus();
+    });
+
     // Mode Switch: Free Stage vs Daily Uma Roll
     document.querySelectorAll('#jbModeSwitch .jb-mode-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         const mode = btn.getAttribute('data-jbmode') || 'free';
         state.pageMode = mode;
-        document.querySelectorAll('#jbModeSwitch .jb-mode-btn').forEach((b) => {
-          b.classList.toggle('active', b === btn);
-        });
+        document.querySelectorAll('#jbModeSwitch .jb-mode-btn').forEach((b) => b.classList.toggle('active', b === btn));
         const freePane = qs('jbFreePane');
         const dailyPane = qs('jbDailyPane');
         if (freePane) freePane.style.display = mode === 'free' ? '' : 'none';
         if (dailyPane) dailyPane.style.display = mode === 'daily' ? '' : 'none';
-        if (mode === 'daily' && !currentDailyResult) {
-          loadOrRollDaily(false);
-        }
+        if (mode === 'daily' && !currentDailyResult) loadOrRollDaily(false);
       });
     });
 
-    // Aspect Ratio (16:9 Wide vs 9:16 Reels)
     document.querySelectorAll('#jbRatioBtns .jb-chip-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         state.ratio = btn.getAttribute('data-ratio') || 'wide';
@@ -1365,7 +2009,6 @@
       });
     });
 
-    // Hide UI (Clean Record Mode)
     qs('jbHideUiBtn')?.addEventListener('click', () => {
       state.cleanUi = !state.cleanUi;
       applyBackdropAndFxUI();
@@ -1376,28 +2019,18 @@
       applyBackdropAndFxUI();
     });
 
-    // Drawer 7-Tab Switcher
     document.querySelectorAll('#jbDrawerTabs .jb-tab-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const tab = btn.getAttribute('data-jbtab') || 'umas';
-        document.querySelectorAll('#jbDrawerTabs .jb-tab-btn').forEach((b) => {
-          b.classList.toggle('active', b === btn);
-        });
-        document.querySelectorAll('#jbDrawer .jb-tab-pane').forEach((p) => {
-          p.classList.toggle('active', p.getAttribute('data-jbpane') === tab);
-        });
-      });
+      btn.addEventListener('click', () => openDrawerTab(btn.getAttribute('data-jbtab') || 'umas'));
     });
 
-    // Formation (Solo / Duo / Trio)
     document.querySelectorAll('#jbFormationBtns .jb-chip-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         state.formation = btn.getAttribute('data-form') || 'duo';
+        if (state.setupOpen) renderSetupPicker();
         syncFormationAndSlots();
       });
     });
 
-    // Active Slot Picker (both in drawer and floating slot pills)
     document.querySelectorAll('#jbSlotSelectBtns .jb-chip-btn, .jb-slot-pill').forEach((btn) => {
       btn.addEventListener('click', () => {
         state.activeSlot = Number(btn.getAttribute('data-slot')) || 0;
@@ -1405,15 +2038,19 @@
       });
     });
 
-    // Animation Clip Selector
+    // Legacy Animation buttons in drawer (if clicked, switch back to standby/PeakJoy or play clip)
     document.querySelectorAll('#jbAnimBtns .jb-chip-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
-        state.anim = btn.getAttribute('data-anim') || 'Idle';
-        applyAnimationToAll();
+        const anim = btn.getAttribute('data-anim') || 'Idle';
+        if (anim === 'Cheer') {
+          setDanceMode('PeakJoy');
+        } else {
+          setDanceMode('standby');
+        }
+        document.querySelectorAll('#jbAnimBtns .jb-chip-btn').forEach((b) => b.classList.toggle('active', b === btn));
       });
     });
 
-    // Stage Backdrops
     document.querySelectorAll('#jbBackdropBtns .jb-chip-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         state.backdrop = btn.getAttribute('data-bg') || 'disco';
@@ -1422,7 +2059,6 @@
       });
     });
 
-    // Jukebox & HUD Toggles
     qs('jbToggleMachineBtn')?.addEventListener('click', () => {
       state.showJukebox = !state.showJukebox;
       applyBackdropAndFxUI();
@@ -1433,13 +2069,11 @@
       applyBackdropAndFxUI();
     });
 
-    // Click Jukebox Unit directly to Play/Pause + burst notes!
     qs('jbCenterMachine')?.addEventListener('click', () => {
       toggleJukeboxAudio();
       spawnMusicNoteBurst(7);
     });
 
-    // FX Layer Toggles
     document.querySelectorAll('#jbFxToggleBtns .jb-chip-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         const key = btn.getAttribute('data-fx');
@@ -1450,51 +2084,40 @@
       });
     });
 
-    // Groove Mode Buttons
     document.querySelectorAll('#jbGrooveBtns .jb-chip-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
-        state.groove = btn.getAttribute('data-groove') || 'groove';
+        state.groove = btn.getAttribute('data-groove') || 'off';
         applyBackdropAndFxUI();
       });
     });
 
-    // Fun Toys
     qs('jbToyConfetti')?.addEventListener('click', () => spawnConfettiBurst(110));
     qs('jbToyQuake')?.addEventListener('click', triggerStageQuake);
-    qs('jbToyLaunch')?.addEventListener('click', () => {
-      triggerSlotHop(-1, 1.15);
-      spawnMusicNoteBurst(8);
-    });
-    qs('jbToySyncCheer')?.addEventListener('click', () => {
-      state.anim = 'Cheer';
-      applyAnimationToAll();
-      triggerSlotHop(-1, 0.7);
-      spawnConfettiBurst(50);
-    });
-    qs('jbToySyncWink')?.addEventListener('click', () => {
-      state.anim = 'Wink';
-      applyAnimationToAll();
-    });
+    qs('jbToyLaunch')?.addEventListener('click', () => { triggerSlotHop(-1, 1.15); spawnMusicNoteBurst(8); });
+    qs('jbToySyncCheer')?.addEventListener('click', () => { setDanceMode('PeakJoy'); spawnConfettiBurst(60); });
+    qs('jbToySyncWink')?.addEventListener('click', () => { setDanceMode('PeakJoy'); state.danceClock = 1.65; });
     qs('jbToySyncReset')?.addEventListener('click', () => {
-      state.anim = 'Idle';
-      applyAnimationToAll();
-      getViewerEls().forEach((mv) => {
-        if (!mv) return;
-        try { mv.currentTime = 0; } catch (_) {}
-      });
-      toast('🔄 Synced all dancers to beat 0!');
+      state.danceClock = 0.0;
+      toast('🔄 Synced all dancers to Beat 0!');
     });
 
-    // Music Deck Controls
+    // Music Deck & YouTube Loader
     qs('jbPlayPauseBtn')?.addEventListener('click', toggleJukeboxAudio);
     qs('jbPrevTrackBtn')?.addEventListener('click', () => selectJukeboxTrack(state.trackIdx - 1, true));
     qs('jbNextTrackBtn')?.addEventListener('click', () => selectJukeboxTrack(state.trackIdx + 1, true));
     qs('jbVolRange')?.addEventListener('input', (e) => {
       state.volume = Math.max(0, Math.min(1, Number(e.target.value) || 0.7));
       if (audioEl) audioEl.volume = state.volume;
+      if (ytPlayerReady && ytPlayer && typeof ytPlayer.setVolume === 'function') {
+        try { ytPlayer.setVolume(Math.round(state.volume * 100)); } catch (_) {}
+      }
     });
 
-    // Upload Custom Audio (MP3/WAV/OGG)
+    qs('jbYtAddBtn')?.addEventListener('click', addAndPlayYouTubeFromInput);
+    qs('jbYtUrlInput')?.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') { e.preventDefault(); addAndPlayYouTubeFromInput(); }
+    });
+
     qs('jbUploadAudioInput')?.addEventListener('change', (e) => {
       const file = e.target.files?.[0];
       if (!file) return;
@@ -1502,6 +2125,7 @@
       const niceTitle = file.name.replace(/\.[^.]+$/, '');
       tracks.unshift({
         id: 'custom_' + Date.now(),
+        type: 'audio',
         title: niceTitle,
         artist: 'Custom Upload',
         src: url,
@@ -1513,7 +2137,6 @@
       toast(`🎵 Loaded custom song: ${niceTitle}!`);
     });
 
-    // Upload Custom Cover Image for Jukebox Screen
     qs('jbUploadCoverInput')?.addEventListener('change', (e) => {
       const file = e.target.files?.[0];
       if (!file) return;
@@ -1524,7 +2147,6 @@
       toast('🖼️ Updated Jukebox Album Cover!');
     });
 
-    // Camera Presets
     document.querySelectorAll('#jbCamPresetBtns .jb-chip-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         const orbit = btn.getAttribute('data-orbit') || '0deg 82deg 112%';
@@ -1552,29 +2174,12 @@
       getViewerEls().forEach((mv) => mv?.setAttribute('exposure', String(state.exposure)));
     });
 
-    // Export Buttons
     qs('jbSnapBtn')?.addEventListener('click', exportSnapshotPng);
     qs('jbRecordBtn')?.addEventListener('click', toggleRecordWebm);
     qs('jbCleanExportBtn')?.addEventListener('click', () => {
       state.cleanUi = true;
       applyBackdropAndFxUI();
       toast('👁️ Clean Record Mode ON — hover top-right to exit');
-    });
-
-    // Tap Uma on Stage for Sparkle & Hop
-    getViewerEls().forEach((mv, idx) => {
-      if (!mv) return;
-      let downX = 0, downY = 0, downT = 0;
-      mv.addEventListener('pointerdown', (ev) => {
-        downX = ev.clientX; downY = ev.clientY; downT = performance.now();
-      });
-      mv.addEventListener('pointerup', (ev) => {
-        if (performance.now() - downT < 260 && Math.hypot(ev.clientX - downX, ev.clientY - downY) < 9) {
-          spawnTapPop(ev.clientX, ev.clientY);
-          triggerSlotHop(idx, 0.85);
-          spawnMusicNoteBurst(3);
-        }
-      });
     });
 
     // Daily Roll Buttons
@@ -1586,9 +2191,13 @@
       state.slotKeys[0] = currentDailyResult.modelKey;
       state.slotKeys[1] = currentDailyResult.partnerKey;
       state.backdrop = currentDailyResult.backdrop;
-      state.groove = currentDailyResult.groove;
       state.trackIdx = currentDailyResult.trackIdx;
       state.pageMode = 'free';
+      state.setupOpen = false;
+      state.hasEnteredStage = true;
+      state.activeDance = 'standby';
+      state.danceBlend = 0.0;
+      qs('jbSetupOverlay')?.classList.add('is-hidden');
 
       document.querySelectorAll('#jbModeSwitch .jb-mode-btn').forEach((b) => {
         b.classList.toggle('active', b.getAttribute('data-jbmode') === 'free');
@@ -1599,10 +2208,11 @@
       if (dailyPane) dailyPane.style.display = 'none';
 
       applyBackdropAndFxUI();
+      syncDanceButtonsUI();
       syncFormationAndSlots();
       renderTrackList();
-      spawnConfettiBurst(120);
-      toast('🎤 Sent your Daily Uma Combo to the Concert Stage!');
+      spawnConfettiBurst(100);
+      toast('🎤 Sent to Concert Stage (Polos & Standby) — klik 💃 Peak Joy buat joget!');
     });
 
     qs('jbCopyTicketBtn')?.addEventListener('click', () => {
@@ -1619,12 +2229,16 @@
   window.initOrResumeJukebox = function () {
     if (!initialized) {
       buildStandardCatalog();
+      loadSavedYouTubeTracks();
+      loadUniversalDanceData();
       applyStandardBadgeCount();
+      renderSetupPicker();
       renderUmaGrid();
       renderPresetsRow();
       renderTrackList();
       bindEvents();
       applyBackdropAndFxUI();
+      syncDanceButtonsUI();
       syncFormationAndSlots();
       updateDailyCountdown();
       dailyCountdownTimer = setInterval(updateDailyCountdown, 1000);

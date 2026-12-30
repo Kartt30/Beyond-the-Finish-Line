@@ -1384,3 +1384,253 @@ body.on-jukebox-page #musicWidget {
   .jb-reel-hud-line2 { font-size: 10px; }
   .jb-uma-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* ==========================================================================
+   INITIAL SETUP PICKER OVERLAY, QUICK DANCE BAR & YOUTUBE LOADER (V3)
+   ========================================================================== */
+.jb-setup-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  background: rgba(7, 10, 24, 0.86);
+  backdrop-filter: blur(14px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  transition: opacity 0.28s ease;
+}
+.jb-setup-overlay.is-hidden {
+  display: none !important;
+}
+
+.jb-setup-modal {
+  width: min(740px, 100%);
+  max-height: 100%;
+  overflow-y: auto;
+  background: linear-gradient(165deg, rgba(20, 28, 56, 0.96), rgba(12, 16, 36, 0.98));
+  border: 1.5px solid rgba(244, 114, 182, 0.48);
+  border-radius: 20px;
+  padding: 18px 20px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+  color: #f8fafc;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.jb-setup-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.jb-setup-kicker {
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  color: #f472b6;
+}
+.jb-setup-title {
+  margin: 2px 0 0;
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 900;
+  color: #ffffff;
+}
+.jb-setup-count {
+  font-size: 10.5px;
+  font-weight: 900;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.18);
+  border: 1px solid rgba(56, 189, 248, 0.42);
+  color: #7dd3fc;
+}
+
+.jb-setup-slots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.jb-setup-slot-btn {
+  border: 1.5px solid rgba(255, 255, 255, 0.24);
+  background: rgba(255, 255, 255, 0.08);
+  color: #f8fafc;
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 800;
+  padding: 7px 13px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+.jb-setup-slot-btn.active {
+  background: linear-gradient(135deg, #ec4899, #8b5cf6);
+  border-color: rgba(255, 255, 255, 0.65);
+  box-shadow: 0 4px 14px rgba(236, 72, 153, 0.42);
+}
+
+.jb-setup-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 7px;
+  max-height: 220px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+.jb-setup-uma-btn {
+  border: 1.5px solid rgba(148, 163, 184, 0.24);
+  background: rgba(30, 41, 78, 0.78);
+  color: #f1f5f9;
+  border-radius: 11px;
+  padding: 8px 10px;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.jb-setup-uma-btn:hover {
+  border-color: #f472b6;
+  background: rgba(45, 58, 108, 0.92);
+}
+.jb-setup-uma-btn.active {
+  border-color: #f472b6;
+  background: linear-gradient(135deg, rgba(236, 72, 153, 0.34), rgba(139, 92, 246, 0.32));
+  box-shadow: 0 4px 12px rgba(236, 72, 153, 0.28);
+}
+.jb-setup-uma-btn strong {
+  font-family: var(--font-display);
+  font-size: 11.5px;
+  font-weight: 900;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.jb-setup-uma-btn small {
+  font-size: 10px;
+  color: #93c5fd;
+  font-weight: 700;
+}
+
+.jb-setup-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+.jb-setup-hint {
+  flex: 1;
+  min-width: 220px;
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: #cbd5e1;
+}
+.jb-setup-hint strong { color: #fbcfe8; }
+
+/* Prominent Quick Dance Bar below Viewport */
+.jb-dance-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 11px 15px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(236, 72, 153, 0.09), rgba(56, 189, 248, 0.09));
+  border: 1.5px solid rgba(236, 72, 153, 0.28);
+}
+body.dark-mode .jb-dance-bar {
+  background: linear-gradient(135deg, rgba(236, 72, 153, 0.18), rgba(42, 93, 250, 0.16));
+  border-color: rgba(244, 114, 182, 0.36);
+}
+
+/* YouTube Music Loader Box */
+.jb-yt-box {
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #f8faff;
+  border: 1.5px solid rgba(239, 68, 68, 0.26);
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+body.dark-mode .jb-yt-box {
+  background: #141f3d;
+  border-color: rgba(248, 113, 113, 0.36);
+}
+.jb-yt-box__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 12.5px;
+}
+.jb-yt-status {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--uma-muted);
+}
+body.dark-mode .jb-yt-status { color: #93c5fd; }
+
+.jb-yt-form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.jb-yt-input {
+  flex: 1 1 260px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1.5px solid rgba(42, 93, 250, 0.22);
+  background: #ffffff;
+  color: var(--uma-text);
+  font-size: 12.5px;
+  font-weight: 600;
+  outline: none;
+}
+.jb-yt-input--title {
+  flex: 0.7 1 180px;
+}
+.jb-yt-input:focus {
+  border-color: #ec4899;
+}
+body.dark-mode .jb-yt-input {
+  background: #0d152a;
+  border-color: rgba(110, 148, 255, 0.32);
+  color: #f8fafc;
+}
+
+.jb-yt-player-wrap {
+  position: relative;
+  width: 220px;
+  height: 124px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1.5px solid rgba(236, 72, 153, 0.35);
+  display: none;
+}
+.jb-yt-player-wrap.is-active {
+  display: block;
+}
+.jb-yt-player-wrap iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+@media (max-width: 520px) {
+  .jb-setup-modal { padding: 14px; }
+  .jb-setup-title { font-size: 15px; }
+  .jb-setup-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); max-height: 165px; }
+  .jb-dance-bar { padding: 9px 11px; }
+}
