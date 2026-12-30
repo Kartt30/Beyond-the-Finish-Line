@@ -17,6 +17,7 @@
   <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,600;0,700;0,800;0,900;1,700;1,800;1,900&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="jukebox-stage.css?v=2" />
   <style>
     :root {
       --uma-blue: #2a5dfa;
@@ -5207,6 +5208,10 @@
           <svg class="tab-shoe" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a8 8 0 0 0-8 8c0 4.5 2.5 8.5 5 10.5l1.5-2C8.7 17 7 13.8 7 10a5 5 0 0 1 10 0c0 3.8-1.7 7-3.5 8.5l1.5 2c2.5-2 5-6 5-10.5a8 8 0 0 0-8-8Z"/></svg>
           3D Models
         </button>
+        <button class="page-tab" data-page="jukebox" onclick="switchPage('jukebox')">
+          <svg class="tab-shoe" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a8 8 0 0 0-8 8c0 4.5 2.5 8.5 5 10.5l1.5-2C8.7 17 7 13.8 7 10a5 5 0 0 1 10 0c0 3.8-1.7 7-3.5 8.5l1.5 2c2.5-2 5-6 5-10.5a8 8 0 0 0-8-8Z"/></svg>
+          Uma Jukebox
+        </button>
         <button class="page-tab" data-page="trainercard" onclick="switchPage('trainercard')">
           <svg class="tab-shoe" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a8 8 0 0 0-8 8c0 4.5 2.5 8.5 5 10.5l1.5-2C8.7 17 7 13.8 7 10a5 5 0 0 1 10 0c0 3.8-1.7 7-3.5 8.5l1.5 2c2.5-2 5-6 5-10.5a8 8 0 0 0-8-8Z"/></svg>
           Trainer Card
@@ -5260,6 +5265,7 @@
         <button class="mobile-drawer__link" data-page="quiz" onclick="switchPage('quiz'); closeMobileMenu()">Uma Quiz <span>PLAY &raquo;</span></button>
         <button class="mobile-drawer__link" data-page="rankings" onclick="switchPage('rankings'); closeMobileMenu()">Hall of Fame <span>TOP &raquo;</span></button>
         <button class="mobile-drawer__link" data-page="stage3d" onclick="switchPage('stage3d'); closeMobileMenu()">3D Model Viewer <span>3D &raquo;</span></button>
+        <button class="mobile-drawer__link" data-page="jukebox" onclick="switchPage('jukebox'); closeMobileMenu()">Uma Jukebox Stage <span>LIVE &raquo;</span></button>
         <button class="mobile-drawer__link" data-page="trainercard" onclick="switchPage('trainercard'); closeMobileMenu()">My Trainer Card <span>ID &raquo;</span></button>
       </div>
       <div class="mobile-drawer__actions">
@@ -5306,6 +5312,7 @@
             <li><button data-page="quiz" onclick="switchPage('quiz')"><svg class="teitetsu" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a8 8 0 0 0-8 8c0 4.5 2.5 8.5 5 10.5l1.5-2C8.7 17 7 13.8 7 10a5 5 0 0 1 10 0c0 3.8-1.7 7-3.5 8.5l1.5 2c2.5-2 5-6 5-10.5a8 8 0 0 0-8-8Z"/></svg>Uma Quiz</button></li>
             <li><button data-page="rankings" onclick="switchPage('rankings')"><svg class="teitetsu" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a8 8 0 0 0-8 8c0 4.5 2.5 8.5 5 10.5l1.5-2C8.7 17 7 13.8 7 10a5 5 0 0 1 10 0c0 3.8-1.7 7-3.5 8.5l1.5 2c2.5-2 5-6 5-10.5a8 8 0 0 0-8-8Z"/></svg>Rankings</button></li>
             <li><button data-page="stage3d" onclick="switchPage('stage3d')"><svg class="teitetsu" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a8 8 0 0 0-8 8c0 4.5 2.5 8.5 5 10.5l1.5-2C8.7 17 7 13.8 7 10a5 5 0 0 1 10 0c0 3.8-1.7 7-3.5 8.5l1.5 2c2.5-2 5-6 5-10.5a8 8 0 0 0-8-8Z"/></svg>3D Models</button></li>
+            <li><button data-page="jukebox" onclick="switchPage('jukebox')"><svg class="teitetsu" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a8 8 0 0 0-8 8c0 4.5 2.5 8.5 5 10.5l1.5-2C8.7 17 7 13.8 7 10a5 5 0 0 1 10 0c0 3.8-1.7 7-3.5 8.5l1.5 2c2.5-2 5-6 5-10.5a8 8 0 0 0-8-8Z"/></svg>Uma Jukebox</button></li>
             <li><button data-page="trainercard" onclick="switchPage('trainercard')"><svg class="teitetsu" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a8 8 0 0 0-8 8c0 4.5 2.5 8.5 5 10.5l1.5-2C8.7 17 7 13.8 7 10a5 5 0 0 1 10 0c0 3.8-1.7 7-3.5 8.5l1.5 2c2.5-2 5-6 5-10.5a8 8 0 0 0-8-8Z"/></svg>Trainer Card</button></li>
           </ul>
           <div class="kv-sidebar__cta">
@@ -13494,7 +13501,10 @@ data-color="#e8b4d8"
           <h2>3D Uma Musume Model Viewer</h2>
           <span class="sec-count">3D GALLERY</span>
         </div>
-        <p style="margin:0 0 16px;font-size:14px;color:var(--uma-muted);font-weight:600;">Inspect high-detail 3D Uma Musume figures in 360&deg;. Drag to rotate, scroll or pinch to zoom, switch camera angles, or preview your own local <code>.glb</code> model.</p>
+        <p style="margin:0 0 16px;font-size:14px;color:var(--uma-muted);font-weight:600;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+          <span>Inspect high-detail 3D Uma Musume figures in 360&deg;. Drag to rotate, scroll or pinch to zoom, switch camera angles, or preview your own local <code>.glb</code> model.</span>
+          <button type="button" class="jb-chip-btn pink-active active" onclick="switchPage('jukebox')">🪩 Open Uma Jukebox Concert Stage &rarr;</button>
+        </p>
 
         <div class="stage3d-shell">
           <div class="stage3d-stage-col">
@@ -14256,6 +14266,405 @@ data-color="#e8b4d8"
                 <div class="stage3d-btn-row" style="margin-top:4px;">
                   <button type="button" class="stage3d-pill active" id="stage3dBokehBtn">✨ Bokeh Glare: ON</button>
                 </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- UMA JUKEBOX & CONCERT STAGE PAGE (STANDARD V7.2-V7.5 MODELS ONLY) -->
+    <div id="page-jukebox" class="page-section" style="display:none; --sec-color: #ec4899;">
+      <div class="subpage-wrap">
+        <div class="bread-crumb"><a onclick="switchPage('characters')">Top</a> &rsaquo; <a onclick="switchPage('stage3d')">3D Models</a> &rsaquo; <span>Uma Jukebox Stage</span></div>
+        <div class="jb-header-row">
+          <div class="uma-section-title" style="--sec-color: #ec4899; margin-bottom:0;">
+            <h2>Uma Jukebox &amp; Concert Stage</h2>
+            <span class="sec-count">LIVE CONCERT</span>
+          </div>
+          <span class="jb-std-badge" id="jbStdRosterBadge">★ 14 STANDARD UMAS • 49 OUTFITS (V7.2–V7.5)</span>
+        </div>
+
+        <div class="jb-top-bar">
+          <div class="jb-mode-switch" id="jbModeSwitch" role="tablist">
+            <button type="button" class="jb-mode-btn active" data-jbmode="free" role="tab">🪩 Free Concert Stage</button>
+            <button type="button" class="jb-mode-btn" data-jbmode="daily" role="tab">🎲 Daily Uma Roll</button>
+          </div>
+          <div class="jb-top-actions">
+            <div class="jb-ctrl-row" id="jbRatioBtns" style="gap:5px;">
+              <button type="button" class="jb-chip-btn active" data-ratio="wide">🖥️ 16:9 Stage</button>
+              <button type="button" class="jb-chip-btn" data-ratio="reels">📱 9:16 Reels</button>
+            </div>
+            <button type="button" class="jb-chip-btn" id="jbHideUiBtn">👁️ Hide UI</button>
+          </div>
+        </div>
+
+        <!-- PANE A: FREE CONCERT STAGE & JUKEBOX -->
+        <div id="jbFreePane" class="jb-stage-shell">
+          <div class="jb-viewport-wrap">
+            <div class="jb-viewport bg-disco" id="jbViewport">
+              <div class="jb-backdrop" aria-hidden="true">
+                <div class="jb-raceday-scenery">
+                  <div class="jb-cloud" style="top:11%;left:6%;width:92px;height:30px;animation-delay:0s;"></div>
+                  <div class="jb-cloud" style="top:22%;left:45%;width:118px;height:34px;animation-delay:-11s;"></div>
+                  <div class="jb-cloud" style="top:15%;left:74%;width:84px;height:26px;animation-delay:-19s;"></div>
+                  <div class="jb-turf-stripes"></div>
+                  <div class="jb-furlong-pole" style="left:11%;"></div>
+                  <div class="jb-furlong-pole" style="right:11%;"></div>
+                </div>
+              </div>
+              <div class="jb-floor-glow" id="jbFloorGlow" aria-hidden="true"></div>
+              <canvas id="jbBgFxCanvas" class="jb-fx-canvas" aria-hidden="true"></canvas>
+
+              <div class="jb-stage-content">
+                <div class="jb-viewers-row mode-duo has-jukebox" id="jbViewersRow">
+                  <!-- SLOT 0 -->
+                  <div class="jb-slot active-slot" id="jbSlot0" data-slot="0">
+                    <button type="button" class="jb-slot-pill" id="jbSlotPill0" data-slot="0">① AGNES TACHYON</button>
+                    <div class="jb-dancer-wrap" id="jbWrap0">
+                      <model-viewer
+                        id="jbMv0"
+                        alt="Standard Uma Dancer 1"
+                        camera-controls
+                        autoplay
+                        animation-name="Idle"
+                        animation-crossfade-duration="420"
+                        interpolation-decay="90"
+                        shadow-intensity="0.42"
+                        shadow-softness="1"
+                        tone-mapping="neutral"
+                        exposure="1.08"
+                        environment-image="neutral"
+                        camera-orbit="-10deg 82deg 112%"
+                        camera-target="0m 0.78m 0m"
+                        min-camera-orbit="auto 20deg auto"
+                        max-camera-orbit="auto 94deg auto"
+                        interaction-prompt="none"
+                      ></model-viewer>
+                    </div>
+                  </div>
+
+                  <!-- CENTER UMA-EARED RAINBOW JUKEBOX -->
+                  <div class="jb-jukebox-unit" id="jbCenterMachine" title="Click to Play/Pause Jukebox Music">
+                    <div class="jb-ears-row">
+                      <div class="jb-ear left"></div>
+                      <div class="jb-ear-crown">👑</div>
+                      <div class="jb-ear right"></div>
+                    </div>
+                    <div class="jb-arch-body">
+                      <div class="jb-album-screen">
+                        <img id="jbAlbumCoverImg" src="1.png" alt="Song Cover" />
+                        <div class="jb-album-vinyl"></div>
+                        <span class="jb-play-overlay" id="jbPlayOverlayIcon">▶</span>
+                      </div>
+                      <div class="jb-eq-bars" id="jbEqBars">
+                        <span class="jb-eq-bar"></span><span class="jb-eq-bar"></span>
+                        <span class="jb-eq-bar"></span><span class="jb-eq-bar"></span>
+                        <span class="jb-eq-bar"></span><span class="jb-eq-bar"></span>
+                        <span class="jb-eq-bar"></span><span class="jb-eq-bar"></span>
+                      </div>
+                      <div class="jb-speaker-grille">UMA JUKEBOX</div>
+                    </div>
+                    <div class="jb-base-pedestal"></div>
+                  </div>
+
+                  <!-- SLOT 1 -->
+                  <div class="jb-slot" id="jbSlot1" data-slot="1">
+                    <button type="button" class="jb-slot-pill" id="jbSlotPill1" data-slot="1">② MANHATTAN CAFE</button>
+                    <div class="jb-dancer-wrap" id="jbWrap1">
+                      <model-viewer
+                        id="jbMv1"
+                        alt="Standard Uma Dancer 2"
+                        camera-controls
+                        autoplay
+                        animation-name="Idle"
+                        animation-crossfade-duration="420"
+                        interpolation-decay="90"
+                        shadow-intensity="0.42"
+                        shadow-softness="1"
+                        tone-mapping="neutral"
+                        exposure="1.08"
+                        environment-image="neutral"
+                        camera-orbit="10deg 82deg 112%"
+                        camera-target="0m 0.78m 0m"
+                        min-camera-orbit="auto 20deg auto"
+                        max-camera-orbit="auto 94deg auto"
+                        interaction-prompt="none"
+                      ></model-viewer>
+                    </div>
+                  </div>
+
+                  <!-- SLOT 2 (TRIO) -->
+                  <div class="jb-slot slot-hidden" id="jbSlot2" data-slot="2">
+                    <button type="button" class="jb-slot-pill" id="jbSlotPill2" data-slot="2">③ CHEVAL GRAND</button>
+                    <div class="jb-dancer-wrap" id="jbWrap2">
+                      <model-viewer
+                        id="jbMv2"
+                        alt="Standard Uma Dancer 3"
+                        camera-controls
+                        autoplay
+                        animation-name="Idle"
+                        animation-crossfade-duration="420"
+                        interpolation-decay="90"
+                        shadow-intensity="0.42"
+                        shadow-softness="1"
+                        tone-mapping="neutral"
+                        exposure="1.08"
+                        environment-image="neutral"
+                        camera-orbit="0deg 82deg 114%"
+                        camera-target="0m 0.78m 0m"
+                        min-camera-orbit="auto 20deg auto"
+                        max-camera-orbit="auto 94deg auto"
+                        interaction-prompt="none"
+                      ></model-viewer>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <canvas id="jbFgFxCanvas" class="jb-fx-canvas" aria-hidden="true"></canvas>
+              <div class="jb-tap-layer" id="jbTapLayer" aria-hidden="true"></div>
+
+              <div class="jb-hud-top">
+                <span class="jb-hud-tag" id="jbTopStageBadge">🪩 Dark Disco Club • 💃 Concert Groove</span>
+                <div style="display:flex;gap:6px;align-items:center;">
+                  <span class="jb-hud-tag" id="jbRecBadge" style="display:none;background:rgba(185,28,28,0.85);"><span class="jb-rec-dot"></span><span id="jbRecTime">REC 00:00</span></span>
+                  <span class="jb-hud-tag jb-hud-hint">🖱 Drag 360&deg; • 🎵 Tap Jukebox</span>
+                </div>
+              </div>
+
+              <button type="button" class="jb-exit-clean-btn" id="jbExitCleanBtn">✕ Exit Clean UI</button>
+
+              <!-- REEL 1 STYLE BOTTOM INFO PILL -->
+              <div class="jb-reel-hud-pill" id="jbReelHudPill">
+                <div class="jb-reel-hud-line1" id="jbReelHudLine1">Agnes Tachyon · Racewear  /  Manhattan Cafe · Racewear</div>
+                <div class="jb-reel-hud-line2" id="jbReelHudLine2">♪ Mpoi (Classic Theme)</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 7-TAB UMADLE-STYLE CONTROL DRAWER -->
+          <div class="jb-drawer" id="jbDrawer">
+            <div class="jb-drawer-tabs" id="jbDrawerTabs" role="tablist">
+              <button type="button" class="jb-tab-btn active" data-jbtab="umas" role="tab">🐴 Umas (Standard)</button>
+              <button type="button" class="jb-tab-btn" data-jbtab="stage" role="tab">🎨 Stage</button>
+              <button type="button" class="jb-tab-btn" data-jbtab="fx" role="tab">✨ Concert FX</button>
+              <button type="button" class="jb-tab-btn" data-jbtab="music" role="tab">🎵 Music</button>
+              <button type="button" class="jb-tab-btn" data-jbtab="fun" role="tab">🎉 Fun Toys</button>
+              <button type="button" class="jb-tab-btn" data-jbtab="camera" role="tab">🎥 Camera</button>
+              <button type="button" class="jb-tab-btn" data-jbtab="export" role="tab">📸 Export</button>
+            </div>
+
+            <!-- TAB 1: STANDARD UMAS & FORMATION -->
+            <div class="jb-tab-pane active" data-jbpane="umas">
+              <div class="jb-ctrl-row">
+                <span class="jb-ctrl-label">Formation:</span>
+                <div class="jb-ctrl-row" id="jbFormationBtns">
+                  <button type="button" class="jb-chip-btn" data-form="solo">👤 Solo</button>
+                  <button type="button" class="jb-chip-btn active" data-form="duo">👥 Duo Concert</button>
+                  <button type="button" class="jb-chip-btn" data-form="trio">🌟 Trio Live</button>
+                </div>
+                <span class="jb-ctrl-label" style="margin-left:8px;">Edit Slot:</span>
+                <div class="jb-ctrl-row" id="jbSlotSelectBtns">
+                  <button type="button" class="jb-chip-btn pink-active active" data-slot="0">① Left Uma</button>
+                  <button type="button" class="jb-chip-btn pink-active" data-slot="1">② Right Uma</button>
+                  <button type="button" class="jb-chip-btn pink-active" data-slot="2" style="display:none;">③ Center Uma</button>
+                </div>
+              </div>
+              <div class="jb-ctrl-row">
+                <span class="jb-ctrl-label">Animation:</span>
+                <div class="jb-ctrl-row" id="jbAnimBtns">
+                  <button type="button" class="jb-chip-btn active" data-anim="Idle">✨ Idle (V7.x)</button>
+                  <button type="button" class="jb-chip-btn" data-anim="Cheer">💃 Cheer</button>
+                  <button type="button" class="jb-chip-btn" data-anim="Wink">😉 Wink</button>
+                  <button type="button" class="jb-chip-btn" data-anim="Pose">🧍 Pose</button>
+                </div>
+              </div>
+              <div class="jb-ctrl-row">
+                <span class="jb-ctrl-label">Outfit:</span>
+                <div class="jb-ctrl-row" id="jbOutfitPills"></div>
+              </div>
+              <div class="jb-ctrl-row">
+                <span class="jb-ctrl-label">Iconic Presets:</span>
+                <div class="jb-ctrl-row" id="jbPresetRow"></div>
+              </div>
+              <div class="jb-uma-grid" id="jbUmaGrid"></div>
+            </div>
+
+            <!-- TAB 2: STAGE BACKDROPS -->
+            <div class="jb-tab-pane" data-jbpane="stage">
+              <div class="jb-ctrl-row">
+                <span class="jb-ctrl-label">Backdrop:</span>
+                <div class="jb-ctrl-row" id="jbBackdropBtns">
+                  <button type="button" class="jb-chip-btn active" data-bg="disco">🪩 Dark Disco Club</button>
+                  <button type="button" class="jb-chip-btn" data-bg="raceday">🏇 Race Day Turf</button>
+                  <button type="button" class="jb-chip-btn" data-bg="live">🎤 Outdoor Live Stage</button>
+                  <button type="button" class="jb-chip-btn" data-bg="winter">❄️ Winter Holiday</button>
+                  <button type="button" class="jb-chip-btn" data-bg="karaoke">🌈 Karaoke Neon</button>
+                </div>
+              </div>
+              <div class="jb-ctrl-row">
+                <span class="jb-ctrl-label">Stage Elements:</span>
+                <button type="button" class="jb-chip-btn pink-active active" id="jbToggleMachineBtn">📻 Uma-Eared Jukebox: ON</button>
+                <button type="button" class="jb-chip-btn pink-active active" id="jbToggleHudBtn">🏷️ Bottom Reel HUD: ON</button>
+              </div>
+            </div>
+
+            <!-- TAB 3: CONCERT FX -->
+            <div class="jb-tab-pane" data-jbpane="fx">
+              <div class="jb-ctrl-row" id="jbFxToggleBtns">
+                <span class="jb-ctrl-label">Toggle Concert FX:</span>
+                <button type="button" class="jb-chip-btn pink-active active" data-fx="disco">🪩 Hanging Disco Ball</button>
+                <button type="button" class="jb-chip-btn pink-active active" data-fx="lasers">⚡ Pink &amp; Cyan Lasers</button>
+                <button type="button" class="jb-chip-btn pink-active active" data-fx="spotlights">🔦 Volumetric Spotlights</button>
+                <button type="button" class="jb-chip-btn pink-active active" data-fx="notes">🎵 Floating Music Notes</button>
+                <button type="button" class="jb-chip-btn pink-active" data-fx="snow">❄️ Falling Snowflakes</button>
+                <button type="button" class="jb-chip-btn pink-active active" data-fx="floorGlow">🌈 Stage Halo Ring</button>
+              </div>
+            </div>
+
+            <!-- TAB 4: MUSIC PLAYER & CUSTOM UPLOAD -->
+            <div class="jb-tab-pane" data-jbpane="music">
+              <div class="jb-music-deck">
+                <div class="jb-music-deck__info">
+                  <div class="jb-music-deck__kicker">UMA JUKEBOX AUDIO DECK</div>
+                  <div class="jb-music-deck__title" id="jbMusicDeckTitle">Mpoi (Classic Theme)</div>
+                  <div style="font-size:11.5px;opacity:0.9;font-weight:700;" id="jbMusicDeckSub">Uma Jukebox Mix • 132 BPM • Pop</div>
+                </div>
+                <div class="jb-music-deck__controls">
+                  <button type="button" class="jb-music-btn" id="jbPrevTrackBtn">⏮</button>
+                  <button type="button" class="jb-music-btn primary" id="jbPlayPauseBtn">▶ Play</button>
+                  <button type="button" class="jb-music-btn" id="jbNextTrackBtn">⏭</button>
+                  <label style="display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;">
+                    🔊 <input type="range" id="jbVolRange" min="0" max="1" step="0.05" value="0.72" style="width:82px;accent-color:#fff;" />
+                  </label>
+                </div>
+              </div>
+              <div class="jb-ctrl-row">
+                <span class="jb-ctrl-label">Built-In Tracks:</span>
+                <div class="jb-ctrl-row" id="jbTrackList"></div>
+              </div>
+              <div class="jb-ctrl-row">
+                <span class="jb-ctrl-label">Custom Reels Audio:</span>
+                <label class="jb-chip-btn jb-upload-label">
+                  📂 Upload Song (MP3/WAV)
+                  <input type="file" id="jbUploadAudioInput" accept="audio/*" style="display:none;" />
+                </label>
+                <label class="jb-chip-btn jb-upload-label">
+                  🖼️ Custom Album Cover
+                  <input type="file" id="jbUploadCoverInput" accept="image/*" style="display:none;" />
+                </label>
+              </div>
+            </div>
+
+            <!-- TAB 5: FUN TOYS & BEAT BOUNCE -->
+            <div class="jb-tab-pane" data-jbpane="fun">
+              <div class="jb-ctrl-row">
+                <span class="jb-ctrl-label">Rhythmic Dance Groove:</span>
+                <div class="jb-ctrl-row" id="jbGrooveBtns">
+                  <button type="button" class="jb-chip-btn" data-groove="off">✨ Pure Blender</button>
+                  <button type="button" class="jb-chip-btn" data-groove="bounce">🥁 Beat Bounce</button>
+                  <button type="button" class="jb-chip-btn active" data-groove="groove">💃 Concert Groove</button>
+                  <button type="button" class="jb-chip-btn" data-groove="party">🚀 Party Jump</button>
+                </div>
+              </div>
+              <div class="jb-ctrl-row">
+                <span class="jb-ctrl-label">Stage Toys:</span>
+                <button type="button" class="jb-chip-btn" id="jbToyConfetti">🎉 Confetti Cannon</button>
+                <button type="button" class="jb-chip-btn" id="jbToyQuake">🌋 Stage Quake</button>
+                <button type="button" class="jb-chip-btn" id="jbToyLaunch">🚀 Launch Hop</button>
+                <button type="button" class="jb-chip-btn" id="jbToySyncCheer">💃 Sync All Cheer</button>
+                <button type="button" class="jb-chip-btn" id="jbToySyncWink">😉 Sync All Wink</button>
+                <button type="button" class="jb-chip-btn" id="jbToySyncReset">🔄 Sync Reset</button>
+              </div>
+            </div>
+
+            <!-- TAB 6: CAMERA -->
+            <div class="jb-tab-pane" data-jbpane="camera">
+              <div class="jb-ctrl-row">
+                <span class="jb-ctrl-label">Camera Angle:</span>
+                <div class="jb-ctrl-row" id="jbCamPresetBtns">
+                  <button type="button" class="jb-chip-btn active" data-orbit="0deg 82deg 112%" data-target="0m 0.78m 0m">🎯 Concert Front</button>
+                  <button type="button" class="jb-chip-btn" data-orbit="-18deg 92deg 102%" data-target="0m 0.84m 0m">⚡ Hero Low</button>
+                  <button type="button" class="jb-chip-btn" data-orbit="0deg 78deg 58%" data-target="0m 1.18m 0m">🔍 Upper Close-Up</button>
+                  <button type="button" class="jb-chip-btn" data-orbit="-32deg 76deg 116%" data-target="0m 0.78m 0m">✨ 3/4 Showcase</button>
+                  <button type="button" class="jb-chip-btn" data-orbit="180deg 82deg 112%" data-target="0m 0.78m 0m">🔄 Back View</button>
+                </div>
+              </div>
+              <div class="jb-ctrl-row">
+                <button type="button" class="jb-chip-btn" id="jbAutoRotateBtn">🔄 Auto-Rotate Turntable</button>
+                <span class="jb-ctrl-label" style="margin-left:8px;">💡 Exposure: <strong id="jbExpVal">1.08</strong></span>
+                <input type="range" id="jbExpRange" min="0.65" max="1.65" step="0.05" value="1.08" style="width:120px;accent-color:#ec4899;" />
+              </div>
+            </div>
+
+            <!-- TAB 7: EXPORT -->
+            <div class="jb-tab-pane" data-jbpane="export">
+              <div class="jb-ctrl-row">
+                <button type="button" class="jb-chip-btn pink-active active" id="jbSnapBtn">📸 Snapshot PNG</button>
+                <button type="button" class="jb-chip-btn pink-active" id="jbRecordBtn">🎥 Record WebM Clip</button>
+                <button type="button" class="jb-chip-btn" id="jbCleanExportBtn">👁️ Hide UI (Clean Record)</button>
+              </div>
+              <p style="margin:0;font-size:12px;color:var(--uma-muted);font-weight:700;">Tip: Switch to <strong>📱 9:16 Reels</strong> + <strong>👁️ Hide UI</strong> for vertical TikTok / Instagram Reels framing with the glowing bottom track HUD pill!</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- PANE B: DAILY UMA ROLL & COMPATIBILITY TICKET -->
+        <div id="jbDailyPane" style="display:none;">
+          <div class="jb-daily-shell">
+            <div class="jb-daily-stage-card">
+              <div class="jb-daily-stage-bar">
+                <span id="jbDailyModelLabel">⭐ Ready to Roll Today's Standard Uma</span>
+                <span id="jbDailyStreak">🔥 Streak: 1 Day</span>
+              </div>
+              <model-viewer
+                id="jbDailyMv"
+                alt="Daily Rolled Standard Uma"
+                camera-controls
+                autoplay
+                auto-rotate
+                rotation-per-second="14deg"
+                animation-name="Idle"
+                shadow-intensity="0.45"
+                tone-mapping="neutral"
+                exposure="1.08"
+                environment-image="neutral"
+                camera-orbit="0deg 82deg 108%"
+                camera-target="0m 0.78m 0m"
+                interaction-prompt="none"
+              ></model-viewer>
+            </div>
+
+            <div class="jb-ticket-card">
+              <div class="jb-ticket-head">
+                <div>
+                  <div style="font-size:10.5px;font-weight:900;letter-spacing:0.1em;color:#ec4899;" id="jbTicketModeTag">DAILY TICKET</div>
+                  <div style="font-size:12px;font-weight:800;color:var(--uma-muted);" id="jbDailyCountdown">⏱ Next Daily in --:--:--</div>
+                </div>
+                <div class="jb-ticket-score-box">
+                  <span class="jb-ticket-score-num" id="jbTicketScore">---</span>
+                  <span style="font-size:12px;font-weight:900;color:var(--uma-muted);">/ 1000</span>
+                  <span class="jb-ticket-rank" id="jbTicketRank">S</span>
+                </div>
+              </div>
+
+              <div class="jb-ticket-combo">
+                <div class="jb-combo-item"><small>Standard Uma</small><strong id="jbComboUma">—</strong></div>
+                <div class="jb-combo-item"><small>Outfit</small><strong id="jbComboOutfit">—</strong></div>
+                <div class="jb-combo-item"><small>Stage &amp; Groove</small><strong id="jbComboStage">—</strong></div>
+                <div class="jb-combo-item"><small>Jukebox Track</small><strong id="jbComboTrack">—</strong></div>
+              </div>
+
+              <div class="jb-score-bars" id="jbScoreBars"></div>
+
+              <div class="jb-daily-actions">
+                <button type="button" class="jb-roll-btn" id="jbDailyRollBtn">🎲 Today's Daily Roll</button>
+                <button type="button" class="jb-roll-btn secondary" id="jbFreeRerollBtn">✨ Free Reroll</button>
+              </div>
+              <div class="jb-ctrl-row">
+                <button type="button" class="jb-chip-btn pink-active active" id="jbSendToStageBtn" style="flex:1;justify-content:center;">🎤 Send to Concert Stage</button>
+                <button type="button" class="jb-chip-btn" id="jbCopyTicketBtn">📋 Copy Ticket</button>
               </div>
             </div>
           </div>
@@ -16762,6 +17171,12 @@ data-color="#e8b4d8"
         window.initOrResumeStage3D();
       } else if (typeof window.pauseStage3D === 'function') {
         window.pauseStage3D();
+      }
+      document.body.classList.toggle('on-jukebox-page', page === 'jukebox');
+      if (page === 'jukebox' && typeof window.initOrResumeJukebox === 'function') {
+        window.initOrResumeJukebox();
+      } else if (typeof window.pauseJukebox === 'function') {
+        window.pauseJukebox();
       }
     };
 
@@ -22223,5 +22638,6 @@ data-color="#e8b4d8"
     };
   })();
   </script>
+  <script src="jukebox-stage.js?v=2"></script>
 </body>
 </html>
