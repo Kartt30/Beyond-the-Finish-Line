@@ -1,13 +1,15 @@
 /* ==========================================================================
-   UMADLE FREE STAGE & 3D JUKEBOX ENGINE V24 (jukebox-stage.js)
+   UMADLE FREE STAGE & 3D JUKEBOX ENGINE V25 (jukebox-stage.js)
    - True 120 FPS C2 Cubic Catmull-Rom Hip + Shoemaker SQUAD S^3 Quaternion Engine
    - Real-Time 120 FPS Analytical 2-Bone Leg IK Foot-Lock + Pelvis Reach Grounding
      + Soft-IK Knee Cushion + Natural Heel-to-Toe Sole Leveling (ZERO Foot Slide!)
    - Automatic Canonical A-Pose Bind Normalization (Fixes Kitasan Black, Forever Young
      & all posed-bind Unity/Sketchfab GLBs cleanly!)
-   - True Real-Time 240 Hz Full-Body Secondary Physics (Hair, Ears, 5-6 Seg Tail,
-     Skirts, Coats, Capes, Sleeves, Obi Ropes/Ribbons, Collars, Frills & Subtle Bust)
-     + Interactive 360° Camera-Orbit Breeze + 6-Capsule Anti-Clip Colliders
+   - TRUE 240 Hz 3D Position-Space Symplectic Verlet SpringBone Engine for Realistic
+     Horse Tails (5-6 Seg Whip + Gravity + Centrifugal Spin Flare) & Silky Multi-Strand
+     Hair (Front Bangs, Cheek Side-Locks, Ponytails & Long Back Hair)
+   - Full 9-Capsule Anti-Clip Colliders (Head, Neck, Shoulders/Arms L/R, Torso, Pelvis,
+     Thighs L/R, Shins L/R) + Interactive 360° Camera-Orbit Breeze
    - Exact Umadle Backdrops: 9 Washes + 8 Seamless 360° GroundedSkybox & Reflector
    - STRICT 360° ORBIT-ONLY CAMERA (ZERO ZOOM) with Smooth 120 FPS Glides
    ========================================================================== */
@@ -43,26 +45,26 @@ const CANON_ORDER = [
 
 const DANCE_CATALOG = [
   { id: 'standby',        name: 'Standing Idle',       category: 'Emote',       emoji: '🧍', bpm: 0,   mocap: false, url: null },
-  // 19 REAL HUMAN OPTICAL & MIXAMO MOCAP DANCES (45 FPS Blender 5.3 2-Bone Leg IK + C2 SQUAD 120 FPS!)
-  { id: 'APT',            name: 'APT.',                category: 'Pop / Viral', emoji: '🔥', bpm: 149, mocap: true,  url: 'assets/dances/mocap_apt.json?v=5' },
-  { id: 'GangnamStyle',   name: 'Gangnam Style',       category: 'Fortnite',    emoji: '🐴', bpm: 132, mocap: true,  url: 'assets/dances/mocap_gangnam.json?v=5' },
-  { id: 'ByeByeBye',      name: 'Bye Bye Bye',         category: 'Fortnite',    emoji: '💥', bpm: 172, mocap: true,  url: 'assets/dances/mocap_byebyebye.json?v=5' },
-  { id: 'SmoothGroove',   name: 'Smooth R&B Groove',   category: 'Street',      emoji: '😎', bpm: 102, mocap: true,  url: 'assets/dances/mocap_smooth_groove.json?v=5' },
-  { id: 'SalsaDance',     name: 'Salsa Dancing',       category: 'Mixamo',      emoji: '💃', bpm: 126, mocap: true,  url: 'assets/dances/mocap_salsa.json?v=5' },
-  { id: 'Attention',      name: 'Attention',           category: 'K-Pop',       emoji: '✨', bpm: 105, mocap: true,  url: 'assets/dances/mocap_attention.json?v=5' },
-  { id: 'Smoke',          name: 'Smoke (Hip-Hop)',     category: 'Street',      emoji: '🔥', bpm: 112, mocap: true,  url: 'assets/dances/mocap_smoke.json?v=5' },
-  { id: 'LoveShot',       name: 'Love Shot',           category: 'K-Pop',       emoji: '💘', bpm: 114, mocap: true,  url: 'assets/dances/mocap_loveshot.json?v=5' },
-  { id: 'Maniac',         name: 'MANIAC',              category: 'K-Pop',       emoji: '⚡', bpm: 120, mocap: true,  url: 'assets/dances/mocap_maniac.json?v=5' },
-  { id: 'Hot',            name: 'HOT',                 category: 'K-Pop',       emoji: '☀️', bpm: 112, mocap: true,  url: 'assets/dances/mocap_hot.json?v=5' },
-  { id: 'Gento',          name: 'GENTO',               category: 'Pop / Viral', emoji: '💎', bpm: 115, mocap: true,  url: 'assets/dances/mocap_gento.json?v=5' },
-  { id: 'Daddy',          name: 'DADDY',               category: 'Pop / Viral', emoji: '🕺', bpm: 132, mocap: true,  url: 'assets/dances/mocap_daddy.json?v=5' },
-  { id: 'FantasticBaby',  name: 'Fantastic Baby',      category: 'K-Pop',       emoji: '🌟', bpm: 130, mocap: true,  url: 'assets/dances/mocap_fantastic.json?v=5' },
-  { id: 'BangBangBang',   name: 'Bang Bang Bang',      category: 'K-Pop',       emoji: '🚀', bpm: 136, mocap: true,  url: 'assets/dances/mocap_bangbangbang.json?v=5' },
-  { id: 'Nobody',         name: 'Nobody',              category: 'K-Pop',       emoji: '🎤', bpm: 130, mocap: true,  url: 'assets/dances/mocap_nobody.json?v=5' },
-  { id: 'TheEve',         name: 'The Eve',             category: 'K-Pop',       emoji: '🌙', bpm: 108, mocap: true,  url: 'assets/dances/mocap_theeve.json?v=5' },
-  { id: 'WiggleDance',    name: 'Wiggle Groove',       category: 'Misc',        emoji: '🎵', bpm: 122, mocap: true,  url: 'assets/dances/mocap_wiggle.json?v=5' },
-  { id: 'ModernDance',    name: 'Modern Stage',        category: 'Original',    emoji: '🎭', bpm: 118, mocap: true,  url: 'assets/dances/mocap_modern.json?v=5' },
-  { id: 'DwgGroove',      name: 'Street Freestyle',    category: 'Street',      emoji: '🎧', bpm: 124, mocap: true,  url: 'assets/dances/mocap_dwg.json?v=5' },
+  // 19 REAL HUMAN OPTICAL & MIXAMO MOCAP DANCES (45 FPS Blender 5.3 2-Bone Leg IK + 270 Hz Verlet Tail + C2 SQUAD 120 FPS!)
+  { id: 'APT',            name: 'APT.',                category: 'Pop / Viral', emoji: '🔥', bpm: 149, mocap: true,  url: 'assets/dances/mocap_apt.json?v=6' },
+  { id: 'GangnamStyle',   name: 'Gangnam Style',       category: 'Fortnite',    emoji: '🐴', bpm: 132, mocap: true,  url: 'assets/dances/mocap_gangnam.json?v=6' },
+  { id: 'ByeByeBye',      name: 'Bye Bye Bye',         category: 'Fortnite',    emoji: '💥', bpm: 172, mocap: true,  url: 'assets/dances/mocap_byebyebye.json?v=6' },
+  { id: 'SmoothGroove',   name: 'Smooth R&B Groove',   category: 'Street',      emoji: '😎', bpm: 102, mocap: true,  url: 'assets/dances/mocap_smooth_groove.json?v=6' },
+  { id: 'SalsaDance',     name: 'Salsa Dancing',       category: 'Mixamo',      emoji: '💃', bpm: 126, mocap: true,  url: 'assets/dances/mocap_salsa.json?v=6' },
+  { id: 'Attention',      name: 'Attention',           category: 'K-Pop',       emoji: '✨', bpm: 105, mocap: true,  url: 'assets/dances/mocap_attention.json?v=6' },
+  { id: 'Smoke',          name: 'Smoke (Hip-Hop)',     category: 'Street',      emoji: '🔥', bpm: 112, mocap: true,  url: 'assets/dances/mocap_smoke.json?v=6' },
+  { id: 'LoveShot',       name: 'Love Shot',           category: 'K-Pop',       emoji: '💘', bpm: 114, mocap: true,  url: 'assets/dances/mocap_loveshot.json?v=6' },
+  { id: 'Maniac',         name: 'MANIAC',              category: 'K-Pop',       emoji: '⚡', bpm: 120, mocap: true,  url: 'assets/dances/mocap_maniac.json?v=6' },
+  { id: 'Hot',            name: 'HOT',                 category: 'K-Pop',       emoji: '☀️', bpm: 112, mocap: true,  url: 'assets/dances/mocap_hot.json?v=6' },
+  { id: 'Gento',          name: 'GENTO',               category: 'Pop / Viral', emoji: '💎', bpm: 115, mocap: true,  url: 'assets/dances/mocap_gento.json?v=6' },
+  { id: 'Daddy',          name: 'DADDY',               category: 'Pop / Viral', emoji: '🕺', bpm: 132, mocap: true,  url: 'assets/dances/mocap_daddy.json?v=6' },
+  { id: 'FantasticBaby',  name: 'Fantastic Baby',      category: 'K-Pop',       emoji: '🌟', bpm: 130, mocap: true,  url: 'assets/dances/mocap_fantastic.json?v=6' },
+  { id: 'BangBangBang',   name: 'Bang Bang Bang',      category: 'K-Pop',       emoji: '🚀', bpm: 136, mocap: true,  url: 'assets/dances/mocap_bangbangbang.json?v=6' },
+  { id: 'Nobody',         name: 'Nobody',              category: 'K-Pop',       emoji: '🎤', bpm: 130, mocap: true,  url: 'assets/dances/mocap_nobody.json?v=6' },
+  { id: 'TheEve',         name: 'The Eve',             category: 'K-Pop',       emoji: '🌙', bpm: 108, mocap: true,  url: 'assets/dances/mocap_theeve.json?v=6' },
+  { id: 'WiggleDance',    name: 'Wiggle Groove',       category: 'Misc',        emoji: '🎵', bpm: 122, mocap: true,  url: 'assets/dances/mocap_wiggle.json?v=6' },
+  { id: 'ModernDance',    name: 'Modern Stage',        category: 'Original',    emoji: '🎭', bpm: 118, mocap: true,  url: 'assets/dances/mocap_modern.json?v=6' },
+  { id: 'DwgGroove',      name: 'Street Freestyle',    category: 'Street',      emoji: '🎧', bpm: 124, mocap: true,  url: 'assets/dances/mocap_dwg.json?v=6' },
   // Classic Stylized Umadle Favorites
   { id: 'Caramelldansen', name: 'Caramelldansen',      category: 'Misc',        emoji: '🐰', bpm: 148, mocap: false, url: 'assets/dances/caramelldansen_universal.json?v=2' },
   { id: 'Manderville',    name: 'Manderville Dance',   category: 'FFXIV',       emoji: '👑', bpm: 120, mocap: false, url: 'assets/dances/manderville_universal.json?v=2' },
@@ -1358,16 +1360,19 @@ function matchCanonicalBone(allBones, cname) {
     const num = parseInt(cname.slice(6), 10);
     const foundPmx = allBones.find((b) => new RegExp(`^Tail_0${num}(_\\d+)?$`).test(b.name));
     if (foundPmx) return foundPmx;
-    if (num === 1) {
-      const ctrl = allBones.find((b) => /^Tail_Ctrl(_\d+)?$/.test(b.name));
-      if (ctrl) return ctrl;
+    const ctrl = allBones.find((b) => /^Tail_Ctrl(_\d+)?$/.test(b.name));
+    if (ctrl) {
+      if (num === 1) return ctrl;
+      const uIdx = num - 2;
+      if (uIdx >= 0) {
+        return allBones.find((b) => new RegExp(`^Sp_Hi_Tail0_B_0${uIdx}(_\\d+)?$`).test(b.name)) || null;
+      }
+      return null;
     }
-    const uIdx = num - 2;
-    if (uIdx >= 0) {
-      const foundU = allBones.find((b) => new RegExp(`^Sp_Hi_Tail0_B_0${uIdx}(_\\d+)?$`).test(b.name));
-      if (foundU) return foundU;
-    }
-    return null;
+    // PMX / standard Uma rigs without Tail_Ctrl (e.g. Cheval Grand, Tachyon, Teio, Golshi, Rudolf):
+    // map Tail_01..Tail_05 directly onto Sp_Hi_Tail0_B_00..04!
+    const uIdxNoCtrl = num - 1;
+    return allBones.find((b) => new RegExp(`^Sp_Hi_Tail0_B_0${uIdxNoCtrl}(_\\d+)?$`).test(b.name)) || null;
   }
   return allBones.find((b) => new RegExp(`^${cname}(_\\d+)?$`).test(b.name)) || null;
 }
@@ -1625,7 +1630,7 @@ function buildUmaDanceRig(modelRoot) {
   const hipParentInv = hipParentMatInModel.clone().invert();
   const hipRestLocalPos = hipBone.position.clone();
 
-  // Collect Full 6-Body-Part Collider Skeleton (Head, Torso, Pelvis, Thighs L/R, Shins L/R!)
+  // Collect Full 9-Body-Part Collider Skeleton (Head, Neck, Shoulders/Arms L/R, Torso, Pelvis, Thighs L/R, Shins L/R!)
   const rigScale = Math.max(0.75, Math.min(1.25, tgtHipH / 0.84));
   const colliders = {
     head: canonMap.get('Head') || null,
@@ -1633,6 +1638,10 @@ function buildUmaDanceRig(modelRoot) {
     chest: canonMap.get('Chest') || canonMap.get('Spine') || null,
     waist: canonMap.get('Waist') || canonMap.get('Spine') || hipBone,
     hip: hipBone,
+    armL: canonMap.get('Arm_L') || null,
+    elbL: canonMap.get('Elbow_L') || null,
+    armR: canonMap.get('Arm_R') || null,
+    elbR: canonMap.get('Elbow_R') || null,
     thiL: canonMap.get('Thigh_L') || null,
     kneL: canonMap.get('Knee_L') || null,
     ankL: canonMap.get('Ankle_L') || null,
@@ -1642,13 +1651,18 @@ function buildUmaDanceRig(modelRoot) {
   };
 
   // Pre-measure rest-pose capsule endpoints in model space so every bone respects its sculpted silhouette
-  // (NEVER puffs out in idle, yet pushes cleanly outside limbs the instant a leg/torso/head approaches!)
+  // (NEVER puffs out in idle, yet pushes cleanly outside head/neck/shoulders/arms/torso/legs dynamically!)
   const restCaps = {};
   const gp = (b) => b ? b.getWorldPosition(new THREE.Vector3()) : null;
   if (colliders.head) {
     const ph = gp(colliders.head);
     restCaps.head = [ph.clone().add(new THREE.Vector3(0, 0.055 * rigScale, 0)), ph.clone().add(new THREE.Vector3(0, 0.105 * rigScale, 0))];
   }
+  if (colliders.neck && colliders.head) {
+    restCaps.neck = [gp(colliders.neck), gp(colliders.head)];
+  }
+  if (colliders.armL && colliders.elbL) restCaps.armL = [gp(colliders.armL), gp(colliders.elbL)];
+  if (colliders.armR && colliders.elbR) restCaps.armR = [gp(colliders.armR), gp(colliders.elbR)];
   if (colliders.waist && colliders.chest) {
     const pw = gp(colliders.waist), pc = gp(colliders.chest);
     restCaps.torso = [pw, pc.clone().add(new THREE.Vector3(0, 0.08 * rigScale, 0))];
@@ -1668,8 +1682,11 @@ function buildUmaDanceRig(modelRoot) {
     return Math.sqrt(distPointToSegmentSq(pt, capPair[0], capPair[1], _rcTmp));
   };
 
-  // Exact rig-independent Hip local backward vector (fixes Unity -90°X tail collision push direction!)
+  // Exact rig-independent Hip BACK & Head FORWARD vectors (works identically on PMX & Unity -90°X!)
   const hipLocalBack = new THREE.Vector3(0, 0, -1).applyQuaternion(bindQuatMap.get(hipBone).clone().invert()).normalize();
+  const headLocalFwd = colliders.head && bindQuatMap.has(colliders.head)
+    ? new THREE.Vector3(0, 0, 1).applyQuaternion(bindQuatMap.get(colliders.head).clone().invert()).normalize()
+    : new THREE.Vector3(0, 0, 1);
 
   // Discover FULL 5..6-Segment Horse Tail Chain (PMX Tail_01..05 AND Unity Tail_Ctrl + Sp_Hi_Tail0_B_00..04!)
   // MUST run BEFORE secondaryBones so zero tail segments are orphaned or double-driven!
@@ -1740,6 +1757,10 @@ function buildUmaDanceRig(modelRoot) {
       axisSwayL: new THREE.Vector3(0, 0, 1).applyQuaternion(tbBindQInv).normalize(),
       restDirW: dW,
       segLen: sLen,
+      // V25 True 3D Position-Space Verlet SpringBone State
+      curTip: new THREE.Vector3(),
+      velW: new THREE.Vector3(),
+      hasVerlet: false,
       rx: 0, rz: 0, vx: 0, vz: 0,
       colQ: new THREE.Quaternion()
     });
@@ -1780,7 +1801,10 @@ function buildUmaDanceRig(modelRoot) {
     const tierM = nm.match(/_0(\d)(?:_seg|_\d|$)/);
     const tier = tierM ? parseInt(tierM[1], 10) : 0;
     const isCape = /Cape|Mantle|Cloak/i.test(nm) || (kind === 'cloth' && bindPos.z < -0.055 && bindPos.y > tgtHipH * 0.90);
-    const isFrontBang = (kind === 'hair') && (bindPos.z > 0.035 || /Hair[012]_|HairF|Maegami|Bang/i.test(nm));
+    const isFrontBang = (kind === 'hair') && (bindPos.z > 0.042 || /Hair[01]_|HairF|Maegami|Bang/i.test(nm));
+    const isSideLock = (kind === 'hair') && !isFrontBang && (Math.abs(bindPos.x) > 0.044 && bindPos.z > -0.025);
+    const hairSub = (kind === 'hair') ? (isFrontBang ? 'frontBang' : (isSideLock ? 'sideLock' : 'backHair')) : null;
+    const strandPhase = bindPos.x * 19.7 + bindPos.z * 13.1 + segIdx * 0.72;
     const sideSign = bindPos.x >= 0 ? 1 : -1;
 
     let depth = 0, p = b.parent;
@@ -1789,12 +1813,15 @@ function buildUmaDanceRig(modelRoot) {
     secondaryBones.push({
       bone: b,
       kind,
+      hairSub,
+      strandPhase,
       isCape,
       isFrontBang,
       isLongRibbon: false,
       depth,
       tier,
       segIdx,
+      chainSegIdx: 0,
       sideSign,
       restLocalQ,
       localDir: new THREE.Vector3(0, -1, 0),
@@ -1805,10 +1832,16 @@ function buildUmaDanceRig(modelRoot) {
       parentSb: null,
       chainLen: 1,
       rHead: 0.118 * rigScale,
+      rNeck: 0.064 * rigScale,
+      rArm: 0.068 * rigScale,
       rTorso: 0.130 * rigScale,
       rPelvis: 0.136 * rigScale,
       rThigh: 0.114 * rigScale,
       rShin: 0.088 * rigScale,
+      // V25 True 3D Position-Space Verlet SpringBone State
+      curTip: new THREE.Vector3(),
+      velW: new THREE.Vector3(),
+      hasVerlet: false,
       rx: 0, rz: 0, vx: 0, vz: 0,
       prevPosW: new THREE.Vector3(),
       hasPrevPosW: false,
@@ -1826,8 +1859,15 @@ function buildUmaDanceRig(modelRoot) {
   secondaryBones.forEach((sb) => sbByBone.set(sb.bone, sb));
   secondaryBones.forEach((sb) => {
     sb.parentSb = (sb.bone.parent && sbByBone.has(sb.bone.parent)) ? sbByBone.get(sb.bone.parent) : null;
-    let r = sb;
-    while (r.parentSb) r = r.parentSb;
+    let r = sb, cIdx = 0;
+    while (r.parentSb) { r = r.parentSb; cIdx++; }
+    sb.chainSegIdx = cIdx;
+    // Inherit strand classification & coherent phase down the same hair lock!
+    if (sb.kind === 'hair' && r !== sb && r.hairSub) {
+      sb.hairSub = r.hairSub;
+      sb.isFrontBang = r.isFrontBang;
+      sb.strandPhase = r.strandPhase + cIdx * 0.65;
+    }
     chainRootMap.set(sb, r);
     chainLenCount.set(r, (chainLenCount.get(r) || 0) + 1);
   });
@@ -1868,12 +1908,16 @@ function buildUmaDanceRig(modelRoot) {
     sb.bone.getWorldPosition(_p0);
     _p1.copy(_p0).addScaledVector(sb.restDirW, sb.segLen);
     const dHead = restDistCap(_p1, restCaps.head);
+    const dNeck = restDistCap(_p1, restCaps.neck);
+    const dArm  = Math.min(restDistCap(_p1, restCaps.armL), restDistCap(_p1, restCaps.armR));
     const dTorso = restDistCap(_p1, restCaps.torso);
     const dPelv = restDistCap(_p1, restCaps.pelvis);
     const dThigh = Math.min(restDistCap(_p1, restCaps.thiL), restDistCap(_p1, restCaps.thiR));
     const dShin = Math.min(restDistCap(_p1, restCaps.shiL), restDistCap(_p1, restCaps.shiR));
 
     sb.rHead   = Math.min(0.114 * rigScale, Math.max(0.035 * rigScale, dHead * 0.92));
+    sb.rNeck   = Math.min(0.068 * rigScale, Math.max(0.030 * rigScale, dNeck * 0.92));
+    sb.rArm    = Math.min(0.070 * rigScale, Math.max(0.034 * rigScale, dArm * 0.90));
     sb.rTorso  = Math.min(0.126 * rigScale, Math.max(0.045 * rigScale, dTorso * 0.92));
     sb.rPelvis = Math.min(0.132 * rigScale, Math.max(isPosedBind ? 0.072 * rigScale : 0.055 * rigScale, dPelv * 0.92));
     sb.rThigh  = Math.min(0.114 * rigScale, Math.max(isPosedBind ? 0.084 * rigScale : 0.076 * rigScale, dThigh * 0.96));
@@ -1951,6 +1995,7 @@ function buildUmaDanceRig(modelRoot) {
     bindQuatMap,
     hipBone,
     hipLocalBack,
+    headLocalFwd,
     hipRestLocalPos,
     hipParentInv,
     tgtHipH,
@@ -2039,7 +2084,141 @@ const _cThiL  = { a: _capThiL0,  b: _capThiL1,  r: 0.11 };
 const _cThiR  = { a: _capThiR0,  b: _capThiR1,  r: 0.11 };
 const _cShiL  = { a: _capThiL1,  b: _capShiL1,  r: 0.088 };
 const _cShiR  = { a: _capThiR1,  b: _capShiR1,  r: 0.088 };
+const _capNeckA = new THREE.Vector3();
+const _capNeckB = new THREE.Vector3();
+const _capArmL0 = new THREE.Vector3();
+const _capArmL1 = new THREE.Vector3();
+const _capArmR0 = new THREE.Vector3();
+const _capArmR1 = new THREE.Vector3();
+const _cNeck  = { a: _capNeckA,  b: _capNeckB,  r: 0.06 };
+const _cArmL  = { a: _capArmL0,  b: _capArmL1,  r: 0.065 };
+const _cArmR  = { a: _capArmR0,  b: _capArmR1,  r: 0.065 };
 const _capBuf = [];
+
+// =========================================================================
+// V25 TRUE 240 Hz 3D POSITION-SPACE SYMPLECTIC VERLET SPRINGBONE ENGINE
+// (VRM SpringBone / Magica Cloth 2 / Umamusume-Grade Realistic Horse Tail & Hair!)
+// Automatically produces genuine 3D momentum, centrifugal spin flare, stop
+// overshoot S-wave whip, real gravity drape & zero-clip 9-capsule gliding!
+// =========================================================================
+const _vlHead    = new THREE.Vector3();
+const _vlRestDir = new THREE.Vector3();
+const _vlRestTip = new THREE.Vector3();
+const _vlOldTip  = new THREE.Vector3();
+const _vlAcc     = new THREE.Vector3();
+const _vlNewTip  = new THREE.Vector3();
+const _vlDv      = new THREE.Vector3();
+const _vlDir     = new THREE.Vector3();
+const _vlMid     = new THREE.Vector3();
+const _vlWind    = new THREE.Vector3();
+const _vlHeadFwd = new THREE.Vector3();
+const _vlHipRgt  = new THREE.Vector3();
+const _vlQRestW  = new THREE.Quaternion();
+const _vlQSw     = new THREE.Quaternion();
+const _vlQPar    = new THREE.Quaternion();
+const _vlQParInv = new THREE.Quaternion();
+const _vlQNewW   = new THREE.Quaternion();
+const _vlQLim    = new THREE.Quaternion();
+
+function stepVerletSpringBone(
+  bone, st, restLocalQ, localDir, segLenW,
+  kStiff, kDamp, gravPower, windVecW, maxConeRad,
+  capList, fallbackOutW, guardPlaneNrm, guardMinDot,
+  physSubSteps, physSubDt, keepAnimatedBase
+) {
+  if (!keepAnimatedBase) bone.quaternion.copy(restLocalQ);
+  bone.parent.updateMatrixWorld(true);
+  bone.updateMatrixWorld(true);
+  bone.getWorldPosition(_vlHead);
+  bone.getWorldQuaternion(_vlQRestW);
+  _vlRestDir.copy(localDir).applyQuaternion(_vlQRestW).normalize();
+  _vlRestTip.copy(_vlHead).addScaledVector(_vlRestDir, segLenW);
+
+  const resetDistSq = (segLenW * 5.2 + 0.36) * (segLenW * 5.2 + 0.36);
+  if (!st.hasVerlet || st.curTip.distanceToSquared(_vlRestTip) > resetDistSq) {
+    st.curTip.copy(_vlRestTip);
+    st.velW.set(0, 0, 0);
+    st.hasVerlet = true;
+  }
+
+  if (!state.animPaused) {
+    for (let sub = 0; sub < physSubSteps; sub++) {
+      _vlOldTip.copy(st.curTip);
+      _vlAcc.copy(_vlRestTip).sub(_vlOldTip).multiplyScalar(kStiff);
+      _vlAcc.addScaledVector(st.velW, -kDamp);
+      _vlAcc.y -= gravPower;
+      if (windVecW) _vlAcc.add(windVecW);
+
+      st.velW.addScaledVector(_vlAcc, physSubDt);
+      if (st.velW.lengthSq() > 36.0) st.velW.setLength(6.0);
+      _vlNewTip.copy(_vlOldTip).addScaledVector(st.velW, physSubDt);
+
+      // Exact rigid bone-length sphere projection
+      _vlDv.subVectors(_vlNewTip, _vlHead);
+      if (_vlDv.lengthSq() > 1e-8) _vlDir.copy(_vlDv).normalize();
+      else _vlDir.copy(_vlRestDir);
+
+      // Exact angular cone limit around live parent-aligned rest direction
+      const dotR = Math.max(-1, Math.min(1, _vlDir.dot(_vlRestDir)));
+      const ang = Math.acos(dotR);
+      if (ang > maxConeRad && ang > 1e-5) {
+        _vlQLim.setFromUnitVectors(_vlRestDir, _vlDir);
+        clampQuatAngle(_vlQLim, maxConeRad);
+        _vlDir.copy(_vlRestDir).applyQuaternion(_vlQLim).normalize();
+      }
+
+      // Optional Hemisphere Safety Guard (e.g. Horse Tail Back-Hemisphere or Front Bang Forehead Guard!)
+      if (guardPlaneNrm) {
+        const gd = _vlDir.dot(guardPlaneNrm);
+        if (gd < guardMinDot) {
+          _vlDir.addScaledVector(guardPlaneNrm, (guardMinDot + 0.12) - gd).normalize();
+        }
+      }
+
+      _vlNewTip.copy(_vlHead).addScaledVector(_vlDir, segLenW);
+
+      // 2-Pass 3D Capsule Collision directly on tip & midpoint (glides cleanly over shoulders, head, pelvis & legs!)
+      if (capList && capList.length) {
+        for (let pass = 0; pass < 2; pass++) {
+          for (let ci = 0; ci < capList.length; ci++) {
+            const cap = capList[ci];
+            if (!cap) continue;
+            pushPointOutCapsule(_vlNewTip, cap.a, cap.b, cap.r, fallbackOutW);
+            _vlMid.copy(_vlHead).lerp(_vlNewTip, 0.54);
+            if (pushPointOutCapsule(_vlMid, cap.a, cap.b, cap.r * 0.94, fallbackOutW)) {
+              _vlDv.subVectors(_vlMid, _vlHead);
+              if (_vlDv.lengthSq() > 1e-8) {
+                _vlDv.normalize();
+                _vlNewTip.copy(_vlHead).addScaledVector(_vlDv, segLenW);
+              }
+            }
+          }
+        }
+        _vlDv.subVectors(_vlNewTip, _vlHead);
+        if (_vlDv.lengthSq() > 1e-8) _vlDir.copy(_vlDv).normalize();
+        else _vlDir.copy(_vlRestDir);
+        _vlNewTip.copy(_vlHead).addScaledVector(_vlDir, segLenW);
+      }
+
+      // Tangent-projected symplectic velocity update (100% frame-rate independent & unconditionally stable!)
+      st.velW.subVectors(_vlNewTip, _vlOldTip).multiplyScalar(1 / physSubDt);
+      if (st.velW.lengthSq() > 36.0) st.velW.setLength(6.0);
+      st.curTip.copy(_vlNewTip);
+    }
+  }
+
+  // Apply minimal world swing quaternion so parent bone updates BEFORE child segment solves!
+  _vlDv.subVectors(st.curTip, _vlHead);
+  if (_vlDv.lengthSq() > 1e-8) {
+    _vlDir.copy(_vlDv).normalize();
+    _vlQSw.setFromUnitVectors(_vlRestDir, _vlDir);
+    _vlQNewW.multiplyQuaternions(_vlQSw, _vlQRestW).normalize();
+    bone.parent.getWorldQuaternion(_vlQPar);
+    _vlQParInv.copy(_vlQPar).invert();
+    bone.quaternion.multiplyQuaternions(_vlQParInv, _vlQNewW).normalize();
+    bone.updateMatrixWorld(true);
+  }
+}
 
 function distPointToSegmentSq(p, a, b, outClosest) {
   _capAB.subVectors(b, a);
@@ -2871,27 +3050,41 @@ function evalUmaFrame(uma, dt) {
     rig.smoothHeadVyaw += (hVyaw - rig.smoothHeadVyaw) * lpH;
   }
 
-  // Build exact live 6-part Body Capsules in World Space!
+  // Build exact live 9-part Body Capsules in World Space (Head, Neck, Shoulders/Arms L/R, Torso, Pelvis, Thighs L/R, Shins L/R)!
+  const scW = Math.max(0.25, uma.wrapper.scale.y || 1.0);
   const hasHeadCap = !!col.head;
   if (hasHeadCap) {
     col.head.getWorldQuaternion(_tmpQ0);
     _headUpW.set(0, 1, 0).applyQuaternion(_tmpQ0).normalize();
-    _capHeadA.copy(_headNowPos).addScaledVector(_headUpW, 0.055 * s);
-    _capHeadB.copy(_headNowPos).addScaledVector(_headUpW, 0.105 * s);
+    _capHeadA.copy(_headNowPos).addScaledVector(_headUpW, 0.055 * s * scW);
+    _capHeadB.copy(_headNowPos).addScaledVector(_headUpW, 0.105 * s * scW);
+    if (rig.headLocalFwd) _vlHeadFwd.copy(rig.headLocalFwd).applyQuaternion(_tmpQ0).normalize();
+    else _vlHeadFwd.set(0, 0, 1);
+  } else {
+    _vlHeadFwd.set(0, 0, 1);
   }
+  const hasNeckCap = !!(col.neck && col.head);
+  if (hasNeckCap) {
+    col.neck.getWorldPosition(_capNeckA);
+    _capNeckB.copy(_headNowPos);
+  }
+  const hasArmLCap = !!(col.armL && col.elbL);
+  const hasArmRCap = !!(col.armR && col.elbR);
+  if (hasArmLCap) { col.armL.getWorldPosition(_capArmL0); col.elbL.getWorldPosition(_capArmL1); }
+  if (hasArmRCap) { col.armR.getWorldPosition(_capArmR0); col.elbR.getWorldPosition(_capArmR1); }
   const hasTorsoCap = !!(col.waist && col.chest);
   if (hasTorsoCap) {
     col.waist.getWorldPosition(_capTorsoA);
     col.chest.getWorldPosition(_capTorsoB);
     col.chest.getWorldQuaternion(_tmpQ0);
     _chestUpW.set(0, 1, 0).applyQuaternion(_tmpQ0).normalize();
-    _capTorsoB.addScaledVector(_chestUpW, 0.075 * s);
+    _capTorsoB.addScaledVector(_chestUpW, 0.075 * s * scW);
   }
   const hasPelvCap = !!col.hip;
   if (hasPelvCap) {
     col.hip.getWorldPosition(_capPelvA);
-    _capPelvB.copy(_capPelvA).add(new THREE.Vector3(0, 0.025 * s, 0));
-    _capPelvA.y -= 0.025 * s;
+    _capPelvB.copy(_capPelvA).add(new THREE.Vector3(0, 0.025 * s * scW, 0));
+    _capPelvA.y -= 0.025 * s * scW;
   }
   const hasThighL = !!(col.thiL && col.kneL);
   const hasThighR = !!(col.thiR && col.kneR);
@@ -2908,73 +3101,146 @@ function evalUmaFrame(uma, dt) {
   const ambientBreeze = (0.045 * Math.sin(stageTime * 1.45 + uma.slotIdx * 1.3) + 0.025 * Math.sin(stageTime * 2.85 + uma.slotIdx)) * physGain;
   const windPush = (state.fun.windFan ? (0.34 + 0.12 * Math.sin(stageTime * 6.8)) : 0.0) * Math.max(0.5, physGain);
 
-  // Exact rig-independent Hip BACK direction in world space (fixes Unity -90°X Kitasan/Satono tail push!)
+  // Exact rig-independent Hip BACK & RIGHT directions in world space (fixes Unity -90°X Kitasan/Satono!)
   const hipBackW = _tmpV3.set(0, 0, -1);
   if (col.hip && rig.hipLocalBack) {
     col.hip.getWorldQuaternion(_tmpQ0);
     hipBackW.copy(rig.hipLocalBack).applyQuaternion(_tmpQ0).normalize();
   }
+  _vlHipRgt.crossVectors(_ikWorldUp, hipBackW);
+  if (_vlHipRgt.lengthSq() > 1e-4) _vlHipRgt.normalize();
+  else _vlHipRgt.set(1, 0, 0);
 
-  // 3A. 5..6-Segment Travelling-Wave Horse Tail Real-Time Spring Physics + Back-Hemisphere Guard + Anti-Clip!
+  // 3A. V25 TRUE 240 Hz 3D POSITION-SPACE VERLET HORSE TAIL PHYSICS (5..6 Seg Whip + Gravity + Centrifugal Spin Flare!)
   if (rig.tailChain && rig.tailChain.length) {
     const tCount = rig.tailChain.length;
-    const tBudget = 1.0 / Math.pow(tCount, 0.46);
     _capBuf.length = 0;
-    if (hasPelvCap) { _cPelv.r = 0.118 * s; _capBuf.push(_cPelv); }
-    if (hasThighL)  { _cThiL.r = 0.108 * s; _capBuf.push(_cThiL); }
-    if (hasThighR)  { _cThiR.r = 0.108 * s; _capBuf.push(_cThiR); }
-    if (hasShinL)   { _cShiL.r = 0.086 * s; _capBuf.push(_cShiL); }
-    if (hasShinR)   { _cShiR.r = 0.086 * s; _capBuf.push(_cShiR); }
+    if (hasPelvCap) { _cPelv.r = 0.118 * s * scW; _capBuf.push(_cPelv); }
+    if (hasThighL)  { _cThiL.r = 0.108 * s * scW; _capBuf.push(_cThiL); }
+    if (hasThighR)  { _cThiR.r = 0.108 * s * scW; _capBuf.push(_cThiR); }
+    if (hasShinL)   { _cShiL.r = 0.086 * s * scW; _capBuf.push(_cShiL); }
+    if (hasShinR)   { _cShiR.r = 0.086 * s * scW; _capBuf.push(_cShiR); }
+
+    // Cumulative-chain calibrated biomechanical horse-tail parameters (scaled to bone length L/0.10!)
+    // Per-joint cone 12..23° across 5-6 segments -> authentic 30..70° sweeping S-wave (ZERO scorpion curl!)
+    const tStiffArr = [240.0, 165.0, 120.0, 90.0, 72.0, 60.0];
+    const tDampArr  = [ 20.0,  14.5,  11.2,  8.8,  7.2,  6.2];
+    const tGravArr  = [ 0.35,  0.45,  0.50, 0.50, 0.45, 0.40];
+    const tConeArr  = [ 0.22,  0.26,  0.30, 0.34, 0.38, 0.40];
+    const stiffMul  = physMode === 'lively' ? 0.72 : 1.0;
+    const dampMul   = physMode === 'lively' ? 0.82 : 1.0;
+
     for (let ti = 0; ti < tCount; ti++) {
       const tb = rig.tailChain[ti];
-      const parT = ti > 0 ? rig.tailChain[ti - 1] : null;
-      const wavePh = Math.sin(stageTime * 2.5 - ti * 0.62 + uma.slotIdx);
-      const tgtSw = ((-rig.smoothVyaw * 0.068 - rig.smoothVx * 0.095 + camBreeze * 0.42 + ambientBreeze * 1.1 + 0.032 * wavePh + windPush * 0.34) * (0.68 + ti * 0.20) * tBudget) * physGain;
-      const tgtUp = Math.max(-0.02, ((-rig.smoothVy * 0.095 + Math.abs(rig.smoothVyaw) * 0.035 + Math.abs(camBreeze) * 0.18 + windPush * 0.24) * (0.65 + ti * 0.18) * tBudget) * physGain);
-      const goalZ = parT ? (parT.rz * 0.38 + tgtSw) : tgtSw;
-      const goalX = parT ? (parT.rx * 0.32 + tgtUp) : tgtUp;
-
-      const tStiff = Math.max(20.0, 44.0 - ti * 4.2);
-      const tDamp = Math.max(5.0, 8.6 - ti * 0.55);
-      for (let st = 0; st < physSubSteps; st++) {
-        tb.vx += ((goalX - tb.rx) * tStiff - tb.vx * tDamp) * physSubDt;
-        tb.vz += ((goalZ - tb.rz) * tStiff - tb.vz * tDamp) * physSubDt;
-        tb.rx = Math.max(-0.03, Math.min(0.28 * tBudget, tb.rx + tb.vx * physSubDt));
-        tb.rz = Math.max(-0.34 * tBudget, Math.min(0.34 * tBudget, tb.rz + tb.vz * physSubDt));
+      if (physMode === 'off') {
+        if (tb.isExtraTail) tb.bone.quaternion.copy(tb.restLocalQ);
+        tb.hasVerlet = false;
+        if (_capBuf.length) {
+          solveBoneMultiCapsule(tb.bone, tb.localDir, tb.segLen * scW, tb.colQ, _capBuf, hipBackW, safeDt, 0.82);
+        }
+        continue;
       }
 
-      if (tb.isExtraTail) tb.bone.quaternion.copy(tb.restLocalQ);
-      _tmpQ1.setFromAxisAngle(tb.axisPitchL, tb.rx);
-      _tmpQ2.setFromAxisAngle(tb.axisSwayL, tb.rz);
-      tb.bone.quaternion.multiply(_tmpQ1).multiply(_tmpQ2);
-      tb.bone.updateMatrixWorld(true);
+      const idxT = Math.min(5, ti);
+      const lenSc = (tb.segLen * scW) / 0.10;
+      // Organic horsehair travelling swish + 360° camera-orbit breeze + optional Wind Fan!
+      const swishMag = (0.42 * Math.sin(stageTime * 2.1 - ti * 0.68 + uma.slotIdx * 1.1)
+                      + 0.20 * Math.sin(stageTime * 3.7 - ti * 0.95)
+                      + camBreeze * 5.2) * (0.40 + ti * 0.16) * lenSc * physGain;
+      const fanMag = windPush * (3.0 + ti * 0.8) * lenSc;
+      _vlWind.copy(_vlHipRgt).multiplyScalar(swishMag + fanMag * 0.65);
+      _vlWind.addScaledVector(hipBackW, fanMag * 0.85 + Math.abs(camBreeze) * 1.5 * lenSc * (0.3 + ti * 0.14));
 
-      // BACK-HEMISPHERE TAIL GUARD: mathematically prevents Kitasan Black's (or any Uma's) tail from folding forward through front skirt!
-      tb.bone.getWorldQuaternion(_tmpQ0);
-      _colDir0.copy(tb.localDir).applyQuaternion(_tmpQ0).normalize();
-      const backDot = _colDir0.dot(hipBackW);
-      if (backDot < 0.06) {
-        _colDir1.copy(_colDir0).addScaledVector(hipBackW, 0.22 - backDot).normalize();
-        _colQPush.setFromUnitVectors(_colDir0, _colDir1);
-        clampQuatAngle(_colQPush, 1.05);
-        tb.bone.parent.getWorldQuaternion(_tmpQPar);
-        _tmpQParInv.copy(_tmpQPar).invert();
-        _tmpQNewW.multiplyQuaternions(_colQPush, _tmpQ0).normalize();
-        tb.bone.quaternion.multiplyQuaternions(_tmpQParInv, _tmpQNewW).normalize();
-        tb.bone.updateMatrixWorld(true);
-      }
-
-      if (_capBuf.length) {
-        solveBoneMultiCapsule(tb.bone, tb.localDir, tb.segLen, tb.colQ, _capBuf, hipBackW, safeDt, 0.82);
-      }
+      // Root (ti === 0) retains Blender 5.3's subtle muscular root arch; segments 1..5 run pure coupled 3D Verlet whip!
+      stepVerletSpringBone(
+        tb.bone, tb, tb.restLocalQ, tb.localDir, tb.segLen * scW,
+        tStiffArr[idxT] * stiffMul,
+        tDampArr[idxT] * dampMul,
+        tGravArr[idxT] * lenSc * (physMode === 'lively' ? 1.15 : 1.0),
+        _vlWind,
+        tConeArr[idxT],
+        _capBuf, hipBackW, hipBackW, 0.08,
+        physSubSteps, physSubDt,
+        ti === 0
+      );
     }
   }
 
-  // 3B. V24 FULL-BODY REAL-TIME 240 Hz SECONDARY PHYSICS:
-  //     Hair, Horse Ears, Sleeves, Lab Coats, Skirts, Capes, Ribbons/Obi Ropes, Collars, Frills & Subtle Bust!
+  // 3B. V25 FULL-BODY REAL-TIME 240 Hz SECONDARY PHYSICS:
+  //     TRUE 3D Position-Space Verlet Hair + Sleeves, Lab Coats, Skirts, Capes, Obi Ropes, Ears & Subtle Bust!
   for (let si = 0; si < rig.secondaryBones.length; si++) {
     const sb = rig.secondaryBones[si];
     const parSb = sb.parentSb;
+
+    // 0. V25 TRUE 240 Hz 3D POSITION-SPACE VERLET HAIR (Front Bangs, Cheek Side-Locks, Long Back Hair & Ponytails!)
+    if (sb.kind === 'hair') {
+      if (physMode === 'off') {
+        sb.bone.quaternion.copy(sb.restLocalQ);
+        sb.hasVerlet = false;
+        continue;
+      }
+      const cIdx = Math.min(4, sb.chainSegIdx || 0);
+      const lenSc = (sb.segLen * scW) / 0.10;
+      const stiffMul = physMode === 'lively' ? 0.72 : 1.0;
+      const dampMul  = physMode === 'lively' ? 0.82 : 1.0;
+
+      let kStiff, kDamp, gravP, maxCone;
+      let guardNrm = null, guardMin = -1.0;
+
+      if (sb.hairSub === 'frontBang') {
+        // Front bangs: crisp scalp hold, delicate flutter, forward-of-forehead guard so bangs NEVER enter face!
+        kStiff  = Math.max(195.0, 285.0 - cIdx * 34.0) * stiffMul;
+        kDamp   = Math.max(17.5, 24.5 - cIdx * 2.4) * dampMul;
+        gravP   = (0.18 + cIdx * 0.08) * lenSc;
+        maxCone = 0.16 + cIdx * 0.025;
+        guardNrm = _vlHeadFwd;
+        guardMin = -0.18;
+      } else if (sb.hairSub === 'sideLock') {
+        // Cheek / temple framing side locks: silky sweep over cheeks, neck & shoulders!
+        kStiff  = Math.max(88.0, 200.0 - cIdx * 42.0) * stiffMul;
+        kDamp   = Math.max(8.8, 17.5 - cIdx * 3.0) * dampMul;
+        gravP   = (0.36 + cIdx * 0.14) * lenSc * (physMode === 'lively' ? 1.12 : 1.0);
+        maxCone = Math.min(0.42, 0.26 + cIdx * 0.06);
+      } else {
+        // Long back hair, ponytails & twin-tails: progressive root-to-tip 3D Verlet silk flow + gravity drape!
+        const bStiff = [190.0, 130.0, 92.0, 68.0, 54.0];
+        const bDamp  = [ 16.5,  11.8,  8.8,  6.8,  5.6];
+        const bGrav  = [ 0.40,  0.55, 0.65, 0.68, 0.65];
+        const bCone  = [ 0.26,  0.32, 0.38, 0.42, 0.46];
+        kStiff  = bStiff[cIdx] * stiffMul;
+        kDamp   = bDamp[cIdx] * dampMul;
+        gravP   = bGrav[cIdx] * lenSc * (physMode === 'lively' ? 1.15 : 1.0);
+        maxCone = bCone[cIdx];
+      }
+
+      // Per-strand organic micro-turbulence + 360° camera orbit breeze + optional Wind Fan!
+      const turbX = (0.42 * Math.sin(stageTime * 1.85 + sb.strandPhase)
+                   + 0.20 * Math.sin(stageTime * 3.65 + sb.strandPhase * 1.7)
+                   + camBreeze * 5.0 + windPush * 4.4) * (sb.isFrontBang ? 0.30 : (0.52 + cIdx * 0.18)) * lenSc * physGain;
+      const turbZ = (0.28 * Math.cos(stageTime * 1.55 + sb.strandPhase * 0.9)
+                   - windPush * 2.6) * (sb.isFrontBang ? 0.18 : (0.42 + cIdx * 0.16)) * lenSc * physGain;
+      _vlWind.set(turbX, windPush * 0.85 * lenSc * (sb.isFrontBang ? 0.2 : 0.6), turbZ);
+
+      // Build live 5-part Hair Collider Stack: Head + Neck + Left/Right Shoulders & Arms + Torso!
+      _colFall.set(sb.sideSign * 0.65, 0.08, sb.isFrontBang ? 0.88 : (sb.bindPos.z >= 0 ? 0.55 : -0.68)).normalize();
+      _capBuf.length = 0;
+      if (hasHeadCap) { _cHead.r = sb.rHead * scW; _capBuf.push(_cHead); }
+      if (!sb.isFrontBang) {
+        if (hasNeckCap)  { _cNeck.r  = sb.rNeck  * scW; _capBuf.push(_cNeck); }
+        if (hasArmLCap)  { _cArmL.r  = sb.rArm   * scW; _capBuf.push(_cArmL); }
+        if (hasArmRCap)  { _cArmR.r  = sb.rArm   * scW; _capBuf.push(_cArmR); }
+        if (hasTorsoCap) { _cTorso.r = sb.rTorso * scW; _capBuf.push(_cTorso); }
+      }
+
+      stepVerletSpringBone(
+        sb.bone, sb, sb.restLocalQ, sb.localDir, sb.segLen * scW,
+        kStiff, kDamp, gravP, _vlWind, maxCone,
+        _capBuf, _colFall, guardNrm, guardMin,
+        physSubSteps, physSubDt,
+        false
+      );
+      continue;
+    }
 
     // 1. SLEEVES (Gravity-Drape + Live Elbow/Wrist World Velocity Inertia + Torso/Pelvis Anti-Clip!)
     if (sb.kind === 'sleeve') {
