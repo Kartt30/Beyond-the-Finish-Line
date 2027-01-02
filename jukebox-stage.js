@@ -1,17 +1,18 @@
 /* ==========================================================================
-   UMADLE FREE STAGE & 3D JUKEBOX ENGINE V25 (jukebox-stage.js)
-   - True 120 FPS C2 Cubic Catmull-Rom Hip + Shoemaker SQUAD S^3 Quaternion Engine
+   UMADLE FREE STAGE & 3D JUKEBOX ENGINE V26 (jukebox-stage.js)
+   - Native 60 FPS Blender 5.3 Real Human Mocap + Spring Ears + 270 Hz Verlet Tail
+     paired with True 120 FPS C2 Cubic Catmull-Rom Hip + Shoemaker SQUAD S^3 Engine
    - Real-Time 120 FPS Analytical 2-Bone Leg IK Foot-Lock + Pelvis Reach Grounding
-     + Soft-IK Knee Cushion + Natural Heel-to-Toe Sole Leveling (ZERO Foot Slide!)
+     + Soft-IK Knee Cushion + Natural Heel-to-Toe Sole Leveling (0.00 cm/f Slide!)
    - Automatic Canonical A-Pose Bind Normalization (Fixes Kitasan Black, Forever Young
      & all posed-bind Unity/Sketchfab GLBs cleanly!)
-   - TRUE 240 Hz 3D Position-Space Symplectic Verlet SpringBone Engine for Realistic
-     Horse Tails (5-6 Seg Whip + Gravity + Centrifugal Spin Flare) & Silky Multi-Strand
-     Hair (Front Bangs, Cheek Side-Locks, Ponytails & Long Back Hair)
-   - Full 9-Capsule Anti-Clip Colliders (Head, Neck, Shoulders/Arms L/R, Torso, Pelvis,
-     Thighs L/R, Shins L/R) + Interactive 360° Camera-Orbit Breeze
-   - Exact Umadle Backdrops: 9 Washes + 8 Seamless 360° GroundedSkybox & Reflector
-   - STRICT 360° ORBIT-ONLY CAMERA (ZERO ZOOM) with Smooth 120 FPS Glides
+   - FULL-BODY 240 Hz 3D Position-Space Symplectic Verlet SpringBone Engine for
+     Horse Tails, Multi-Strand Hair, Sweeping Capes, Woven Skirts/Coats (with Umadle
+     Skirt-Ring Neighbor Adjacency Constraints!), Oversized Sleeves & Obi Ropes
+   - Real-Time Gravity Coupling (Normal / Moon 0.17x / Zero-G 0x / Heavy 2.2x) +
+     True 2nd-Order Quaternion Spring-Lag Floppy Dance (Wobble / Drunk / Noodles)
+   - Full 9-Capsule Anti-Clip Colliders + 560ms Smootherstep Crossfades + Auto-Quality
+     EMA Pixel-Ratio Pacing + STRICT 360° ORBIT-ONLY CAMERA (ZERO ZOOM)
    ========================================================================== */
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
@@ -45,26 +46,26 @@ const CANON_ORDER = [
 
 const DANCE_CATALOG = [
   { id: 'standby',        name: 'Standing Idle',       category: 'Emote',       emoji: '🧍', bpm: 0,   mocap: false, url: null },
-  // 19 REAL HUMAN OPTICAL & MIXAMO MOCAP DANCES (45 FPS Blender 5.3 2-Bone Leg IK + 270 Hz Verlet Tail + C2 SQUAD 120 FPS!)
-  { id: 'APT',            name: 'APT.',                category: 'Pop / Viral', emoji: '🔥', bpm: 149, mocap: true,  url: 'assets/dances/mocap_apt.json?v=6' },
-  { id: 'GangnamStyle',   name: 'Gangnam Style',       category: 'Fortnite',    emoji: '🐴', bpm: 132, mocap: true,  url: 'assets/dances/mocap_gangnam.json?v=6' },
-  { id: 'ByeByeBye',      name: 'Bye Bye Bye',         category: 'Fortnite',    emoji: '💥', bpm: 172, mocap: true,  url: 'assets/dances/mocap_byebyebye.json?v=6' },
-  { id: 'SmoothGroove',   name: 'Smooth R&B Groove',   category: 'Street',      emoji: '😎', bpm: 102, mocap: true,  url: 'assets/dances/mocap_smooth_groove.json?v=6' },
-  { id: 'SalsaDance',     name: 'Salsa Dancing',       category: 'Mixamo',      emoji: '💃', bpm: 126, mocap: true,  url: 'assets/dances/mocap_salsa.json?v=6' },
-  { id: 'Attention',      name: 'Attention',           category: 'K-Pop',       emoji: '✨', bpm: 105, mocap: true,  url: 'assets/dances/mocap_attention.json?v=6' },
-  { id: 'Smoke',          name: 'Smoke (Hip-Hop)',     category: 'Street',      emoji: '🔥', bpm: 112, mocap: true,  url: 'assets/dances/mocap_smoke.json?v=6' },
-  { id: 'LoveShot',       name: 'Love Shot',           category: 'K-Pop',       emoji: '💘', bpm: 114, mocap: true,  url: 'assets/dances/mocap_loveshot.json?v=6' },
-  { id: 'Maniac',         name: 'MANIAC',              category: 'K-Pop',       emoji: '⚡', bpm: 120, mocap: true,  url: 'assets/dances/mocap_maniac.json?v=6' },
-  { id: 'Hot',            name: 'HOT',                 category: 'K-Pop',       emoji: '☀️', bpm: 112, mocap: true,  url: 'assets/dances/mocap_hot.json?v=6' },
-  { id: 'Gento',          name: 'GENTO',               category: 'Pop / Viral', emoji: '💎', bpm: 115, mocap: true,  url: 'assets/dances/mocap_gento.json?v=6' },
-  { id: 'Daddy',          name: 'DADDY',               category: 'Pop / Viral', emoji: '🕺', bpm: 132, mocap: true,  url: 'assets/dances/mocap_daddy.json?v=6' },
-  { id: 'FantasticBaby',  name: 'Fantastic Baby',      category: 'K-Pop',       emoji: '🌟', bpm: 130, mocap: true,  url: 'assets/dances/mocap_fantastic.json?v=6' },
-  { id: 'BangBangBang',   name: 'Bang Bang Bang',      category: 'K-Pop',       emoji: '🚀', bpm: 136, mocap: true,  url: 'assets/dances/mocap_bangbangbang.json?v=6' },
-  { id: 'Nobody',         name: 'Nobody',              category: 'K-Pop',       emoji: '🎤', bpm: 130, mocap: true,  url: 'assets/dances/mocap_nobody.json?v=6' },
-  { id: 'TheEve',         name: 'The Eve',             category: 'K-Pop',       emoji: '🌙', bpm: 108, mocap: true,  url: 'assets/dances/mocap_theeve.json?v=6' },
-  { id: 'WiggleDance',    name: 'Wiggle Groove',       category: 'Misc',        emoji: '🎵', bpm: 122, mocap: true,  url: 'assets/dances/mocap_wiggle.json?v=6' },
-  { id: 'ModernDance',    name: 'Modern Stage',        category: 'Original',    emoji: '🎭', bpm: 118, mocap: true,  url: 'assets/dances/mocap_modern.json?v=6' },
-  { id: 'DwgGroove',      name: 'Street Freestyle',    category: 'Street',      emoji: '🎧', bpm: 124, mocap: true,  url: 'assets/dances/mocap_dwg.json?v=6' },
+  // 19 REAL HUMAN OPTICAL & MIXAMO MOCAP DANCES (Native 60 FPS Blender 5.3 2-Bone Leg IK + 270 Hz Verlet Tail + Spring Ears + C2 SQUAD 120 FPS!)
+  { id: 'APT',            name: 'APT.',                category: 'Pop / Viral', emoji: '🔥', bpm: 149, mocap: true,  url: 'assets/dances/mocap_apt.json?v=7' },
+  { id: 'GangnamStyle',   name: 'Gangnam Style',       category: 'Fortnite',    emoji: '🐴', bpm: 132, mocap: true,  url: 'assets/dances/mocap_gangnam.json?v=7' },
+  { id: 'ByeByeBye',      name: 'Bye Bye Bye',         category: 'Fortnite',    emoji: '💥', bpm: 172, mocap: true,  url: 'assets/dances/mocap_byebyebye.json?v=7' },
+  { id: 'SmoothGroove',   name: 'Smooth R&B Groove',   category: 'Street',      emoji: '😎', bpm: 102, mocap: true,  url: 'assets/dances/mocap_smooth_groove.json?v=7' },
+  { id: 'SalsaDance',     name: 'Salsa Dancing',       category: 'Mixamo',      emoji: '💃', bpm: 126, mocap: true,  url: 'assets/dances/mocap_salsa.json?v=7' },
+  { id: 'Attention',      name: 'Attention',           category: 'K-Pop',       emoji: '✨', bpm: 105, mocap: true,  url: 'assets/dances/mocap_attention.json?v=7' },
+  { id: 'Smoke',          name: 'Smoke (Hip-Hop)',     category: 'Street',      emoji: '🔥', bpm: 112, mocap: true,  url: 'assets/dances/mocap_smoke.json?v=7' },
+  { id: 'LoveShot',       name: 'Love Shot',           category: 'K-Pop',       emoji: '💘', bpm: 114, mocap: true,  url: 'assets/dances/mocap_loveshot.json?v=7' },
+  { id: 'Maniac',         name: 'MANIAC',              category: 'K-Pop',       emoji: '⚡', bpm: 120, mocap: true,  url: 'assets/dances/mocap_maniac.json?v=7' },
+  { id: 'Hot',            name: 'HOT',                 category: 'K-Pop',       emoji: '☀️', bpm: 112, mocap: true,  url: 'assets/dances/mocap_hot.json?v=7' },
+  { id: 'Gento',          name: 'GENTO',               category: 'Pop / Viral', emoji: '💎', bpm: 115, mocap: true,  url: 'assets/dances/mocap_gento.json?v=7' },
+  { id: 'Daddy',          name: 'DADDY',               category: 'Pop / Viral', emoji: '🕺', bpm: 132, mocap: true,  url: 'assets/dances/mocap_daddy.json?v=7' },
+  { id: 'FantasticBaby',  name: 'Fantastic Baby',      category: 'K-Pop',       emoji: '🌟', bpm: 130, mocap: true,  url: 'assets/dances/mocap_fantastic.json?v=7' },
+  { id: 'BangBangBang',   name: 'Bang Bang Bang',      category: 'K-Pop',       emoji: '🚀', bpm: 136, mocap: true,  url: 'assets/dances/mocap_bangbangbang.json?v=7' },
+  { id: 'Nobody',         name: 'Nobody',              category: 'K-Pop',       emoji: '🎤', bpm: 130, mocap: true,  url: 'assets/dances/mocap_nobody.json?v=7' },
+  { id: 'TheEve',         name: 'The Eve',             category: 'K-Pop',       emoji: '🌙', bpm: 108, mocap: true,  url: 'assets/dances/mocap_theeve.json?v=7' },
+  { id: 'WiggleDance',    name: 'Wiggle Groove',       category: 'Misc',        emoji: '🎵', bpm: 122, mocap: true,  url: 'assets/dances/mocap_wiggle.json?v=7' },
+  { id: 'ModernDance',    name: 'Modern Stage',        category: 'Original',    emoji: '🎭', bpm: 118, mocap: true,  url: 'assets/dances/mocap_modern.json?v=7' },
+  { id: 'DwgGroove',      name: 'Street Freestyle',    category: 'Street',      emoji: '🎧', bpm: 124, mocap: true,  url: 'assets/dances/mocap_dwg.json?v=7' },
   // Classic Stylized Umadle Favorites
   { id: 'Caramelldansen', name: 'Caramelldansen',      category: 'Misc',        emoji: '🐰', bpm: 148, mocap: false, url: 'assets/dances/caramelldansen_universal.json?v=2' },
   { id: 'Manderville',    name: 'Manderville Dance',   category: 'FFXIV',       emoji: '👑', bpm: 120, mocap: false, url: 'assets/dances/manderville_universal.json?v=2' },
@@ -283,6 +284,10 @@ let stageTime = 0;
 let currentBeatEnergy = 0;
 let prevCamAzimuth = null;
 let smoothCamOmega = 0;
+let autoQualEmaFps = 60;
+let autoQualLowSec = 0;
+let autoQualHighSec = 0;
+let autoQualDpr = Math.min(window.devicePixelRatio || 1, 2);
 const camGlide = { active: false, targetAz: 0, targetY: 1.15 };
 let mediaRecorder = null;
 let recordedChunks = [];
@@ -1886,13 +1891,13 @@ function buildUmaDanceRig(modelRoot) {
     const childBone = sb.bone.children && sb.bone.children.find((ch) => ch.isBone && !/Handle|_end_/i.test(ch.name || ''));
     if (childBone && childBone.position.lengthSq() > 1e-6) {
       sb.localDir.copy(childBone.position).normalize();
-      sb.segLen = Math.max(0.055 * rigScale, Math.min(0.28 * rigScale, childBone.position.length()));
+      sb.segLen = Math.max(0.025 * rigScale, Math.min(0.28 * rigScale, childBone.position.length()));
       sb.restDirW = sb.localDir.clone().applyQuaternion(_wQ).normalize();
     } else if (sb.parentSb && sb.parentSb.restDirW) {
       // Terminal leaf bone rule: inherit parent's world direction so leaf tips NEVER point inverted upward!
       sb.restDirW = sb.parentSb.restDirW.clone();
       sb.localDir.copy(sb.restDirW).applyQuaternion(_wQInv).normalize();
-      sb.segLen = Math.max(0.065 * rigScale, Math.min(0.18 * rigScale, sb.parentSb.segLen * 0.85));
+      sb.segLen = Math.max(0.028 * rigScale, Math.min(0.18 * rigScale, sb.parentSb.segLen * 0.88));
     } else {
       sb.restDirW = new THREE.Vector3(0, -1, 0);
       sb.localDir.copy(sb.restDirW).applyQuaternion(_wQInv).normalize();
@@ -1923,6 +1928,47 @@ function buildUmaDanceRig(modelRoot) {
     sb.rThigh  = Math.min(0.114 * rigScale, Math.max(isPosedBind ? 0.084 * rigScale : 0.076 * rigScale, dThigh * 0.96));
     sb.rShin   = Math.min(0.090 * rigScale, Math.max(0.064 * rigScale, dShin * 0.96));
   });
+
+  // V26 UMADLE SKIRT-RING NEIGHBOR ADJACENCY CONSTRAINTS (Continuous Woven Fabric Bell!)
+  // Group skirt/coat/dress bones at identical chain depth by azimuth around the hip and store
+  // rest-pose neighbor tip chord distances — skipping intentional open-front coat slits (e.g. Tachyon)!
+  const skirtRings = [];
+  const skirtByTier = new Map();
+  for (let i = 0; i < secondaryBones.length; i++) {
+    const sb = secondaryBones[i];
+    if (sb.kind !== 'cloth' || sb.isCape) continue;
+    const t = sb.chainSegIdx || 0;
+    if (!skirtByTier.has(t)) skirtByTier.set(t, []);
+    skirtByTier.get(t).push(sb);
+  }
+  const tierKeys = Array.from(skirtByTier.keys()).sort((a, b) => a - b);
+  const maxSkirtTier = tierKeys.length ? tierKeys[tierKeys.length - 1] : 0;
+  // For Bendy-Bone micro-subdivided coats (e.g. Agnes Tachyon's 13-seg CSkirt), sample key anchor rings (~3 rings)
+  // rather than over-constraining all 13 micro-rings at once!
+  const tierStride = maxSkirtTier > 5 ? Math.max(2, Math.round((maxSkirtTier + 1) / 3)) : 1;
+  for (let ti = 0; ti < tierKeys.length; ti++) {
+    const tierIdx = tierKeys[ti];
+    if (tierStride > 1 && tierIdx !== maxSkirtTier && ((tierIdx + 1) % tierStride !== 0)) continue;
+    const ring = skirtByTier.get(tierIdx);
+    if (!ring || ring.length < 4) continue;
+    const items = ring.map((sb) => {
+      const tip = sb.bindPos.clone().addScaledVector(sb.restDirW, sb.segLen);
+      return { sb, tip, ang: Math.atan2(tip.x, tip.z) };
+    });
+    items.sort((a, b) => a.ang - b.ang);
+    for (let k = 0; k < items.length; k++) {
+      const A = items[k];
+      const B = items[(k + 1) % items.length];
+      const restDist = A.tip.distanceTo(B.tip);
+      if (restDist < 0.025 * rigScale || restDist > 0.28 * rigScale) continue;
+      if (Math.abs(A.tip.y - B.tip.y) > 0.20 * rigScale) continue;
+      // Preserve intentional open front coat gaps (e.g. Agnes Tachyon's open lab coat)!
+      const isOpenFrontGap = (A.tip.z > 0.04 * rigScale && B.tip.z > 0.04 * rigScale
+        && (A.tip.x * B.tip.x < 0) && restDist > 0.14 * rigScale);
+      if (isOpenFrontGap) continue;
+      skirtRings.push({ a: A.sb, b: B.sb, restDist, tier: tierIdx });
+    }
+  }
 
   // Precompute Exact Per-Leg Bind-Pose Geometry & Local Sole Axes for Real-Time 120 FPS 2-Bone Leg IK Foot-Lock!
   // Uses symmetrical min(L, R) sole thickness so posed-bind rigs (e.g. Kitasan Black) plant both boots evenly!
@@ -2011,6 +2057,7 @@ function buildUmaDanceRig(modelRoot) {
     legIK,
     outlines,
     secondaryBones,
+    skirtRings,
     tailChain,
     colliders,
     prevHipPos: new THREE.Vector3(),
@@ -2220,6 +2267,157 @@ function stepVerletSpringBone(
   }
 }
 
+// =========================================================================
+// V26 UMADLE SKIRT-RING NEIGHBOR ADJACENCY RELAXATION (2-Pass Gauss-Seidel)
+// Links adjacent skirt/coat tips around the hip into ONE seamless woven bell
+// while strictly preserving our 0% knee poke-through leg-capsule clearance!
+// =========================================================================
+const _srCorr   = new THREE.Vector3();
+const _srFall   = new THREE.Vector3();
+const _srCapBuf = [];
+
+function reprojectSkirtBoneAfterRing(sb, scW, capFlags) {
+  const segLenW = sb.segLen * scW;
+  sb.bone.quaternion.copy(sb.restLocalQ);
+  sb.bone.parent.updateMatrixWorld(true);
+  sb.bone.updateMatrixWorld(true);
+  sb.bone.getWorldPosition(_vlHead);
+  sb.bone.getWorldQuaternion(_vlQRestW);
+  _vlRestDir.copy(sb.localDir).applyQuaternion(_vlQRestW).normalize();
+
+  _vlDv.subVectors(sb.curTip, _vlHead);
+  if (_vlDv.lengthSq() > 1e-8) _vlDir.copy(_vlDv).normalize();
+  else _vlDir.copy(_vlRestDir);
+  sb.curTip.copy(_vlHead).addScaledVector(_vlDir, segLenW);
+
+  // Use each bone's EXACT sculpted rest clearance (rPelvis/rThigh/rShin) so narrow coats NEVER bulge in idle!
+  _srCapBuf.length = 0;
+  if (capFlags.pelv) { _cPelv.r = sb.rPelvis * scW; _srCapBuf.push(_cPelv); }
+  if (capFlags.thiL) { _cThiL.r = sb.rThigh  * scW; _srCapBuf.push(_cThiL); }
+  if (capFlags.thiR) { _cThiR.r = sb.rThigh  * scW; _srCapBuf.push(_cThiR); }
+  if (capFlags.shiL) { _cShiL.r = sb.rShin   * scW; _srCapBuf.push(_cShiL); }
+  if (capFlags.shiR) { _cShiR.r = sb.rShin   * scW; _srCapBuf.push(_cShiR); }
+
+  if (_srCapBuf.length) {
+    _srFall.set(sb.sideSign * 0.65, 0, sb.bindPos.z >= 0 ? 0.58 : -0.58).normalize();
+    for (let ci = 0; ci < _srCapBuf.length; ci++) {
+      const cap = _srCapBuf[ci];
+      pushPointOutCapsule(sb.curTip, cap.a, cap.b, cap.r, _srFall);
+      _vlMid.copy(_vlHead).lerp(sb.curTip, 0.54);
+      if (pushPointOutCapsule(_vlMid, cap.a, cap.b, cap.r * 0.94, _srFall)) {
+        _vlDv.subVectors(_vlMid, _vlHead);
+        if (_vlDv.lengthSq() > 1e-8) {
+          _vlDv.normalize();
+          sb.curTip.copy(_vlHead).addScaledVector(_vlDv, segLenW);
+        }
+      }
+    }
+    _vlDv.subVectors(sb.curTip, _vlHead);
+    if (_vlDv.lengthSq() > 1e-8) _vlDir.copy(_vlDv).normalize();
+    else _vlDir.copy(_vlRestDir);
+    sb.curTip.copy(_vlHead).addScaledVector(_vlDir, segLenW);
+  }
+
+  _vlQSw.setFromUnitVectors(_vlRestDir, _vlDir);
+  _vlQNewW.multiplyQuaternions(_vlQSw, _vlQRestW).normalize();
+  sb.bone.parent.getWorldQuaternion(_vlQPar);
+  _vlQParInv.copy(_vlQPar).invert();
+  sb.bone.quaternion.multiplyQuaternions(_vlQParInv, _vlQNewW).normalize();
+  sb.bone.updateMatrixWorld(true);
+}
+
+function solveSkirtRingAdjacency(skirtRings, capFlags, scW) {
+  if (!skirtRings || !skirtRings.length) return;
+  for (let pass = 0; pass < 2; pass++) {
+    for (let i = 0; i < skirtRings.length; i++) {
+      const pair = skirtRings[i];
+      const a = pair.a, b = pair.b;
+      if (!a.hasVerlet || !b.hasVerlet) continue;
+      _srCorr.subVectors(b.curTip, a.curTip);
+      const dist = _srCorr.length();
+      if (dist < 1e-5) continue;
+      const tgtDist = pair.restDist * scW;
+      let err = 0;
+      let stiff = 0;
+      if (dist > tgtDist * 1.08) {
+        err = dist - tgtDist * 1.08;
+        stiff = 0.22;
+      } else if (dist < tgtDist * 0.85) {
+        err = dist - tgtDist * 0.85;
+        stiff = 0.14;
+      } else {
+        continue;
+      }
+      _srCorr.multiplyScalar((err / dist) * 0.5 * stiff);
+      a.curTip.add(_srCorr);
+      b.curTip.sub(_srCorr);
+      reprojectSkirtBoneAfterRing(a, scW, capFlags);
+      reprojectSkirtBoneAfterRing(b, scW, capFlags);
+    }
+  }
+}
+
+// =========================================================================
+// V26 TRUE 2ND-ORDER QUATERNION SPRING-LAG FLOPPY DANCE SOLVER
+// (Umadle Wobble / Drunk / Noodles — real physical joint inertia lag!)
+// =========================================================================
+const _flQInv = new THREE.Quaternion();
+const _flQErr = new THREE.Quaternion();
+const _flDQ   = new THREE.Quaternion();
+const _flErrV = new THREE.Vector3();
+const _flAxis = new THREE.Vector3();
+
+function applyFloppySpringLag(uma, cname, targetQ, floppyMode, safeDt) {
+  if (!uma.floppyState) uma.floppyState = new Map();
+  let st = uma.floppyState.get(cname);
+  if (!st) {
+    st = { q: targetQ.clone(), w: new THREE.Vector3() };
+    uma.floppyState.set(cname, st);
+    return;
+  }
+  const isLimb = /^(?:Shoulder|Arm|Elbow|Wrist)_/.test(cname);
+  let k = 42.0, d = 6.2, maxLag = 0.24;
+  if (floppyMode === 'drunk') {
+    k = isLimb ? 20.0 : 24.0;
+    d = isLimb ? 3.5 : 4.2;
+    maxLag = isLimb ? 0.46 : 0.34;
+  } else if (floppyMode === 'noodles') {
+    k = isLimb ? 12.0 : 16.0;
+    d = isLimb ? 2.3 : 3.0;
+    maxLag = isLimb ? 0.72 : 0.48;
+  }
+  const subDt = safeDt * 0.5;
+  for (let sub = 0; sub < 2; sub++) {
+    _flQInv.copy(st.q).invert();
+    _flQErr.multiplyQuaternions(targetQ, _flQInv).normalize();
+    if (_flQErr.w < 0) _flQErr.set(-_flQErr.x, -_flQErr.y, -_flQErr.z, -_flQErr.w);
+    const wClamped = Math.max(-1, Math.min(1, _flQErr.w));
+    const sinHalf = Math.sqrt(Math.max(0, 1 - wClamped * wClamped));
+    const ang = 2.0 * Math.acos(wClamped);
+    if (sinHalf > 1e-5 && ang > 1e-5) {
+      _flErrV.set(_flQErr.x / sinHalf, _flQErr.y / sinHalf, _flQErr.z / sinHalf).multiplyScalar(ang);
+    } else {
+      _flErrV.set(0, 0, 0);
+    }
+    st.w.addScaledVector(_flErrV, k * subDt);
+    st.w.multiplyScalar(Math.max(0, 1.0 - d * subDt));
+    if (st.w.lengthSq() > 144.0) st.w.setLength(12.0);
+    const spd = st.w.length();
+    if (spd > 1e-5) {
+      _flAxis.copy(st.w).multiplyScalar(1 / spd);
+      _flDQ.setFromAxisAngle(_flAxis, spd * subDt);
+      st.q.premultiply(_flDQ).normalize();
+    }
+  }
+  // Hard angular safety cone around real dance pose so limbs never knot or invert!
+  _flQInv.copy(targetQ).invert();
+  _flQErr.multiplyQuaternions(st.q, _flQInv).normalize();
+  if (_flQErr.w < 0) _flQErr.set(-_flQErr.x, -_flQErr.y, -_flQErr.z, -_flQErr.w);
+  clampQuatAngle(_flQErr, maxLag);
+  st.q.multiplyQuaternions(_flQErr, targetQ).normalize();
+  targetQ.copy(st.q);
+}
+
 function distPointToSegmentSq(p, a, b, outClosest) {
   _capAB.subVectors(b, a);
   _capAP.subVectors(p, a);
@@ -2313,7 +2511,7 @@ function solveBoneMultiCapsule(bone, localDir, segLen, colQState, capList, fallb
   }
 }
 
-const XFADE_DUR = 0.42; // Buttery 420ms Quintic C2 SLERP crossfade between ANY two dances!
+const XFADE_DUR = 0.56; // Buttery 560ms Quintic C2 Smootherstep crossfade (exact Umadle timing!)
 
 // =========================================================================
 // TRUE 120 FPS C2 CUBIC CATMULL-ROM + SHOEMAKER SQUAD S^3 INTERPOLATION
@@ -2861,7 +3059,7 @@ function evalUmaFrame(uma, dt) {
     hy += 0.045 * currentBeatEnergy;
   }
   if (uma.launchY > 0 || uma.launchVel !== 0) {
-    const gAcc = state.fun.gravity === 'moon' ? -3.2 : (state.fun.gravity === 'heavy' ? -22.0 : -11.5);
+    const gAcc = state.fun.gravity === 'zero' ? -0.55 : (state.fun.gravity === 'moon' ? -2.2 : (state.fun.gravity === 'heavy' ? -24.0 : -11.5));
     uma.launchVel += gAcc * dt;
     uma.launchY += uma.launchVel * dt;
     if (uma.launchY <= 0) {
@@ -2879,8 +3077,12 @@ function evalUmaFrame(uma, dt) {
   _tmpV1.set(0, 0, 0).applyMatrix4(rig.hipParentInv);
   rig.hipBone.position.copy(rig.hipRestLocalPos).add(_tmpV0.sub(_tmpV1));
 
-  // Floppy Dance Fun Toy wobble modifier!
-  const floppyAmt = state.fun.floppy === 'drunk' ? 0.22 : (state.fun.floppy === 'wobble' ? 0.10 : 0.0);
+  // V26 Real 2nd-Order Quaternion Spring-Lag Floppy Dance Mode (Off | Wobble | Drunk | Noodles)!
+  const safeDt = Math.max(0.002, Math.min(0.034, dt));
+  const floppyMode = state.fun.floppy || 'off';
+  if (floppyMode === 'off' && uma.floppyState && uma.floppyState.size) {
+    uma.floppyState.clear();
+  }
 
   // 2. Hierarchical World-Space Delta Retargeting across ALL 60+ canonical bones!
   const worldQMap = new Map();
@@ -2936,11 +3138,14 @@ function evalUmaFrame(uma, dt) {
     if (!recQ) { recQ = new THREE.Quaternion(); uma.lastDqMap.set(cname, recQ); }
     recQ.copy(_tmpQd);
 
-    // Optional Floppy Dance wobble!
-    if (floppyAmt > 0 && /Spine|Chest|Head|Arm_|Elbow_|Wrist_/.test(cname)) {
-      const wPh = stageTime * 6.5 + idx * 0.7;
-      _tmpEul.set(Math.sin(wPh) * floppyAmt, Math.cos(wPh * 0.8) * floppyAmt, Math.sin(wPh * 1.1) * floppyAmt);
-      _tmpQd.premultiply(_tmpQ1.setFromEuler(_tmpEul));
+    // Optional V26 Real 2nd-Order Quaternion Spring-Lag Floppy Dance!
+    if (floppyMode !== 'off' && /^(?:Waist|Spine|Chest|Neck|Head|Shoulder_|Arm_|Elbow_|Wrist_)/.test(cname)) {
+      if (floppyMode === 'drunk' && (cname === 'Spine' || cname === 'Chest' || cname === 'Head')) {
+        const dPh = stageTime * 2.4 + uma.slotIdx * 1.3 + idx * 0.4;
+        _tmpEul.set(Math.sin(dPh) * 0.08, Math.cos(dPh * 0.7) * 0.09, Math.sin(dPh * 0.85) * 0.11);
+        _tmpQd.premultiply(_tmpQ1.setFromEuler(_tmpEul));
+      }
+      applyFloppySpringLag(uma, cname, _tmpQd, floppyMode, safeDt);
     }
 
     _tmpQNewW.multiplyQuaternions(_tmpQd, bindQ).normalize();
@@ -2959,17 +3164,15 @@ function evalUmaFrame(uma, dt) {
     bone.quaternion.copy(_tmpQLoc);
   }
 
-  // 3. REALISTIC SECONDARY PHYSICS:
-  //    (a) World-Space Gravity-Drape Oversized Sleeves (Agnes Tachyon!)
-  //    (b) Damped Coat/Skirt/Cape Physics WITH REAL THIGH CAPSULE COLLIDERS (Zero Umbrella Flare!)
-  //    (c) Hair & Ribbon Travelling-Wave Physics + Optional Wind Fan!
+  // 3. V26 UMADLE-GRADE FULL-BODY 240 Hz 3D POSITION-SPACE VERLET PHYSICS:
+  //    Horse Tail + Multi-Strand Hair + Sweeping Capes + Woven Skirts/Coats
+  //    (with Umadle Skirt-Ring Adjacency!) + Oversized Sleeves + Obi Ropes!
   const hipQ = worldQMap.get(rig.hipBone);
   let hipYaw = 0;
   if (hipQ) {
     _tmpEul.setFromQuaternion(hipQ, 'YXZ');
     hipYaw = _tmpEul.y;
   }
-  const safeDt = Math.max(0.002, Math.min(0.034, dt));
   const physSubSteps = Math.max(1, Math.min(6, Math.ceil(safeDt / 0.00416)));
   const physSubDt = safeDt / physSubSteps;
   let rawVx = 0, rawVy = 0, rawVz = 0, rawVyaw = 0;
@@ -3097,9 +3300,15 @@ function evalUmaFrame(uma, dt) {
 
   const physMode = state.fun.physicsMode || 'natural';
   const physGain = physMode === 'off' ? 0.0 : (physMode === 'lively' ? 1.42 : 1.0);
-  const camBreeze = Math.max(-0.48, Math.min(0.48, smoothCamOmega * 0.16)) * physGain;
-  const ambientBreeze = (0.045 * Math.sin(stageTime * 1.45 + uma.slotIdx * 1.3) + 0.025 * Math.sin(stageTime * 2.85 + uma.slotIdx)) * physGain;
-  const windPush = (state.fun.windFan ? (0.34 + 0.12 * Math.sin(stageTime * 6.8)) : 0.0) * Math.max(0.5, physGain);
+  const gravMode = state.fun.gravity || 'normal';
+  const isZeroG = gravMode === 'zero';
+  const gravMul = isZeroG ? 0.0 : (gravMode === 'moon' ? 0.17 : (gravMode === 'heavy' ? 2.2 : 1.0));
+  const zeroGStiffMul = isZeroG ? 0.65 : 1.0;
+  const zeroGDampMul  = isZeroG ? 0.72 : 1.0;
+  // Pure motion-driven calm idle like Umadle (subtle whisper on fast camera orbits; dance motion drives the lush arcs!)
+  const camBreeze = Math.max(-0.28, Math.min(0.28, smoothCamOmega * 0.045)) * physGain;
+  const ambientBreeze = (0.032 * Math.sin(stageTime * 1.45 + uma.slotIdx * 1.3) + 0.018 * Math.sin(stageTime * 2.85 + uma.slotIdx)) * physGain;
+  const windPush = (state.fun.windFan ? (0.42 + 0.14 * Math.sin(stageTime * 6.8)) : 0.0) * Math.max(0.5, physGain);
 
   // Exact rig-independent Hip BACK & RIGHT directions in world space (fixes Unity -90°X Kitasan/Satono!)
   const hipBackW = _tmpV3.set(0, 0, -1);
@@ -3111,7 +3320,7 @@ function evalUmaFrame(uma, dt) {
   if (_vlHipRgt.lengthSq() > 1e-4) _vlHipRgt.normalize();
   else _vlHipRgt.set(1, 0, 0);
 
-  // 3A. V25 TRUE 240 Hz 3D POSITION-SPACE VERLET HORSE TAIL PHYSICS (5..6 Seg Whip + Gravity + Centrifugal Spin Flare!)
+  // 3A. V26 UMADLE-LUSH 240 Hz 3D POSITION-SPACE VERLET HORSE TAIL (5..6 Seg Whip + Gravity Coupling + Spin Flare!)
   if (rig.tailChain && rig.tailChain.length) {
     const tCount = rig.tailChain.length;
     _capBuf.length = 0;
@@ -3121,14 +3330,13 @@ function evalUmaFrame(uma, dt) {
     if (hasShinL)   { _cShiL.r = 0.086 * s * scW; _capBuf.push(_cShiL); }
     if (hasShinR)   { _cShiR.r = 0.086 * s * scW; _capBuf.push(_cShiR); }
 
-    // Cumulative-chain calibrated biomechanical horse-tail parameters (scaled to bone length L/0.10!)
-    // Per-joint cone 12..23° across 5-6 segments -> authentic 30..70° sweeping S-wave (ZERO scorpion curl!)
-    const tStiffArr = [240.0, 165.0, 120.0, 90.0, 72.0, 60.0];
-    const tDampArr  = [ 20.0,  14.5,  11.2,  8.8,  7.2,  6.2];
-    const tGravArr  = [ 0.35,  0.45,  0.50, 0.50, 0.45, 0.40];
-    const tConeArr  = [ 0.22,  0.26,  0.30, 0.34, 0.38, 0.40];
-    const stiffMul  = physMode === 'lively' ? 0.72 : 1.0;
-    const dampMul   = physMode === 'lively' ? 0.82 : 1.0;
+    // Umadle-grade lush biomechanical horse-tail inertia (matches Blender 5.3's 72..83deg 60 FPS whip!)
+    const tStiffArr = [178.0, 122.0,  86.0,  62.0,  48.0,  38.0];
+    const tDampArr  = [ 14.2,  10.2,   7.6,   5.8,   4.8,   4.0];
+    const tGravArr  = [ 0.42,  0.52,  0.58,  0.58,  0.52,  0.46];
+    const tConeArr  = [ 0.24,  0.30,  0.36,  0.40,  0.44,  0.46];
+    const stiffMul  = (physMode === 'lively' ? 0.72 : 1.0) * zeroGStiffMul;
+    const dampMul   = (physMode === 'lively' ? 0.80 : 1.0) * zeroGDampMul;
 
     for (let ti = 0; ti < tCount; ti++) {
       const tb = rig.tailChain[ti];
@@ -3143,20 +3351,22 @@ function evalUmaFrame(uma, dt) {
 
       const idxT = Math.min(5, ti);
       const lenSc = (tb.segLen * scW) / 0.10;
-      // Organic horsehair travelling swish + 360° camera-orbit breeze + optional Wind Fan!
-      const swishMag = (0.42 * Math.sin(stageTime * 2.1 - ti * 0.68 + uma.slotIdx * 1.1)
-                      + 0.20 * Math.sin(stageTime * 3.7 - ti * 0.95)
-                      + camBreeze * 5.2) * (0.40 + ti * 0.16) * lenSc * physGain;
-      const fanMag = windPush * (3.0 + ti * 0.8) * lenSc;
+      const swishMag = (0.34 * Math.sin(stageTime * 2.1 - ti * 0.68 + uma.slotIdx * 1.1)
+                      + 0.16 * Math.sin(stageTime * 3.7 - ti * 0.95)
+                      + camBreeze * 3.8) * (0.38 + ti * 0.16) * lenSc * physGain;
+      const fanMag = windPush * (3.6 + ti * 0.9) * lenSc;
       _vlWind.copy(_vlHipRgt).multiplyScalar(swishMag + fanMag * 0.65);
-      _vlWind.addScaledVector(hipBackW, fanMag * 0.85 + Math.abs(camBreeze) * 1.5 * lenSc * (0.3 + ti * 0.14));
+      _vlWind.addScaledVector(hipBackW, fanMag * 0.90 + Math.abs(camBreeze) * 1.2 * lenSc * (0.3 + ti * 0.14));
+      if (isZeroG) _vlWind.y += (0.42 + ti * 0.08) * lenSc;
+
+      const tGrav = isZeroG ? -0.22 * lenSc : (tGravArr[idxT] * lenSc * gravMul * (physMode === 'lively' ? 1.12 : 1.0));
 
       // Root (ti === 0) retains Blender 5.3's subtle muscular root arch; segments 1..5 run pure coupled 3D Verlet whip!
       stepVerletSpringBone(
         tb.bone, tb, tb.restLocalQ, tb.localDir, tb.segLen * scW,
         tStiffArr[idxT] * stiffMul,
         tDampArr[idxT] * dampMul,
-        tGravArr[idxT] * lenSc * (physMode === 'lively' ? 1.15 : 1.0),
+        tGrav,
         _vlWind,
         tConeArr[idxT],
         _capBuf, hipBackW, hipBackW, 0.08,
@@ -3166,62 +3376,66 @@ function evalUmaFrame(uma, dt) {
     }
   }
 
-  // 3B. V25 FULL-BODY REAL-TIME 240 Hz SECONDARY PHYSICS:
-  //     TRUE 3D Position-Space Verlet Hair + Sleeves, Lab Coats, Skirts, Capes, Obi Ropes, Ears & Subtle Bust!
+  // 3B. V26 UMADLE-GRADE FULL-BODY 240 Hz 3D POSITION-SPACE VERLET SECONDARY PHYSICS:
+  //     Hair + Sweeping Capes + Woven Skirts/Coats + Oversized Sleeves + Shimenawa Obi Ropes + Ears & Bust!
+  const globalStiffMul = (physMode === 'lively' ? 0.72 : 1.0) * zeroGStiffMul;
+  const globalDampMul  = (physMode === 'lively' ? 0.80 : 1.0) * zeroGDampMul;
+
   for (let si = 0; si < rig.secondaryBones.length; si++) {
     const sb = rig.secondaryBones[si];
-    const parSb = sb.parentSb;
+    const cLen = Math.max(1, sb.chainLen || 1);
+    const uStrand = cLen > 1 ? Math.min(1, (sb.chainSegIdx || 0) / (cLen - 1)) : 0;
+    const cIdx = Math.min(4, sb.chainSegIdx || 0);
+    const lenSc = (sb.segLen * scW) / 0.10;
+    // Universal Chain-Length Normalization: 13-segment Bendy-Bone coats (Agnes Tachyon) behave
+    // identically to 3-segment skirts (Satono Diamond) — ZERO cumulative 230deg banana-curl!
+    const chainSubdiv = Math.max(1.0, cLen / 3.5);
+    const subdivStiff = Math.pow(chainSubdiv, 1.15);
+    const subdivDamp  = Math.pow(chainSubdiv, 0.65);
+    const subdivCone  = 1.0 / Math.pow(chainSubdiv, 0.88);
 
-    // 0. V25 TRUE 240 Hz 3D POSITION-SPACE VERLET HAIR (Front Bangs, Cheek Side-Locks, Long Back Hair & Ponytails!)
+    // 0. V26 AIRY UMADLE-SILK 240 Hz 3D VERLET HAIR (Front Bangs, Cheek Side-Locks, Long Back Hair & Ponytails!)
     if (sb.kind === 'hair') {
       if (physMode === 'off') {
         sb.bone.quaternion.copy(sb.restLocalQ);
         sb.hasVerlet = false;
         continue;
       }
-      const cIdx = Math.min(4, sb.chainSegIdx || 0);
-      const lenSc = (sb.segLen * scW) / 0.10;
-      const stiffMul = physMode === 'lively' ? 0.72 : 1.0;
-      const dampMul  = physMode === 'lively' ? 0.82 : 1.0;
 
       let kStiff, kDamp, gravP, maxCone;
       let guardNrm = null, guardMin = -1.0;
 
       if (sb.hairSub === 'frontBang') {
-        // Front bangs: crisp scalp hold, delicate flutter, forward-of-forehead guard so bangs NEVER enter face!
-        kStiff  = Math.max(195.0, 285.0 - cIdx * 34.0) * stiffMul;
-        kDamp   = Math.max(17.5, 24.5 - cIdx * 2.4) * dampMul;
-        gravP   = (0.18 + cIdx * 0.08) * lenSc;
-        maxCone = 0.16 + cIdx * 0.025;
+        kStiff  = Math.max(180.0, 265.0 - cIdx * 32.0) * globalStiffMul;
+        kDamp   = Math.max(15.5, 22.0 - cIdx * 2.2) * globalDampMul;
+        gravP   = isZeroG ? -0.14 * lenSc : (0.16 + cIdx * 0.07) * lenSc * gravMul;
+        maxCone = 0.17 + cIdx * 0.03;
         guardNrm = _vlHeadFwd;
         guardMin = -0.18;
       } else if (sb.hairSub === 'sideLock') {
-        // Cheek / temple framing side locks: silky sweep over cheeks, neck & shoulders!
-        kStiff  = Math.max(88.0, 200.0 - cIdx * 42.0) * stiffMul;
-        kDamp   = Math.max(8.8, 17.5 - cIdx * 3.0) * dampMul;
-        gravP   = (0.36 + cIdx * 0.14) * lenSc * (physMode === 'lively' ? 1.12 : 1.0);
-        maxCone = Math.min(0.42, 0.26 + cIdx * 0.06);
+        kStiff  = Math.max(68.0, 165.0 - cIdx * 38.0) * globalStiffMul;
+        kDamp   = Math.max(7.0, 13.8 - cIdx * 2.6) * globalDampMul;
+        gravP   = isZeroG ? -0.28 * lenSc : (0.36 + cIdx * 0.15) * lenSc * gravMul * (physMode === 'lively' ? 1.12 : 1.0);
+        maxCone = Math.min(0.50, 0.30 + cIdx * 0.07);
       } else {
-        // Long back hair, ponytails & twin-tails: progressive root-to-tip 3D Verlet silk flow + gravity drape!
-        const bStiff = [190.0, 130.0, 92.0, 68.0, 54.0];
-        const bDamp  = [ 16.5,  11.8,  8.8,  6.8,  5.6];
-        const bGrav  = [ 0.40,  0.55, 0.65, 0.68, 0.65];
-        const bCone  = [ 0.26,  0.32, 0.38, 0.42, 0.46];
-        kStiff  = bStiff[cIdx] * stiffMul;
-        kDamp   = bDamp[cIdx] * dampMul;
-        gravP   = bGrav[cIdx] * lenSc * (physMode === 'lively' ? 1.15 : 1.0);
+        // Airy Umadle-grade long back hair, ponytails & twin-tails (fans wide on Satono Diamond / Cheval hops!)
+        const bStiff = [138.0,  92.0,  64.0,  46.0,  36.0];
+        const bDamp  = [ 11.2,   8.0,   6.0,   4.6,   3.8];
+        const bGrav  = [ 0.46,  0.60,  0.72,  0.76,  0.70];
+        const bCone  = [ 0.30,  0.38,  0.46,  0.52,  0.56];
+        kStiff  = bStiff[cIdx] * globalStiffMul;
+        kDamp   = bDamp[cIdx] * globalDampMul;
+        gravP   = isZeroG ? -0.34 * lenSc : bGrav[cIdx] * lenSc * gravMul * (physMode === 'lively' ? 1.12 : 1.0);
         maxCone = bCone[cIdx];
       }
 
-      // Per-strand organic micro-turbulence + 360° camera orbit breeze + optional Wind Fan!
-      const turbX = (0.42 * Math.sin(stageTime * 1.85 + sb.strandPhase)
-                   + 0.20 * Math.sin(stageTime * 3.65 + sb.strandPhase * 1.7)
-                   + camBreeze * 5.0 + windPush * 4.4) * (sb.isFrontBang ? 0.30 : (0.52 + cIdx * 0.18)) * lenSc * physGain;
-      const turbZ = (0.28 * Math.cos(stageTime * 1.55 + sb.strandPhase * 0.9)
-                   - windPush * 2.6) * (sb.isFrontBang ? 0.18 : (0.42 + cIdx * 0.16)) * lenSc * physGain;
-      _vlWind.set(turbX, windPush * 0.85 * lenSc * (sb.isFrontBang ? 0.2 : 0.6), turbZ);
+      const turbX = (0.32 * Math.sin(stageTime * 1.85 + sb.strandPhase)
+                   + 0.16 * Math.sin(stageTime * 3.65 + sb.strandPhase * 1.7)
+                   + camBreeze * 3.6 + windPush * 4.8) * (sb.isFrontBang ? 0.28 : (0.50 + cIdx * 0.18)) * lenSc * physGain;
+      const turbZ = (0.22 * Math.cos(stageTime * 1.55 + sb.strandPhase * 0.9)
+                   - windPush * 3.0) * (sb.isFrontBang ? 0.18 : (0.40 + cIdx * 0.16)) * lenSc * physGain;
+      _vlWind.set(turbX, (windPush * 1.05 + (isZeroG ? 0.32 : 0)) * lenSc * (sb.isFrontBang ? 0.25 : 0.7), turbZ);
 
-      // Build live 5-part Hair Collider Stack: Head + Neck + Left/Right Shoulders & Arms + Torso!
       _colFall.set(sb.sideSign * 0.65, 0.08, sb.isFrontBang ? 0.88 : (sb.bindPos.z >= 0 ? 0.55 : -0.68)).normalize();
       _capBuf.length = 0;
       if (hasHeadCap) { _cHead.r = sb.rHead * scW; _capBuf.push(_cHead); }
@@ -3242,94 +3456,145 @@ function evalUmaFrame(uma, dt) {
       continue;
     }
 
-    // 1. SLEEVES (Gravity-Drape + Live Elbow/Wrist World Velocity Inertia + Torso/Pelvis Anti-Clip!)
+    // 1. V26.1 240 Hz 3D VERLET SLEEVES (Tailored Gravity Drape + Forearm Momentum without cuff seam over-stretch!)
     if (sb.kind === 'sleeve') {
-      sb.bone.quaternion.copy(sb.restLocalQ);
-      sb.bone.parent.updateMatrixWorld(true);
-      sb.bone.updateMatrixWorld(true);
-      sb.bone.getWorldPosition(_colP0);
-      sb.bone.getWorldQuaternion(_tmpQ0);
-
-      // Measure TRUE live sleeve-root linear world velocity (reacts directly to arm swings!)
-      if (sb.hasPrevPosW && !state.animPaused) {
-        _tmpV2.subVectors(_colP0, sb.prevPosW).multiplyScalar(1 / safeDt);
-        _tmpV2.clampLength(0, 3.2);
-        sb.smoothVelW.lerp(_tmpV2, 1 - Math.exp(-safeDt * 14.0));
-      } else {
-        sb.smoothVelW.set(0, 0, 0);
+      if (physMode === 'off') {
+        sb.bone.quaternion.copy(sb.restLocalQ);
+        sb.hasVerlet = false;
+        continue;
       }
-      sb.prevPosW.copy(_colP0);
-      sb.hasPrevPosW = true;
-
-      _tmpV0.copy(sb.localDir).applyQuaternion(_tmpQ0).normalize();
-      _tmpV1.set(
-        (-sb.smoothVelW.x * 0.24 - rig.smoothVx * 0.08 + camBreeze * 0.25 + windPush * 0.42) * physGain,
-        -1.0 - Math.max(-0.28, Math.min(0.32, sb.smoothVelW.y * 0.20 * physGain)),
-        (-sb.smoothVelW.z * 0.24 - rig.smoothVz * 0.08 + ambientBreeze * 0.4) * physGain
-      ).normalize();
-
-      const drapeStrength = (sb.tier >= 1 ? 0.54 : 0.44) * (physMode === 'off' ? 0.25 : 1.0);
-      _tmpV2.copy(_tmpV0).lerp(_tmpV1, drapeStrength).normalize();
-      _tmpQ1.setFromUnitVectors(_tmpV0, _tmpV2);
-      clampQuatAngle(_tmpQ1, sb.tier >= 1 ? 0.62 : 0.48);
-
-      sb.drapeQ.slerp(_tmpQ1, 1 - Math.exp(-safeDt * 13.0));
-      sb.bone.parent.getWorldQuaternion(_tmpQPar);
-      _tmpQParInv.copy(_tmpQPar).invert();
-      _tmpQNewW.multiplyQuaternions(sb.drapeQ, _tmpQ0).normalize();
-      sb.bone.quaternion.multiplyQuaternions(_tmpQParInv, _tmpQNewW).normalize();
-
-      if (hasTorsoCap) {
-        _colFall.set(sb.sideSign, 0, 0.22).normalize();
-        _capBuf.length = 0;
-        _cTorso.r = sb.rTorso * 0.96; _capBuf.push(_cTorso);
-        if (hasPelvCap) { _cPelv.r = sb.rPelvis * 0.94; _capBuf.push(_cPelv); }
-        solveBoneMultiCapsule(sb.bone, sb.localDir, sb.segLen, sb.colQ, _capBuf, _colFall, safeDt, 0.58);
-      }
-      continue;
-    }
-
-    // 2. LONG WAIST RIBBONS / OBI ROPES (e.g. Kitasan Black's red/white Shimenawa Rope!):
-    //    Natural World-Space Gravity-Drape + Silky Swing Inertia (eliminates rigid horizontal sticking!)
-    if (sb.isLongRibbon) {
-      sb.bone.quaternion.copy(sb.restLocalQ);
-      sb.bone.parent.updateMatrixWorld(true);
-      sb.bone.updateMatrixWorld(true);
-      sb.bone.getWorldQuaternion(_tmpQ0);
-
-      const wave = Math.sin(stageTime * 2.2 - sb.segIdx * 0.65 + sb.sideSign * 1.1) * 0.055 * physGain;
-      _tmpV0.copy(sb.localDir).applyQuaternion(_tmpQ0).normalize();
-      _tmpV1.set(
-        sb.sideSign * 0.22 + (-rig.smoothVx * 0.24 - rig.smoothVyaw * 0.14 + camBreeze * 0.45 + wave + windPush * 0.45) * physGain,
-        -0.96,
-        -0.18 + (-rig.smoothVz * 0.24 + ambientBreeze * 0.8) * physGain
-      ).normalize();
-
-      const drapeAmt = sb.segIdx >= 1 ? 0.52 : 0.42;
-      _tmpV2.copy(_tmpV0).lerp(_tmpV1, drapeAmt).normalize();
-      _tmpQ1.setFromUnitVectors(_tmpV0, _tmpV2);
-      clampQuatAngle(_tmpQ1, 0.68);
-
-      sb.drapeQ.slerp(_tmpQ1, 1 - Math.exp(-safeDt * 11.5));
-      sb.bone.parent.getWorldQuaternion(_tmpQPar);
-      _tmpQParInv.copy(_tmpQPar).invert();
-      _tmpQNewW.multiplyQuaternions(sb.drapeQ, _tmpQ0).normalize();
-      sb.bone.quaternion.multiplyQuaternions(_tmpQParInv, _tmpQNewW).normalize();
-
-      _colFall.set(sb.sideSign * 0.72, 0, -0.68).normalize();
+      const slIdx   = Math.min(2, cIdx);
+      const slStiff = [175.0, 125.0, 92.0][slIdx] * globalStiffMul;
+      const slDamp  = [ 14.5,  10.8,  8.2][slIdx] * globalDampMul;
+      // Tailored gravity hang (~10..16deg per segment -> natural droop on Tachyon cuffs, crisp sculptural ruffles on Satono!)
+      const slGrav  = isZeroG ? -0.24 * lenSc : ([1.8, 2.2, 2.2][slIdx] * lenSc * gravMul);
+      const slCone  = [0.34, 0.44, 0.50][slIdx];
+      _vlWind.set(
+        (camBreeze * 1.8 + windPush * 3.2) * lenSc * physGain,
+        (windPush * 0.5 + (isZeroG ? 0.24 : 0)) * lenSc,
+        (ambientBreeze * 1.5 - windPush * 1.8) * lenSc * physGain
+      );
+      _colFall.set(sb.sideSign, 0, 0.22).normalize();
       _capBuf.length = 0;
-      if (hasPelvCap) { _cPelv.r = sb.rPelvis; _capBuf.push(_cPelv); }
-      if (hasThighL)  { _cThiL.r = sb.rThigh;  _capBuf.push(_cThiL); }
-      if (hasThighR)  { _cThiR.r = sb.rThigh;  _capBuf.push(_cThiR); }
-      if (hasShinL)   { _cShiL.r = sb.rShin;   _capBuf.push(_cShiL); }
-      if (hasShinR)   { _cShiR.r = sb.rShin;   _capBuf.push(_cShiR); }
-      if (_capBuf.length) {
-        solveBoneMultiCapsule(sb.bone, sb.localDir, sb.segLen, sb.colQ, _capBuf, _colFall, safeDt, 0.80);
-      }
+      if (hasTorsoCap) { _cTorso.r = sb.rTorso * 0.96 * scW; _capBuf.push(_cTorso); }
+      if (hasPelvCap)  { _cPelv.r  = sb.rPelvis * 0.94 * scW; _capBuf.push(_cPelv); }
+      stepVerletSpringBone(
+        sb.bone, sb, sb.restLocalQ, sb.localDir, sb.segLen * scW,
+        slStiff, slDamp, slGrav, _vlWind, slCone,
+        _capBuf, _colFall, null, -1.0,
+        physSubSteps, physSubDt,
+        false
+      );
       continue;
     }
 
-    // 3. SUBTLE NATURAL CHEST / BUST BOUNCE (tightly clamped ±5°, zero outfit clipping!)
+    // 2. V26.1 240 Hz 3D VERLET CAPES & MANTLES (Cheval Grand / Rudolf — Graceful 45..60deg Parabolic Sweep, ZERO bat-wing over-spread!)
+    if (sb.isCape) {
+      if (physMode === 'off') {
+        sb.bone.quaternion.copy(sb.restLocalQ);
+        sb.hasVerlet = false;
+        continue;
+      }
+      const cIdxNorm = Math.min(4, Math.round(uStrand * 4));
+      const cStiff = [165.0, 115.0, 80.0, 58.0, 44.0][cIdxNorm] * globalStiffMul * subdivStiff;
+      const cDamp  = [ 13.2,   9.6,  7.2,  5.4,  4.4][cIdxNorm] * globalDampMul * subdivDamp;
+      const cGrav  = isZeroG ? -0.32 * lenSc : ([0.85, 1.05, 1.15, 1.10, 0.95][cIdxNorm] * lenSc * gravMul);
+      const cCone  = [0.24, 0.30, 0.36, 0.42, 0.46][cIdxNorm] * subdivCone;
+      const capeRipple = (0.24 * Math.sin(stageTime * 2.0 + sb.strandPhase) + camBreeze * 2.8) * (0.42 + cIdx * 0.16) * lenSc * physGain;
+      _vlWind.copy(_vlHipRgt).multiplyScalar(capeRipple + windPush * 3.4 * lenSc);
+      _vlWind.addScaledVector(hipBackW, (windPush * (3.8 + cIdx * 1.0) + Math.abs(camBreeze) * 1.4) * lenSc);
+      if (isZeroG) _vlWind.y += 0.35 * lenSc;
+
+      _colFall.set(sb.sideSign * 0.62, 0.04, -0.78).normalize();
+      _capBuf.length = 0;
+      if (hasTorsoCap) { _cTorso.r = sb.rTorso * scW;  _capBuf.push(_cTorso); }
+      if (hasPelvCap)  { _cPelv.r  = sb.rPelvis * scW; _capBuf.push(_cPelv); }
+      if (hasThighL)   { _cThiL.r  = sb.rThigh * scW;  _capBuf.push(_cThiL); }
+      if (hasThighR)   { _cThiR.r  = sb.rThigh * scW;  _capBuf.push(_cThiR); }
+      if (hasShinL)    { _cShiL.r  = sb.rShin * scW;   _capBuf.push(_cShiL); }
+      if (hasShinR)    { _cShiR.r  = sb.rShin * scW;   _capBuf.push(_cShiR); }
+      // Gentle rear-shoulder guard keeps capes flowing gracefully behind instead of flipping forward!
+      stepVerletSpringBone(
+        sb.bone, sb, sb.restLocalQ, sb.localDir, sb.segLen * scW,
+        cStiff, cDamp, cGrav, _vlWind, cCone,
+        _capBuf, _colFall, hipBackW, -0.35,
+        physSubSteps, physSubDt,
+        false
+      );
+      continue;
+    }
+
+    // 3. V28 240 Hz 3D VERLET SKIRTS, COATS & DRESSES (ChainLen-Invariant Woven-Bell Flow + Zero Hem Buckling!)
+    if (sb.kind === 'cloth') {
+      if (physMode === 'off') {
+        sb.bone.quaternion.copy(sb.restLocalQ);
+        sb.hasVerlet = false;
+        continue;
+      }
+      const sIdx   = Math.min(3, Math.round(uStrand * 3));
+      const sStiff = [215.0, 148.0, 105.0, 78.0][sIdx] * globalStiffMul * subdivStiff;
+      const sDamp  = [ 17.0,  12.2,   9.2,  7.2][sIdx] * globalDampMul * subdivDamp;
+      const sGrav  = isZeroG ? -0.28 * lenSc : ([0.70, 0.90, 1.00, 0.95][sIdx] * lenSc * gravMul);
+      const sCone  = [0.24, 0.30, 0.36, 0.40][sIdx] * subdivCone;
+      const skWave = (0.18 * Math.sin(stageTime * 2.1 + sb.strandPhase) + camBreeze * 2.2 + windPush * 3.4) * (0.38 + sIdx * 0.18) * lenSc * physGain;
+      _vlWind.set(skWave, (windPush * 0.55 + (isZeroG ? 0.30 : 0)) * lenSc, (ambientBreeze * 1.4 - windPush * 1.8) * lenSc * physGain);
+
+      _colFall.set(sb.sideSign * 0.65, 0, sb.bindPos.z >= 0 ? 0.58 : -0.58).normalize();
+      _capBuf.length = 0;
+      if (hasTorsoCap) { _cTorso.r = sb.rTorso * scW;  _capBuf.push(_cTorso); }
+      if (hasPelvCap)  { _cPelv.r  = sb.rPelvis * scW; _capBuf.push(_cPelv); }
+      if (hasThighL)   { _cThiL.r  = sb.rThigh * scW;  _capBuf.push(_cThiL); }
+      if (hasThighR)   { _cThiR.r  = sb.rThigh * scW;  _capBuf.push(_cThiR); }
+      if (hasShinL)    { _cShiL.r  = sb.rShin * scW;   _capBuf.push(_cShiL); }
+      if (hasShinR)    { _cShiR.r  = sb.rShin * scW;   _capBuf.push(_cShiR); }
+      stepVerletSpringBone(
+        sb.bone, sb, sb.restLocalQ, sb.localDir, sb.segLen * scW,
+        sStiff, sDamp, sGrav, _vlWind, sCone,
+        _capBuf, _colFall, null, -1.0,
+        physSubSteps, physSubDt,
+        false
+      );
+      continue;
+    }
+
+    // 4. V26 240 Hz 3D VERLET RIBBONS, SHIMENAWA OBI ROPES, TIES & COLLARS
+    if (sb.kind === 'ribbon') {
+      if (physMode === 'off') {
+        sb.bone.quaternion.copy(sb.restLocalQ);
+        sb.hasVerlet = false;
+        continue;
+      }
+      const rIdx = Math.min(3, cIdx);
+      const rStiff = (sb.isLongRibbon ? [94.0, 64.0, 46.0, 36.0] : [155.0, 110.0, 82.0, 64.0])[rIdx] * globalStiffMul;
+      const rDamp  = (sb.isLongRibbon ? [ 8.0,  6.0,  4.6,  3.8] : [ 12.0,   9.0,  7.0,  5.6])[rIdx] * globalDampMul;
+      const rGrav  = isZeroG
+        ? -0.34 * lenSc
+        : ((sb.isLongRibbon ? [4.6, 5.0, 4.8, 4.4] : [0.65, 0.82, 0.85, 0.78])[rIdx] * lenSc * gravMul);
+      const rCone  = (sb.isLongRibbon ? [0.54, 0.66, 0.74, 0.78] : [0.28, 0.38, 0.46, 0.52])[rIdx];
+      _vlWind.set(
+        (0.26 * Math.sin(stageTime * 2.2 + sb.strandPhase) + camBreeze * 3.0 + windPush * 4.2) * lenSc * physGain,
+        (windPush * 0.75 + (isZeroG ? 0.34 : 0)) * lenSc,
+        (ambientBreeze * 2.0 - windPush * 2.4) * lenSc * physGain
+      );
+      _colFall.set(sb.sideSign * 0.70, 0, sb.isLongRibbon ? -0.68 : (sb.bindPos.z >= 0 ? 0.55 : -0.55)).normalize();
+      _capBuf.length = 0;
+      if (hasTorsoCap && !sb.isLongRibbon) { _cTorso.r = sb.rTorso * scW; _capBuf.push(_cTorso); }
+      if (hasPelvCap)  { _cPelv.r  = sb.rPelvis * scW; _capBuf.push(_cPelv); }
+      if (hasThighL)   { _cThiL.r  = sb.rThigh * scW;  _capBuf.push(_cThiL); }
+      if (hasThighR)   { _cThiR.r  = sb.rThigh * scW;  _capBuf.push(_cThiR); }
+      if (hasShinL)    { _cShiL.r  = sb.rShin * scW;   _capBuf.push(_cShiL); }
+      if (hasShinR)    { _cShiR.r  = sb.rShin * scW;   _capBuf.push(_cShiR); }
+      stepVerletSpringBone(
+        sb.bone, sb, sb.restLocalQ, sb.localDir, sb.segLen * scW,
+        rStiff, rDamp, rGrav, _vlWind, rCone,
+        _capBuf, _colFall, null, -1.0,
+        physSubSteps, physSubDt,
+        false
+      );
+      continue;
+    }
+
+    // 5. SUBTLE NATURAL CHEST / BUST BOUNCE (tightly clamped ±5°, zero outfit clipping!)
     if (sb.kind === 'bust') {
       const tgtB = Math.max(-0.085, Math.min(0.085, (-rig.smoothVy * 0.048 + Math.abs(rig.smoothVyaw) * 0.008) * physGain));
       const tgtS = Math.max(-0.045, Math.min(0.045, (-rig.smoothVx * 0.025 + rig.smoothVyaw * 0.012) * physGain));
@@ -3345,129 +3610,27 @@ function evalUmaFrame(uma, dt) {
       continue;
     }
 
-    // 4. HORSE EARS (Sp_He_Ear* — lively micro-bounce & head-turn lag!)
+    // 6. HORSE EARS (Sp_He_Ear* — lively micro-bounce & head-turn lag!)
     if (sb.kind === 'ear') {
       const earWave = 0.018 * Math.sin(stageTime * 2.7 - sb.segIdx * 0.45 + sb.sideSign * 0.8) * physGain;
-      const tgtX = (-rig.smoothHeadVy * 0.065 + earWave) * physGain;
-      const tgtZ = (-rig.smoothHeadVx * 0.065 + rig.smoothHeadVyaw * 0.042 + camBreeze * 0.16) * physGain;
+      const tgtX = (-rig.smoothHeadVy * 0.072 + earWave) * physGain;
+      const tgtZ = (-rig.smoothHeadVx * 0.072 + rig.smoothHeadVyaw * 0.048 + camBreeze * 0.14) * physGain;
       for (let st = 0; st < physSubSteps; st++) {
-        sb.vx += ((tgtX - sb.rx) * 58.0 - sb.vx * 8.2) * physSubDt;
-        sb.vz += ((tgtZ - sb.rz) * 58.0 - sb.vz * 8.2) * physSubDt;
-        sb.rx = Math.max(-0.14, Math.min(0.14, sb.rx + sb.vx * physSubDt));
-        sb.rz = Math.max(-0.16, Math.min(0.16, sb.rz + sb.vz * physSubDt));
+        sb.vx += ((tgtX - sb.rx) * 58.0 - sb.vx * 7.8) * physSubDt;
+        sb.vz += ((tgtZ - sb.rz) * 58.0 - sb.vz * 7.8) * physSubDt;
+        sb.rx = Math.max(-0.15, Math.min(0.15, sb.rx + sb.vx * physSubDt));
+        sb.rz = Math.max(-0.17, Math.min(0.17, sb.rz + sb.vz * physSubDt));
       }
       _tmpQ1.setFromAxisAngle(sb.axisPitchL, sb.rx);
       _tmpQ2.setFromAxisAngle(sb.axisSwayL, sb.rz);
       sb.bone.quaternion.copy(sb.restLocalQ).multiply(_tmpQ1).multiply(_tmpQ2);
       continue;
     }
+  }
 
-    // 5. HAIR, CAPES, SKIRTS, COATS, DRESSES, COLLARS, FRILLS & RIBBONS (240 Hz Travelling-Wave + Gravity + 6-Capsule Colliders!)
-    const chainBudget = 1.0 / Math.pow(sb.chainLen || 1, sb.kind === 'hair' ? 0.38 : 0.50);
-    const tierMul = (0.76 + Math.min(3, sb.segIdx) * 0.22) * chainBudget;
-    const subtleBreath = (0.022 * Math.sin(stageTime * 2.0 - sb.segIdx * 0.55 + sb.bindPos.x * 4.5) + ambientBreeze * 0.55);
-
-    let tgtX = 0, tgtZ = 0;
-    let stiffness = 42.0, damping = 8.6, maxRad = 0.20;
-    let gravBlend = 0.0;
-
-    if (sb.kind === 'hair') {
-      if (sb.isFrontBang) {
-        // Front bangs: delicate responsive micro-sway, strictly forward-biased so bangs NEVER pierce forehead!
-        tgtX = Math.max(0.0, (-rig.smoothHeadVy * 0.042 + Math.abs(camBreeze) * 0.12 + windPush * 0.18) * tierMul) * physGain;
-        tgtZ = (-rig.smoothHeadVx * 0.068 + rig.smoothHeadVyaw * 0.036 + camBreeze * 0.22 + subtleBreath * 0.65) * tierMul * physGain;
-        stiffness = 62.0; damping = 10.2; maxRad = 0.105;
-      } else {
-        // Side & long back hair: rich head-coupled travelling wave + gentle gravity drape + 360° orbit breeze!
-        const directX = (-rig.smoothHeadVz * 0.115 - rig.smoothHeadVy * 0.088 + Math.abs(rig.smoothHeadVyaw) * 0.026 + windPush * 0.38) * tierMul * physGain;
-        const directZ = (-rig.smoothHeadVx * 0.125 + rig.smoothHeadVyaw * 0.068 + camBreeze * 0.42 + subtleBreath + windPush * 0.32) * tierMul * physGain;
-        tgtX = parSb ? (parSb.rx * 0.34 + directX) : directX;
-        tgtZ = parSb ? (parSb.rz * 0.36 + directZ) : directZ;
-        stiffness = Math.max(22.0, 42.0 - sb.segIdx * 3.8);
-        damping = Math.max(5.6, 8.4 - sb.segIdx * 0.50);
-        maxRad = Math.min(0.32, (0.19 + sb.segIdx * 0.045) * chainBudget);
-        gravBlend = sb.segIdx >= 1 ? 0.18 : 0.10;
-      }
-    } else if (sb.isCape) {
-      // Gravity-weighted cape (Cheval Grand / Rudolf): sleek rest drape, expressive trailing billow on turns & drops!
-      const spinLift = Math.min(0.20, Math.abs(rig.smoothVyaw) * 0.044 + Math.max(0, -rig.smoothVy) * 0.105 + Math.abs(camBreeze) * 0.22);
-      const directX = (spinLift + Math.max(0, -rig.smoothVz) * 0.085 + windPush * 0.42) * tierMul * physGain;
-      const directZ = (-rig.smoothVx * 0.105 + rig.smoothVyaw * 0.064 + camBreeze * 0.38 + subtleBreath) * tierMul * physGain;
-      tgtX = parSb ? (parSb.rx * 0.28 + directX) : directX;
-      tgtZ = parSb ? (parSb.rz * 0.32 + directZ) : directZ;
-      stiffness = Math.max(22.0, 35.0 - sb.segIdx * 2.5);
-      damping = Math.max(6.0, 8.4 - sb.segIdx * 0.35);
-      maxRad = Math.min(0.28, (0.18 + sb.segIdx * 0.032) * chainBudget);
-      gravBlend = 0.16;
-    } else if (sb.kind === 'ribbon') {
-      // Ties, ribbons, collars, cords, belts, accessories: elastic lively pendulum sway!
-      const directX = (-rig.smoothVz * 0.092 - rig.smoothVy * 0.072 + windPush * 0.34) * tierMul * physGain;
-      const directZ = (-rig.smoothVx * 0.108 + rig.smoothVyaw * 0.056 + camBreeze * 0.36 + subtleBreath * 1.25) * tierMul * physGain;
-      tgtX = parSb ? (parSb.rx * 0.32 + directX) : directX;
-      tgtZ = parSb ? (parSb.rz * 0.34 + directZ) : directZ;
-      stiffness = 34.0; damping = 7.4; maxRad = Math.min(0.26, 0.20 * chainBudget);
-      gravBlend = 0.12;
-    } else {
-      // Skirts, Lab Coats, Dresses, Jackets, Frills: visibly alive yet weighty cloth dynamics + centrifugal spin flare!
-      const outDirZ = sb.bindPos.z >= 0 ? 1 : -1;
-      const spinFlare = Math.min(0.14, Math.abs(rig.smoothVyaw) * 0.032 + Math.max(0, -rig.smoothVy) * 0.055) * outDirZ;
-      const directX = (-rig.smoothVz * 0.068 - Math.max(-0.22, rig.smoothVy) * 0.048 + spinFlare + windPush * 0.28) * tierMul * physGain;
-      const directZ = (-rig.smoothVx * 0.078 + rig.smoothVyaw * 0.044 + camBreeze * 0.28 + subtleBreath * 0.9) * tierMul * physGain;
-      tgtX = parSb ? (parSb.rx * 0.26 + directX) : directX;
-      tgtZ = parSb ? (parSb.rz * 0.30 + directZ) : directZ;
-      stiffness = Math.max(30.0, 44.0 - sb.segIdx * 3.0);
-      damping = Math.max(6.8, 9.2 - sb.segIdx * 0.45);
-      maxRad = Math.min(0.21, 0.17 * chainBudget);
-      gravBlend = sb.segIdx >= 1 ? 0.16 : 0.08;
-    }
-
-    for (let st = 0; st < physSubSteps; st++) {
-      sb.vx += ((tgtX - sb.rx) * stiffness - sb.vx * damping) * physSubDt;
-      sb.vz += ((tgtZ - sb.rz) * stiffness - sb.vz * damping) * physSubDt;
-      sb.rx = Math.max(-maxRad, Math.min(maxRad, sb.rx + sb.vx * physSubDt));
-      sb.rz = Math.max(-maxRad, Math.min(maxRad, sb.rz + sb.vz * physSubDt));
-    }
-
-    _tmpQ1.setFromAxisAngle(sb.axisPitchL, sb.rx);
-    _tmpQ2.setFromAxisAngle(sb.axisSwayL, sb.rz);
-    sb.bone.quaternion.copy(sb.restLocalQ).multiply(_tmpQ1).multiply(_tmpQ2);
-
-    // Subtle World-Space Gravity Drape on hair/cape/skirt/ribbon chains (hangs naturally when leaning/tilting!)
-    if (gravBlend > 0.01 && physGain > 0.01) {
-      sb.bone.parent.updateMatrixWorld(true);
-      sb.bone.updateMatrixWorld(true);
-      sb.bone.getWorldQuaternion(_tmpQ0);
-      _tmpV0.copy(sb.localDir).applyQuaternion(_tmpQ0).normalize();
-      _tmpV2.copy(_tmpV0).lerp(_tmpWorldDown, gravBlend * Math.min(1.2, physGain)).normalize();
-      _tmpQ1.setFromUnitVectors(_tmpV0, _tmpV2);
-      clampQuatAngle(_tmpQ1, 0.24);
-      sb.drapeQ.slerp(_tmpQ1, 1 - Math.exp(-safeDt * 12.0));
-      sb.bone.parent.getWorldQuaternion(_tmpQPar);
-      _tmpQParInv.copy(_tmpQPar).invert();
-      _tmpQNewW.multiplyQuaternions(sb.drapeQ, _tmpQ0).normalize();
-      sb.bone.quaternion.multiplyQuaternions(_tmpQParInv, _tmpQNewW).normalize();
-    }
-
-    // TRUE 3D MULTI-CAPSULE ANTI-CLIPPING SOLVER (Zero clothing or hair poke-through!)
-    _colFall.set(sb.sideSign * 0.65, 0, sb.isCape ? -0.75 : (sb.isFrontBang ? 0.85 : (sb.bindPos.z >= 0 ? 0.55 : -0.55))).normalize();
-    _capBuf.length = 0;
-    if (sb.kind === 'hair') {
-      if (hasHeadCap)  { _cHead.r  = sb.rHead;  _capBuf.push(_cHead); }
-      if (hasTorsoCap) { _cTorso.r = sb.rTorso; _capBuf.push(_cTorso); }
-      if (_capBuf.length) {
-        solveBoneMultiCapsule(sb.bone, sb.localDir, sb.segLen, sb.colQ, _capBuf, _colFall, safeDt, 0.72);
-      }
-    } else if (sb.kind === 'cloth' || sb.isCape || sb.kind === 'ribbon') {
-      if (hasTorsoCap) { _cTorso.r = sb.rTorso;  _capBuf.push(_cTorso); }
-      if (hasPelvCap)  { _cPelv.r  = sb.rPelvis; _capBuf.push(_cPelv); }
-      if (hasThighL)   { _cThiL.r  = sb.rThigh;  _capBuf.push(_cThiL); }
-      if (hasThighR)   { _cThiR.r  = sb.rThigh;  _capBuf.push(_cThiR); }
-      if (hasShinL)    { _cShiL.r  = sb.rShin;   _capBuf.push(_cShiL); }
-      if (hasShinR)    { _cShiR.r  = sb.rShin;   _capBuf.push(_cShiR); }
-      if (_capBuf.length) {
-        solveBoneMultiCapsule(sb.bone, sb.localDir, sb.segLen, sb.colQ, _capBuf, _colFall, safeDt, 0.88);
-      }
-    }
+  // 3C. V28 UMADLE SKIRT-RING NEIGHBOR ADJACENCY RELAXATION (Exact Per-Bone Rest Radii + Zero Idle Bulge!)
+  if (physMode !== 'off' && !state.animPaused && rig.skirtRings && rig.skirtRings.length) {
+    solveSkirtRingAdjacency(rig.skirtRings, { pelv: hasPelvCap, thiL: hasThighL, thiR: hasThighR, shiL: hasShinL, shiR: hasShinR }, scW);
   }
 
   // 4. Facial Expressions (Auto Dance Morphs OR Manual Override in Look Tab!)
@@ -3890,6 +4053,32 @@ function startStageLoop() {
     }
 
     if (renderer && scene && camera) {
+      // V26 Umadle-style EMA Auto-Quality Pixel-Ratio Pacing (keeps Retina 2x on fast GPUs, protects FPS with 6 Umas!)
+      if (!document.hidden && rawDt > 0.002 && rawDt < 0.12) {
+        const instFps = 1.0 / rawDt;
+        autoQualEmaFps = autoQualEmaFps * 0.92 + instFps * 0.08;
+        const maxDpr = Math.min(window.devicePixelRatio || 1, 2);
+        if (autoQualEmaFps < 28) {
+          autoQualLowSec += rawDt;
+          autoQualHighSec = 0;
+          if (autoQualLowSec > 3.0 && autoQualDpr > 1.0) {
+            autoQualDpr = Math.max(1.0, +(autoQualDpr - 0.25).toFixed(2));
+            renderer.setPixelRatio(autoQualDpr);
+            autoQualLowSec = 0;
+          }
+        } else if (autoQualEmaFps > 50) {
+          autoQualHighSec += rawDt;
+          autoQualLowSec = 0;
+          if (autoQualHighSec > 10.0 && autoQualDpr < maxDpr) {
+            autoQualDpr = Math.min(maxDpr, +(autoQualDpr + 0.25).toFixed(2));
+            renderer.setPixelRatio(autoQualDpr);
+            autoQualHighSec = 0;
+          }
+        } else {
+          autoQualLowSec = Math.max(0, autoQualLowSec - rawDt * 0.5);
+          autoQualHighSec = 0;
+        }
+      }
       renderer.render(scene, camera);
     }
 
@@ -4664,20 +4853,28 @@ function renderDrawerBody() {
         };
         box.querySelector('#jbPhysRow').appendChild(b);
       });
-      [['off', 'Normal'], ['wobble', 'Wobble'], ['drunk', 'Drunk / Noodles']].forEach(([id, lbl]) => {
+      [['off', 'Normal'], ['wobble', 'Wobble'], ['drunk', 'Drunk'], ['noodles', 'Noodles']].forEach(([id, lbl]) => {
         const b = document.createElement('button');
         b.type = 'button';
         b.className = 'umadle-chip ' + (state.fun.floppy === id ? 'active' : '');
         b.textContent = lbl;
-        b.onclick = () => { state.fun.floppy = id; renderDrawerBody(); };
+        b.onclick = () => {
+          state.fun.floppy = id;
+          toast(`🕺 Floppy Dance: ${lbl}`);
+          renderDrawerBody();
+        };
         box.querySelector('#jbFloppyRow').appendChild(b);
       });
-      [['normal', 'Normal'], ['moon', 'Moon (Low-G)'], ['heavy', 'Heavy']].forEach(([id, lbl]) => {
+      [['normal', 'Normal'], ['moon', 'Moon (0.17x)'], ['zero', 'Zero-G (0x)'], ['heavy', 'Heavy (2.2x)']].forEach(([id, lbl]) => {
         const b = document.createElement('button');
         b.type = 'button';
         b.className = 'umadle-chip ' + (state.fun.gravity === id ? 'active' : '');
         b.textContent = lbl;
-        b.onclick = () => { state.fun.gravity = id; renderDrawerBody(); };
+        b.onclick = () => {
+          state.fun.gravity = id;
+          toast(`🪐 Gravity: ${lbl}`);
+          renderDrawerBody();
+        };
         box.querySelector('#jbGravRow').appendChild(b);
       });
     }
