@@ -102,6 +102,12 @@ body.on-jukebox-page .music-widget {
 .umadle-viewport.bg-blue {
   background: #0047bb !important;
 }
+.umadle-viewport.bg-plaza {
+  background: linear-gradient(180deg, #93c5fd 0%, #fde68a 42%, #d97706 47%, #9a6b4c 52%, #7c5238 100%);
+}
+.umadle-viewport.bg-sunset {
+  background: linear-gradient(180deg, #4c1d95 0%, #be185d 34%, #fb923c 62%, #fcd34d 78%, #1e1b4b 100%);
+}
 .umadle-viewport.bg-custom {
   background-size: cover !important;
   background-position: center !important;
@@ -328,15 +334,35 @@ body.on-jukebox-page .music-widget {
   to { transform: rotate(360deg); }
 }
 
+.umadle-washi-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
 .umadle-washi-title {
   font-family: var(--font-display, 'Raleway', sans-serif);
   font-weight: 900;
-  font-size: 12.5px;
+  font-size: 12px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
   max-width: 155px;
   color: #1f1426;
+}
+.umadle-washi-prog {
+  width: 100%;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(31, 20, 38, 0.18);
+  overflow: hidden;
+}
+.umadle-washi-prog-fill {
+  height: 100%;
+  width: 0%;
+  background: #db2777;
+  border-radius: 999px;
+  transition: width 0.25s linear;
 }
 
 .umadle-washi-ctrls {

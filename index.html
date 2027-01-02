@@ -25,7 +25,7 @@
       }
     }
   </script>
-  <link rel="stylesheet" href="jukebox-stage.css?v=10" />
+  <link rel="stylesheet" href="jukebox-stage.css?v=14" />
   <style>
     :root {
       --uma-blue: #2a5dfa;
@@ -14328,10 +14328,13 @@ data-color="#e8b4d8"
               <span class="umadle-orbit-hint">🔄 Putar 360° (No Zoom) • 🎵 Tap Jukebox</span>
             </div>
 
-            <!-- BOTTOM-LEFT ICONIC PINK WASHI-TAPE MUSIC STRIP -->
+            <!-- BOTTOM-LEFT ICONIC PINK WASHI-TAPE MUSIC STRIP (WITH TIMELINE PROGRESS BAR) -->
             <div class="umadle-washi-player" id="jbWashiPlayer">
               <img class="umadle-washi-cover" id="jbWashiCover" src="1.png" alt="Cover" />
-              <span class="umadle-washi-title" id="jbWashiTitle">Mpoi (Classic Theme)</span>
+              <div class="umadle-washi-meta">
+                <span class="umadle-washi-title" id="jbWashiTitle">Mpoi (Classic Theme)</span>
+                <div class="umadle-washi-prog"><div class="umadle-washi-prog-fill" id="jbWashiProgFill"></div></div>
+              </div>
               <div class="umadle-washi-ctrls">
                 <button type="button" class="umadle-washi-btn" id="jbWashiPrev" title="Previous Song">⏮</button>
                 <button type="button" class="umadle-washi-btn" id="jbWashiPlay" title="Play / Pause">▶</button>
@@ -14340,18 +14343,41 @@ data-color="#e8b4d8"
               </div>
             </div>
 
-            <!-- BOTTOM-RIGHT QUICK DANCE SWITCHER -->
+            <!-- BOTTOM-RIGHT QUICK DANCE SWITCHER (19 REAL HUMAN MOCAP + CLASSICS!) -->
             <div class="umadle-quick-dance" id="jbQuickDanceBox">
               <span>💃</span>
               <select id="jbQuickDanceSelect" title="Pilih Dance Cepat">
                 <option value="standby">🧍 Standing Idle (Polos)</option>
-                <option value="StageShow">🎤 Stage Show</option>
-                <option value="ElectroShuffle">⚡ Electro Shuffle</option>
-                <option value="OrangeJustice">🔥 Orange Justice</option>
-                <option value="Manderville">👑 Manderville Dance</option>
-                <option value="Caramelldansen">🐰 Caramelldansen</option>
-                <option value="PeakJoy">💃 Peak Joy</option>
-                <option value="HolidayClub">🎄 Last Christmas Club</option>
+                <optgroup label="⚡ Real Human Mocap (Ultra-Fluid)">
+                  <option value="APT">🔥 APT. (Real Mocap)</option>
+                  <option value="GangnamStyle">🐴 Gangnam Style (Real Mocap)</option>
+                  <option value="ByeByeBye">💥 Bye Bye Bye (Real Mocap)</option>
+                  <option value="SmoothGroove">😎 Smooth R&amp;B Groove (Real Mocap)</option>
+                  <option value="SalsaDance">💃 Salsa Dancing (Real Mocap)</option>
+                  <option value="Attention">✨ Attention (Real Mocap)</option>
+                  <option value="Smoke">🔥 Smoke Hip-Hop (Real Mocap)</option>
+                  <option value="LoveShot">💘 Love Shot (Real Mocap)</option>
+                  <option value="Maniac">⚡ MANIAC (Real Mocap)</option>
+                  <option value="Hot">☀️ HOT (Real Mocap)</option>
+                  <option value="Gento">💎 GENTO (Real Mocap)</option>
+                  <option value="Daddy">🕺 DADDY (Real Mocap)</option>
+                  <option value="FantasticBaby">🌟 Fantastic Baby (Real Mocap)</option>
+                  <option value="BangBangBang">🚀 Bang Bang Bang (Real Mocap)</option>
+                  <option value="Nobody">🎤 Nobody (Real Mocap)</option>
+                  <option value="TheEve">🌙 The Eve (Real Mocap)</option>
+                  <option value="WiggleDance">🎵 Wiggle Groove (Real Mocap)</option>
+                  <option value="ModernDance">🎭 Modern Stage (Real Mocap)</option>
+                  <option value="DwgGroove">🎧 Street Freestyle (Real Mocap)</option>
+                </optgroup>
+                <optgroup label="🎀 Classic Umadle Emotes">
+                  <option value="Caramelldansen">🐰 Caramelldansen</option>
+                  <option value="Manderville">👑 Manderville Dance</option>
+                  <option value="OrangeJustice">🔥 Orange Justice</option>
+                  <option value="ElectroShuffle">⚡ Electro Shuffle</option>
+                  <option value="StageShow">🎤 Stage Show</option>
+                  <option value="PeakJoy">💃 Peak Joy</option>
+                  <option value="HolidayClub">🎄 Last Christmas Club</option>
+                </optgroup>
               </select>
             </div>
 
@@ -22545,6 +22571,6 @@ data-color="#e8b4d8"
     };
   })();
   </script>
-  <script type="module" src="jukebox-stage.js?v=13"></script>
+  <script type="module" src="jukebox-stage.js?v=14"></script>
 </body>
 </html>
