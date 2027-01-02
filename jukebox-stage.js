@@ -21,7 +21,7 @@ import { BVHLoader } from 'three/addons/loaders/BVHLoader.js';
 import { GroundedSkybox } from 'three/addons/objects/GroundedSkybox.js';
 import { Reflector } from 'three/addons/objects/Reflector.js';
 
-const STD_VERSION_RE = /[?&]v=v(7\d)[a-z0-9]*/i;
+const STD_VERSION_RE = /[?&]v=v([78]\d)[a-z0-9]*/i;
 const YT_STORE_KEY = 'umaJukeboxYtTracks_v1';
 
 // Hide all held props & FX meshes so every Uma dances 100% POLOS!
@@ -491,7 +491,7 @@ function buildStandardCatalog() {
   const badge = qs('jbStdRosterBadge');
   if (badge) badge.textContent = `★ ${stdChars.length} STANDARD UMAS • ${allKeys.length} OUTFITS • 360° ORBIT ONLY`;
   const sBadge = qs('jbSetupStdBadge');
-  if (sBadge) sBadge.textContent = `${stdChars.length} Standard V7.2–V7.5`;
+  if (sBadge) sBadge.textContent = `${stdChars.length} Standard V7.2–V8.0`;
 }
 
 function loadDanceData(danceId) {

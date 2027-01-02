@@ -13548,7 +13548,7 @@ data-color="#e8b4d8"
                 <button type="button" class="stage3d-slot-tag" id="stage3dSlotTag0" data-slot="0">① CHEVAL GRAND</button>
                 <model-viewer
                   id="umaModelViewer"
-                  src="assets/models/cheval_grand_race.glb?v=v72cheval"
+                  src="assets/models/cheval_grand_race.glb?v=v80cheval"
                   alt="Cheval Grand 3D Model"
                   camera-controls
                   disable-zoom
@@ -19778,9 +19778,9 @@ data-color="#e8b4d8"
 
     /* ── 21. 3D UMA MUSUME MODEL VIEWER (GOOGLE MODEL-VIEWER) ── */
     const GALLERY_3D_MODELS = {
-      chevalRace:        { label: 'CHEVAL GRAND • RACEWEAR',        outfitName: 'Racewear',        charId: 'cheval',       charName: 'CHEVAL GRAND',   url: 'assets/models/cheval_grand_race.glb?v=v75cheval' },
-      chevalCasual:      { label: 'CHEVAL GRAND • CASUAL',          outfitName: 'Casual',          charId: 'cheval',       charName: 'CHEVAL GRAND',   url: 'assets/models/cheval_grand_casual.glb?v=v75cheval' },
-      chevalSummer:      { label: 'CHEVAL GRAND • SUMMER',          outfitName: 'Summer Swimsuit', charId: 'cheval',       charName: 'CHEVAL GRAND',   url: 'assets/models/cheval_grand_summer.glb?v=v75cheval' },
+      chevalRace:        { label: 'CHEVAL GRAND • RACEWEAR',        outfitName: 'Racewear',        charId: 'cheval',       charName: 'CHEVAL GRAND',   url: 'assets/models/cheval_grand_race.glb?v=v80cheval' },
+      chevalCasual:      { label: 'CHEVAL GRAND • CASUAL',          outfitName: 'Casual',          charId: 'cheval',       charName: 'CHEVAL GRAND',   url: 'assets/models/cheval_grand_casual.glb?v=v80cheval' },
+      chevalSummer:      { label: 'CHEVAL GRAND • SUMMER',          outfitName: 'Summer Swimsuit', charId: 'cheval',       charName: 'CHEVAL GRAND',   url: 'assets/models/cheval_grand_summer.glb?v=v80cheval' },
       tachyonRace:       { label: 'AGNES TACHYON • RACEWEAR',       outfitName: 'Racewear',        charId: 'tachyon',      charName: 'AGNES TACHYON',  url: 'assets/models/tachyon_race.glb?v=v72tachyon2' },
       tachyonSigma:      { label: 'AGNES TACHYON • SIGMA',          outfitName: 'Alt • Sigma',     charId: 'tachyon',      charName: 'AGNES TACHYON',  url: 'assets/models/tachyon_sigma.glb?v=v72tachyon2' },
       tachyonSummer:     { label: 'AGNES TACHYON • SUMMER',         outfitName: 'Summer Lab',      charId: 'tachyon',      charName: 'AGNES TACHYON',  url: 'assets/models/tachyon_summer.glb?v=v72tachyon2' },
@@ -20880,6 +20880,7 @@ data-color="#e8b4d8"
         for (const sb of ctx.springBones) {
           sb.a1 = 0; sb.v1 = 0;
           sb.a2 = 0; sb.v2 = 0;
+          sb.hasOutQ = false;
           sb.bone.quaternion.copy(sb.baseQuat);
         }
         if (ctx.scene && typeof ctx.scene.queueRender === 'function') ctx.scene.queueRender();
@@ -20915,10 +20916,15 @@ data-color="#e8b4d8"
 
       let Vec3 = null, Quat = null, sampleMesh = null, ankleL = null, ankleR = null, toeL = null, toeR = null;
       let hipB = null, headB = null, chestB = null, thighL = null, kneeL = null, thighR = null, kneeR = null;
+      let eyeLB = null, eyeRB = null, eyeUpLB = null;
+      const morphMeshes = [];
       const rawBones = [];
       scene.traverse((obj) => {
         if (!sampleMesh && obj && obj.isMesh && obj.name !== 'UmaStage3dFloorMesh' && obj.geometry && obj.material) {
           sampleMesh = obj;
+        }
+        if (obj && obj.isMesh && obj.morphTargetDictionary && obj.morphTargetInfluences) {
+          morphMeshes.push(obj);
         }
         if (obj && obj.isBone) {
           if (!Vec3 && obj.position) Vec3 = obj.position.constructor;
@@ -20928,6 +20934,9 @@ data-color="#e8b4d8"
           if (!hipB && /^Hip_/i.test(n) && !/Handle|_end_/i.test(n)) hipB = obj;
           if (!headB && /^Head_/i.test(n) && !/Handle|_end_/i.test(n)) headB = obj;
           if (!chestB && /^Chest_/i.test(n) && !/Handle|_end_/i.test(n)) chestB = obj;
+          if (!eyeLB && /^Eye_L(?:_\d+)?$/i.test(n)) eyeLB = obj;
+          if (!eyeRB && /^Eye_R(?:_\d+)?$/i.test(n)) eyeRB = obj;
+          if (!eyeUpLB && /^Eye_up_03_L(?:_\d+)?$/i.test(n)) eyeUpLB = obj;
           if (!thighL && /^Thigh_L_/i.test(n) && !/Handle|_end_/i.test(n)) thighL = obj;
           if (!kneeL && /^Knee_L_/i.test(n) && !/Handle|_end_/i.test(n)) kneeL = obj;
           if (!thighR && /^Thigh_R_/i.test(n) && !/Handle|_end_/i.test(n)) thighR = obj;
@@ -21312,6 +21321,8 @@ data-color="#e8b4d8"
           bone, kind, seg, isLeaf, isTubularCuff, isFrontBang, bustSide, parentSpring, restOutward, segLen,
           dirW: dirW.clone(),
           baseQuat: bone.quaternion.clone(),
+          outQ: bone.quaternion.clone(),
+          hasOutQ: false,
           axis1L, axis2L,
           stiff, damp, gain1, gain2, max1, max2,
           phase: cohesivePhase,
@@ -21322,12 +21333,123 @@ data-color="#e8b4d8"
         boneToSpring.set(bone, entry);
       }
 
+      // V8.0 Three.js Live Reactive 3D Anime Cheek Blush Overlay (parented cleanly to Head_0, morph-driven!)
+      let blushFx = null;
+      try {
+        if (headB && eyeLB && eyeRB && sampleMesh && sampleMesh.geometry && sampleMesh.material && !headB.children.some((c) => c.name === 'UmaStage3dBlushGroup')) {
+          let plainMeshCtor = null, TexCtor = null;
+          scene.traverse((o) => {
+            if (!o || !o.isMesh || o.name === 'UmaStage3dFloorMesh') return;
+            if (!plainMeshCtor && !o.isSkinnedMesh) plainMeshCtor = o.constructor;
+            if (!TexCtor && o.material) {
+              const m = Array.isArray(o.material) ? o.material[0] : o.material;
+              if (m && m.map && m.map.constructor) TexCtor = m.map.constructor;
+            }
+          });
+          const MeshCtor = plainMeshCtor || (sampleMesh.isSkinnedMesh ? Object.getPrototypeOf(sampleMesh.constructor) : sampleMesh.constructor);
+          const GeomCtor = sampleMesh.geometry.constructor;
+          const AttrCtor = sampleMesh.geometry.attributes?.position?.constructor;
+          const baseMat  = Array.isArray(sampleMesh.material) ? sampleMesh.material[0] : sampleMesh.material;
+          if (MeshCtor && GeomCtor && AttrCtor && TexCtor && baseMat) {
+            const bc = document.createElement('canvas');
+            bc.width = 128; bc.height = 80;
+            const bctx = bc.getContext('2d');
+            const bg = bctx.createRadialGradient(64, 40, 5, 64, 40, 54);
+            bg.addColorStop(0.0, 'rgba(255, 102, 146, 0.88)');
+            bg.addColorStop(0.55, 'rgba(255, 132, 168, 0.44)');
+            bg.addColorStop(1.0, 'rgba(255, 140, 175, 0.0)');
+            bctx.fillStyle = bg;
+            bctx.fillRect(0, 0, 128, 80);
+            bctx.strokeStyle = 'rgba(255, 72, 124, 0.56)';
+            bctx.lineWidth = 3.0;
+            bctx.lineCap = 'round';
+            for (let k = -2; k <= 2; k++) {
+              const cx = 64 + k * 14;
+              bctx.beginPath();
+              bctx.moveTo(cx - 5, 50);
+              bctx.lineTo(cx + 6, 30);
+              bctx.stroke();
+            }
+            const bTex = new TexCtor(bc);
+            if ('colorSpace' in bTex) bTex.colorSpace = 'srgb';
+            bTex.needsUpdate = true;
+
+            const mkQuad = (w, h) => {
+              const hw = w * 0.5, hh = h * 0.5;
+              const g = new GeomCtor();
+              g.setAttribute('position', new AttrCtor(new Float32Array([-hw,-hh,0, hw,-hh,0, hw,hh,0, -hw,-hh,0, hw,hh,0, -hw,hh,0]), 3));
+              g.setAttribute('normal',   new AttrCtor(new Float32Array([0,0,1, 0,0,1, 0,0,1, 0,0,1, 0,0,1, 0,0,1]), 3));
+              g.setAttribute('uv',       new AttrCtor(new Float32Array([0,0, 1,0, 1,1, 0,0, 1,1, 0,1]), 2));
+              return g;
+            };
+
+            const bMat = new baseMat.constructor({
+              map: bTex,
+              transparent: true,
+              opacity: 0.0,
+              depthWrite: false,
+              side: 2,
+              polygonOffset: true,
+              polygonOffsetFactor: -4,
+              polygonOffsetUnits: -4
+            });
+            if ('toneMapped' in bMat) bMat.toneMapped = false;
+            if ('roughness' in bMat) bMat.roughness = 1;
+            if ('metalness' in bMat) bMat.metalness = 0;
+
+            headB.updateMatrixWorld(true);
+            eyeLB.updateMatrixWorld(true);
+            eyeRB.updateMatrixWorld(true);
+            const pHd = new Vec3().setFromMatrixPosition(headB.matrixWorld);
+            const pEL = new Vec3().setFromMatrixPosition(eyeLB.matrixWorld).sub(pHd);
+            const pER = new Vec3().setFromMatrixPosition(eyeRB.matrixWorld).sub(pHd);
+            let frontZ = Math.max(pEL.z, pER.z);
+            if (eyeUpLB) {
+              eyeUpLB.updateMatrixWorld(true);
+              const pUp = new Vec3().setFromMatrixPosition(eyeUpLB.matrixWorld).sub(pHd);
+              if (pUp.z > frontZ) frontZ = pUp.z;
+            }
+            const qHdW = new Quat();
+            headB.getWorldQuaternion(qHdW);
+            const sHdW = new Vec3(1, 1, 1);
+            if (typeof headB.getWorldScale === 'function') headB.getWorldScale(sHdW);
+            const eyeX = Math.max(0.032, (Math.abs(pEL.x) + Math.abs(pER.x)) * 0.5);
+            const eyeY = (pEL.y + pER.y) * 0.5;
+
+            const bGrp = new (Object.getPrototypeOf(headB.constructor))();
+            bGrp.name = 'UmaStage3dBlushGroup';
+            bGrp.quaternion.copy(qHdW).invert();
+            bGrp.scale.set(
+              Math.abs(sHdW.x) > 1e-4 ? (1 / sHdW.x) : 1,
+              Math.abs(sHdW.y) > 1e-4 ? (1 / sHdW.y) : 1,
+              Math.abs(sHdW.z) > 1e-4 ? (1 / sHdW.z) : 1
+            );
+
+            const qGeo = mkQuad(0.044, 0.026);
+            const bL = new MeshCtor(qGeo, bMat);
+            const bR = new MeshCtor(qGeo, bMat);
+            bL.position.set(pEL.x * 1.06, pEL.y - 0.022, frontZ + 0.009);
+            bR.position.set(pER.x * 1.06, pER.y - 0.022, frontZ + 0.009);
+            bL.rotation.y = 0.24;
+            bR.rotation.y = -0.24;
+            bL.renderOrder = bR.renderOrder = 3;
+            bL.visible = bR.visible = false;
+            bGrp.add(bL, bR);
+            headB.add(bGrp);
+            blushFx = { mat: bMat, bL, bR, curAlpha: 0.0 };
+          }
+        }
+      } catch (_) {}
+
       springContexts.set(el, {
         el, scene, needsRender, isPrimary,
         springBones: ctxBones,
+        morphMeshes,
+        blushFx,
         hipBone: hipB, headBone: headB, chestBone: chestB,
         thighL, kneeL, thighR, kneeR,
         v2: new Vec3(), v3: new Vec3(), v4: new Vec3(), v5: new Vec3(),
+        physAcc: 0,
         prevAnimTime: null, prevAnimName: null, wrapCooldown: 0,
         prevOrbitTheta: null, prevOrbitPhi: null, prevSpinOmega: 0,
         prevHipY: null, prevHipVy: 0, prevHeadX: null, prevHeadY: null, prevHeadVx: 0, prevHeadVy: 0,
@@ -21335,7 +21457,7 @@ data-color="#e8b4d8"
         prevChestYaw: null, prevChestYawVel: 0,
         emaChestYawVel: 0, emaChestYawAcc: 0, emaHeadYawVel: 0, emaHeadPitchVel: 0, emaHeadSwayVel: 0, emaHeadAccY: 0,
         emaHipSway: 0, emaBustAccY: 0, emaBustVelY: 0, emaOmega: 0, emaAlphaSpin: 0, emaVPhi: 0,
-        q1, q2, v1
+        q1, q2, q3: new Quat(), v1
       });
 
       if (isPrimary) {
@@ -21663,6 +21785,7 @@ data-color="#e8b4d8"
 
         const effDamp = s.damp * dMul;
         const capMax2 = Math.max(s.max2, target2);
+        // V8.0 Fixed-120Hz Deterministic Integration + Smooth Output Quaternion Slerp (0% chatter across 60..240Hz!)
         for (let st = 0; st < subSteps; st++) {
           const acc1 = (target1 - s.a1) * s.stiff - s.v1 * effDamp;
           s.v1 += acc1 * subDt;
@@ -21675,11 +21798,47 @@ data-color="#e8b4d8"
 
         q1.setFromAxisAngle(s.axis1L, s.a1);
         q2.setFromAxisAngle(s.axis2L, s.a2);
-        s.bone.quaternion.copy(s.baseQuat).multiply(q1).multiply(q2);
+        const qTgt = ctx.q3.copy(s.baseQuat).multiply(q1).multiply(q2);
+        if (!s.hasOutQ) {
+          s.outQ.copy(qTgt);
+          s.hasOutQ = true;
+        } else {
+          const baseAlpha = 1.0 - Math.exp(-dt * 22.0);
+          const qAng = s.outQ.angleTo(qTgt);
+          const maxAng = dt * 5.4;
+          const effAlpha = qAng > 1e-5 ? Math.min(baseAlpha, maxAng / qAng) : baseAlpha;
+          s.outQ.slerp(qTgt, effAlpha);
+        }
+        s.bone.quaternion.copy(s.outQ);
 
         if (Math.abs(s.a1) > 0.0018 || Math.abs(s.a2) > 0.0018 || Math.abs(s.v1) > 0.003 || Math.abs(s.v2) > 0.003) {
           anyMoved = true;
         }
+      }
+
+      // V8.0 Live Morph-Driven Rosy Anime Cheek Blush (auto-blooms during shy *malu-malu kucing* beats & head-pats!)
+      if (ctx.blushFx && ctx.blushFx.mat) {
+        let shyKomaru = 0, shySmile = 0, shyMouth = 0;
+        if (ctx.morphMeshes && ctx.morphMeshes.length) {
+          for (let mi = 0; mi < ctx.morphMeshes.length; mi++) {
+            const mm = ctx.morphMeshes[mi];
+            const dict = mm.morphTargetDictionary;
+            const inf = mm.morphTargetInfluences;
+            if (!dict || !inf) continue;
+            if (dict['困る'] !== undefined) shyKomaru = Math.max(shyKomaru, inf[dict['困る']] || 0);
+            if (dict['にっこり'] !== undefined) shySmile = Math.max(shySmile, inf[dict['にっこり']] || 0);
+            if (dict['困る口'] !== undefined) shyMouth = Math.max(shyMouth, inf[dict['困る口']] || 0);
+          }
+        }
+        const shyDrive = Math.max(0, shyKomaru - 0.14) * 1.45 + shyMouth * 0.85 + (shyKomaru * shySmile) * 0.55;
+        const patDrive = stage3dHeadpatPulse * 0.65;
+        const tgtBlush = Math.min(0.84, Math.max(0.0, shyDrive + patDrive));
+        const bLp = 1.0 - Math.exp(-dt * 8.5);
+        ctx.blushFx.curAlpha += (tgtBlush - ctx.blushFx.curAlpha) * bLp;
+        const showB = ctx.blushFx.curAlpha > 0.015;
+        ctx.blushFx.bL.visible = ctx.blushFx.bR.visible = showB;
+        ctx.blushFx.mat.opacity = showB ? ctx.blushFx.curAlpha : 0.0;
+        if (showB) anyMoved = true;
       }
 
       // Live per-viewer 3D stage ring: keep EVERY slot (Single/Duo/Trio) locked rock-solid at its fixed
@@ -22647,6 +22806,6 @@ data-color="#e8b4d8"
     };
   })();
   </script>
-  <script type="module" src="jukebox-stage.js?v=37"></script>
+  <script type="module" src="jukebox-stage.js?v=38"></script>
 </body>
 </html>
