@@ -13556,9 +13556,7 @@ data-color="#e8b4d8"
                   animation-name="Idle"
                   animation-crossfade-duration="580"
                   interpolation-decay="120"
-                  auto-rotate
-                  auto-rotate-delay="0"
-                  rotation-per-second="12deg"
+                  rotation-per-second="0deg"
                   shadow-intensity="0.45"
                   shadow-softness="1"
                   tone-mapping="neutral"
@@ -13582,9 +13580,7 @@ data-color="#e8b4d8"
                   animation-name="Idle"
                   animation-crossfade-duration="580"
                   interpolation-decay="120"
-                  auto-rotate
-                  auto-rotate-delay="0"
-                  rotation-per-second="12deg"
+                  rotation-per-second="0deg"
                   shadow-intensity="0.45"
                   shadow-softness="1"
                   tone-mapping="neutral"
@@ -13608,9 +13604,7 @@ data-color="#e8b4d8"
                   animation-name="Idle"
                   animation-crossfade-duration="580"
                   interpolation-decay="120"
-                  auto-rotate
-                  auto-rotate-delay="0"
-                  rotation-per-second="12deg"
+                  rotation-per-second="0deg"
                   shadow-intensity="0.45"
                   shadow-softness="1"
                   tone-mapping="neutral"
@@ -14182,7 +14176,7 @@ data-color="#e8b4d8"
                 <span class="stage3d-ctrl-label">💨 Hair, Cloth &amp; Soft-Body Physics</span>
                 <div class="stage3d-btn-row">
                   <button type="button" class="stage3d-pill active" id="stage3dPhysicsBtn">💨 Physics: ON</button>
-                  <button type="button" class="stage3d-pill active" id="stage3dOrbitBtn">🔄 Auto-Rotate</button>
+                  <button type="button" class="stage3d-pill" id="stage3dOrbitBtn">🔄 Auto-Rotate</button>
                 </div>
               </div>
 
@@ -14202,8 +14196,8 @@ data-color="#e8b4d8"
               </div>
 
               <div class="stage3d-ctrl-group">
-                <span class="stage3d-ctrl-label">🔄 Turntable Speed: <strong id="stage3dSpinVal">12&deg;/s</strong></span>
-                <input type="range" id="stage3dSpinRange" min="0" max="60" step="2" value="12" class="music-range" />
+                <span class="stage3d-ctrl-label">🔄 Turntable Speed: <strong id="stage3dSpinVal">OFF</strong></span>
+                <input type="range" id="stage3dSpinRange" min="0" max="60" step="2" value="0" class="music-range" />
               </div>
 
               <div class="stage3d-divider"></div>
@@ -14474,8 +14468,6 @@ data-color="#e8b4d8"
                 camera-controls
                 disable-zoom
                 autoplay
-                auto-rotate
-                rotation-per-second="14deg"
                 animation-name="Idle"
                 shadow-intensity="0.45"
                 tone-mapping="neutral"
@@ -14770,9 +14762,6 @@ data-color="#e8b4d8"
                 animation-name="Idle"
                 animation-crossfade-duration="580"
                 interpolation-decay="120"
-                auto-rotate
-                auto-rotate-delay="0"
-                rotation-per-second="10deg"
                 camera-orbit="0deg 78deg 134%"
                 camera-target="0m 0.56m 0m"
                 min-camera-orbit="auto 18deg auto"
@@ -16316,7 +16305,7 @@ data-color="#e8b4d8"
         modal3dPreview.setAttribute('camera-target', '0m 1.32m 0m');
         modal3dPreview.setAttribute('camera-orbit', '6deg 80deg 44%');
       } else {
-        modal3dPreview.setAttribute('auto-rotate', '');
+        modal3dPreview.removeAttribute('auto-rotate');
         const isChevalSummerPose = (modal3dPreview.getAttribute('src') || '').includes('cheval_grand_summer.glb') && activeModal3dAnim === 'Pose';
         modal3dPreview.setAttribute('camera-target', '0m 0.56m 0m');
         modal3dPreview.setAttribute('camera-orbit', isChevalSummerPose ? '-10deg 78deg 134%' : '0deg 78deg 134%');
@@ -20052,7 +20041,7 @@ data-color="#e8b4d8"
     let stage3dLightPreset = 'default';
     let stage3dRimColor = '#38bdf8';
     let stage3dRimGlow = 0.32;
-    let stage3dSpinSpeed = 12;
+    let stage3dSpinSpeed = 0;
     let stage3dIsPaused = false;
     let stage3dAnimSpeed = 1;
 
@@ -20232,13 +20221,13 @@ data-color="#e8b4d8"
     };
 
     let stage3dPhysicsEnabled = true;
-    let stage3dWindStrength = 0.24;
+    let stage3dWindStrength = 0.15;
     let stage3dPhysPreset = 'realistic';
     const STAGE3D_PHYS_PRESETS = {
-      realistic: { wind: 0.24, spin: 12, bounceMul: 1.24, dampMul: 0.90, label: 'Realistic Studio (Gravity Balanced)' },
-      breeze:    { wind: 0.55, spin: 12, bounceMul: 1.12, dampMul: 0.96, label: 'Trackside Breeze' },
-      anime:     { wind: 0.30, spin: 16, bounceMul: 1.35, dampMul: 0.84, label: 'Anime Silk Flow' },
-      gale:      { wind: 1.35, spin: 18, bounceMul: 1.28, dampMul: 0.88, label: 'Finish-Line Gale Wind' }
+      realistic: { wind: 0.15, bounceMul: 0.88, dampMul: 1.08, label: 'Realistic Studio (Gravity Balanced)' },
+      breeze:    { wind: 0.42, bounceMul: 0.94, dampMul: 1.02, label: 'Trackside Breeze' },
+      anime:     { wind: 0.22, bounceMul: 1.04, dampMul: 0.96, label: 'Anime Silk Flow' },
+      gale:      { wind: 0.95, bounceMul: 1.06, dampMul: 0.96, label: 'Finish-Line Gale Wind' }
     };
     let stage3dWindBurst = 0;
     let stage3dHeadpatPulse = 0;
@@ -20893,7 +20882,7 @@ data-color="#e8b4d8"
       try { scene.updateMatrixWorld(true); } catch (_) {}
 
       let Vec3 = null, Quat = null, sampleMesh = null, ankleL = null, ankleR = null, toeL = null, toeR = null;
-      let hipB = null, headB = null, chestB = null;
+      let hipB = null, headB = null, chestB = null, thighL = null, kneeL = null, thighR = null, kneeR = null;
       const rawBones = [];
       scene.traverse((obj) => {
         if (!sampleMesh && obj && obj.isMesh && obj.name !== 'UmaStage3dFloorMesh' && obj.geometry && obj.material) {
@@ -20907,6 +20896,10 @@ data-color="#e8b4d8"
           if (!hipB && /^Hip_/i.test(n) && !/Handle|_end_/i.test(n)) hipB = obj;
           if (!headB && /^Head_/i.test(n) && !/Handle|_end_/i.test(n)) headB = obj;
           if (!chestB && /^Chest_/i.test(n) && !/Handle|_end_/i.test(n)) chestB = obj;
+          if (!thighL && /^Thigh_L_/i.test(n) && !/Handle|_end_/i.test(n)) thighL = obj;
+          if (!kneeL && /^Knee_L_/i.test(n) && !/Handle|_end_/i.test(n)) kneeL = obj;
+          if (!thighR && /^Thigh_R_/i.test(n) && !/Handle|_end_/i.test(n)) thighR = obj;
+          if (!kneeR && /^Knee_R_/i.test(n) && !/Handle|_end_/i.test(n)) kneeR = obj;
           if (!ankleL && /^Ankle_L_/i.test(n) && !/Handle|_end_/i.test(n)) ankleL = obj;
           if (!ankleR && /^Ankle_R_/i.test(n) && !/Handle|_end_/i.test(n)) ankleR = obj;
           if (!toeL && /^Toe_L_/i.test(n) && !/Handle|_end_/i.test(n)) toeL = obj;
@@ -21164,61 +21157,61 @@ data-color="#e8b4d8"
           max1  = seg === 0 ? 0.045 : 0.080;
           max2  = seg === 0 ? 0.065 : 0.11;
         } else if (isHair) {
-          // V14 Scalp-locked root (seg 0) -> ultra-silky unbound flowing ("terurai") S-wave hair whip on seg 1..6!
-          stiff = seg === 0 ? 58 : Math.max(11, 31 - seg * 4.8);
-          damp  = seg === 0 ? 5.0 : Math.max(1.95, 3.3 - seg * 0.32);
-          gain1 = seg === 0 ? 0.12 : (0.28 + seg * 0.085);
-          gain2 = seg === 0 ? 0.08 : (0.18 + seg * 0.055);
-          max1  = seg === 0 ? 0.12 : Math.min(0.46, 0.24 + seg * 0.058);
-          max2  = seg === 0 ? 0.085 : Math.min(0.32, 0.17 + seg * 0.042);
+          // V20 Disciplined Natural Flowing Hair (fluid S-wave without exaggerated flailing!)
+          stiff = seg === 0 ? 64 : Math.max(16, 36 - seg * 4.2);
+          damp  = seg === 0 ? 5.8 : Math.max(2.6, 4.1 - seg * 0.28);
+          gain1 = seg === 0 ? 0.09 : (0.19 + seg * 0.055);
+          gain2 = seg === 0 ? 0.06 : (0.12 + seg * 0.036);
+          max1  = seg === 0 ? 0.09 : Math.min(0.28, 0.16 + seg * 0.036);
+          max2  = seg === 0 ? 0.06 : Math.min(0.20, 0.11 + seg * 0.026);
         } else if (isVeil) {
-          // V16 Gossamer bridal veil & delicate frills: feather-light ethereal float!
-          stiff = Math.max(8, 17 - seg * 2.6);
-          damp  = Math.max(1.65, 2.45 - seg * 0.22);
-          gain1 = 0.30 + seg * 0.085;
-          gain2 = 0.21 + seg * 0.058;
-          max1  = Math.min(0.46, 0.26 + seg * 0.055);
-          max2  = Math.min(0.34, 0.19 + seg * 0.042);
+          // V20 Refined Veil & Frills: delicate natural float!
+          stiff = Math.max(12, 22 - seg * 2.4);
+          damp  = Math.max(2.2, 3.1 - seg * 0.20);
+          gain1 = 0.22 + seg * 0.055;
+          gain2 = 0.15 + seg * 0.038;
+          max1  = Math.min(0.30, 0.18 + seg * 0.036);
+          max2  = Math.min(0.22, 0.13 + seg * 0.028);
         } else if (isHood) {
-          // V16 Supple fleece/cotton Kupluk (hoodies on Cheval Casual/Summer, Stay Gold, Teio Anime) & Hats!
-          stiff = Math.max(15, 27 - seg * 3.5);
-          damp  = Math.max(2.3, 3.4 - seg * 0.28);
-          gain1 = 0.19 + seg * 0.052;
-          gain2 = 0.135 + seg * 0.036;
-          max1  = Math.min(0.25, 0.155 + seg * 0.034);
-          max2  = Math.min(0.19, 0.115 + seg * 0.026);
+          // V20 Supple Hoodies & Hats
+          stiff = Math.max(18, 30 - seg * 3.2);
+          damp  = Math.max(2.8, 4.0 - seg * 0.25);
+          gain1 = 0.14 + seg * 0.036;
+          gain2 = 0.095 + seg * 0.024;
+          max1  = Math.min(0.19, 0.12 + seg * 0.024);
+          max2  = Math.min(0.14, 0.085 + seg * 0.018);
         } else if (isCape) {
-          // V17 Weighted-Gravity Silk Jubah / Mantles: stays sleekly draped on drag, gentle trailing sway, ZERO parachute lift!
-          stiff = Math.max(16, 30 - seg * 2.4);
-          damp  = Math.max(3.2, 4.4 - seg * 0.20);
-          gain1 = 0.14 + seg * 0.032;
-          gain2 = 0.042 + seg * 0.012;
-          max1  = Math.min(0.24, 0.13 + seg * 0.025);
-          max2  = Math.min(0.085, 0.045 + seg * 0.010);
+          // V20 Gravity-Weighted Jubah / Capes: calm natural sway, zero wild flap or clipping!
+          stiff = Math.max(20, 34 - seg * 2.4);
+          damp  = Math.max(3.8, 5.0 - seg * 0.20);
+          gain1 = 0.11 + seg * 0.024;
+          gain2 = 0.034 + seg * 0.010;
+          max1  = Math.min(0.18, 0.10 + seg * 0.018);
+          max2  = Math.min(0.070, 0.038 + seg * 0.008);
         } else if (isJacket) {
-          // V17 Grounded Draping Coats, Lab Coats & Open Jackets: realistic fabric weight, ZERO sudden flip-up on drag!
-          stiff = Math.max(16, 30 - seg * 2.8);
-          damp  = Math.max(3.0, 4.2 - seg * 0.22);
-          gain1 = 0.14 + seg * 0.035;
-          gain2 = 0.052 + seg * 0.014;
-          max1  = Math.min(0.24, 0.13 + seg * 0.028);
-          max2  = Math.min(0.095, 0.050 + seg * 0.012);
+          // V20 Grounded Draping Coats, Lab Coats & Jackets: realistic fabric weight, anti-clip outward bias!
+          stiff = Math.max(20, 34 - seg * 2.6);
+          damp  = Math.max(3.6, 4.8 - seg * 0.22);
+          gain1 = 0.105 + seg * 0.026;
+          gain2 = 0.042 + seg * 0.011;
+          max1  = Math.min(0.18, 0.10 + seg * 0.020);
+          max2  = Math.min(0.075, 0.040 + seg * 0.010);
         } else if (isCord) {
-          // V16 Weightless pendulum ribbons, ties, drawstrings, belts & charms!
-          stiff = Math.max(9.5, 20 - seg * 3.0);
-          damp  = Math.max(1.65, 2.5 - seg * 0.24);
-          gain1 = 0.24 + seg * 0.060;
-          gain2 = 0.12 + seg * 0.032;
-          max1  = Math.min(0.36, 0.20 + seg * 0.042);
-          max2  = Math.min(0.20, 0.11 + seg * 0.025);
+          // V20 Controlled Ribbons, Ties, Belts & Charms!
+          stiff = Math.max(14, 26 - seg * 2.8);
+          damp  = Math.max(2.4, 3.4 - seg * 0.22);
+          gain1 = 0.17 + seg * 0.042;
+          gain2 = 0.085 + seg * 0.022;
+          max1  = Math.min(0.24, 0.14 + seg * 0.028);
+          max2  = Math.min(0.14, 0.08 + seg * 0.018);
         } else if (isSkirt) {
-          // V17 Gravity-Weighted Skirt & Coat-Skirt Pleats: supple horizontal wave, ZERO parachute lift on orbit/drag!
-          stiff = Math.max(18, 34 - seg * 3.0);
-          damp  = Math.max(3.3, 4.6 - seg * 0.24);
-          gain1 = 0.13 + seg * 0.028;
-          gain2 = 0.045 + seg * 0.012;
-          max1  = Math.min(0.20, 0.115 + seg * 0.022);
-          max2  = Math.min(0.085, 0.045 + seg * 0.010);
+          // V20 Gravity-Weighted Skirt & Coat-Skirt Pleats: subtle flow, zero inward leg clipping!
+          stiff = Math.max(22, 38 - seg * 2.8);
+          damp  = Math.max(3.8, 5.2 - seg * 0.22);
+          gain1 = 0.095 + seg * 0.020;
+          gain2 = 0.036 + seg * 0.010;
+          max1  = Math.min(0.15, 0.085 + seg * 0.016);
+          max2  = Math.min(0.070, 0.036 + seg * 0.008);
         } else if (isSleeve) {
           if (isTubularCuff) {
             // Softly responsive wrist cuffs (still wrapped cleanly on wrist without clipping!)
@@ -21254,8 +21247,11 @@ data-color="#e8b4d8"
         }
 
         const restOutward = Math.max(0, dirW.dot(radialW));
+        const segLen = (childBone && childBone.position.lengthSq() > 1e-6)
+          ? Math.max(0.055, Math.min(0.22, childBone.position.length()))
+          : 0.09;
         const entry = {
-          bone, kind, seg, isLeaf, isTubularCuff, isFrontBang, bustSide, parentSpring, restOutward,
+          bone, kind, seg, isLeaf, isTubularCuff, isFrontBang, bustSide, parentSpring, restOutward, segLen,
           dirW: dirW.clone(),
           baseQuat: bone.quaternion.clone(),
           axis1L, axis2L,
@@ -21272,6 +21268,8 @@ data-color="#e8b4d8"
         el, scene, needsRender, isPrimary,
         springBones: ctxBones,
         hipBone: hipB, headBone: headB, chestBone: chestB,
+        thighL, kneeL, thighR, kneeR,
+        v2: new Vec3(), v3: new Vec3(), v4: new Vec3(), v5: new Vec3(),
         prevAnimTime: null, prevAnimName: null, wrapCooldown: 0,
         prevOrbitTheta: null, prevOrbitPhi: null, prevSpinOmega: 0,
         prevHipY: null, prevHipVy: 0, prevHeadX: null, prevHeadY: null, prevHeadVx: 0, prevHeadVy: 0,
@@ -21465,6 +21463,13 @@ data-color="#e8b4d8"
       const poseDyn = isPoseAnim ? 1.18 : 1.0;
       const isSeatedJacketPose = (el.getAttribute('src') || '').includes('cheval_grand_summer.glb') && isPoseAnim;
 
+      // Live World Thigh Midpoints for #stage3d Cloth Anti-Clipping Shield (skirts/jackets/capes never enter legs!)
+      const hasThighCol = !!(ctx.thighL && ctx.kneeL && ctx.thighR && ctx.kneeR && ctx.v2 && ctx.v3 && ctx.v4 && ctx.v5);
+      if (hasThighCol) {
+        ctx.v2.setFromMatrixPosition(ctx.thighL.matrixWorld).lerp(ctx.v4.setFromMatrixPosition(ctx.kneeL.matrixWorld), 0.52);
+        ctx.v3.setFromMatrixPosition(ctx.thighR.matrixWorld).lerp(ctx.v5.setFromMatrixPosition(ctx.kneeR.matrixWorld), 0.52);
+      }
+
       for (let i = 0; i < bones.length; i++) {
         const s = bones[i];
         // Let Blender's floor-draped Sp_Si_Jacket* pose own the seated hoodie hem while Hair/Bust/Cord stay live!
@@ -21500,8 +21505,8 @@ data-color="#e8b4d8"
             : 0;
           const gustSwirl = windAero * (0.42 * s.windSwirlDot + 0.46 * gustWave + 0.20 * windShift);
           const gustFlare = windAero * (0.24 + 0.48 * Math.max(0, s.windFlareDot) + 0.24 * Math.max(0, gustWave));
-          const ambientAmp = (s.kind === 'collar' || s.isTubularCuff) ? 0.0065
-            : (s.kind === 'hair' ? 0.038 : (s.kind === 'cape' || s.kind === 'veil' ? 0.034 : (s.kind === 'jacket' || s.kind === 'sleeve' ? 0.026 : (s.kind === 'skirt' ? 0.020 : (s.kind === 'hood' ? 0.018 : 0.028)))));
+          const ambientAmp = (s.kind === 'collar' || s.isTubularCuff) ? 0.0045
+            : (s.kind === 'hair' ? 0.022 : (s.kind === 'cape' || s.kind === 'veil' ? 0.020 : (s.kind === 'jacket' || s.kind === 'sleeve' ? 0.015 : (s.kind === 'skirt' ? 0.011 : (s.kind === 'hood' ? 0.010 : 0.016)))));
           const ambientLife = ambientAmp * Math.sin(lagT * 1.24 + s.phase) + (ambientAmp * 0.46) * Math.sin(lagT * 2.52 + s.phase * 1.4) + edgeFlutter;
           // True 3D head-turn + head-sway hair/hood/veil inertia & chest/hip jubah/jacket/skirt inertia!
           const bodyCouple = (s.kind === 'hair' || s.kind === 'veil'
@@ -21579,14 +21584,27 @@ data-color="#e8b4d8"
             target2 = directFlare;
           }
           target1 = Math.max(-s.max1, Math.min(s.max1, target1));
-          const minFlare = s.isFrontBang ? 0.015
-            : ((s.kind === 'skirt' || s.kind === 'collar') ? -0.025
-              : (s.kind === 'cape' ? -0.30
-                : ((s.kind === 'hair' || s.kind === 'veil' || s.kind === 'cord') ? -0.14 : -0.06)));
-          target2 = Math.max(minFlare, Math.min(s.max2, target2));
+          // V20 Anti-Clip Outward Clearance: strictly block skirts/coats/jackets/capes/hair from clipping inward into legs/torso!
+          let minFlare = s.isFrontBang ? 0.018
+            : ((s.kind === 'skirt' || s.kind === 'jacket' || s.kind === 'collar') ? -0.012
+              : (s.kind === 'cape' ? -0.09
+                : ((s.kind === 'hair' || s.kind === 'veil' || s.kind === 'cord') ? -0.05 : -0.03)));
+          if (hasThighCol && (s.kind === 'skirt' || s.kind === 'jacket' || s.kind === 'cape') && s.bone.matrixWorld) {
+            ctx.v4.setFromMatrixPosition(s.bone.matrixWorld);
+            const dL = Math.hypot(ctx.v4.x - ctx.v2.x, ctx.v4.z - ctx.v2.z);
+            const dR = Math.hypot(ctx.v4.x - ctx.v3.x, ctx.v4.z - ctx.v3.z);
+            const nearD = Math.min(dL, dR);
+            const thighR = 0.145;
+            if (nearD < thighR && ctx.v4.y < (ctx.v2.y + 0.34)) {
+              const pushFlare = ((thighR - nearD) / thighR) * (s.kind === 'skirt' ? 0.16 : 0.22);
+              minFlare = Math.max(minFlare, pushFlare);
+            }
+          }
+          target2 = Math.max(minFlare, Math.min(Math.max(s.max2, minFlare + 0.04), target2));
         }
 
         const effDamp = s.damp * dMul;
+        const capMax2 = Math.max(s.max2, target2);
         for (let st = 0; st < subSteps; st++) {
           const acc1 = (target1 - s.a1) * s.stiff - s.v1 * effDamp;
           s.v1 += acc1 * subDt;
@@ -21594,7 +21612,7 @@ data-color="#e8b4d8"
 
           const acc2 = (target2 - s.a2) * s.stiff - s.v2 * effDamp;
           s.v2 += acc2 * subDt;
-          s.a2 = Math.max(-s.max2, Math.min(s.max2, s.a2 + s.v2 * subDt));
+          s.a2 = Math.max(-s.max2, Math.min(capMax2, s.a2 + s.v2 * subDt));
         }
 
         q1.setFromAxisAngle(s.axis1L, s.a1);
@@ -21688,7 +21706,6 @@ data-color="#e8b4d8"
         if (!cfg) return;
         stage3dPhysPreset = key;
         stage3dWindStrength = cfg.wind;
-        stage3dSpinSpeed = cfg.spin;
         if (!stage3dPhysicsEnabled) {
           stage3dPhysicsEnabled = true;
           const pBtn = document.getElementById('stage3dPhysicsBtn');
@@ -21701,11 +21718,6 @@ data-color="#e8b4d8"
         const wVal = document.getElementById('stage3dWindVal');
         if (wRange) wRange.value = String(cfg.wind);
         if (wVal) wVal.textContent = cfg.wind.toFixed(2);
-        const sRange = document.getElementById('stage3dSpinRange');
-        const sVal = document.getElementById('stage3dSpinVal');
-        if (sRange) sRange.value = String(cfg.spin);
-        if (sVal) sVal.textContent = `${cfg.spin}°/s`;
-        getActive3dViewers().forEach((el) => el.setAttribute('rotation-per-second', `${cfg.spin}deg`));
         if (typeof showToast === 'function') showToast(`🎯 Physics: ${cfg.label}`);
       });
     });
@@ -22531,10 +22543,16 @@ data-color="#e8b4d8"
     document.getElementById('stage3dOrbitBtn')?.addEventListener('click', (e) => {
       if (!mvEl) return;
       const isAuto = mvEl.hasAttribute('auto-rotate');
-      getActive3dViewers().forEach((el) => {
-        if (isAuto) el.removeAttribute('auto-rotate');
-        else el.setAttribute('auto-rotate', '');
-      });
+      if (isAuto) {
+        stage3dSpinSpeed = 0;
+        getActive3dViewers().forEach((el) => el.removeAttribute('auto-rotate'));
+      } else {
+        if (stage3dSpinSpeed <= 0) stage3dSpinSpeed = 12;
+        getActive3dViewers().forEach((el) => el.setAttribute('auto-rotate', ''));
+      }
+      const sRange = document.getElementById('stage3dSpinRange');
+      if (sRange) sRange.value = String(stage3dSpinSpeed);
+      applySpinSpeedToAll();
       e.currentTarget.classList.toggle('active', !isAuto);
     });
 
@@ -22571,6 +22589,6 @@ data-color="#e8b4d8"
     };
   })();
   </script>
-  <script type="module" src="jukebox-stage.js?v=15"></script>
+  <script type="module" src="jukebox-stage.js?v=17"></script>
 </body>
 </html>
