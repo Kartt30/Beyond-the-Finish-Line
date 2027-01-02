@@ -13534,7 +13534,7 @@ data-color="#e8b4d8"
             <div class="stage3d-tap-layer" id="stage3dTapLayer" aria-hidden="true"></div>
             <div class="stage3d-hud-top">
               <span class="stage3d-badge" id="stage3dNowBadge">⭐ CHEVAL GRAND &bull; RACEWEAR</span>
-              <span class="stage3d-badge">🖱 Drag 360&deg; &bull; 💛 Tap Uma</span>
+              <span class="stage3d-badge">🖱 Drag 360&deg; &bull; 🔍 Scroll Zoom &bull; 💛 Tap Uma</span>
             </div>
             <div class="stage3d-hud-bottom">
               <button type="button" class="stage3d-hud-btn" id="stage3dResetCamBtn">↺ Reset View</button>
@@ -13548,10 +13548,9 @@ data-color="#e8b4d8"
                 <button type="button" class="stage3d-slot-tag" id="stage3dSlotTag0" data-slot="0">① CHEVAL GRAND</button>
                 <model-viewer
                   id="umaModelViewer"
-                  src="assets/models/cheval_grand_race.glb?v=v80cheval"
+                  src="assets/models/cheval_grand_race.glb?v=v81cheval"
                   alt="Cheval Grand 3D Model"
                   camera-controls
-                  disable-zoom
                   autoplay
                   animation-name="Idle"
                   animation-crossfade-duration="580"
@@ -13564,8 +13563,11 @@ data-color="#e8b4d8"
                   environment-image="neutral"
                   camera-orbit="0deg 82deg 108%"
                   camera-target="0m 0.78m 0m"
-                  min-camera-orbit="auto 18deg auto"
-                  max-camera-orbit="auto 94deg auto"
+                  min-camera-orbit="auto 14deg 34%"
+                  max-camera-orbit="auto 94deg 340%"
+                  field-of-view="30deg"
+                  min-field-of-view="12deg"
+                  max-field-of-view="62deg"
                   interaction-prompt="none"
                 ></model-viewer>
               </div>
@@ -13575,7 +13577,6 @@ data-color="#e8b4d8"
                   id="umaModelViewer2"
                   alt="Duo Partner 3D Model"
                   camera-controls
-                  disable-zoom
                   autoplay
                   animation-name="Idle"
                   animation-crossfade-duration="580"
@@ -13588,8 +13589,11 @@ data-color="#e8b4d8"
                   environment-image="neutral"
                   camera-orbit="8deg 82deg 112%"
                   camera-target="0m 0.78m 0m"
-                  min-camera-orbit="auto 18deg auto"
-                  max-camera-orbit="auto 94deg auto"
+                  min-camera-orbit="auto 14deg 34%"
+                  max-camera-orbit="auto 94deg 340%"
+                  field-of-view="30deg"
+                  min-field-of-view="12deg"
+                  max-field-of-view="62deg"
                   interaction-prompt="none"
                 ></model-viewer>
               </div>
@@ -13599,7 +13603,6 @@ data-color="#e8b4d8"
                   id="umaModelViewer3"
                   alt="Trio Partner 3D Model"
                   camera-controls
-                  disable-zoom
                   autoplay
                   animation-name="Idle"
                   animation-crossfade-duration="580"
@@ -13612,8 +13615,11 @@ data-color="#e8b4d8"
                   environment-image="neutral"
                   camera-orbit="-8deg 82deg 112%"
                   camera-target="0m 0.78m 0m"
-                  min-camera-orbit="auto 18deg auto"
-                  max-camera-orbit="auto 94deg auto"
+                  min-camera-orbit="auto 14deg 34%"
+                  max-camera-orbit="auto 94deg 340%"
+                  field-of-view="30deg"
+                  min-field-of-view="12deg"
+                  max-field-of-view="62deg"
                   interaction-prompt="none"
                 ></model-viewer>
               </div>
@@ -14796,8 +14802,11 @@ data-color="#e8b4d8"
                 interpolation-decay="120"
                 camera-orbit="0deg 78deg 134%"
                 camera-target="0m 0.56m 0m"
-                min-camera-orbit="auto 18deg auto"
-                max-camera-orbit="auto 94deg auto"
+                min-camera-orbit="auto 14deg 34%"
+                max-camera-orbit="auto 94deg 340%"
+                field-of-view="30deg"
+                min-field-of-view="12deg"
+                max-field-of-view="62deg"
                 shadow-intensity="0"
                 shadow-softness="1"
                 tone-mapping="neutral"
@@ -14812,7 +14821,7 @@ data-color="#e8b4d8"
                   <button type="button" class="char-3d-mini-pill" data-m3anim="Cheer">💃 Cheer</button>
                   <button type="button" class="char-3d-mini-pill" data-m3anim="Wink">😉 Wink</button>
                   <button type="button" class="char-3d-mini-pill" data-m3anim="Pose">🧍 Pose</button>
-                  <span class="char-3d-drag-hint">🖱 Drag 360&deg;</span>
+                  <span class="char-3d-drag-hint">🖱 Drag 360&deg; &bull; Zoom</span>
                 </div>
                 <div class="char-official-3d-cams" id="modal3dCamPills" aria-label="3D Camera Presets">
                   <button type="button" class="char-3d-mini-pill active" data-m3cam="full">🧍 Full Body</button>
@@ -16336,11 +16345,13 @@ data-color="#e8b4d8"
         modal3dPreview.removeAttribute('auto-rotate');
         modal3dPreview.setAttribute('camera-target', '0m 1.32m 0m');
         modal3dPreview.setAttribute('camera-orbit', '6deg 80deg 44%');
+        modal3dPreview.setAttribute('field-of-view', '30deg');
       } else {
         modal3dPreview.removeAttribute('auto-rotate');
         const isChevalSummerPose = (modal3dPreview.getAttribute('src') || '').includes('cheval_grand_summer.glb') && activeModal3dAnim === 'Pose';
         modal3dPreview.setAttribute('camera-target', '0m 0.56m 0m');
         modal3dPreview.setAttribute('camera-orbit', isChevalSummerPose ? '-10deg 78deg 134%' : '0deg 78deg 134%');
+        modal3dPreview.setAttribute('field-of-view', '30deg');
       }
       document.querySelectorAll('#modal3dCamPills .char-3d-mini-pill').forEach((b) => {
         const cm = b.getAttribute('data-m3cam');
@@ -19778,9 +19789,9 @@ data-color="#e8b4d8"
 
     /* ── 21. 3D UMA MUSUME MODEL VIEWER (GOOGLE MODEL-VIEWER) ── */
     const GALLERY_3D_MODELS = {
-      chevalRace:        { label: 'CHEVAL GRAND • RACEWEAR',        outfitName: 'Racewear',        charId: 'cheval',       charName: 'CHEVAL GRAND',   url: 'assets/models/cheval_grand_race.glb?v=v80cheval' },
-      chevalCasual:      { label: 'CHEVAL GRAND • CASUAL',          outfitName: 'Casual',          charId: 'cheval',       charName: 'CHEVAL GRAND',   url: 'assets/models/cheval_grand_casual.glb?v=v80cheval' },
-      chevalSummer:      { label: 'CHEVAL GRAND • SUMMER',          outfitName: 'Summer Swimsuit', charId: 'cheval',       charName: 'CHEVAL GRAND',   url: 'assets/models/cheval_grand_summer.glb?v=v80cheval' },
+      chevalRace:        { label: 'CHEVAL GRAND • RACEWEAR',        outfitName: 'Racewear',        charId: 'cheval',       charName: 'CHEVAL GRAND',   url: 'assets/models/cheval_grand_race.glb?v=v81cheval' },
+      chevalCasual:      { label: 'CHEVAL GRAND • CASUAL',          outfitName: 'Casual',          charId: 'cheval',       charName: 'CHEVAL GRAND',   url: 'assets/models/cheval_grand_casual.glb?v=v81cheval' },
+      chevalSummer:      { label: 'CHEVAL GRAND • SUMMER',          outfitName: 'Summer Swimsuit', charId: 'cheval',       charName: 'CHEVAL GRAND',   url: 'assets/models/cheval_grand_summer.glb?v=v81cheval' },
       tachyonRace:       { label: 'AGNES TACHYON • RACEWEAR',       outfitName: 'Racewear',        charId: 'tachyon',      charName: 'AGNES TACHYON',  url: 'assets/models/tachyon_race.glb?v=v72tachyon2' },
       tachyonSigma:      { label: 'AGNES TACHYON • SIGMA',          outfitName: 'Alt • Sigma',     charId: 'tachyon',      charName: 'AGNES TACHYON',  url: 'assets/models/tachyon_sigma.glb?v=v72tachyon2' },
       tachyonSummer:     { label: 'AGNES TACHYON • SUMMER',         outfitName: 'Summer Lab',      charId: 'tachyon',      charName: 'AGNES TACHYON',  url: 'assets/models/tachyon_summer.glb?v=v72tachyon2' },
@@ -21803,9 +21814,9 @@ data-color="#e8b4d8"
           s.outQ.copy(qTgt);
           s.hasOutQ = true;
         } else {
-          const baseAlpha = 1.0 - Math.exp(-dt * 22.0);
+          const baseAlpha = 1.0 - Math.exp(-dt * 19.5);
           const qAng = s.outQ.angleTo(qTgt);
-          const maxAng = dt * 5.4;
+          const maxAng = dt * 4.8;
           const effAlpha = qAng > 1e-5 ? Math.min(baseAlpha, maxAng / qAng) : baseAlpha;
           s.outQ.slerp(qTgt, effAlpha);
         }
@@ -22325,6 +22336,7 @@ data-color="#e8b4d8"
         const dist = stage3dGroupMode === 'single' ? '108%' : '112%';
         el.setAttribute('camera-orbit', `${yaw} 82deg ${dist}`);
         el.setAttribute('camera-target', '0m 0.78m 0m');
+        el.setAttribute('field-of-view', '30deg');
       });
       document.querySelectorAll('#stage3dCamBtns .stage3d-pill, #stage3dQuickCamBtns .stage3d-pill').forEach((b) => {
         b.classList.toggle('active', (b.getAttribute('data-cam-id') || '') === 'front');
@@ -22681,6 +22693,7 @@ data-color="#e8b4d8"
       getActive3dViewers().forEach((el) => {
         el.setAttribute('camera-orbit', orb || '0deg 82deg 108%');
         el.setAttribute('camera-target', tgt);
+        el.setAttribute('field-of-view', '30deg');
       });
       document.querySelectorAll('#stage3dCamBtns .stage3d-pill, #stage3dQuickCamBtns .stage3d-pill').forEach((b) => {
         b.classList.toggle('active', (b.getAttribute('data-cam-id') || '') === camId);
