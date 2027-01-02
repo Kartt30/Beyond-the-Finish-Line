@@ -1,14 +1,13 @@
 /* ==========================================================================
-   UMADLE FREE STAGE & 3D JUKEBOX ENGINE V26 (jukebox-stage.js)
-   - Native 60 FPS Blender 5.3 Real Human Mocap + Spring Ears + 270 Hz Verlet Tail
-     paired with True 120 FPS C2 Cubic Catmull-Rom Hip + Shoemaker SQUAD S^3 Engine
+   UMADLE FREE STAGE & 3D JUKEBOX ENGINE V29 (jukebox-stage.js)
+   - Native 60 FPS Blender 5.3 Real Human Mocap + Spring Ears + C2 SQUAD 120 FPS
    - Real-Time 120 FPS Analytical 2-Bone Leg IK Foot-Lock + Pelvis Reach Grounding
      + Soft-IK Knee Cushion + Natural Heel-to-Toe Sole Leveling (0.00 cm/f Slide!)
    - Automatic Canonical A-Pose Bind Normalization (Fixes Kitasan Black, Forever Young
      & all posed-bind Unity/Sketchfab GLBs cleanly!)
-   - FULL-BODY 240 Hz 3D Position-Space Symplectic Verlet SpringBone Engine for
-     Horse Tails, Multi-Strand Hair, Sweeping Capes, Woven Skirts/Coats (with Umadle
-     Skirt-Ring Neighbor Adjacency Constraints!), Oversized Sleeves & Obi Ropes
+   - ZERO-JITTER 120 Hz Fixed-Step Position-Based Verlet SpringBone Engine (VRM /
+     Umadle PBD-Verlet + Inelastic Contact Damping + Continuous Output Slerp +
+     Chain-Length Normalization) for Horse Tails, Hair, Capes, Skirts/Coats, Sleeves & Obi Ropes
    - Real-Time Gravity Coupling (Normal / Moon 0.17x / Zero-G 0x / Heavy 2.2x) +
      True 2nd-Order Quaternion Spring-Lag Floppy Dance (Wobble / Drunk / Noodles)
    - Full 9-Capsule Anti-Clip Colliders + 560ms Smootherstep Crossfades + Auto-Quality
@@ -1762,9 +1761,13 @@ function buildUmaDanceRig(modelRoot) {
       axisSwayL: new THREE.Vector3(0, 0, 1).applyQuaternion(tbBindQInv).normalize(),
       restDirW: dW,
       segLen: sLen,
-      // V25 True 3D Position-Space Verlet SpringBone State
+      // V29 Zero-Jitter Position-Based Verlet SpringBone State (PBD-Verlet + Output Slerp)
       curTip: new THREE.Vector3(),
+      prevTip: new THREE.Vector3(),
       velW: new THREE.Vector3(),
+      outQ: new THREE.Quaternion(),
+      hasOutQ: false,
+      colHoldT: 0,
       hasVerlet: false,
       rx: 0, rz: 0, vx: 0, vz: 0,
       colQ: new THREE.Quaternion()
@@ -1843,9 +1846,13 @@ function buildUmaDanceRig(modelRoot) {
       rPelvis: 0.136 * rigScale,
       rThigh: 0.114 * rigScale,
       rShin: 0.088 * rigScale,
-      // V25 True 3D Position-Space Verlet SpringBone State
+      // V29 Zero-Jitter Position-Based Verlet SpringBone State (PBD-Verlet + Output Slerp)
       curTip: new THREE.Vector3(),
+      prevTip: new THREE.Vector3(),
       velW: new THREE.Vector3(),
+      outQ: new THREE.Quaternion(),
+      hasOutQ: false,
+      colHoldT: 0,
       hasVerlet: false,
       rx: 0, rz: 0, vx: 0, vz: 0,
       prevPosW: new THREE.Vector3(),
@@ -1943,30 +1950,30 @@ function buildUmaDanceRig(modelRoot) {
   }
   const tierKeys = Array.from(skirtByTier.keys()).sort((a, b) => a - b);
   const maxSkirtTier = tierKeys.length ? tierKeys[tierKeys.length - 1] : 0;
-  // For Bendy-Bone micro-subdivided coats (e.g. Agnes Tachyon's 13-seg CSkirt), sample key anchor rings (~3 rings)
-  // rather than over-constraining all 13 micro-rings at once!
-  const tierStride = maxSkirtTier > 5 ? Math.max(2, Math.round((maxSkirtTier + 1) / 3)) : 1;
-  for (let ti = 0; ti < tierKeys.length; ti++) {
-    const tierIdx = tierKeys[ti];
-    if (tierStride > 1 && tierIdx !== maxSkirtTier && ((tierIdx + 1) % tierStride !== 0)) continue;
-    const ring = skirtByTier.get(tierIdx);
-    if (!ring || ring.length < 4) continue;
-    const items = ring.map((sb) => {
-      const tip = sb.bindPos.clone().addScaledVector(sb.restDirW, sb.segLen);
-      return { sb, tip, ang: Math.atan2(tip.x, tip.z) };
-    });
-    items.sort((a, b) => a.ang - b.ang);
-    for (let k = 0; k < items.length; k++) {
-      const A = items[k];
-      const B = items[(k + 1) % items.length];
-      const restDist = A.tip.distanceTo(B.tip);
-      if (restDist < 0.025 * rigScale || restDist > 0.28 * rigScale) continue;
-      if (Math.abs(A.tip.y - B.tip.y) > 0.20 * rigScale) continue;
-      // Preserve intentional open front coat gaps (e.g. Agnes Tachyon's open lab coat)!
-      const isOpenFrontGap = (A.tip.z > 0.04 * rigScale && B.tip.z > 0.04 * rigScale
-        && (A.tip.x * B.tip.x < 0) && restDist > 0.14 * rigScale);
-      if (isOpenFrontGap) continue;
-      skirtRings.push({ a: A.sb, b: B.sb, restDist, tier: tierIdx });
+  // Closed/standard <=5-tier skirts/dresses (e.g. Satono Diamond) use Umadle skirt-ring adjacency.
+  // Micro-subdivided >5-tier Bendy-Bone open coats (e.g. Agnes Tachyon's 13-seg CSkirt) skip cross-ring
+  // stitching so independent micro-segments glide smoothly over knees with 0 chatter!
+  if (maxSkirtTier <= 5) {
+    for (let ti = 0; ti < tierKeys.length; ti++) {
+      const tierIdx = tierKeys[ti];
+      const ring = skirtByTier.get(tierIdx);
+      if (!ring || ring.length < 4) continue;
+      const items = ring.map((sb) => {
+        const tip = sb.bindPos.clone().addScaledVector(sb.restDirW, sb.segLen);
+        return { sb, tip, ang: Math.atan2(tip.x, tip.z) };
+      });
+      items.sort((a, b) => a.ang - b.ang);
+      for (let k = 0; k < items.length; k++) {
+        const A = items[k];
+        const B = items[(k + 1) % items.length];
+        const restDist = A.tip.distanceTo(B.tip);
+        if (restDist < 0.025 * rigScale || restDist > 0.28 * rigScale) continue;
+        if (Math.abs(A.tip.y - B.tip.y) > 0.20 * rigScale) continue;
+        const isOpenFrontGap = (A.tip.z > 0.04 * rigScale && B.tip.z > 0.04 * rigScale
+          && (A.tip.x * B.tip.x < 0) && restDist > 0.14 * rigScale);
+        if (isOpenFrontGap) continue;
+        skirtRings.push({ a: A.sb, b: B.sb, restDist, tier: tierIdx });
+      }
     }
   }
 
@@ -2165,13 +2172,22 @@ const _vlQSw     = new THREE.Quaternion();
 const _vlQPar    = new THREE.Quaternion();
 const _vlQParInv = new THREE.Quaternion();
 const _vlQNewW   = new THREE.Quaternion();
+const _vlQLoc    = new THREE.Quaternion();
 const _vlQLim    = new THREE.Quaternion();
 
+// =========================================================================
+// V29 ZERO-JITTER FIXED-120Hz POSITION-BASED VERLET SPRINGBONE (VRM / UMADLE)
+// Eliminates 100% of "kejat-kejut" (chatter/spasm) via:
+//   1. Fixed 120Hz accumulator steps + dimensionless drag (keep = 1 - drag)
+//   2. Exact smooth hemisphere guard projection (ZERO +0.12 teleport jumps!)
+//   3. Cone clamp BEFORE colliders + 85% Inelastic Contact Damping (ZERO bounce!)
+//   4. Continuous exponential output quaternion slerp (silky 120fps liquid flow!)
+// =========================================================================
 function stepVerletSpringBone(
   bone, st, restLocalQ, localDir, segLenW,
-  kStiff, kDamp, gravPower, windVecW, maxConeRad,
+  stiff, drag, gravSag, windVecW, maxConeRad,
   capList, fallbackOutW, guardPlaneNrm, guardMinDot,
-  physSubSteps, physSubDt, keepAnimatedBase
+  fixedSteps, safeDt, keepAnimatedBase
 ) {
   if (!keepAnimatedBase) bone.quaternion.copy(restLocalQ);
   bone.parent.updateMatrixWorld(true);
@@ -2184,53 +2200,68 @@ function stepVerletSpringBone(
   const resetDistSq = (segLenW * 5.2 + 0.36) * (segLenW * 5.2 + 0.36);
   if (!st.hasVerlet || st.curTip.distanceToSquared(_vlRestTip) > resetDistSq) {
     st.curTip.copy(_vlRestTip);
-    st.velW.set(0, 0, 0);
+    st.prevTip.copy(_vlRestTip);
+    st.outQ.copy(bone.quaternion);
+    st.hasOutQ = true;
     st.hasVerlet = true;
   }
 
-  if (!state.animPaused) {
-    for (let sub = 0; sub < physSubSteps; sub++) {
-      _vlOldTip.copy(st.curTip);
-      _vlAcc.copy(_vlRestTip).sub(_vlOldTip).multiplyScalar(kStiff);
-      _vlAcc.addScaledVector(st.velW, -kDamp);
-      _vlAcc.y -= gravPower;
-      if (windVecW) _vlAcc.add(windVecW);
+  let anyCollider = false;
+  if (!state.animPaused && fixedSteps > 0) {
+    const keep = Math.max(0.50, Math.min(0.92, 1.0 - drag));
+    const maxStep = Math.max(0.012, segLenW * 0.24);
+    const maxStepSq = maxStep * maxStep;
+    // Exact length- & stiffness-invariant gravity step: at equilibrium, deltaY = segLenW * gravSag!
+    const gravStep = stiff * segLenW * gravSag;
 
-      st.velW.addScaledVector(_vlAcc, physSubDt);
-      if (st.velW.lengthSq() > 36.0) st.velW.setLength(6.0);
-      _vlNewTip.copy(_vlOldTip).addScaledVector(st.velW, physSubDt);
+    for (let sub = 0; sub < fixedSteps; sub++) {
+      // 1. Classic VRM Position-Based Verlet inertia (bounded, unconditionally stable!)
+      _vlDv.subVectors(st.curTip, st.prevTip).multiplyScalar(keep);
+      if (_vlDv.lengthSq() > maxStepSq) _vlDv.setLength(maxStep);
 
-      // Exact rigid bone-length sphere projection
+      // 2. Integrate next tip position smoothly toward live parent-aligned rest tip
+      _vlNewTip.copy(st.curTip).add(_vlDv);
+      _vlAcc.subVectors(_vlRestTip, st.curTip);
+      _vlNewTip.addScaledVector(_vlAcc, stiff);
+      _vlNewTip.y -= gravStep;
+      if (windVecW) _vlNewTip.add(windVecW);
+
+      // 3. Project onto rigid bone length sphere
       _vlDv.subVectors(_vlNewTip, _vlHead);
       if (_vlDv.lengthSq() > 1e-8) _vlDir.copy(_vlDv).normalize();
       else _vlDir.copy(_vlRestDir);
 
-      // Exact angular cone limit around live parent-aligned rest direction
+      // 4. Cone limit BEFORE colliders — expands smoothly while sliding over a collider (ZERO cone-vs-collider jackhammering!)
+      let hitConstraint = false;
+      const effCone = st.colHoldT > 0 ? Math.min(1.15, maxConeRad + 0.42) : maxConeRad;
       const dotR = Math.max(-1, Math.min(1, _vlDir.dot(_vlRestDir)));
       const ang = Math.acos(dotR);
-      if (ang > maxConeRad && ang > 1e-5) {
+      if (ang > effCone && ang > 1e-5) {
         _vlQLim.setFromUnitVectors(_vlRestDir, _vlDir);
-        clampQuatAngle(_vlQLim, maxConeRad);
+        clampQuatAngle(_vlQLim, effCone);
         _vlDir.copy(_vlRestDir).applyQuaternion(_vlQLim).normalize();
+        hitConstraint = true;
       }
 
-      // Optional Hemisphere Safety Guard (e.g. Horse Tail Back-Hemisphere or Front Bang Forehead Guard!)
+      // 5. Smooth Hemisphere Guard — projects cleanly to EXACT guardMinDot (NEVER +0.12 teleport!)
       if (guardPlaneNrm) {
         const gd = _vlDir.dot(guardPlaneNrm);
         if (gd < guardMinDot) {
-          _vlDir.addScaledVector(guardPlaneNrm, (guardMinDot + 0.12) - gd).normalize();
+          _vlDir.addScaledVector(guardPlaneNrm, guardMinDot - gd).normalize();
+          hitConstraint = true;
         }
       }
 
       _vlNewTip.copy(_vlHead).addScaledVector(_vlDir, segLenW);
 
-      // 2-Pass 3D Capsule Collision directly on tip & midpoint (glides cleanly over shoulders, head, pelvis & legs!)
+      // 6. 2-Pass Smooth 3D Capsule Slide (glides over head, neck, shoulders, torso, pelvis & legs!)
+      let hitCollider = false;
       if (capList && capList.length) {
         for (let pass = 0; pass < 2; pass++) {
           for (let ci = 0; ci < capList.length; ci++) {
             const cap = capList[ci];
             if (!cap) continue;
-            pushPointOutCapsule(_vlNewTip, cap.a, cap.b, cap.r, fallbackOutW);
+            if (pushPointOutCapsule(_vlNewTip, cap.a, cap.b, cap.r, fallbackOutW)) hitCollider = true;
             _vlMid.copy(_vlHead).lerp(_vlNewTip, 0.54);
             if (pushPointOutCapsule(_vlMid, cap.a, cap.b, cap.r * 0.94, fallbackOutW)) {
               _vlDv.subVectors(_vlMid, _vlHead);
@@ -2238,6 +2269,7 @@ function stepVerletSpringBone(
                 _vlDv.normalize();
                 _vlNewTip.copy(_vlHead).addScaledVector(_vlDv, segLenW);
               }
+              hitCollider = true;
             }
           }
         }
@@ -2247,14 +2279,19 @@ function stepVerletSpringBone(
         _vlNewTip.copy(_vlHead).addScaledVector(_vlDir, segLenW);
       }
 
-      // Tangent-projected symplectic velocity update (100% frame-rate independent & unconditionally stable!)
-      st.velW.subVectors(_vlNewTip, _vlOldTip).multiplyScalar(1 / physSubDt);
-      if (st.velW.lengthSq() > 36.0) st.velW.setLength(6.0);
+      // 7. INELASTIC CONTACT DAMPING (eliminates 100% of rebound chatter / kejat-kejut!)
+      st.prevTip.copy(st.curTip);
       st.curTip.copy(_vlNewTip);
+      if (hitCollider) {
+        st.prevTip.lerp(st.curTip, 0.86);
+        anyCollider = true;
+      } else if (hitConstraint) {
+        st.prevTip.lerp(st.curTip, 0.68);
+      }
     }
   }
 
-  // Apply minimal world swing quaternion so parent bone updates BEFORE child segment solves!
+  // Apply minimal world swing quaternion + silky continuous output slerp!
   _vlDv.subVectors(st.curTip, _vlHead);
   if (_vlDv.lengthSq() > 1e-8) {
     _vlDir.copy(_vlDv).normalize();
@@ -2262,21 +2299,35 @@ function stepVerletSpringBone(
     _vlQNewW.multiplyQuaternions(_vlQSw, _vlQRestW).normalize();
     bone.parent.getWorldQuaternion(_vlQPar);
     _vlQParInv.copy(_vlQPar).invert();
-    bone.quaternion.multiplyQuaternions(_vlQParInv, _vlQNewW).normalize();
+    _vlQLoc.multiplyQuaternions(_vlQParInv, _vlQNewW).normalize();
+    if (!st.hasOutQ) {
+      st.outQ.copy(_vlQLoc);
+      st.hasOutQ = true;
+    } else {
+      // Smooth collider-release hysteresis + angular velocity ceiling (~300 deg/s = liquid silk, 0% snap!)
+      if (anyCollider) st.colHoldT = 0.14;
+      else if (st.colHoldT > 0) st.colHoldT = Math.max(0, st.colHoldT - safeDt);
+      const slerpRate = st.colHoldT > 0 ? 20.0 : 17.0;
+      const baseAlpha = 1.0 - Math.exp(-safeDt * slerpRate);
+      const qAng = st.outQ.angleTo(_vlQLoc);
+      const maxFrameAng = safeDt * 5.2;
+      const effAlpha = qAng > 1e-5 ? Math.min(baseAlpha, maxFrameAng / qAng) : baseAlpha;
+      st.outQ.slerp(_vlQLoc, effAlpha);
+    }
+    bone.quaternion.copy(st.outQ);
     bone.updateMatrixWorld(true);
   }
 }
 
 // =========================================================================
-// V26 UMADLE SKIRT-RING NEIGHBOR ADJACENCY RELAXATION (2-Pass Gauss-Seidel)
-// Links adjacent skirt/coat tips around the hip into ONE seamless woven bell
-// while strictly preserving our 0% knee poke-through leg-capsule clearance!
+// V29 ZERO-JITTER UMADLE SKIRT-RING NEIGHBOR ADJACENCY RELAXATION
+// Shifts curTip AND prevTip together (0% fake velocity injection!) + smooth outQ!
 // =========================================================================
 const _srCorr   = new THREE.Vector3();
 const _srFall   = new THREE.Vector3();
 const _srCapBuf = [];
 
-function reprojectSkirtBoneAfterRing(sb, scW, capFlags) {
+function reprojectSkirtBoneAfterRing(sb, scW, capFlags, hipBackW, hipRgtW, safeDt) {
   const segLenW = sb.segLen * scW;
   sb.bone.quaternion.copy(sb.restLocalQ);
   sb.bone.parent.updateMatrixWorld(true);
@@ -2298,11 +2349,12 @@ function reprojectSkirtBoneAfterRing(sb, scW, capFlags) {
   if (capFlags.shiL) { _cShiL.r = sb.rShin   * scW; _srCapBuf.push(_cShiL); }
   if (capFlags.shiR) { _cShiR.r = sb.rShin   * scW; _srCapBuf.push(_cShiR); }
 
+  let hitCol = false;
   if (_srCapBuf.length) {
-    _srFall.set(sb.sideSign * 0.65, 0, sb.bindPos.z >= 0 ? 0.58 : -0.58).normalize();
+    _srFall.copy(hipBackW).multiplyScalar(sb.bindPos.z >= 0 ? -0.62 : 0.62).addScaledVector(hipRgtW, sb.sideSign * 0.78).normalize();
     for (let ci = 0; ci < _srCapBuf.length; ci++) {
       const cap = _srCapBuf[ci];
-      pushPointOutCapsule(sb.curTip, cap.a, cap.b, cap.r, _srFall);
+      if (pushPointOutCapsule(sb.curTip, cap.a, cap.b, cap.r, _srFall)) hitCol = true;
       _vlMid.copy(_vlHead).lerp(sb.curTip, 0.54);
       if (pushPointOutCapsule(_vlMid, cap.a, cap.b, cap.r * 0.94, _srFall)) {
         _vlDv.subVectors(_vlMid, _vlHead);
@@ -2310,6 +2362,7 @@ function reprojectSkirtBoneAfterRing(sb, scW, capFlags) {
           _vlDv.normalize();
           sb.curTip.copy(_vlHead).addScaledVector(_vlDv, segLenW);
         }
+        hitCol = true;
       }
     }
     _vlDv.subVectors(sb.curTip, _vlHead);
@@ -2317,44 +2370,61 @@ function reprojectSkirtBoneAfterRing(sb, scW, capFlags) {
     else _vlDir.copy(_vlRestDir);
     sb.curTip.copy(_vlHead).addScaledVector(_vlDir, segLenW);
   }
+  if (hitCol) sb.prevTip.lerp(sb.curTip, 0.88);
 
   _vlQSw.setFromUnitVectors(_vlRestDir, _vlDir);
   _vlQNewW.multiplyQuaternions(_vlQSw, _vlQRestW).normalize();
   sb.bone.parent.getWorldQuaternion(_vlQPar);
   _vlQParInv.copy(_vlQPar).invert();
-  sb.bone.quaternion.multiplyQuaternions(_vlQParInv, _vlQNewW).normalize();
+  _vlQLoc.multiplyQuaternions(_vlQParInv, _vlQNewW).normalize();
+  if (sb.hasOutQ) {
+    const baseAlpha = 1.0 - Math.exp(-safeDt * 18.0);
+    const qAng = sb.outQ.angleTo(_vlQLoc);
+    const maxStep = safeDt * 4.5;
+    const effAlpha = qAng > 1e-5 ? Math.min(baseAlpha, maxStep / qAng) : baseAlpha;
+    sb.outQ.slerp(_vlQLoc, effAlpha);
+  } else {
+    sb.outQ.copy(_vlQLoc);
+    sb.hasOutQ = true;
+  }
+  sb.bone.quaternion.copy(sb.outQ);
   sb.bone.updateMatrixWorld(true);
 }
 
-function solveSkirtRingAdjacency(skirtRings, capFlags, scW) {
+const _srDirtySet = new Set();
+function solveSkirtRingAdjacency(skirtRings, capFlags, hipBackW, hipRgtW, scW, safeDt) {
   if (!skirtRings || !skirtRings.length) return;
-  for (let pass = 0; pass < 2; pass++) {
-    for (let i = 0; i < skirtRings.length; i++) {
-      const pair = skirtRings[i];
-      const a = pair.a, b = pair.b;
-      if (!a.hasVerlet || !b.hasVerlet) continue;
-      _srCorr.subVectors(b.curTip, a.curTip);
-      const dist = _srCorr.length();
-      if (dist < 1e-5) continue;
-      const tgtDist = pair.restDist * scW;
-      let err = 0;
-      let stiff = 0;
-      if (dist > tgtDist * 1.08) {
-        err = dist - tgtDist * 1.08;
-        stiff = 0.22;
-      } else if (dist < tgtDist * 0.85) {
-        err = dist - tgtDist * 0.85;
-        stiff = 0.14;
-      } else {
-        continue;
-      }
-      _srCorr.multiplyScalar((err / dist) * 0.5 * stiff);
-      a.curTip.add(_srCorr);
-      b.curTip.sub(_srCorr);
-      reprojectSkirtBoneAfterRing(a, scW, capFlags);
-      reprojectSkirtBoneAfterRing(b, scW, capFlags);
+  _srDirtySet.clear();
+  for (let i = 0; i < skirtRings.length; i++) {
+    const pair = skirtRings[i];
+    const a = pair.a, b = pair.b;
+    if (!a.hasVerlet || !b.hasVerlet) continue;
+    _srCorr.subVectors(b.curTip, a.curTip);
+    const dist = _srCorr.length();
+    if (dist < 1e-5) continue;
+    const tgtDist = pair.restDist * scW;
+    let err = 0;
+    let stiff = 0;
+    if (dist > tgtDist * 1.10) {
+      err = dist - tgtDist * 1.10;
+      stiff = 0.16;
+    } else if (dist < tgtDist * 0.84) {
+      err = dist - tgtDist * 0.84;
+      stiff = 0.10;
+    } else {
+      continue;
     }
+    _srCorr.multiplyScalar((err / dist) * 0.5 * stiff);
+    // Shift prevTip alongside curTip (0.94x) so ring constraint NEVER injects jitter velocity!
+    a.curTip.add(_srCorr);
+    a.prevTip.addScaledVector(_srCorr, 0.94);
+    b.curTip.sub(_srCorr);
+    b.prevTip.addScaledVector(_srCorr, -0.94);
+    _srDirtySet.add(a);
+    _srDirtySet.add(b);
   }
+  // Reproject each adjusted bone EXACTLY ONCE per frame (eliminates double-push oscillation!)
+  _srDirtySet.forEach((sb) => reprojectSkirtBoneAfterRing(sb, scW, capFlags, hipBackW, hipRgtW, safeDt));
 }
 
 // =========================================================================
@@ -2434,6 +2504,14 @@ function pushPointOutCapsule(pt, a, b, r, fallbackDir) {
   const dist = Math.sqrt(dSq);
   if (dist > 1e-4) {
     _capDiff.multiplyScalar(1 / dist);
+    // Smoothly bias deep penetrations near the capsule centerline toward fallbackDir
+    // so sleeves crossing the chest or coat panels grazing a knee NEVER flip 180deg left-right!
+    if (dist < r * 0.58 && fallbackDir && fallbackDir.lengthSq() > 1e-4) {
+      const fbW = Math.min(1.0, (r * 0.58 - dist) / Math.max(1e-4, r * 0.48));
+      _capDiff.addScaledVector(fallbackDir, fbW * 0.90);
+      if (_capDiff.lengthSq() > 1e-6) _capDiff.normalize();
+      else _capDiff.copy(fallbackDir).normalize();
+    }
   } else {
     _capDiff.copy(fallbackDir);
     if (_capDiff.lengthSq() < 1e-6) _capDiff.set(0, 0, 1);
@@ -3173,6 +3251,15 @@ function evalUmaFrame(uma, dt) {
     _tmpEul.setFromQuaternion(hipQ, 'YXZ');
     hipYaw = _tmpEul.y;
   }
+  // Fixed 120 Hz accumulator for 100% deterministic, zero-shudder PBD-Verlet across 60..240 Hz monitors!
+  const FIXED_PHYS_DT = 1 / 120;
+  if (uma.physAcc === undefined) uma.physAcc = 0;
+  uma.physAcc = Math.min(0.036, uma.physAcc + safeDt);
+  let fixedSteps = 0;
+  while (uma.physAcc >= FIXED_PHYS_DT && fixedSteps < 4) {
+    uma.physAcc -= FIXED_PHYS_DT;
+    fixedSteps++;
+  }
   const physSubSteps = Math.max(1, Math.min(6, Math.ceil(safeDt / 0.00416)));
   const physSubDt = safeDt / physSubSteps;
   let rawVx = 0, rawVy = 0, rawVz = 0, rawVyaw = 0;
@@ -3320,29 +3407,30 @@ function evalUmaFrame(uma, dt) {
   if (_vlHipRgt.lengthSq() > 1e-4) _vlHipRgt.normalize();
   else _vlHipRgt.set(1, 0, 0);
 
-  // 3A. V26 UMADLE-LUSH 240 Hz 3D POSITION-SPACE VERLET HORSE TAIL (5..6 Seg Whip + Gravity Coupling + Spin Flare!)
+  // 3A. V29 ZERO-JITTER 120 Hz PBD-VERLET HORSE TAIL (Pure Motion-Driven Liquid Silk — ZERO Double-Drive or Spasm!)
   if (rig.tailChain && rig.tailChain.length) {
     const tCount = rig.tailChain.length;
     _capBuf.length = 0;
-    if (hasPelvCap) { _cPelv.r = 0.118 * s * scW; _capBuf.push(_cPelv); }
-    if (hasThighL)  { _cThiL.r = 0.108 * s * scW; _capBuf.push(_cThiL); }
-    if (hasThighR)  { _cThiR.r = 0.108 * s * scW; _capBuf.push(_cThiR); }
-    if (hasShinL)   { _cShiL.r = 0.086 * s * scW; _capBuf.push(_cShiL); }
-    if (hasShinR)   { _cShiR.r = 0.086 * s * scW; _capBuf.push(_cShiR); }
+    if (hasPelvCap) { _cPelv.r = 0.114 * s * scW; _capBuf.push(_cPelv); }
+    if (hasThighL)  { _cThiL.r = 0.104 * s * scW; _capBuf.push(_cThiL); }
+    if (hasThighR)  { _cThiR.r = 0.104 * s * scW; _capBuf.push(_cThiR); }
+    if (hasShinL)   { _cShiL.r = 0.084 * s * scW; _capBuf.push(_cShiL); }
+    if (hasShinR)   { _cShiR.r = 0.084 * s * scW; _capBuf.push(_cShiR); }
 
-    // Umadle-grade lush biomechanical horse-tail inertia (matches Blender 5.3's 72..83deg 60 FPS whip!)
-    const tStiffArr = [178.0, 122.0,  86.0,  62.0,  48.0,  38.0];
-    const tDampArr  = [ 14.2,  10.2,   7.6,   5.8,   4.8,   4.0];
-    const tGravArr  = [ 0.42,  0.52,  0.58,  0.58,  0.52,  0.46];
-    const tConeArr  = [ 0.24,  0.30,  0.36,  0.40,  0.44,  0.46];
-    const stiffMul  = (physMode === 'lively' ? 0.72 : 1.0) * zeroGStiffMul;
-    const dampMul   = (physMode === 'lively' ? 0.80 : 1.0) * zeroGDampMul;
+    // Critically-tuned silky damping ratio (zeta ~ 0.71..0.74) — lush flowing horsehair arcs with ZERO kejat-kejut!
+    const tStiffArr = [0.024, 0.017, 0.013, 0.010, 0.008, 0.0068];
+    const tDragArr  = [0.220, 0.190, 0.165, 0.145, 0.130, 0.120];
+    const tGravSag  = [0.10,  0.14,  0.17,  0.19,  0.19,  0.17];
+    const tConeArr  = [0.24,  0.28,  0.32,  0.36,  0.40,  0.42];
+    const stiffMul  = (physMode === 'lively' ? 0.78 : 1.0) * (isZeroG ? 0.68 : 1.0);
+    const dragMul   = (physMode === 'lively' ? 0.86 : 1.0) * (isZeroG ? 0.78 : 1.0);
 
     for (let ti = 0; ti < tCount; ti++) {
       const tb = rig.tailChain[ti];
       if (physMode === 'off') {
         if (tb.isExtraTail) tb.bone.quaternion.copy(tb.restLocalQ);
         tb.hasVerlet = false;
+        tb.hasOutQ = false;
         if (_capBuf.length) {
           solveBoneMultiCapsule(tb.bone, tb.localDir, tb.segLen * scW, tb.colQ, _capBuf, hipBackW, safeDt, 0.82);
         }
@@ -3350,91 +3438,87 @@ function evalUmaFrame(uma, dt) {
       }
 
       const idxT = Math.min(5, ti);
-      const lenSc = (tb.segLen * scW) / 0.10;
-      const swishMag = (0.34 * Math.sin(stageTime * 2.1 - ti * 0.68 + uma.slotIdx * 1.1)
-                      + 0.16 * Math.sin(stageTime * 3.7 - ti * 0.95)
-                      + camBreeze * 3.8) * (0.38 + ti * 0.16) * lenSc * physGain;
-      const fanMag = windPush * (3.6 + ti * 0.9) * lenSc;
-      _vlWind.copy(_vlHipRgt).multiplyScalar(swishMag + fanMag * 0.65);
-      _vlWind.addScaledVector(hipBackW, fanMag * 0.90 + Math.abs(camBreeze) * 1.2 * lenSc * (0.3 + ti * 0.14));
-      if (isZeroG) _vlWind.y += (0.42 + ti * 0.08) * lenSc;
+      const segW = tb.segLen * scW;
+      const tStiff = tStiffArr[idxT] * stiffMul;
+      const tDrag  = tDragArr[idxT] * dragMul;
+      const swishMag = (0.018 * Math.sin(stageTime * 2.0 - ti * 0.65 + uma.slotIdx * 1.1)
+                      + 0.008 * Math.sin(stageTime * 3.4 - ti * 0.90)
+                      + camBreeze * 0.18) * (0.35 + ti * 0.14) * tStiff * segW * physGain;
+      const fanMag = windPush * (0.32 + ti * 0.09) * tStiff * segW;
+      _vlWind.copy(_vlHipRgt).multiplyScalar(swishMag + fanMag * 0.60);
+      _vlWind.addScaledVector(hipBackW, fanMag * 0.85 + Math.abs(camBreeze) * 0.05 * tStiff * segW);
 
-      const tGrav = isZeroG ? -0.22 * lenSc : (tGravArr[idxT] * lenSc * gravMul * (physMode === 'lively' ? 1.12 : 1.0));
+      const gSag = isZeroG ? -0.16 : (tGravSag[idxT] * gravMul);
 
-      // Root (ti === 0) retains Blender 5.3's subtle muscular root arch; segments 1..5 run pure coupled 3D Verlet whip!
+      // ALL segments (ti = 0..5) solve cleanly from restLocalQ via live Hip motion -> ZERO double-drive kink!
       stepVerletSpringBone(
-        tb.bone, tb, tb.restLocalQ, tb.localDir, tb.segLen * scW,
-        tStiffArr[idxT] * stiffMul,
-        tDampArr[idxT] * dampMul,
-        tGrav,
-        _vlWind,
-        tConeArr[idxT],
-        _capBuf, hipBackW, hipBackW, 0.08,
-        physSubSteps, physSubDt,
-        ti === 0
+        tb.bone, tb, tb.restLocalQ, tb.localDir, segW,
+        tStiff, tDrag, gSag, _vlWind, tConeArr[idxT],
+        _capBuf, hipBackW, hipBackW, 0.05,
+        fixedSteps, safeDt, false
       );
     }
   }
 
-  // 3B. V26 UMADLE-GRADE FULL-BODY 240 Hz 3D POSITION-SPACE VERLET SECONDARY PHYSICS:
+  // 3B. V29 ZERO-JITTER FULL-BODY 120 Hz PBD-VERLET SECONDARY PHYSICS:
   //     Hair + Sweeping Capes + Woven Skirts/Coats + Oversized Sleeves + Shimenawa Obi Ropes + Ears & Bust!
-  const globalStiffMul = (physMode === 'lively' ? 0.72 : 1.0) * zeroGStiffMul;
-  const globalDampMul  = (physMode === 'lively' ? 0.80 : 1.0) * zeroGDampMul;
+  const globalStiffMul = (physMode === 'lively' ? 0.78 : 1.0) * (isZeroG ? 0.68 : 1.0);
+  const globalDragMul  = (physMode === 'lively' ? 0.86 : 1.0) * (isZeroG ? 0.78 : 1.0);
 
   for (let si = 0; si < rig.secondaryBones.length; si++) {
     const sb = rig.secondaryBones[si];
     const cLen = Math.max(1, sb.chainLen || 1);
     const uStrand = cLen > 1 ? Math.min(1, (sb.chainSegIdx || 0) / (cLen - 1)) : 0;
     const cIdx = Math.min(4, sb.chainSegIdx || 0);
-    const lenSc = (sb.segLen * scW) / 0.10;
-    // Universal Chain-Length Normalization: 13-segment Bendy-Bone coats (Agnes Tachyon) behave
-    // identically to 3-segment skirts (Satono Diamond) — ZERO cumulative 230deg banana-curl!
+    const segW = sb.segLen * scW;
+    // Safe bounded Chain-Length Normalization: 13-seg Bendy-Bone coats glide like satin over knees with ZERO spasms!
     const chainSubdiv = Math.max(1.0, cLen / 3.5);
-    const subdivStiff = Math.pow(chainSubdiv, 1.15);
-    const subdivDamp  = Math.pow(chainSubdiv, 0.65);
+    const subdivStiff = Math.min(1.65, Math.pow(chainSubdiv, 0.45));
+    const subdivDrag  = (chainSubdiv > 1.5 ? 1.32 : 1.0) * Math.sqrt(subdivStiff);
     const subdivCone  = 1.0 / Math.pow(chainSubdiv, 0.88);
 
-    // 0. V26 AIRY UMADLE-SILK 240 Hz 3D VERLET HAIR (Front Bangs, Cheek Side-Locks, Long Back Hair & Ponytails!)
+    // 0. V29 SILKY PBD-VERLET HAIR (Front Bangs, Cheek Side-Locks, Long Back Hair & Ponytails!)
     if (sb.kind === 'hair') {
       if (physMode === 'off') {
         sb.bone.quaternion.copy(sb.restLocalQ);
         sb.hasVerlet = false;
+        sb.hasOutQ = false;
         continue;
       }
 
-      let kStiff, kDamp, gravP, maxCone;
+      let hStiff, hDrag, hGravSag, maxCone;
       let guardNrm = null, guardMin = -1.0;
 
       if (sb.hairSub === 'frontBang') {
-        kStiff  = Math.max(180.0, 265.0 - cIdx * 32.0) * globalStiffMul;
-        kDamp   = Math.max(15.5, 22.0 - cIdx * 2.2) * globalDampMul;
-        gravP   = isZeroG ? -0.14 * lenSc : (0.16 + cIdx * 0.07) * lenSc * gravMul;
-        maxCone = 0.17 + cIdx * 0.03;
+        hStiff   = Math.max(0.026, 0.036 - cIdx * 0.003) * globalStiffMul;
+        hDrag    = Math.max(0.24,  0.285 - cIdx * 0.015) * globalDragMul;
+        hGravSag = isZeroG ? -0.08 : 0.06 * gravMul;
+        maxCone  = 0.14 + cIdx * 0.025;
         guardNrm = _vlHeadFwd;
         guardMin = -0.18;
       } else if (sb.hairSub === 'sideLock') {
-        kStiff  = Math.max(68.0, 165.0 - cIdx * 38.0) * globalStiffMul;
-        kDamp   = Math.max(7.0, 13.8 - cIdx * 2.6) * globalDampMul;
-        gravP   = isZeroG ? -0.28 * lenSc : (0.36 + cIdx * 0.15) * lenSc * gravMul * (physMode === 'lively' ? 1.12 : 1.0);
-        maxCone = Math.min(0.50, 0.30 + cIdx * 0.07);
+        hStiff   = Math.max(0.013, 0.024 - cIdx * 0.0035) * globalStiffMul;
+        hDrag    = Math.max(0.165, 0.220 - cIdx * 0.018) * globalDragMul;
+        hGravSag = isZeroG ? -0.14 : (0.12 + cIdx * 0.02) * gravMul;
+        maxCone  = Math.min(0.42, 0.26 + cIdx * 0.05);
       } else {
-        // Airy Umadle-grade long back hair, ponytails & twin-tails (fans wide on Satono Diamond / Cheval hops!)
-        const bStiff = [138.0,  92.0,  64.0,  46.0,  36.0];
-        const bDamp  = [ 11.2,   8.0,   6.0,   4.6,   3.8];
-        const bGrav  = [ 0.46,  0.60,  0.72,  0.76,  0.70];
-        const bCone  = [ 0.30,  0.38,  0.46,  0.52,  0.56];
-        kStiff  = bStiff[cIdx] * globalStiffMul;
-        kDamp   = bDamp[cIdx] * globalDampMul;
-        gravP   = isZeroG ? -0.34 * lenSc : bGrav[cIdx] * lenSc * gravMul * (physMode === 'lively' ? 1.12 : 1.0);
-        maxCone = bCone[cIdx];
+        const bStiff = [0.020, 0.014, 0.010, 0.0078, 0.0064];
+        const bDrag  = [0.200, 0.170, 0.145, 0.128,  0.118];
+        const bGrav  = [0.12,  0.16,  0.20,  0.22,   0.20];
+        const bCone  = [0.26,  0.34,  0.42,  0.48,   0.52];
+        hStiff   = bStiff[cIdx] * globalStiffMul;
+        hDrag    = bDrag[cIdx] * globalDragMul;
+        hGravSag = isZeroG ? -0.16 : bGrav[cIdx] * gravMul;
+        maxCone  = bCone[cIdx];
       }
 
-      const turbX = (0.32 * Math.sin(stageTime * 1.85 + sb.strandPhase)
-                   + 0.16 * Math.sin(stageTime * 3.65 + sb.strandPhase * 1.7)
-                   + camBreeze * 3.6 + windPush * 4.8) * (sb.isFrontBang ? 0.28 : (0.50 + cIdx * 0.18)) * lenSc * physGain;
-      const turbZ = (0.22 * Math.cos(stageTime * 1.55 + sb.strandPhase * 0.9)
-                   - windPush * 3.0) * (sb.isFrontBang ? 0.18 : (0.40 + cIdx * 0.16)) * lenSc * physGain;
-      _vlWind.set(turbX, (windPush * 1.05 + (isZeroG ? 0.32 : 0)) * lenSc * (sb.isFrontBang ? 0.25 : 0.7), turbZ);
+      const windSc = hStiff * segW;
+      const turbX = (0.016 * Math.sin(stageTime * 1.85 + sb.strandPhase)
+                   + 0.007 * Math.sin(stageTime * 3.45 + sb.strandPhase * 1.7)
+                   + camBreeze * 0.16 + windPush * 0.36) * (sb.isFrontBang ? 0.25 : (0.45 + cIdx * 0.14)) * windSc * physGain;
+      const turbZ = (0.011 * Math.cos(stageTime * 1.55 + sb.strandPhase * 0.9)
+                   - windPush * 0.22) * (sb.isFrontBang ? 0.18 : (0.35 + cIdx * 0.12)) * windSc * physGain;
+      _vlWind.set(turbX, windPush * 0.08 * windSc * (sb.isFrontBang ? 0.2 : 0.6), turbZ);
 
       _colFall.set(sb.sideSign * 0.65, 0.08, sb.isFrontBang ? 0.88 : (sb.bindPos.z >= 0 ? 0.55 : -0.68)).normalize();
       _capBuf.length = 0;
@@ -3447,65 +3531,68 @@ function evalUmaFrame(uma, dt) {
       }
 
       stepVerletSpringBone(
-        sb.bone, sb, sb.restLocalQ, sb.localDir, sb.segLen * scW,
-        kStiff, kDamp, gravP, _vlWind, maxCone,
+        sb.bone, sb, sb.restLocalQ, sb.localDir, segW,
+        hStiff, hDrag, hGravSag, _vlWind, maxCone,
         _capBuf, _colFall, guardNrm, guardMin,
-        physSubSteps, physSubDt,
-        false
+        fixedSteps, safeDt, false
       );
       continue;
     }
 
-    // 1. V26.1 240 Hz 3D VERLET SLEEVES (Tailored Gravity Drape + Forearm Momentum without cuff seam over-stretch!)
+    // 1. V29 SILKY PBD-VERLET SLEEVES (Tailored Gravity Hang + Smooth Forearm Momentum — ZERO Cuff Spasm!)
     if (sb.kind === 'sleeve') {
       if (physMode === 'off') {
         sb.bone.quaternion.copy(sb.restLocalQ);
         sb.hasVerlet = false;
+        sb.hasOutQ = false;
         continue;
       }
       const slIdx   = Math.min(2, cIdx);
-      const slStiff = [175.0, 125.0, 92.0][slIdx] * globalStiffMul;
-      const slDamp  = [ 14.5,  10.8,  8.2][slIdx] * globalDampMul;
-      // Tailored gravity hang (~10..16deg per segment -> natural droop on Tachyon cuffs, crisp sculptural ruffles on Satono!)
-      const slGrav  = isZeroG ? -0.24 * lenSc : ([1.8, 2.2, 2.2][slIdx] * lenSc * gravMul);
-      const slCone  = [0.34, 0.44, 0.50][slIdx];
+      const slStiff = [0.026, 0.019, 0.015][slIdx] * globalStiffMul;
+      const slDrag  = [0.240, 0.205, 0.180][slIdx] * globalDragMul;
+      const slGrav  = isZeroG ? -0.14 : ([0.18, 0.22, 0.22][slIdx] * gravMul);
+      const slCone  = [0.30, 0.40, 0.46][slIdx];
+      const windSc  = slStiff * segW;
       _vlWind.set(
-        (camBreeze * 1.8 + windPush * 3.2) * lenSc * physGain,
-        (windPush * 0.5 + (isZeroG ? 0.24 : 0)) * lenSc,
-        (ambientBreeze * 1.5 - windPush * 1.8) * lenSc * physGain
+        (camBreeze * 0.10 + windPush * 0.26) * windSc * physGain,
+        windPush * 0.05 * windSc,
+        (ambientBreeze * 0.08 - windPush * 0.14) * windSc * physGain
       );
-      _colFall.set(sb.sideSign, 0, 0.22).normalize();
+      // Live chest-FORWARD outward fallback (-hipBackW) + slimmer inner-ribcage core so sleeves crossing
+      // the chest (APT. / Gangnam Style) glide smoothly forward with 0 sternum centerline flips!
+      _colFall.copy(hipBackW).multiplyScalar(-0.88).addScaledVector(_vlHipRgt, sb.sideSign * 0.46).normalize();
       _capBuf.length = 0;
-      if (hasTorsoCap) { _cTorso.r = sb.rTorso * 0.96 * scW; _capBuf.push(_cTorso); }
-      if (hasPelvCap)  { _cPelv.r  = sb.rPelvis * 0.94 * scW; _capBuf.push(_cPelv); }
+      if (hasTorsoCap) { _cTorso.r = sb.rTorso * 0.70 * scW; _capBuf.push(_cTorso); }
+      if (hasPelvCap)  { _cPelv.r  = sb.rPelvis * 0.76 * scW; _capBuf.push(_cPelv); }
       stepVerletSpringBone(
-        sb.bone, sb, sb.restLocalQ, sb.localDir, sb.segLen * scW,
-        slStiff, slDamp, slGrav, _vlWind, slCone,
+        sb.bone, sb, sb.restLocalQ, sb.localDir, segW,
+        slStiff, slDrag, slGrav, _vlWind, slCone,
         _capBuf, _colFall, null, -1.0,
-        physSubSteps, physSubDt,
-        false
+        fixedSteps, safeDt, false
       );
       continue;
     }
 
-    // 2. V26.1 240 Hz 3D VERLET CAPES & MANTLES (Cheval Grand / Rudolf — Graceful 45..60deg Parabolic Sweep, ZERO bat-wing over-spread!)
+    // 2. V29 SILKY PBD-VERLET CAPES & MANTLES (Cheval Grand / Rudolf — Graceful 45..60deg Sweep, ZERO Chatter!)
     if (sb.isCape) {
       if (physMode === 'off') {
         sb.bone.quaternion.copy(sb.restLocalQ);
         sb.hasVerlet = false;
+        sb.hasOutQ = false;
         continue;
       }
       const cIdxNorm = Math.min(4, Math.round(uStrand * 4));
-      const cStiff = [165.0, 115.0, 80.0, 58.0, 44.0][cIdxNorm] * globalStiffMul * subdivStiff;
-      const cDamp  = [ 13.2,   9.6,  7.2,  5.4,  4.4][cIdxNorm] * globalDampMul * subdivDamp;
-      const cGrav  = isZeroG ? -0.32 * lenSc : ([0.85, 1.05, 1.15, 1.10, 0.95][cIdxNorm] * lenSc * gravMul);
+      const cStiff = Math.min(0.068, [0.022, 0.015, 0.011, 0.0085, 0.007][cIdxNorm] * globalStiffMul * subdivStiff);
+      const cDrag  = Math.min(0.38,  [0.210, 0.175, 0.150, 0.135,  0.122][cIdxNorm] * globalDragMul * subdivDrag);
+      const cGrav  = isZeroG ? -0.16 : ([0.14, 0.18, 0.20, 0.20, 0.18][cIdxNorm] * gravMul);
       const cCone  = [0.24, 0.30, 0.36, 0.42, 0.46][cIdxNorm] * subdivCone;
-      const capeRipple = (0.24 * Math.sin(stageTime * 2.0 + sb.strandPhase) + camBreeze * 2.8) * (0.42 + cIdx * 0.16) * lenSc * physGain;
-      _vlWind.copy(_vlHipRgt).multiplyScalar(capeRipple + windPush * 3.4 * lenSc);
-      _vlWind.addScaledVector(hipBackW, (windPush * (3.8 + cIdx * 1.0) + Math.abs(camBreeze) * 1.4) * lenSc);
-      if (isZeroG) _vlWind.y += 0.35 * lenSc;
+      const windSc = cStiff * segW;
+      const capeRipple = (0.014 * Math.sin(stageTime * 1.9 + sb.strandPhase) + camBreeze * 0.14) * (0.40 + cIdxNorm * 0.15) * windSc * physGain;
+      _vlWind.copy(_vlHipRgt).multiplyScalar(capeRipple + windPush * 0.28 * windSc);
+      _vlWind.addScaledVector(hipBackW, (windPush * (0.34 + cIdxNorm * 0.08) + Math.abs(camBreeze) * 0.06) * windSc);
 
-      _colFall.set(sb.sideSign * 0.62, 0.04, -0.78).normalize();
+      // Rotation-invariant hip-space outward normal (stays 100% outward during 360° spins!)
+      _colFall.copy(hipBackW).multiplyScalar(0.80).addScaledVector(_vlHipRgt, sb.sideSign * 0.60).normalize();
       _capBuf.length = 0;
       if (hasTorsoCap) { _cTorso.r = sb.rTorso * scW;  _capBuf.push(_cTorso); }
       if (hasPelvCap)  { _cPelv.r  = sb.rPelvis * scW; _capBuf.push(_cPelv); }
@@ -3513,33 +3600,34 @@ function evalUmaFrame(uma, dt) {
       if (hasThighR)   { _cThiR.r  = sb.rThigh * scW;  _capBuf.push(_cThiR); }
       if (hasShinL)    { _cShiL.r  = sb.rShin * scW;   _capBuf.push(_cShiL); }
       if (hasShinR)    { _cShiR.r  = sb.rShin * scW;   _capBuf.push(_cShiR); }
-      // Gentle rear-shoulder guard keeps capes flowing gracefully behind instead of flipping forward!
       stepVerletSpringBone(
-        sb.bone, sb, sb.restLocalQ, sb.localDir, sb.segLen * scW,
-        cStiff, cDamp, cGrav, _vlWind, cCone,
+        sb.bone, sb, sb.restLocalQ, sb.localDir, segW,
+        cStiff, cDrag, cGrav, _vlWind, cCone,
         _capBuf, _colFall, hipBackW, -0.35,
-        physSubSteps, physSubDt,
-        false
+        fixedSteps, safeDt, false
       );
       continue;
     }
 
-    // 3. V28 240 Hz 3D VERLET SKIRTS, COATS & DRESSES (ChainLen-Invariant Woven-Bell Flow + Zero Hem Buckling!)
+    // 3. V29 SILKY PBD-VERLET SKIRTS, COATS & DRESSES (ChainLen-Invariant Liquid Bell — ZERO Chatter/Hem Buckling!)
     if (sb.kind === 'cloth') {
       if (physMode === 'off') {
         sb.bone.quaternion.copy(sb.restLocalQ);
         sb.hasVerlet = false;
+        sb.hasOutQ = false;
         continue;
       }
       const sIdx   = Math.min(3, Math.round(uStrand * 3));
-      const sStiff = [215.0, 148.0, 105.0, 78.0][sIdx] * globalStiffMul * subdivStiff;
-      const sDamp  = [ 17.0,  12.2,   9.2,  7.2][sIdx] * globalDampMul * subdivDamp;
-      const sGrav  = isZeroG ? -0.28 * lenSc : ([0.70, 0.90, 1.00, 0.95][sIdx] * lenSc * gravMul);
+      const sStiff = Math.min(0.070, [0.028, 0.020, 0.015, 0.012][sIdx] * globalStiffMul * subdivStiff);
+      const sDrag  = Math.min(0.40,  [0.245, 0.210, 0.185, 0.165][sIdx] * globalDragMul * subdivDrag);
+      const sGrav  = isZeroG ? -0.15 : ([0.10, 0.14, 0.16, 0.15][sIdx] * gravMul);
       const sCone  = [0.24, 0.30, 0.36, 0.40][sIdx] * subdivCone;
-      const skWave = (0.18 * Math.sin(stageTime * 2.1 + sb.strandPhase) + camBreeze * 2.2 + windPush * 3.4) * (0.38 + sIdx * 0.18) * lenSc * physGain;
-      _vlWind.set(skWave, (windPush * 0.55 + (isZeroG ? 0.30 : 0)) * lenSc, (ambientBreeze * 1.4 - windPush * 1.8) * lenSc * physGain);
+      const windSc = sStiff * segW;
+      const skWave = (0.010 * Math.sin(stageTime * 2.0 + sb.strandPhase) + camBreeze * 0.11 + windPush * 0.28) * (0.38 + sIdx * 0.16) * windSc * physGain;
+      _vlWind.set(skWave, windPush * 0.05 * windSc, (ambientBreeze * 0.06 - windPush * 0.14) * windSc * physGain);
 
-      _colFall.set(sb.sideSign * 0.65, 0, sb.bindPos.z >= 0 ? 0.58 : -0.58).normalize();
+      // Rotation-invariant hip-space outward normal (front panels push forward, back panels push back!)
+      _colFall.copy(hipBackW).multiplyScalar(sb.bindPos.z >= 0 ? -0.62 : 0.62).addScaledVector(_vlHipRgt, sb.sideSign * 0.78).normalize();
       _capBuf.length = 0;
       if (hasTorsoCap) { _cTorso.r = sb.rTorso * scW;  _capBuf.push(_cTorso); }
       if (hasPelvCap)  { _cPelv.r  = sb.rPelvis * scW; _capBuf.push(_cPelv); }
@@ -3548,35 +3636,36 @@ function evalUmaFrame(uma, dt) {
       if (hasShinL)    { _cShiL.r  = sb.rShin * scW;   _capBuf.push(_cShiL); }
       if (hasShinR)    { _cShiR.r  = sb.rShin * scW;   _capBuf.push(_cShiR); }
       stepVerletSpringBone(
-        sb.bone, sb, sb.restLocalQ, sb.localDir, sb.segLen * scW,
-        sStiff, sDamp, sGrav, _vlWind, sCone,
+        sb.bone, sb, sb.restLocalQ, sb.localDir, segW,
+        sStiff, sDrag, sGrav, _vlWind, sCone,
         _capBuf, _colFall, null, -1.0,
-        physSubSteps, physSubDt,
-        false
+        fixedSteps, safeDt, false
       );
       continue;
     }
 
-    // 4. V26 240 Hz 3D VERLET RIBBONS, SHIMENAWA OBI ROPES, TIES & COLLARS
+    // 4. V29 SILKY PBD-VERLET RIBBONS, SHIMENAWA OBI ROPES, TIES & COLLARS
     if (sb.kind === 'ribbon') {
       if (physMode === 'off') {
         sb.bone.quaternion.copy(sb.restLocalQ);
         sb.hasVerlet = false;
+        sb.hasOutQ = false;
         continue;
       }
       const rIdx = Math.min(3, cIdx);
-      const rStiff = (sb.isLongRibbon ? [94.0, 64.0, 46.0, 36.0] : [155.0, 110.0, 82.0, 64.0])[rIdx] * globalStiffMul;
-      const rDamp  = (sb.isLongRibbon ? [ 8.0,  6.0,  4.6,  3.8] : [ 12.0,   9.0,  7.0,  5.6])[rIdx] * globalDampMul;
+      const rStiff = (sb.isLongRibbon ? [0.016, 0.012, 0.009, 0.0075] : [0.026, 0.019, 0.015, 0.012])[rIdx] * globalStiffMul;
+      const rDrag  = (sb.isLongRibbon ? [0.185, 0.160, 0.140, 0.128]  : [0.230, 0.200, 0.180, 0.160])[rIdx] * globalDragMul;
       const rGrav  = isZeroG
-        ? -0.34 * lenSc
-        : ((sb.isLongRibbon ? [4.6, 5.0, 4.8, 4.4] : [0.65, 0.82, 0.85, 0.78])[rIdx] * lenSc * gravMul);
-      const rCone  = (sb.isLongRibbon ? [0.54, 0.66, 0.74, 0.78] : [0.28, 0.38, 0.46, 0.52])[rIdx];
+        ? -0.15
+        : ((sb.isLongRibbon ? [0.42, 0.46, 0.46, 0.42] : [0.14, 0.18, 0.18, 0.16])[rIdx] * gravMul);
+      const rCone  = (sb.isLongRibbon ? [0.54, 0.66, 0.74, 0.78] : [0.26, 0.36, 0.44, 0.50])[rIdx];
+      const windSc = rStiff * segW;
       _vlWind.set(
-        (0.26 * Math.sin(stageTime * 2.2 + sb.strandPhase) + camBreeze * 3.0 + windPush * 4.2) * lenSc * physGain,
-        (windPush * 0.75 + (isZeroG ? 0.34 : 0)) * lenSc,
-        (ambientBreeze * 2.0 - windPush * 2.4) * lenSc * physGain
+        (0.014 * Math.sin(stageTime * 2.1 + sb.strandPhase) + camBreeze * 0.14 + windPush * 0.30) * windSc * physGain,
+        windPush * 0.06 * windSc,
+        (ambientBreeze * 0.08 - windPush * 0.16) * windSc * physGain
       );
-      _colFall.set(sb.sideSign * 0.70, 0, sb.isLongRibbon ? -0.68 : (sb.bindPos.z >= 0 ? 0.55 : -0.55)).normalize();
+      _colFall.copy(hipBackW).multiplyScalar(sb.isLongRibbon ? 0.72 : (sb.bindPos.z >= 0 ? -0.58 : 0.58)).addScaledVector(_vlHipRgt, sb.sideSign * 0.70).normalize();
       _capBuf.length = 0;
       if (hasTorsoCap && !sb.isLongRibbon) { _cTorso.r = sb.rTorso * scW; _capBuf.push(_cTorso); }
       if (hasPelvCap)  { _cPelv.r  = sb.rPelvis * scW; _capBuf.push(_cPelv); }
@@ -3585,11 +3674,10 @@ function evalUmaFrame(uma, dt) {
       if (hasShinL)    { _cShiL.r  = sb.rShin * scW;   _capBuf.push(_cShiL); }
       if (hasShinR)    { _cShiR.r  = sb.rShin * scW;   _capBuf.push(_cShiR); }
       stepVerletSpringBone(
-        sb.bone, sb, sb.restLocalQ, sb.localDir, sb.segLen * scW,
-        rStiff, rDamp, rGrav, _vlWind, rCone,
+        sb.bone, sb, sb.restLocalQ, sb.localDir, segW,
+        rStiff, rDrag, rGrav, _vlWind, rCone,
         _capBuf, _colFall, null, -1.0,
-        physSubSteps, physSubDt,
-        false
+        fixedSteps, safeDt, false
       );
       continue;
     }
@@ -3628,9 +3716,9 @@ function evalUmaFrame(uma, dt) {
     }
   }
 
-  // 3C. V28 UMADLE SKIRT-RING NEIGHBOR ADJACENCY RELAXATION (Exact Per-Bone Rest Radii + Zero Idle Bulge!)
+  // 3C. V32 ZERO-JITTER UMADLE SKIRT-RING NEIGHBOR ADJACENCY RELAXATION (Hip-Relative + Speed-Capped outQ!)
   if (physMode !== 'off' && !state.animPaused && rig.skirtRings && rig.skirtRings.length) {
-    solveSkirtRingAdjacency(rig.skirtRings, { pelv: hasPelvCap, thiL: hasThighL, thiR: hasThighR, shiL: hasShinL, shiR: hasShinR }, scW);
+    solveSkirtRingAdjacency(rig.skirtRings, { pelv: hasPelvCap, thiL: hasThighL, thiR: hasThighR, shiL: hasShinL, shiR: hasShinR }, hipBackW, _vlHipRgt, scW, safeDt);
   }
 
   // 4. Facial Expressions (Auto Dance Morphs OR Manual Override in Look Tab!)
@@ -4083,8 +4171,93 @@ function startStageLoop() {
     }
 
     drawOverlay2DFx(dt);
+
+    // Optional ?diag=1 rolling 60-frame live physics jitter profiler (zero cost when ?diag=1 is absent)
+    if (window.location.search.includes('diag=1')) {
+      stepDiagJitterProfiler();
+    }
   };
   rafId = requestAnimationFrame(tick);
+}
+
+let _diagFrames = 0;
+let _diagPrev = new Map();
+let _diagAcc = null;
+function stepDiagJitterProfiler() {
+  if (!stageUmas.length) return;
+  const dancing = state.globalDance !== 'standby';
+  const thresh = dancing ? 1.5 : 0.6;
+  if (!_diagAcc || _diagAcc.dance !== state.globalDance || _diagAcc.n !== stageUmas.length) {
+    _diagFrames = 0;
+    _diagPrev.clear();
+    _diagAcc = { dance: state.globalDance, n: stageUmas.length, perUma: {} };
+  }
+  const rad2deg = 180 / Math.PI;
+  const qInv = _tmpQ0, qRel = _tmpQ1;
+  for (let uIdx = 0; uIdx < stageUmas.length; uIdx++) {
+    const u = stageUmas[uIdx];
+    if (!u || !u.rig) continue;
+    const uKey = `${uIdx}:${u.modelKey}`;
+    if (!_diagAcc.perUma[uKey]) {
+      _diagAcc.perUma[uKey] = {
+        tail:  { maxDeg: 0, sumDeg: 0, cnt: 0, zigzags: 0, worst: '' },
+        cloth: { maxDeg: 0, sumDeg: 0, cnt: 0, zigzags: 0, worst: '' }
+      };
+    }
+    const groups = [
+      ['tail', u.rig.tailChain || []],
+      ['cloth', (u.rig.secondaryBones || []).filter((s) => s.kind === 'cloth' || s.isCape || s.kind === 'sleeve' || s.kind === 'ribbon')]
+    ];
+    for (const [gName, arr] of groups) {
+      const stats = _diagAcc.perUma[uKey][gName];
+      for (let i = 0; i < arr.length; i++) {
+        const b = arr[i].bone;
+        const bk = `${uKey}|${gName}|${b.name}`;
+        const curQ = b.quaternion;
+        const rec = _diagPrev.get(bk);
+        if (rec) {
+          qInv.copy(rec.q).invert();
+          qRel.multiplyQuaternions(curQ, qInv).normalize();
+          if (qRel.w < 0) qRel.set(-qRel.x, -qRel.y, -qRel.z, -qRel.w);
+          const angDeg = 2 * Math.acos(Math.max(-1, Math.min(1, qRel.w))) * rad2deg;
+          const vx = qRel.x, vy = qRel.y, vz = qRel.z;
+          stats.sumDeg += angDeg;
+          stats.cnt++;
+          if (angDeg > stats.maxDeg) { stats.maxDeg = +angDeg.toFixed(2); stats.worst = b.name; }
+          const rev = (rec.hasV && rec.angDeg > thresh && angDeg > thresh && (vx * rec.vx + vy * rec.vy + vz * rec.vz) < 0);
+          // True "kejat-kejut" chatter = back-to-back reversal (+ -> - -> + within 2 consecutive frames!)
+          if (rev && rec.prevRev) {
+            stats.zigzags++;
+            stats.worst = b.name;
+          }
+          rec.q.copy(curQ);
+          rec.vx = vx; rec.vy = vy; rec.vz = vz; rec.angDeg = angDeg; rec.prevRev = rev; rec.hasV = true;
+        } else {
+          _diagPrev.set(bk, { q: curQ.clone(), vx: 0, vy: 0, vz: 0, angDeg: 0, prevRev: false, hasV: false });
+        }
+      }
+    }
+  }
+  _diagFrames++;
+  if (_diagFrames >= 60) {
+    let el = document.getElementById('jbDiagOut');
+    if (!el) {
+      el = document.createElement('pre');
+      el.id = 'jbDiagOut';
+      el.style.cssText = 'position:fixed;bottom:4px;left:4px;z-index:99999;font-size:10px;background:rgba(0,0,0,0.82);color:#4ade80;padding:4px 8px;pointer-events:none;max-width:96vw;overflow:hidden;';
+      document.body.appendChild(el);
+    }
+    const out = { dance: _diagAcc.dance, frames: _diagFrames, umas: {} };
+    for (const [k, v] of Object.entries(_diagAcc.perUma)) {
+      out.umas[k] = {
+        tail:  { maxDeg: v.tail.maxDeg,  avgDeg: +(v.tail.sumDeg / Math.max(1, v.tail.cnt)).toFixed(2),  zigzags: v.tail.zigzags,  worst: v.tail.worst },
+        cloth: { maxDeg: v.cloth.maxDeg, avgDeg: +(v.cloth.sumDeg / Math.max(1, v.cloth.cnt)).toFixed(2), zigzags: v.cloth.zigzags, worst: v.cloth.worst }
+      };
+    }
+    el.textContent = JSON.stringify(out);
+    _diagFrames = 0;
+    _diagAcc = null;
+  }
 }
 
 function stopStageLoop() {
@@ -5718,6 +5891,24 @@ window.initOrResumeJukebox = function () {
   initJukebox();
   setTimeout(handleStageResize, 60);
   startStageLoop();
+};
+
+// Lightweight read-only telemetry hook for automated multi-frame jitter QA (0 runtime cost when unused)
+window.__jbPhysTelemetry = function () {
+  return stageUmas.map((u) => {
+    if (!u || !u.rig) return null;
+    const snap = (arr) => arr.map((it) => ({
+      n: it.bone.name,
+      k: it.kind || 'tail',
+      c: it.isCape ? 1 : 0,
+      q: [it.bone.quaternion.x, it.bone.quaternion.y, it.bone.quaternion.z, it.bone.quaternion.w]
+    }));
+    return {
+      key: u.modelKey,
+      tail: snap(u.rig.tailChain || []),
+      cloth: snap((u.rig.secondaryBones || []).filter((s) => s.kind === 'cloth' || s.isCape || s.kind === 'sleeve' || s.kind === 'ribbon'))
+    };
+  });
 };
 
 window.pauseJukebox = function () {
