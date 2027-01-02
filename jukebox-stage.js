@@ -1,17 +1,17 @@
 /* ==========================================================================
-   UMADLE FREE STAGE & 3D JUKEBOX ENGINE V29 (jukebox-stage.js)
-   - Native 60 FPS Blender 5.3 Real Human Mocap + Spring Ears + C2 SQUAD 120 FPS
-   - Real-Time 120 FPS Analytical 2-Bone Leg IK Foot-Lock + Pelvis Reach Grounding
-     + Soft-IK Knee Cushion + Natural Heel-to-Toe Sole Leveling (0.00 cm/f Slide!)
-   - Automatic Canonical A-Pose Bind Normalization (Fixes Kitasan Black, Forever Young
-     & all posed-bind Unity/Sketchfab GLBs cleanly!)
+   UMADLE FREE STAGE & 3D JUKEBOX ENGINE V33 (jukebox-stage.js)
+   - Native 60 FPS Blender 5.3 Real Human Mocap + 16-Channel Mood-Synced Facial
+     Acting + Spring Ears + C2 Cubic Catmull-Rom Hip + Shoemaker SQUAD S^3 120 FPS
+   - UMADLE-GRADE DUAL-ENGINE FACIAL EXPRESSION SUITE (Works on ALL 49 Standard Umas!):
+     * 40 PMX Morph-Target Umas (all 30 Japanese shape keys) + 9 Unity Bone-Rig Umas
+       (Satono Diamond, Kitasan Black, Forever Young via full 92-bone Head-Space Face Rig!)
+     * 26 Expression Presets + 16 Eyes/Brows Overrides + 12 Mouth Overrides + All-Uma / Per-Uma
+     * Live Camera Gaze (Headtracking + Iris Saccades + Rakenval 12% Eyelid-Follow)
+     * 3D Anime Cheek Blush, Starry-Eyed Catchlights, Dizzy Swirls & Interactive Head-Pat 💕
+   - Real-Time 120 FPS Analytical 2-Bone Leg IK Foot-Lock (0.00 cm/f Slide!)
    - ZERO-JITTER 120 Hz Fixed-Step Position-Based Verlet SpringBone Engine (VRM /
-     Umadle PBD-Verlet + Inelastic Contact Damping + Continuous Output Slerp +
-     Chain-Length Normalization) for Horse Tails, Hair, Capes, Skirts/Coats, Sleeves & Obi Ropes
-   - Real-Time Gravity Coupling (Normal / Moon 0.17x / Zero-G 0x / Heavy 2.2x) +
-     True 2nd-Order Quaternion Spring-Lag Floppy Dance (Wobble / Drunk / Noodles)
-   - Full 9-Capsule Anti-Clip Colliders + 560ms Smootherstep Crossfades + Auto-Quality
-     EMA Pixel-Ratio Pacing + STRICT 360° ORBIT-ONLY CAMERA (ZERO ZOOM)
+     Umadle PBD-Verlet + 86% Inelastic Contact Damping + Output Slerp + 9-Capsule Colliders)
+   - STRICT 360° ORBIT-ONLY CAMERA (ZERO ZOOM) + 560ms Crossfades + EMA Auto-Quality
    ========================================================================== */
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
@@ -45,26 +45,26 @@ const CANON_ORDER = [
 
 const DANCE_CATALOG = [
   { id: 'standby',        name: 'Standing Idle',       category: 'Emote',       emoji: '🧍', bpm: 0,   mocap: false, url: null },
-  // 19 REAL HUMAN OPTICAL & MIXAMO MOCAP DANCES (Native 60 FPS Blender 5.3 2-Bone Leg IK + 270 Hz Verlet Tail + Spring Ears + C2 SQUAD 120 FPS!)
-  { id: 'APT',            name: 'APT.',                category: 'Pop / Viral', emoji: '🔥', bpm: 149, mocap: true,  url: 'assets/dances/mocap_apt.json?v=7' },
-  { id: 'GangnamStyle',   name: 'Gangnam Style',       category: 'Fortnite',    emoji: '🐴', bpm: 132, mocap: true,  url: 'assets/dances/mocap_gangnam.json?v=7' },
-  { id: 'ByeByeBye',      name: 'Bye Bye Bye',         category: 'Fortnite',    emoji: '💥', bpm: 172, mocap: true,  url: 'assets/dances/mocap_byebyebye.json?v=7' },
-  { id: 'SmoothGroove',   name: 'Smooth R&B Groove',   category: 'Street',      emoji: '😎', bpm: 102, mocap: true,  url: 'assets/dances/mocap_smooth_groove.json?v=7' },
-  { id: 'SalsaDance',     name: 'Salsa Dancing',       category: 'Mixamo',      emoji: '💃', bpm: 126, mocap: true,  url: 'assets/dances/mocap_salsa.json?v=7' },
-  { id: 'Attention',      name: 'Attention',           category: 'K-Pop',       emoji: '✨', bpm: 105, mocap: true,  url: 'assets/dances/mocap_attention.json?v=7' },
-  { id: 'Smoke',          name: 'Smoke (Hip-Hop)',     category: 'Street',      emoji: '🔥', bpm: 112, mocap: true,  url: 'assets/dances/mocap_smoke.json?v=7' },
-  { id: 'LoveShot',       name: 'Love Shot',           category: 'K-Pop',       emoji: '💘', bpm: 114, mocap: true,  url: 'assets/dances/mocap_loveshot.json?v=7' },
-  { id: 'Maniac',         name: 'MANIAC',              category: 'K-Pop',       emoji: '⚡', bpm: 120, mocap: true,  url: 'assets/dances/mocap_maniac.json?v=7' },
-  { id: 'Hot',            name: 'HOT',                 category: 'K-Pop',       emoji: '☀️', bpm: 112, mocap: true,  url: 'assets/dances/mocap_hot.json?v=7' },
-  { id: 'Gento',          name: 'GENTO',               category: 'Pop / Viral', emoji: '💎', bpm: 115, mocap: true,  url: 'assets/dances/mocap_gento.json?v=7' },
-  { id: 'Daddy',          name: 'DADDY',               category: 'Pop / Viral', emoji: '🕺', bpm: 132, mocap: true,  url: 'assets/dances/mocap_daddy.json?v=7' },
-  { id: 'FantasticBaby',  name: 'Fantastic Baby',      category: 'K-Pop',       emoji: '🌟', bpm: 130, mocap: true,  url: 'assets/dances/mocap_fantastic.json?v=7' },
-  { id: 'BangBangBang',   name: 'Bang Bang Bang',      category: 'K-Pop',       emoji: '🚀', bpm: 136, mocap: true,  url: 'assets/dances/mocap_bangbangbang.json?v=7' },
-  { id: 'Nobody',         name: 'Nobody',              category: 'K-Pop',       emoji: '🎤', bpm: 130, mocap: true,  url: 'assets/dances/mocap_nobody.json?v=7' },
-  { id: 'TheEve',         name: 'The Eve',             category: 'K-Pop',       emoji: '🌙', bpm: 108, mocap: true,  url: 'assets/dances/mocap_theeve.json?v=7' },
-  { id: 'WiggleDance',    name: 'Wiggle Groove',       category: 'Misc',        emoji: '🎵', bpm: 122, mocap: true,  url: 'assets/dances/mocap_wiggle.json?v=7' },
-  { id: 'ModernDance',    name: 'Modern Stage',        category: 'Original',    emoji: '🎭', bpm: 118, mocap: true,  url: 'assets/dances/mocap_modern.json?v=7' },
-  { id: 'DwgGroove',      name: 'Street Freestyle',    category: 'Street',      emoji: '🎧', bpm: 124, mocap: true,  url: 'assets/dances/mocap_dwg.json?v=7' },
+  // 19 REAL HUMAN OPTICAL & MIXAMO MOCAP DANCES (Native 60 FPS Blender 5.3 2-Bone Leg IK + 16-Ch Facial Acting + Spring Ears!)
+  { id: 'APT',            name: 'APT.',                category: 'Pop / Viral', emoji: '🔥', bpm: 149, mocap: true,  url: 'assets/dances/mocap_apt.json?v=8' },
+  { id: 'GangnamStyle',   name: 'Gangnam Style',       category: 'Fortnite',    emoji: '🐴', bpm: 132, mocap: true,  url: 'assets/dances/mocap_gangnam.json?v=8' },
+  { id: 'ByeByeBye',      name: 'Bye Bye Bye',         category: 'Fortnite',    emoji: '💥', bpm: 172, mocap: true,  url: 'assets/dances/mocap_byebyebye.json?v=8' },
+  { id: 'SmoothGroove',   name: 'Smooth R&B Groove',   category: 'Street',      emoji: '😎', bpm: 102, mocap: true,  url: 'assets/dances/mocap_smooth_groove.json?v=8' },
+  { id: 'SalsaDance',     name: 'Salsa Dancing',       category: 'Mixamo',      emoji: '💃', bpm: 126, mocap: true,  url: 'assets/dances/mocap_salsa.json?v=8' },
+  { id: 'Attention',      name: 'Attention',           category: 'K-Pop',       emoji: '✨', bpm: 105, mocap: true,  url: 'assets/dances/mocap_attention.json?v=8' },
+  { id: 'Smoke',          name: 'Smoke (Hip-Hop)',     category: 'Street',      emoji: '🔥', bpm: 112, mocap: true,  url: 'assets/dances/mocap_smoke.json?v=8' },
+  { id: 'LoveShot',       name: 'Love Shot',           category: 'K-Pop',       emoji: '💘', bpm: 114, mocap: true,  url: 'assets/dances/mocap_loveshot.json?v=8' },
+  { id: 'Maniac',         name: 'MANIAC',              category: 'K-Pop',       emoji: '⚡', bpm: 120, mocap: true,  url: 'assets/dances/mocap_maniac.json?v=8' },
+  { id: 'Hot',            name: 'HOT',                 category: 'K-Pop',       emoji: '☀️', bpm: 112, mocap: true,  url: 'assets/dances/mocap_hot.json?v=8' },
+  { id: 'Gento',          name: 'GENTO',               category: 'Pop / Viral', emoji: '💎', bpm: 115, mocap: true,  url: 'assets/dances/mocap_gento.json?v=8' },
+  { id: 'Daddy',          name: 'DADDY',               category: 'Pop / Viral', emoji: '🕺', bpm: 132, mocap: true,  url: 'assets/dances/mocap_daddy.json?v=8' },
+  { id: 'FantasticBaby',  name: 'Fantastic Baby',      category: 'K-Pop',       emoji: '🌟', bpm: 130, mocap: true,  url: 'assets/dances/mocap_fantastic.json?v=8' },
+  { id: 'BangBangBang',   name: 'Bang Bang Bang',      category: 'K-Pop',       emoji: '🚀', bpm: 136, mocap: true,  url: 'assets/dances/mocap_bangbangbang.json?v=8' },
+  { id: 'Nobody',         name: 'Nobody',              category: 'K-Pop',       emoji: '🎤', bpm: 130, mocap: true,  url: 'assets/dances/mocap_nobody.json?v=8' },
+  { id: 'TheEve',         name: 'The Eve',             category: 'K-Pop',       emoji: '🌙', bpm: 108, mocap: true,  url: 'assets/dances/mocap_theeve.json?v=8' },
+  { id: 'WiggleDance',    name: 'Wiggle Groove',       category: 'Misc',        emoji: '🎵', bpm: 122, mocap: true,  url: 'assets/dances/mocap_wiggle.json?v=8' },
+  { id: 'ModernDance',    name: 'Modern Stage',        category: 'Original',    emoji: '🎭', bpm: 118, mocap: true,  url: 'assets/dances/mocap_modern.json?v=8' },
+  { id: 'DwgGroove',      name: 'Street Freestyle',    category: 'Street',      emoji: '🎧', bpm: 124, mocap: true,  url: 'assets/dances/mocap_dwg.json?v=8' },
   // Classic Stylized Umadle Favorites
   { id: 'Caramelldansen', name: 'Caramelldansen',      category: 'Misc',        emoji: '🐰', bpm: 148, mocap: false, url: 'assets/dances/caramelldansen_universal.json?v=2' },
   { id: 'Manderville',    name: 'Manderville Dance',   category: 'FFXIV',       emoji: '👑', bpm: 120, mocap: false, url: 'assets/dances/manderville_universal.json?v=2' },
@@ -74,6 +74,85 @@ const DANCE_CATALOG = [
   { id: 'PeakJoy',        name: 'Peak Joy',            category: 'Original',    emoji: '💃', bpm: 120, mocap: false, url: 'assets/dances/peakjoy_universal.json?v=1' },
   { id: 'HolidayClub',    name: 'Last Christmas Club', category: 'Misc',        emoji: '🎄', bpm: 112, mocap: false, url: 'assets/dances/reel2_club_universal.json?v=2' }
 ];
+
+// =========================================================================
+// V33 UMADLE-GRADE COMBINATORIAL FACIAL EXPRESSION LIBRARY (26 + 16 + 12)
+// Drives ALL 40 PMX Morph-Target Umas + ALL 9 Unity Bone-Rig Umas seamlessly!
+// =========================================================================
+const FACE_ALL_MORPHS = [
+  'にこり', '怒り', '悲しむ', '困る', '真面目', '上', '下',
+  'じと目', 'まばたき', '笑い', 'ウィンク右', 'ウィンク', '怒り目', 'びっくり',
+  'にやり', 'にっこり', '怒り口', '□', '困る口', '▲',
+  'あ2', 'あ', 'い2', 'い', 'う2', 'う', 'え2', 'え', 'お2', 'お'
+];
+const FACE_EYE_KEYS = ['にこり', '怒り', '悲しむ', '困る', '真面目', '上', '下', 'じと目', 'まばたき', '笑い', 'ウィンク右', 'ウィンク', '怒り目', 'びっくり'];
+const FACE_MOUTH_KEYS = ['にやり', 'にっこり', '怒り口', '□', '困る口', '▲', 'あ2', 'あ', 'い2', 'い', 'う2', 'う', 'え2', 'え', 'お2', 'お'];
+
+const FACE_EXPRESSIONS = [
+  { id: 'auto',         emoji: '✨', name: 'Auto',         m: null },
+  { id: 'neutral',      emoji: '😐', name: 'Neutral',      m: {} },
+  { id: 'smile',        emoji: '😊', name: 'Smile',        m: { 'にこり': 0.72, 'にっこり': 0.65 }, blush: 0.16 },
+  { id: 'open_smile',   emoji: '😃', name: 'Open Smile',   m: { 'にこり': 0.85, 'にっこり': 0.42, 'あ': 0.62 }, blush: 0.24 },
+  { id: 'closed_smile', emoji: '☺️', name: 'Closed Smile', m: { '笑い': 0.96, 'にこり': 0.85, 'にっこり': 0.72 }, blush: 0.34 },
+  { id: 'happy',        emoji: '😄', name: 'Happy',        m: { '笑い': 0.95, 'にこり': 0.92, '▲': 0.76, 'あ': 0.32 }, blush: 0.42 },
+  { id: 'starry',       emoji: '🤩', name: 'Starry-Eyed',  m: { 'びっくり': 0.42, '上': 0.55, 'にこり': 0.72, '▲': 0.68, 'あ': 0.32 }, blush: 0.50, starry: 1.0 },
+  { id: 'wink',         emoji: '😉', name: 'Wink L',       m: { 'ウィンク': 1.0, 'にこり': 0.76, 'にっこり': 0.68 }, blush: 0.28 },
+  { id: 'wink_r',       emoji: '😜', name: 'Wink R',       m: { 'ウィンク右': 1.0, 'にこり': 0.76, '▲': 0.52, 'にっこり': 0.38 }, blush: 0.28 },
+  { id: 'cool',         emoji: '😎', name: 'Cool',         m: { 'じと目': 0.48, '真面目': 0.58, 'にやり': 0.74 } },
+  { id: 'cool_wink',    emoji: '😏', name: 'Cool Wink',    m: { 'ウィンク': 0.96, 'じと目': 0.28, '真面目': 0.45, 'にやり': 0.86 } },
+  { id: 'hype',         emoji: '🔥', name: 'Hype',         m: { '上': 0.65, 'にこり': 0.88, '□': 0.66, 'あ': 0.44 }, blush: 0.32, starry: 0.65 },
+  { id: 'cute',         emoji: '🥰', name: 'Cute',         m: { 'にこり': 0.80, '困る': 0.18, 'にっこり': 0.84 }, blush: 0.68 },
+  { id: 'confident',    emoji: '😤', name: 'Confident',    m: { '真面目': 0.68, '怒り': 0.18, 'にやり': 0.82 } },
+  { id: 'serious',      emoji: '🧐', name: 'Serious',      m: { '真面目': 0.88, 'じと目': 0.28, '下': 0.35 } },
+  { id: 'surprised',    emoji: '😮', name: 'Surprised',    m: { 'びっくり': 0.88, '上': 0.85, 'お': 0.64 } },
+  { id: 'shocked',      emoji: '😱', name: 'Shocked',      m: { 'びっくり': 1.0, '上': 1.0, '困る': 0.35, '□': 0.76, 'あ': 0.35 } },
+  { id: 'flustered',    emoji: '😳', name: 'Flustered',    m: { 'びっくり': 0.44, '困る': 0.88, '困る口': 0.65, 'あ': 0.36 }, blush: 0.94 },
+  { id: 'wry',          emoji: '😅', name: 'Wry Smile',    m: { '笑い': 0.84, '困る': 0.78, 'にっこり': 0.52 }, blush: 0.44 },
+  { id: 'pout',         emoji: '😠', name: 'Pout',         m: { 'じと目': 0.54, '怒り': 0.48, 'う': 0.64, '困る口': 0.42 }, blush: 0.42 },
+  { id: 'sleepy',       emoji: '😪', name: 'Sleepy',       m: { 'じと目': 0.88, 'まばたき': 0.38, '困る': 0.22, 'お': 0.26 } },
+  { id: 'angry',        emoji: '💢', name: 'Angry',        m: { '怒り目': 0.88, '怒り': 0.95, '怒り口': 0.85 } },
+  { id: 'troubled',     emoji: '😟', name: 'Troubled',     m: { '困る': 0.95, '悲しむ': 0.35, '困る口': 0.78 } },
+  { id: 'sad',          emoji: '😢', name: 'Sad',          m: { '悲しむ': 0.95, '困る': 0.65, 'じと目': 0.32, '困る口': 0.88 }, blush: 0.35 },
+  { id: 'dizzy',        emoji: '😵', name: 'Dizzy',        m: { '困る': 0.76, '悲しむ': 0.35, '困る口': 0.68, 'あ': 0.38 }, blush: 0.42, dizzy: 1.0 },
+  { id: 'sing',         emoji: '🎤', name: 'Singing',      m: { 'にこり': 0.72 }, blush: 0.22, sing: 1.0 }
+];
+const FACE_EXPR_MAP = Object.fromEntries(FACE_EXPRESSIONS.map((e) => [e.id, e]));
+
+const FACE_EYES = [
+  { id: 'auto',         name: 'Auto',         m: null },
+  { id: 'neutral',      name: 'Neutral',      m: {} },
+  { id: 'smile',        name: 'Smile',        m: { 'にこり': 0.78 } },
+  { id: 'closed_smile', name: 'Closed ^^',    m: { '笑い': 0.96, 'にこり': 0.85 } },
+  { id: 'starry',       name: 'Starry ✨',    m: { 'びっくり': 0.42, '上': 0.55, 'にこり': 0.72 }, starry: 1.0 },
+  { id: 'wink',         name: 'Wink L',       m: { 'ウィンク': 1.0, 'にこり': 0.76 } },
+  { id: 'wink_r',       name: 'Wink R',       m: { 'ウィンク右': 1.0, 'にこり': 0.76 } },
+  { id: 'cool',         name: 'Cool',         m: { 'じと目': 0.48, '真面目': 0.58 } },
+  { id: 'serious',      name: 'Serious',      m: { '真面目': 0.88, 'じと目': 0.28, '下': 0.35 } },
+  { id: 'surprised',    name: 'Surprised',    m: { 'びっくり': 0.90, '上': 0.88 } },
+  { id: 'flustered',    name: 'Flustered',    m: { 'びっくり': 0.44, '困る': 0.88 }, blush: 0.85 },
+  { id: 'sleepy',       name: 'Sleepy',       m: { 'じと目': 0.88, 'まばたき': 0.38 } },
+  { id: 'angry',        name: 'Angry',        m: { '怒り目': 0.88, '怒り': 0.95 } },
+  { id: 'troubled',     name: 'Troubled',     m: { '困る': 0.95, '悲しむ': 0.35 } },
+  { id: 'sad',          name: 'Sad',          m: { '悲しむ': 0.95, '困る': 0.65, 'じと目': 0.32 } },
+  { id: 'dizzy',        name: 'Dizzy 😵',     m: { '困る': 0.76, '悲しむ': 0.35 }, dizzy: 1.0 }
+];
+const FACE_EYE_MAP = Object.fromEntries(FACE_EYES.map((e) => [e.id, e]));
+
+const FACE_MOUTHS = [
+  { id: 'auto',       name: 'Auto',       m: null },
+  { id: 'neutral',    name: 'Neutral',    m: {} },
+  { id: 'smile',      name: 'Smile',      m: { 'にっこり': 0.72 } },
+  { id: 'open_smile', name: 'Open Smile', m: { 'にっこり': 0.42, 'あ': 0.66 } },
+  { id: 'smirk',      name: 'Smirk',      m: { 'にやり': 0.84 } },
+  { id: 'hype',       name: 'Hype ▲',     m: { '▲': 0.82, 'あ': 0.32 } },
+  { id: 'cute',       name: 'Cute',       m: { 'にっこり': 0.88 } },
+  { id: 'shocked',    name: 'Shocked O',  m: { 'お': 0.76, '□': 0.35 } },
+  { id: 'pout',       name: 'Pout',       m: { 'う': 0.66, '困る口': 0.42 } },
+  { id: 'angry',      name: 'Angry',      m: { '怒り口': 0.88 } },
+  { id: 'sad',        name: 'Sad',        m: { '困る口': 0.90 } },
+  { id: 'sing',       name: 'Singing 🎤', m: {}, sing: 1.0 }
+];
+const FACE_MOUTH_MAP = Object.fromEntries(FACE_MOUTHS.map((e) => [e.id, e]));
 
 // EXACT UMADLE BACKDROPS: 9 Washes + 8 High-Detail 360° GroundedSkybox & Reflector Stages!
 const UMADLE_WASHES = [
@@ -260,9 +339,13 @@ let shadowDiscTex = null;
 const stageUmas = []; // Array of { slotIdx, modelKey, url, wrapper, rig, shadowMesh, loadToken, danceId, clock, blend, faceMode, yawOffset, scaleMul, launchVel, launchY }
 let loadSeq = 0;
 
-// Overlay 2D FX (Confetti & Snow)
+// Overlay 2D FX (Confetti, Snow & Head-Pat Hearts!)
 let confettiPool = [];
 let snowPool = [];
+let heartPool = [];
+let faceBlushTex = null;
+let faceStarTex = null;
+let faceDizzyTex = null;
 
 // Audio & YouTube
 let audioEl = null;
@@ -311,6 +394,10 @@ const state = {
   slotKeys: ['tachyonRace', 'chevalRace', 'teioRace', 'satonoRace', 'cafeRace', 'goldshipRace'],
   slotDances: ['standby', 'standby', 'standby', 'standby', 'standby', 'standby'],
   slotFaces: ['auto', 'auto', 'auto', 'auto', 'auto', 'auto'],
+  slotEyes: ['auto', 'auto', 'auto', 'auto', 'auto', 'auto'],
+  slotMouths: ['auto', 'auto', 'auto', 'auto', 'auto', 'auto'],
+  lookAllUmas: false,
+  gazeCamera: true,
   slotYaws: [0, 0, 0, 0, 0, 0],
   slotScales: [1, 1, 1, 1, 1, 1],
   sameDance: true,
@@ -1323,6 +1410,125 @@ function redrawJukeboxScreen(beat) {
   jukeboxScreenTex.needsUpdate = true;
 }
 
+// Procedural Anime Facial FX Textures (Blush, Starry Catchlight & Spinning Dizzy Swirl!)
+function getFaceFxTextures() {
+  if (!faceBlushTex) {
+    const c = document.createElement('canvas');
+    c.width = 128; c.height = 80;
+    const ctx = c.getContext('2d');
+    const g = ctx.createRadialGradient(64, 40, 6, 64, 40, 56);
+    g.addColorStop(0.0, 'rgba(255, 108, 148, 0.85)');
+    g.addColorStop(0.55, 'rgba(255, 134, 168, 0.45)');
+    g.addColorStop(1.0, 'rgba(255, 140, 175, 0.0)');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, 128, 80);
+    // Cute anime diagonal blush hash strokes
+    ctx.strokeStyle = 'rgba(255, 76, 126, 0.52)';
+    ctx.lineWidth = 3.2;
+    ctx.lineCap = 'round';
+    for (let k = -2; k <= 2; k++) {
+      const cx = 64 + k * 14;
+      ctx.beginPath();
+      ctx.moveTo(cx - 5, 50);
+      ctx.lineTo(cx + 6, 30);
+      ctx.stroke();
+    }
+    faceBlushTex = new THREE.CanvasTexture(c);
+    faceBlushTex.colorSpace = THREE.SRGBColorSpace;
+  }
+  if (!faceStarTex) {
+    const c = document.createElement('canvas');
+    c.width = 128; c.height = 128;
+    const ctx = c.getContext('2d');
+    const glow = ctx.createRadialGradient(64, 64, 4, 64, 64, 52);
+    glow.addColorStop(0.0, 'rgba(255, 255, 240, 1.0)');
+    glow.addColorStop(0.45, 'rgba(255, 242, 170, 0.65)');
+    glow.addColorStop(1.0, 'rgba(255, 220, 120, 0.0)');
+    ctx.fillStyle = glow;
+    ctx.fillRect(0, 0, 128, 128);
+    // Crisp bold 4-point anime sparkle star + secondary twinkle dot (reads clearly at full-body distance!)
+    ctx.fillStyle = '#ffffff';
+    ctx.beginPath();
+    ctx.moveTo(64, 4);
+    ctx.quadraticCurveTo(64, 50, 124, 64);
+    ctx.quadraticCurveTo(64, 78, 64, 124);
+    ctx.quadraticCurveTo(64, 78, 4, 64);
+    ctx.quadraticCurveTo(64, 50, 64, 4);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(94, 34, 9, 0, Math.PI * 2);
+    ctx.fill();
+    faceStarTex = new THREE.CanvasTexture(c);
+    faceStarTex.colorSpace = THREE.SRGBColorSpace;
+  }
+  if (!faceDizzyTex) {
+    const c = document.createElement('canvas');
+    c.width = 128; c.height = 128;
+    const ctx = c.getContext('2d');
+    ctx.fillStyle = '#ffffff';
+    ctx.beginPath();
+    ctx.arc(64, 64, 54, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = '#111827';
+    ctx.lineWidth = 11.5;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    for (let a = 0; a < Math.PI * 4.8; a += 0.14) {
+      const r = 5 + a * 3.05;
+      const x = 64 + Math.cos(a) * r;
+      const y = 64 + Math.sin(a) * r;
+      if (a === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+    faceDizzyTex = new THREE.CanvasTexture(c);
+    faceDizzyTex.colorSpace = THREE.SRGBColorSpace;
+  }
+  return { blush: faceBlushTex, star: faceStarTex, dizzy: faceDizzyTex };
+}
+
+function triggerUmaReaction(uma, exprId, durationMs = 2100) {
+  if (!uma) return;
+  uma.reactExpr = exprId;
+  uma.reactUntil = performance.now() + durationMs;
+}
+
+function burstHeartsAtWorldPos(worldPos, count = 7) {
+  const ov = qs('jbOverlayFxCanvas');
+  if (!ov || !camera) return;
+  const p = worldPos.clone().project(camera);
+  const sx = (p.x * 0.5 + 0.5) * ov.width;
+  const sy = (-p.y * 0.5 + 0.5) * ov.height;
+  const glyphs = ['💕', '✨', '💖', '⭐', '💗'];
+  for (let i = 0; i < count; i++) {
+    heartPool.push({
+      x: sx + (Math.random() - 0.5) * 68,
+      y: sy - 10 + (Math.random() - 0.5) * 24,
+      vx: (Math.random() - 0.5) * 52,
+      vy: -55 - Math.random() * 65,
+      sz: 16 + Math.random() * 10,
+      glyph: glyphs[i % glyphs.length],
+      life: 1.0
+    });
+  }
+}
+
+const HEADPAT_REACTIONS = ['flustered', 'closed_smile', 'happy', 'starry', 'cute', 'wink'];
+function patUmaOnStage(uma) {
+  if (!uma || !uma.rig) return;
+  uma.patCount = (uma.patCount || 0) + 1;
+  const expr = HEADPAT_REACTIONS[(uma.patCount + uma.slotIdx) % HEADPAT_REACTIONS.length];
+  triggerUmaReaction(uma, expr, 2200);
+  const headBone = uma.rig.colliders && uma.rig.colliders.head;
+  const wp = headBone ? headBone.getWorldPosition(new THREE.Vector3()) : uma.wrapper.position.clone().add(new THREE.Vector3(0, 1.45, 0));
+  wp.y += 0.14;
+  burstHeartsAtWorldPos(wp, 7);
+  const meta = stdModels[uma.modelKey];
+  const nm = meta ? meta.charName : 'Uma';
+  const eMeta = FACE_EXPR_MAP[expr];
+  toast(`💕 Head-Pat ${nm}! (${eMeta ? eMeta.emoji + ' ' + eMeta.name : expr})`);
+}
+
 function bindStageCanvasInteraction(canvas) {
   let downX = 0, downY = 0;
   canvas.addEventListener('pointerdown', (e) => {
@@ -1331,15 +1537,28 @@ function bindStageCanvasInteraction(canvas) {
   canvas.addEventListener('pointerup', (e) => {
     const dist = Math.hypot(e.clientX - downX, e.clientY - downY);
     if (dist > 7) return; // Was orbit drag, not click!
-    if (!jukeboxRoot || !jukeboxRoot.visible) return;
     const rect = canvas.getBoundingClientRect();
     pointerNdc.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
     pointerNdc.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
     raycaster.setFromCamera(pointerNdc, camera);
-    const hits = raycaster.intersectObject(jukeboxRoot, true);
-    if (hits.length > 0) {
-      toggleMusicPlayPause();
-      burstConfetti(18);
+
+    if (jukeboxRoot && jukeboxRoot.visible) {
+      const jbHits = raycaster.intersectObject(jukeboxRoot, true);
+      if (jbHits.length > 0) {
+        toggleMusicPlayPause();
+        burstConfetti(18);
+        return;
+      }
+    }
+    // Umadle-style Interactive Head-Pat: tap any Uma on stage to trigger a blush/happy reaction!
+    for (let i = 0; i < stageUmas.length; i++) {
+      const u = stageUmas[i];
+      if (!u || !u.wrapper || !u.rig) continue;
+      const uHits = raycaster.intersectObject(u.wrapper, true);
+      if (uHits.length > 0) {
+        patUmaOnStage(u);
+        return;
+      }
     }
   });
 }
@@ -2038,10 +2257,168 @@ function buildUmaDanceRig(modelRoot) {
     };
   });
 
+  // =========================================================================
+  // V33 UMADLE-GRADE 92-BONE FACIAL RIG & 3D ANIME OVERLAYS (BLUSH / STARRY / DIZZY)
+  // Precomputes exact Head-Space -> Parent-Local transforms so BOTH all 40 PMX
+  // Morph-Target Umas AND all 9 Unity Bone-Only Umas (Satono, Kitasan, Forever Young)
+  // animate eyelids, eyebrows, mouth, cheeks, chin & camera eye gaze identically!
+  // =========================================================================
+  const faceRig = {
+    eyeL: null, eyeR: null,
+    upLidL: [], upLidR: [],
+    loLidL: [], loLidR: [],
+    browL: [], browR: [],
+    mouthUp: [], mouthBot: [],
+    mouthL: null, mouthR: null,
+    cheekL: null, cheekR: null,
+    chin: null
+  };
+  const _fbMat = new THREE.Matrix4();
+  const _fbPos = new THREE.Vector3();
+  const _fbQuat = new THREE.Quaternion();
+  const _fbScale = new THREE.Vector3();
+  const makeFaceBoneRec = (b, weight = 1.0, role = 'mid') => {
+    if (!b || !b.parent) return null;
+    _fbMat.multiplyMatrices(modelRootInv, b.parent.matrixWorld);
+    _fbMat.decompose(_fbPos, _fbQuat, _fbScale);
+    const parQInv = _fbQuat.clone().invert();
+    const invSx = Math.abs(_fbScale.x) > 1e-4 ? (1 / _fbScale.x) : 1;
+    const invSy = Math.abs(_fbScale.y) > 1e-4 ? (1 / _fbScale.y) : 1;
+    const invSz = Math.abs(_fbScale.z) > 1e-4 ? (1 / _fbScale.z) : 1;
+    return {
+      bone: b,
+      restPos: b.position.clone(),
+      restQuat: b.quaternion.clone(),
+      parQInv,
+      invScale: new THREE.Vector3(invSx, invSy, invSz),
+      weight,
+      role
+    };
+  };
+  const stripBoneNum = (nm) => (nm || '').replace(/_\d+$/, '');
+  for (let i = 0; i < bones.length; i++) {
+    const b = bones[i];
+    const rawNm = b.name || '';
+    if (/_end(_\d+)?$|offset|locator/i.test(rawNm)) continue;
+    const base = stripBoneNum(rawNm);
+    if (base === 'Eye_L') faceRig.eyeL = makeFaceBoneRec(b, 1.0, 'eye');
+    else if (base === 'Eye_R') faceRig.eyeR = makeFaceBoneRec(b, 1.0, 'eye');
+    else if (/^Eye_up_(0[1-5]|1[1-5])_L$/i.test(base) || base === 'Eyelashes_L') {
+      const m = base.match(/(\d)_L$/);
+      const idx = m ? parseInt(m[1], 10) : 3;
+      const w = base === 'Eyelashes_L' ? 0.92 : (idx === 3 ? 1.05 : (idx === 2 || idx === 4 ? 0.88 : 0.62));
+      faceRig.upLidL.push(makeFaceBoneRec(b, w, idx <= 2 ? 'inner' : (idx >= 4 ? 'outer' : 'mid')));
+    } else if (/^Eye_up_(0[1-5]|1[1-5])_R$/i.test(base) || base === 'Eyelashes_R') {
+      const m = base.match(/(\d)_R$/);
+      const idx = m ? parseInt(m[1], 10) : 3;
+      const w = base === 'Eyelashes_R' ? 0.92 : (idx === 3 ? 1.05 : (idx === 2 || idx === 4 ? 0.88 : 0.62));
+      faceRig.upLidR.push(makeFaceBoneRec(b, w, idx <= 2 ? 'inner' : (idx >= 4 ? 'outer' : 'mid')));
+    } else if (/^Eye_bottom_0[1-4]_L$/i.test(base)) {
+      const idx = parseInt(base.slice(-3, -2), 10) || 2;
+      faceRig.loLidL.push(makeFaceBoneRec(b, (idx === 2 || idx === 3) ? 1.0 : 0.72, 'lo'));
+    } else if (/^Eye_bottom_0[1-4]_R$/i.test(base)) {
+      const idx = parseInt(base.slice(-3, -2), 10) || 2;
+      faceRig.loLidR.push(makeFaceBoneRec(b, (idx === 2 || idx === 3) ? 1.0 : 0.72, 'lo'));
+    } else if (/^Eyebrow_0[1-4]_L$/i.test(base)) {
+      const idx = parseInt(base.slice(-3, -2), 10) || 2;
+      faceRig.browL.push(makeFaceBoneRec(b, 1.0, idx <= 2 ? 'inner' : 'outer'));
+    } else if (/^Eyebrow_0[1-4]_R$/i.test(base)) {
+      const idx = parseInt(base.slice(-3, -2), 10) || 2;
+      faceRig.browR.push(makeFaceBoneRec(b, 1.0, idx <= 2 ? 'inner' : 'outer'));
+    } else if (/^Mouth_up_0[1-3]_(C|L|R)$/i.test(base)) {
+      const isC = base.endsWith('_C');
+      faceRig.mouthUp.push(makeFaceBoneRec(b, isC ? 1.0 : 0.78, isC ? 'C' : base.slice(-1)));
+    } else if (/^Mouth_bottom_0[1-3]_(C|L|R)$/i.test(base)) {
+      const isC = base.endsWith('_C');
+      faceRig.mouthBot.push(makeFaceBoneRec(b, isC ? 1.0 : 0.78, isC ? 'C' : base.slice(-1)));
+    } else if (base === 'Mouth_L' || base === 'Mouth_middle_L') {
+      if (!faceRig.mouthL || base === 'Mouth_L') faceRig.mouthL = makeFaceBoneRec(b, 1.0, 'L');
+    } else if (base === 'Mouth_R' || base === 'Mouth_middle_R') {
+      if (!faceRig.mouthR || base === 'Mouth_R') faceRig.mouthR = makeFaceBoneRec(b, 1.0, 'R');
+    } else if (base === 'Cheek_L') faceRig.cheekL = makeFaceBoneRec(b, 1.0, 'L');
+    else if (base === 'Cheek_R') faceRig.cheekR = makeFaceBoneRec(b, 1.0, 'R');
+    else if (base === 'Chin') faceRig.chin = makeFaceBoneRec(b, 1.0, 'C');
+  }
+
+  // Build 3D Anime Facial FX Overlays (Cheek Blush, Starry-Eyed Sparkles & Dizzy Swirls) parented to Head!
+  let faceFx = null;
+  const headB = colliders.head;
+  if (headB && faceRig.eyeL && faceRig.eyeR) {
+    const tex = getFaceFxTextures();
+    _fbMat.multiplyMatrices(modelRootInv, headB.matrixWorld);
+    _fbMat.decompose(_fbPos, _fbQuat, _fbScale);
+    const fxGrp = new THREE.Group();
+    fxGrp.name = 'UmaFaceFxGroup';
+    fxGrp.quaternion.copy(_fbQuat).invert();
+    fxGrp.scale.set(
+      Math.abs(_fbScale.x) > 1e-4 ? (1 / _fbScale.x) : 1,
+      Math.abs(_fbScale.y) > 1e-4 ? (1 / _fbScale.y) : 1,
+      Math.abs(_fbScale.z) > 1e-4 ? (1 / _fbScale.z) : 1
+    );
+    headB.add(fxGrp);
+
+    const getModelPos = (b) => {
+      const m = new THREE.Matrix4().multiplyMatrices(modelRootInv, b.matrixWorld);
+      return new THREE.Vector3().setFromMatrixPosition(m);
+    };
+    const pEyeL = getModelPos(faceRig.eyeL.bone).sub(_fbPos);
+    const pEyeR = getModelPos(faceRig.eyeR.bone).sub(_fbPos);
+    let frontEyeZ = Math.max(pEyeL.z, pEyeR.z);
+    for (let k = 0; k < faceRig.upLidL.length; k++) {
+      const pLid = getModelPos(faceRig.upLidL[k].bone).sub(_fbPos);
+      if (pLid.z > frontEyeZ) frontEyeZ = pLid.z;
+    }
+    const eyeX = Math.max(0.032 * rigScale, (Math.abs(pEyeL.x) + Math.abs(pEyeR.x)) * 0.5);
+    const eyeY = (pEyeL.y + pEyeR.y) * 0.5;
+
+    const mkPlane = (w, h, map, opts = {}) => new THREE.Mesh(
+      new THREE.PlaneGeometry(w, h),
+      new THREE.MeshBasicMaterial({
+        map,
+        transparent: true,
+        opacity: 0,
+        depthWrite: false,
+        side: THREE.DoubleSide,
+        blending: opts.add ? THREE.AdditiveBlending : THREE.NormalBlending,
+        polygonOffset: true,
+        polygonOffsetFactor: -4,
+        polygonOffsetUnits: -4
+      })
+    );
+
+    const blushL = mkPlane(0.044 * rigScale, 0.028 * rigScale, tex.blush);
+    const blushR = mkPlane(0.044 * rigScale, 0.028 * rigScale, tex.blush);
+    blushL.position.set(eyeX * 1.10, eyeY - 0.024 * rigScale, frontEyeZ + 0.008 * rigScale);
+    blushR.position.set(-eyeX * 1.10, eyeY - 0.024 * rigScale, frontEyeZ + 0.008 * rigScale);
+    blushL.rotation.y = 0.24;
+    blushR.rotation.y = -0.24;
+    blushL.renderOrder = blushR.renderOrder = 2;
+    blushL.visible = blushR.visible = false;
+
+    const starL = mkPlane(0.028 * rigScale, 0.028 * rigScale, tex.star, { add: true });
+    const starR = mkPlane(0.028 * rigScale, 0.028 * rigScale, tex.star, { add: true });
+    starL.position.set(eyeX * 0.96, eyeY + 0.001 * rigScale, frontEyeZ + 0.013 * rigScale);
+    starR.position.set(-eyeX * 0.96, eyeY + 0.001 * rigScale, frontEyeZ + 0.013 * rigScale);
+    starL.renderOrder = starR.renderOrder = 4;
+    starL.visible = starR.visible = false;
+
+    const dizzyL = mkPlane(0.042 * rigScale, 0.042 * rigScale, tex.dizzy);
+    const dizzyR = mkPlane(0.042 * rigScale, 0.042 * rigScale, tex.dizzy);
+    dizzyL.position.set(eyeX * 0.98, eyeY + 0.001 * rigScale, frontEyeZ + 0.014 * rigScale);
+    dizzyR.position.set(-eyeX * 0.98, eyeY + 0.001 * rigScale, frontEyeZ + 0.014 * rigScale);
+    dizzyL.renderOrder = dizzyR.renderOrder = 4;
+    dizzyL.visible = dizzyR.visible = false;
+
+    fxGrp.add(blushL, blushR, starL, starR, dizzyL, dizzyR);
+    faceFx = { group: fxGrp, blushL, blushR, starL, starR, dizzyL, dizzyR };
+  }
+
   return {
     modelRoot,
     primarySkinned,
     morphMeshes,
+    faceRig,
+    faceFx,
     canonMap,
     activeOrder,
     bindMatMap,
@@ -3242,6 +3619,53 @@ function evalUmaFrame(uma, dt) {
     bone.quaternion.copy(_tmpQLoc);
   }
 
+  // 2B. V33 UMADLE NON-DESTRUCTIVE CAMERA GAZE (HEADTRACKING) — Runs BEFORE Step 3 hair physics so hair follows glance!
+  if (rig.colliders && rig.colliders.head && camera) {
+    const hd = rig.colliders.head;
+    if (uma.gazeYaw === undefined) { uma.gazeYaw = 0; uma.gazePitch = 0; }
+    let tgtYaw = 0, tgtPitch = 0;
+    if (state.gazeCamera) {
+      rig.modelRoot.updateMatrixWorld(true);
+      hd.getWorldPosition(_tmpV0);
+      hd.getWorldQuaternion(_tmpQ0);
+      // Live Head forward, up & left basis in world space
+      const hFwd = _tmpV1.copy(rig.headLocalFwd || _ikWorldUp).applyQuaternion(_tmpQ0).normalize();
+      const toCam = _tmpV2.subVectors(camera.position, _tmpV0);
+      if (toCam.lengthSq() > 0.04) {
+        toCam.normalize();
+        const dotF = hFwd.dot(toCam);
+        // Smoothstep falloff outside ~95deg comfort cone (exact Umadle headtrack rule — never twists backward!)
+        const coneW = Math.max(0, Math.min(1, (dotF + 0.12) / 0.45));
+        const smoothW = coneW * coneW * (3 - 2 * coneW);
+        const strength = (bBlend > 0.3 ? 0.34 : 0.56) * smoothW;
+        if (strength > 0.01) {
+          const hLeft = _tmpV3.crossVectors(_ikWorldUp, hFwd);
+          if (hLeft.lengthSq() > 1e-4) hLeft.normalize();
+          else hLeft.set(1, 0, 0);
+          const rawYaw = Math.atan2(toCam.dot(hLeft), Math.max(0.05, dotF));
+          const rawPitch = Math.asin(Math.max(-0.9, Math.min(0.9, toCam.y - hFwd.y)));
+          tgtYaw = Math.max(-0.46, Math.min(0.46, rawYaw)) * strength;
+          tgtPitch = Math.max(-0.24, Math.min(0.24, rawPitch)) * strength;
+        }
+      }
+    }
+    const gLp = 1.0 - Math.exp(-safeDt * 7.5);
+    uma.gazeYaw += (tgtYaw - uma.gazeYaw) * gLp;
+    uma.gazePitch += (tgtPitch - uma.gazePitch) * gLp;
+    if (Math.abs(uma.gazeYaw) > 0.002 || Math.abs(uma.gazePitch) > 0.002) {
+      hd.getWorldQuaternion(_tmpQ0);
+      const hLeft = _tmpV3.crossVectors(_ikWorldUp, _tmpV1.copy(rig.headLocalFwd).applyQuaternion(_tmpQ0).normalize());
+      if (hLeft.lengthSq() > 1e-4) hLeft.normalize();
+      else hLeft.set(1, 0, 0);
+      _tmpQ1.setFromAxisAngle(_ikWorldUp, uma.gazeYaw);
+      _tmpQ2.setFromAxisAngle(hLeft, -uma.gazePitch);
+      _tmpQNewW.multiplyQuaternions(_tmpQ1, _tmpQ2).multiply(_tmpQ0).normalize();
+      hd.parent.getWorldQuaternion(_tmpQPar);
+      _tmpQParInv.copy(_tmpQPar).invert();
+      hd.quaternion.multiplyQuaternions(_tmpQParInv, _tmpQNewW).normalize();
+    }
+  }
+
   // 3. V26 UMADLE-GRADE FULL-BODY 240 Hz 3D POSITION-SPACE VERLET PHYSICS:
   //    Horse Tail + Multi-Strand Hair + Sweeping Capes + Woven Skirts/Coats
   //    (with Umadle Skirt-Ring Adjacency!) + Oversized Sleeves + Obi Ropes!
@@ -3721,44 +4145,8 @@ function evalUmaFrame(uma, dt) {
     solveSkirtRingAdjacency(rig.skirtRings, { pelv: hasPelvCap, thiL: hasThighL, thiR: hasThighR, shiL: hasShinL, shiR: hasShinR }, hipBackW, _vlHipRgt, scW, safeDt);
   }
 
-  // 4. Facial Expressions (Auto Dance Morphs OR Manual Override in Look Tab!)
-  if (rig.morphMeshes.length) {
-    const faceMode = uma.faceMode || 'auto';
-    const mData = danceData.morphs || {};
-    for (let mi = 0; mi < rig.morphMeshes.length; mi++) {
-      const mesh = rig.morphMeshes[mi];
-      const dict = mesh.morphTargetDictionary;
-      const inf = mesh.morphTargetInfluences;
-      const setM = (name, val) => {
-        if (dict[name] !== undefined) inf[dict[name]] = val;
-      };
-      // Reset core expressions cleanly
-      ['にこり', 'にっこり', '笑い', 'あ', 'ウィンク', 'まばたき'].forEach((n) => setM(n, 0));
-
-      if (faceMode === 'auto') {
-        for (const mName in mData) {
-          const arr = mData[mName];
-          if (!arr || arr.length < N) continue;
-          const vDance = arr[i0] + (arr[i1] - arr[i0]) * alpha;
-          const vStandby = (mName === 'にこり') ? 0.28 : 0.0;
-          setM(mName, vStandby * (1 - bBlend) + vDance * bBlend);
-        }
-        // Subtle natural blink during Standing Idle
-        if (bBlend < 0.2) {
-          const blinkCy = (stageTime + uma.slotIdx * 1.7) % 4.6;
-          if (blinkCy > 4.42) setM('まばたき', Math.sin(((blinkCy - 4.42) / 0.18) * Math.PI));
-        }
-      } else if (faceMode === 'smile') {
-        setM('にこり', 0.85); setM('にっこり', 0.45);
-      } else if (faceMode === 'laugh') {
-        setM('笑い', 0.92); setM('あ', 0.55);
-      } else if (faceMode === 'wink') {
-        setM('ウィンク', 0.95); setM('にこり', 0.65);
-      } else if (faceMode === 'sing') {
-        setM('にこり', 0.55); setM('あ', 0.40 + 0.35 * Math.abs(Math.sin(stageTime * 5.2)));
-      }
-    }
-  }
+  // 4. V33 UMADLE-GRADE DUAL-ENGINE FACIAL EXPRESSIONS (40 PMX Morph Umas + 9 Unity Bone-Rig Umas + Eye Gaze + Blush/Starry/Dizzy!)
+  updateUmaFacialExpression(uma, rig, danceData, i0, i1, alpha, N, bBlend, safeDt);
 
   // Keep soft floor contact shadow pinned directly beneath live Uma hips!
   if (uma.shadowMesh) {
@@ -3767,6 +4155,308 @@ function evalUmaFrame(uma, dt) {
     uma.shadowMesh.position.z = wp.z;
     const hFade = Math.max(0.4, 1.0 - uma.launchY * 0.45);
     uma.shadowMesh.scale.setScalar(hFade);
+  }
+}
+
+// =========================================================================
+// V33 UMADLE-GRADE DUAL-ENGINE FACIAL EVALUATOR (Morphs + 92-Bone Rig + Gaze + FX)
+// =========================================================================
+const _faceTmpV = new THREE.Vector3();
+function applyFaceBoneHeadOffset(rec, dx, dy, dz) {
+  if (!rec) return;
+  _faceTmpV.set(dx, dy, dz).applyQuaternion(rec.parQInv);
+  rec.bone.position.set(
+    rec.restPos.x + _faceTmpV.x * rec.invScale.x,
+    rec.restPos.y + _faceTmpV.y * rec.invScale.y,
+    rec.restPos.z + _faceTmpV.z * rec.invScale.z
+  );
+}
+
+function updateUmaFacialExpression(uma, rig, danceData, i0, i1, alpha, N, bBlend, safeDt) {
+  if (!uma.faceCur) uma.faceCur = {};
+  const tgt = {};
+  for (let k = 0; k < FACE_ALL_MORPHS.length; k++) tgt[FACE_ALL_MORPHS[k]] = 0;
+  let tgtBlush = 0, tgtStarry = 0, tgtDizzy = 0, tgtSing = 0;
+
+  const nowMs = performance.now();
+  const hasReact = !!(uma.reactExpr && uma.reactUntil > nowMs);
+  const baseExprId = hasReact ? uma.reactExpr : (uma.faceMode || 'auto');
+  const eyeOverId  = hasReact ? 'auto' : (uma.eyeMode || 'auto');
+  const mthOverId  = hasReact ? 'auto' : (uma.mouthMode || 'auto');
+
+  // Rakenval 2-stage natural blink curve (fast 70ms close, 35ms hold, eased 130ms open)
+  const bt = (stageTime + uma.slotIdx * 1.43) % 4.15;
+  let idleBlink = 0;
+  if (bt > 3.85 && bt < 4.11) {
+    if (bt < 3.92) {
+      const u = (bt - 3.85) / 0.07;
+      idleBlink = u * u * (3 - 2 * u);
+    } else if (bt < 3.96) {
+      idleBlink = 1.0;
+    } else {
+      const u = 1.0 - (bt - 3.96) / 0.15;
+      idleBlink = Math.max(0, u * u * (3 - 2 * u));
+    }
+  }
+
+  // 1. Base Expression Layer (Auto Dance/Idle OR Preset OR Interactive Reaction)
+  if (baseExprId === 'auto') {
+    const mData = (danceData && danceData.morphs) ? danceData.morphs : {};
+    for (const mName in mData) {
+      const arr = mData[mName];
+      if (!arr || arr.length < N) continue;
+      const vDance = arr[i0] + (arr[i1] - arr[i0]) * alpha;
+      const vStandby = (mName === 'にこり') ? 0.42 : ((mName === 'にっこり') ? 0.34 : 0.0);
+      tgt[mName] = vStandby * (1 - bBlend) + vDance * bBlend;
+    }
+    if (bBlend < 0.25) {
+      // Living Standing Idle: gentle warm Duchenne smile + 2-stage organic blink!
+      tgt['にこり'] = Math.max(tgt['にこり'], 0.42 * (1 - bBlend));
+      tgt['にっこり'] = Math.max(tgt['にっこり'], 0.36 * (1 - bBlend));
+      tgt['まばたき'] = Math.max(tgt['まばたき'], idleBlink * (1 - bBlend));
+    }
+    // Subtle cheek warmth during happy dance peaks
+    tgtBlush = Math.min(0.45, (tgt['笑い'] || 0) * 0.38 + (tgt['ウィンク'] || 0) * 0.22 + (tgt['ウィンク右'] || 0) * 0.22 + 0.10);
+    // Automatic Umadle Fun-Mode reactions when in Auto!
+    if (state.fun.gravity === 'zero') {
+      tgt['びっくり'] = Math.max(tgt['びっくり'], 0.52);
+      tgt['上'] = Math.max(tgt['上'], 0.55);
+      tgt['お'] = Math.max(tgt['お'], 0.42);
+    } else if (state.fun.floppy === 'drunk' || state.fun.floppy === 'noodles') {
+      tgt['困る'] = Math.max(tgt['困る'], 0.55);
+      tgt['笑い'] = Math.max(tgt['笑い'], 0.48);
+      tgtBlush = Math.max(tgtBlush, 0.55);
+      if (state.fun.floppy === 'noodles') tgtDizzy = 0.65;
+    }
+  } else {
+    const preset = FACE_EXPR_MAP[baseExprId] || FACE_EXPR_MAP.smile;
+    if (preset && preset.m) {
+      for (const k in preset.m) tgt[k] = preset.m[k];
+    }
+    tgtBlush  = preset ? (preset.blush  || 0) : 0;
+    tgtStarry = preset ? (preset.starry || 0) : 0;
+    tgtDizzy  = preset ? (preset.dizzy  || 0) : 0;
+    tgtSing   = preset ? (preset.sing   || 0) : 0;
+    // Keep natural blinking alive on open-eyed manual presets (not closed eyes / winks / dizzy)!
+    if ((tgt['笑い'] || 0) < 0.3 && (tgt['ウィンク'] || 0) < 0.3 && (tgt['ウィンク右'] || 0) < 0.3 && tgtDizzy < 0.3) {
+      tgt['まばたき'] = Math.max(tgt['まばたき'], idleBlink * (1.0 - (tgt['びっくり'] || 0) * 0.5));
+    }
+  }
+
+  // 2. Independent Eyes + Brows Override (Exact Umadle Face-Parts Composition!)
+  if (eyeOverId !== 'auto' && FACE_EYE_MAP[eyeOverId]) {
+    const ep = FACE_EYE_MAP[eyeOverId];
+    for (let k = 0; k < FACE_EYE_KEYS.length; k++) tgt[FACE_EYE_KEYS[k]] = 0;
+    if (ep.m) { for (const k in ep.m) tgt[k] = ep.m[k]; }
+    tgtStarry = ep.starry || 0;
+    tgtDizzy = ep.dizzy || 0;
+    if (ep.blush) tgtBlush = Math.max(tgtBlush, ep.blush);
+    if ((tgt['笑い'] || 0) < 0.3 && (tgt['ウィンク'] || 0) < 0.3 && (tgt['ウィンク右'] || 0) < 0.3 && tgtDizzy < 0.3) {
+      tgt['まばたき'] = Math.max(tgt['まばたき'], idleBlink * 0.85);
+    }
+  }
+
+  // 3. Independent Mouth Override
+  if (mthOverId !== 'auto' && FACE_MOUTH_MAP[mthOverId]) {
+    const mp = FACE_MOUTH_MAP[mthOverId];
+    for (let k = 0; k < FACE_MOUTH_KEYS.length; k++) tgt[FACE_MOUTH_KEYS[k]] = 0;
+    if (mp.m) { for (const k in mp.m) tgt[k] = mp.m[k]; }
+    tgtSing = mp.sing || 0;
+  }
+
+  // 4. Beat/Audio-Reactive 5-Vowel Singing Lip-Sync!
+  if (tgtSing > 0.1) {
+    const bpm = (danceData && danceData.bpm) ? danceData.bpm : 124;
+    const ph = stageTime * (bpm / 60) * 1.45 + uma.slotIdx * 0.7;
+    const amp = (0.35 + 0.55 * Math.max(currentBeatEnergy, 0.5 + 0.5 * Math.sin(ph * 2.1))) * tgtSing;
+    const sel = Math.floor(ph) % 4;
+    tgt['あ'] = Math.max(tgt['あ'], sel === 0 ? amp * 0.92 : amp * 0.20);
+    tgt['い'] = Math.max(tgt['い'], sel === 1 ? amp * 0.78 : 0);
+    tgt['お'] = Math.max(tgt['お'], sel === 2 ? amp * 0.82 : 0);
+    tgt['え'] = Math.max(tgt['え'], sel === 3 ? amp * 0.72 : 0);
+    tgt['にっこり'] = Math.max(tgt['にっこり'], 0.32 * tgtSing);
+  }
+
+  // 5. Silky Exponential Channel Smoothing (0 abrupt pops; fast crisp blink response!)
+  const cur = uma.faceCur;
+  const emoAlpha = 1.0 - Math.exp(-safeDt * 14.0);
+  const blkAlpha = 1.0 - Math.exp(-safeDt * 28.0);
+  for (let k = 0; k < FACE_ALL_MORPHS.length; k++) {
+    const mn = FACE_ALL_MORPHS[k];
+    const prev = cur[mn] || 0;
+    const rate = (mn === 'まばたき' || mn === 'ウィンク' || mn === 'ウィンク右') ? blkAlpha : emoAlpha;
+    cur[mn] = prev + ((tgt[mn] || 0) - prev) * rate;
+  }
+  cur.__blush  = (cur.__blush  || 0) + (tgtBlush  - (cur.__blush  || 0)) * emoAlpha;
+  cur.__starry = (cur.__starry || 0) + (tgtStarry - (cur.__starry || 0)) * emoAlpha;
+  cur.__dizzy  = (cur.__dizzy  || 0) + (tgtDizzy  - (cur.__dizzy  || 0)) * emoAlpha;
+
+  // 6A. Apply ALL 30 Channels to PMX Morph-Target Umas (40/49 models)
+  if (rig.morphMeshes && rig.morphMeshes.length) {
+    for (let mi = 0; mi < rig.morphMeshes.length; mi++) {
+      const mesh = rig.morphMeshes[mi];
+      const dict = mesh.morphTargetDictionary;
+      const inf = mesh.morphTargetInfluences;
+      for (let k = 0; k < FACE_ALL_MORPHS.length; k++) {
+        const mn = FACE_ALL_MORPHS[k];
+        const idx = dict[mn];
+        if (idx !== undefined) inf[idx] = cur[mn];
+      }
+    }
+  }
+
+  // 6B. Apply Full 92-Bone Head-Space Facial Rig to Bone-Only Unity Umas (Satono Diamond, Kitasan Black, Forever Young!)
+  const fr = rig.faceRig;
+  const rs = rig.rigScale || 1.0;
+  // Compute Living Iris Camera Gaze + Subtle Saccades (works on ALL 49 Umas!)
+  let irisGx = 0, irisGy = 0;
+  if (fr && fr.eyeL && fr.eyeR) {
+    if (state.gazeCamera && rig.colliders && rig.colliders.head && camera) {
+      // Iris subtly leads the head toward camera (±3.6mm X, ±2.0mm Y — zero sclera clipping!)
+      const saccX = bBlend < 0.25 ? (0.0007 * Math.sin(stageTime * 0.9 + uma.slotIdx * 2.1)) : 0;
+      const saccY = bBlend < 0.25 ? (0.0004 * Math.sin(stageTime * 0.65 + uma.slotIdx)) : 0;
+      irisGx = Math.max(-0.0036, Math.min(0.0036, (uma.gazeYaw || 0) * 0.0075 + saccX)) * rs;
+      irisGy = Math.max(-0.0020, Math.min(0.0020, (uma.gazePitch || 0) * 0.0065 + saccY)) * rs;
+    }
+    applyFaceBoneHeadOffset(fr.eyeL, irisGx, irisGy, 0);
+    applyFaceBoneHeadOffset(fr.eyeR, irisGx, irisGy, 0);
+  }
+
+  if (fr && (!rig.morphMeshes || !rig.morphMeshes.length)) {
+    // Exact anatomical bone displacements calibrated to Umamusume 26.4mm eye height & Rakenval 85%/15% lid ratio!
+    const vBlink = cur['まばたき'] || 0;
+    const vLaugh = cur['笑い'] || 0;
+    const vWinkL = cur['ウィンク'] || 0;
+    const vWinkR = cur['ウィンク右'] || 0;
+    const vJito  = cur['じと目'] || 0;
+    const vSurp  = cur['びっくり'] || 0;
+    const vAngE  = cur['怒り目'] || 0;
+
+    // Rakenval 12% Eyelid-Follow coupling with vertical eye gaze!
+    const lidFollowY = irisGy * 0.45;
+
+    const closeL = Math.min(1.0, vBlink + vLaugh * 0.88 + vWinkL * 0.95);
+    const closeR = Math.min(1.0, vBlink + vLaugh * 0.88 + vWinkR * 0.95);
+    const happyArchL = Math.max(vLaugh, vWinkL);
+    const happyArchR = Math.max(vLaugh, vWinkR);
+
+    // Upper Eyelids L & R (smooth curved arc downward + 1.5mm forward so zero cornea poke-through!)
+    for (let i = 0; i < fr.upLidL.length; i++) {
+      const rec = fr.upLidL[i];
+      const drop = (-0.0195 * closeL - 0.0075 * vJito - 0.0055 * vAngE + 0.0042 * vSurp) * rec.weight;
+      const arch = rec.role === 'mid' ? (0.0022 * happyArchL) : (-0.0012 * happyArchL);
+      const fwd  = 0.0016 * closeL * rec.weight;
+      applyFaceBoneHeadOffset(rec, 0, (drop + arch) * rs + lidFollowY, fwd * rs);
+    }
+    for (let i = 0; i < fr.upLidR.length; i++) {
+      const rec = fr.upLidR[i];
+      const drop = (-0.0195 * closeR - 0.0075 * vJito - 0.0055 * vAngE + 0.0042 * vSurp) * rec.weight;
+      const arch = rec.role === 'mid' ? (0.0022 * happyArchR) : (-0.0012 * happyArchR);
+      const fwd  = 0.0016 * closeR * rec.weight;
+      applyFaceBoneHeadOffset(rec, 0, (drop + arch) * rs + lidFollowY, fwd * rs);
+    }
+
+    // Lower Eyelids L & R (Duchenne smile cheek raise + 15% blink meet!)
+    const duchenne = Math.max(vLaugh, (cur['にっこり'] || 0) * 0.45);
+    for (let i = 0; i < fr.loLidL.length; i++) {
+      const rec = fr.loLidL[i];
+      const lift = (0.0042 * closeL + 0.0052 * happyArchL + 0.0024 * duchenne + 0.0032 * vAngE - 0.0018 * vSurp) * rec.weight;
+      applyFaceBoneHeadOffset(rec, 0, lift * rs + lidFollowY * 0.5, 0.0006 * closeL * rs);
+    }
+    for (let i = 0; i < fr.loLidR.length; i++) {
+      const rec = fr.loLidR[i];
+      const lift = (0.0042 * closeR + 0.0052 * happyArchR + 0.0024 * duchenne + 0.0032 * vAngE - 0.0018 * vSurp) * rec.weight;
+      applyFaceBoneHeadOffset(rec, 0, lift * rs + lidFollowY * 0.5, 0.0006 * closeR * rs);
+    }
+
+    // Eyebrows L & R (Asymmetric inner/outer expression vocabulary!)
+    const bHappy = cur['にこり'] || 0;
+    const bAngry = cur['怒り'] || 0;
+    const bSad   = cur['悲しむ'] || 0;
+    const bShy   = cur['困る'] || 0;
+    const bSer   = cur['真面目'] || 0;
+    const bUp    = cur['上'] || 0;
+    const bDown  = cur['下'] || 0;
+    const applyBrows = (arr, sideSgn) => {
+      for (let i = 0; i < arr.length; i++) {
+        const rec = arr[i];
+        const isIn = rec.role === 'inner';
+        let dy = 0.0048 * bHappy + 0.0075 * bUp - 0.0042 * bDown - 0.0032 * bSer;
+        if (isIn) dy += -0.0085 * bAngry + 0.0058 * bSad + 0.0052 * bShy;
+        else      dy +=  0.0032 * bAngry - 0.0055 * bSad - 0.0042 * bShy;
+        const dx = isIn ? (-0.0022 * sideSgn * bAngry) : 0;
+        applyFaceBoneHeadOffset(rec, dx * rs, dy * rs, 0);
+      }
+    };
+    applyBrows(fr.browL, 1);
+    applyBrows(fr.browR, -1);
+
+    // Mouth, Corners, Chin & Cheeks (Smiles, Smirks, Open Shouts, Singing Vowels, Frowns!)
+    const mSmile = cur['にっこり'] || 0;
+    const mSmirk = cur['にやり'] || 0;
+    const mAng   = cur['怒り口'] || 0;
+    const mSad   = cur['困る口'] || 0;
+    const mOpen  = Math.min(1.0, (cur['あ'] || 0) + (cur['▲'] || 0) * 0.85 + (cur['□'] || 0) * 0.95 + (cur['お'] || 0) * 0.65 + (cur['え'] || 0) * 0.55);
+    const mWide  = Math.min(1.0, mSmile * 0.7 + (cur['い'] || 0) * 0.85 + (cur['▲'] || 0) * 0.45 - (cur['う'] || 0) * 0.75 - (cur['お'] || 0) * 0.55);
+
+    for (let i = 0; i < fr.mouthUp.length; i++) {
+      const rec = fr.mouthUp[i];
+      const dy = (0.0022 * mOpen + 0.0012 * mSmile - 0.0014 * mAng) * rec.weight;
+      applyFaceBoneHeadOffset(rec, 0, dy * rs, 0.0010 * (cur['う'] || 0) * rs);
+    }
+    for (let i = 0; i < fr.mouthBot.length; i++) {
+      const rec = fr.mouthBot[i];
+      const dy = (-0.0115 * mOpen - 0.0016 * mSad) * rec.weight;
+      applyFaceBoneHeadOffset(rec, 0, dy * rs, -0.0018 * mOpen * rs);
+    }
+    // Left & Right Mouth Corners (RedFlaim asymmetric smug smirk on にやり!)
+    applyFaceBoneHeadOffset(
+      fr.mouthL,
+      (0.0042 * mWide + 0.0028 * mSmirk) * rs,
+      (0.0052 * mSmile + 0.0058 * mSmirk - 0.0045 * mAng - 0.0042 * mSad - 0.0025 * mOpen) * rs,
+      0
+    );
+    applyFaceBoneHeadOffset(
+      fr.mouthR,
+      (-0.0042 * mWide - 0.0010 * mSmirk) * rs,
+      (0.0052 * mSmile + 0.0012 * mSmirk - 0.0045 * mAng - 0.0042 * mSad - 0.0025 * mOpen) * rs,
+      0
+    );
+    applyFaceBoneHeadOffset(fr.chin, 0, -0.0062 * mOpen * rs, -0.0015 * mOpen * rs);
+    const cheekLift = (0.0028 * mSmile + 0.0038 * vLaugh) * rs;
+    applyFaceBoneHeadOffset(fr.cheekL, 0, cheekLift, 0);
+    applyFaceBoneHeadOffset(fr.cheekR, 0, cheekLift, 0);
+  }
+
+  // 6C. Drive 3D Anime Cheek Blush, Starry-Eyed Sparkles & Spinning Dizzy Swirls!
+  if (rig.faceFx) {
+    const fx = rig.faceFx;
+    const bOp = Math.max(0, Math.min(0.88, cur.__blush || 0));
+    fx.blushL.visible = fx.blushR.visible = bOp > 0.03;
+    if (fx.blushL.visible) {
+      fx.blushL.material.opacity = bOp;
+      fx.blushR.material.opacity = bOp;
+    }
+    const sOp = Math.max(0, Math.min(1.0, cur.__starry || 0));
+    const eyesClosed = Math.max(cur['まばたき'] || 0, cur['笑い'] || 0);
+    const sVis = sOp * Math.max(0, 1.0 - eyesClosed * 1.4);
+    fx.starL.visible = sVis * Math.max(0, 1.0 - (cur['ウィンク'] || 0) * 1.4) > 0.04;
+    fx.starR.visible = sVis * Math.max(0, 1.0 - (cur['ウィンク右'] || 0) * 1.4) > 0.04;
+    if (fx.starL.visible || fx.starR.visible) {
+      const twk = 0.85 + 0.22 * Math.sin(stageTime * 8.5 + uma.slotIdx);
+      fx.starL.material.opacity = Math.min(1, sVis * twk);
+      fx.starR.material.opacity = Math.min(1, sVis * twk);
+      fx.starL.scale.setScalar(0.86 + 0.18 * Math.sin(stageTime * 7.2));
+      fx.starR.scale.setScalar(0.86 + 0.18 * Math.cos(stageTime * 7.2));
+    }
+    const dOp = Math.max(0, Math.min(1.0, cur.__dizzy || 0));
+    fx.dizzyL.visible = fx.dizzyR.visible = dOp > 0.05;
+    if (fx.dizzyL.visible) {
+      fx.dizzyL.material.opacity = dOp;
+      fx.dizzyR.material.opacity = dOp;
+      fx.dizzyL.rotation.z = stageTime * 5.2;
+      fx.dizzyR.rotation.z = -stageTime * 5.2;
+    }
   }
 }
 
@@ -3884,6 +4574,8 @@ function syncStageUmas() {
     if (entry && entry.modelKey === key) {
       entry.danceId = state.sameDance ? state.globalDance : state.slotDances[i];
       entry.faceMode = state.slotFaces[i] || 'auto';
+      entry.eyeMode = state.slotEyes[i] || 'auto';
+      entry.mouthMode = state.slotMouths[i] || 'auto';
       continue;
     }
 
@@ -3920,6 +4612,8 @@ function syncStageUmas() {
       clock: 0,
       blend: (state.sameDance ? state.globalDance : state.slotDances[i]) === 'standby' ? 0 : 1,
       faceMode: state.slotFaces[i] || 'auto',
+      eyeMode: state.slotEyes[i] || 'auto',
+      mouthMode: state.slotMouths[i] || 'auto',
       launchVel: 0,
       launchY: 0
     };
@@ -4333,6 +5027,25 @@ function drawOverlay2DFx(dt) {
     ctx.rotate(c.rot);
     ctx.fillStyle = c.col;
     ctx.fillRect(-c.sz / 2, -c.sz * 0.35, c.sz, c.sz * 0.7);
+    ctx.restore();
+  }
+
+  // Head-Pat Floating Anime Hearts & Sparkles!
+  for (let i = heartPool.length - 1; i >= 0; i--) {
+    const h = heartPool[i];
+    h.x += h.vx * dt;
+    h.y += h.vy * dt;
+    h.vy *= Math.pow(0.45, dt);
+    h.life -= dt * 0.65;
+    if (h.life <= 0) {
+      heartPool.splice(i, 1);
+      continue;
+    }
+    ctx.save();
+    ctx.globalAlpha = Math.max(0, Math.min(1, h.life * 1.4));
+    ctx.font = `${Math.round(h.sz)}px sans-serif`;
+    ctx.textAlign = 'center';
+    ctx.fillText(h.glyph, h.x, h.y);
     ctx.restore();
   }
 }
@@ -4874,49 +5587,158 @@ function renderDrawerBody() {
     } else if (sub === 'look') {
       const box = document.createElement('div');
       box.className = 'umadle-card-box';
-      const curYaw = Math.round(((state.slotYaws[state.activeSlot] || 0) * 180) / Math.PI);
-      const curSc = state.slotScales[state.activeSlot] || 1.0;
+      const curSlot = state.activeSlot;
+      const curYaw = Math.round(((state.slotYaws[curSlot] || 0) * 180) / Math.PI);
+      const curSc = state.slotScales[curSlot] || 1.0;
+      const curFace = state.slotFaces[curSlot] || 'auto';
+      const curEye  = state.slotEyes[curSlot]  || 'auto';
+      const curMth  = state.slotMouths[curSlot] || 'auto';
+
+      const applyFaceSetting = (field, val) => {
+        const targets = state.lookAllUmas ? Array.from({ length: state.umaCount }, (_, i) => i) : [state.activeSlot];
+        targets.forEach((idx) => {
+          if (field === 'face') {
+            state.slotFaces[idx] = val;
+            if (stageUmas[idx]) { stageUmas[idx].faceMode = val; stageUmas[idx].reactUntil = 0; }
+          } else if (field === 'eye') {
+            state.slotEyes[idx] = val;
+            if (stageUmas[idx]) { stageUmas[idx].eyeMode = val; stageUmas[idx].reactUntil = 0; }
+          } else if (field === 'mouth') {
+            state.slotMouths[idx] = val;
+            if (stageUmas[idx]) { stageUmas[idx].mouthMode = val; stageUmas[idx].reactUntil = 0; }
+          }
+        });
+        renderDrawerBody();
+      };
+
       box.innerHTML = `
         <span class="umadle-section-lbl">Select Uma to Customize</span>
         <div class="umadle-row" id="jbLkSlotRow"></div>
-        <span class="umadle-section-lbl">Face Expression Override</span>
-        <div class="umadle-row" id="jbLkFaceRow"></div>
-        <div class="umadle-row" style="gap:16px;">
+
+        <span class="umadle-section-lbl">Face Expression (Umadle 26 Presets • Morphs + 92-Bone Rig)</span>
+        <div class="umadle-row" style="gap:6px;flex-wrap:nowrap;">
+          <button type="button" class="umadle-chip" id="jbExprPrev" title="Previous">◀</button>
+          <select id="jbExprSel" class="umadle-search-input" style="flex:1;padding:6px 10px;font-weight:800;"></select>
+          <button type="button" class="umadle-chip" id="jbExprNext" title="Next">▶</button>
+          <button type="button" class="umadle-chip" id="jbExprReset" title="Reset to Auto">↺</button>
+        </div>
+        <div id="jbExprGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:5px;max-height:132px;overflow-y:auto;padding:4px 2px;"></div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px;">
+          <div>
+            <span class="umadle-section-lbl">Eyes &amp; Brows</span>
+            <div class="umadle-row" style="gap:4px;flex-wrap:nowrap;">
+              <select id="jbEyeSel" class="umadle-search-input" style="flex:1;padding:5px 8px;font-size:12px;font-weight:700;"></select>
+              <button type="button" class="umadle-chip" id="jbEyeReset" style="padding:4px 8px;">↺</button>
+            </div>
+          </div>
+          <div>
+            <span class="umadle-section-lbl">Mouth</span>
+            <div class="umadle-row" style="gap:4px;flex-wrap:nowrap;">
+              <select id="jbMouthSel" class="umadle-search-input" style="flex:1;padding:5px 8px;font-size:12px;font-weight:700;"></select>
+              <button type="button" class="umadle-chip" id="jbMouthReset" style="padding:4px 8px;">↺</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="umadle-row" style="gap:8px;margin-top:6px;">
+          <button type="button" class="umadle-chip pink ${state.gazeCamera ? 'active' : ''}" id="jbGazeToggle">👁️ Camera Gaze: ${state.gazeCamera ? 'ON' : 'OFF'}</button>
+          <button type="button" class="umadle-chip" id="jbPatBtn">💕 Pat Head!</button>
+          <button type="button" class="umadle-chip" id="jbLkReset">↺ Reset Look</button>
+        </div>
+
+        <div class="umadle-row" style="gap:16px;margin-top:4px;">
           <label style="font-size:12px;font-weight:800;">🔄 Rotate: <strong id="jbLkYawVal">${curYaw}°</strong>
-            <input type="range" id="jbLkYaw" min="-180" max="180" step="5" value="${curYaw}" style="width:120px;accent-color:#ec4899;" />
+            <input type="range" id="jbLkYaw" min="-180" max="180" step="5" value="${curYaw}" style="width:115px;accent-color:#ec4899;" />
           </label>
           <label style="font-size:12px;font-weight:800;">📏 Scale: <strong id="jbLkScVal">${curSc.toFixed(2)}x</strong>
-            <input type="range" id="jbLkSc" min="0.7" max="1.3" step="0.05" value="${curSc}" style="width:110px;accent-color:#ec4899;" />
+            <input type="range" id="jbLkSc" min="0.7" max="1.3" step="0.05" value="${curSc}" style="width:105px;accent-color:#ec4899;" />
           </label>
-          <button type="button" class="umadle-chip" id="jbLkReset">↺ Reset Look</button>
         </div>
       `;
       body.appendChild(box);
 
       const sRow = box.querySelector('#jbLkSlotRow');
+      const allBtn = document.createElement('button');
+      allBtn.type = 'button';
+      allBtn.className = 'umadle-chip pink ' + (state.lookAllUmas ? 'active' : '');
+      allBtn.textContent = '👥 All Umas';
+      allBtn.onclick = () => { state.lookAllUmas = !state.lookAllUmas; renderDrawerBody(); };
+      sRow.appendChild(allBtn);
+
       for (let i = 0; i < state.umaCount; i++) {
         const m = stdModels[state.slotKeys[i]];
         const b = document.createElement('button');
         b.type = 'button';
-        b.className = 'umadle-chip pink ' + (i === state.activeSlot ? 'active' : '');
+        b.className = 'umadle-chip pink ' + (!state.lookAllUmas && i === state.activeSlot ? 'active' : '');
         b.textContent = `Uma ${i + 1}: ${m ? m.charName : ''}`;
-        b.onclick = () => { state.activeSlot = i; renderDrawerBody(); };
+        b.onclick = () => { state.lookAllUmas = false; state.activeSlot = i; renderDrawerBody(); };
         sRow.appendChild(b);
       }
 
-      const fRow = box.querySelector('#jbLkFaceRow');
-      [['auto', '✨ Auto'], ['smile', '😊 Smile'], ['laugh', '😆 Laugh ><'], ['wink', '😉 Wink'], ['sing', '🎤 Singing'], ['neutral', '😐 Neutral']].forEach(([fid, lbl]) => {
+      const exprSel = box.querySelector('#jbExprSel');
+      FACE_EXPRESSIONS.forEach((e) => {
+        const o = document.createElement('option');
+        o.value = e.id;
+        o.textContent = `${e.emoji} ${e.name}`;
+        if (e.id === curFace) o.selected = true;
+        exprSel.appendChild(o);
+      });
+      exprSel.onchange = (ev) => applyFaceSetting('face', ev.target.value);
+      box.querySelector('#jbExprPrev').onclick = () => {
+        const idx = FACE_EXPRESSIONS.findIndex((e) => e.id === curFace);
+        const nxt = FACE_EXPRESSIONS[(idx - 1 + FACE_EXPRESSIONS.length) % FACE_EXPRESSIONS.length];
+        applyFaceSetting('face', nxt.id);
+      };
+      box.querySelector('#jbExprNext').onclick = () => {
+        const idx = FACE_EXPRESSIONS.findIndex((e) => e.id === curFace);
+        const nxt = FACE_EXPRESSIONS[(idx + 1) % FACE_EXPRESSIONS.length];
+        applyFaceSetting('face', nxt.id);
+      };
+      box.querySelector('#jbExprReset').onclick = () => applyFaceSetting('face', 'auto');
+
+      const exprGrid = box.querySelector('#jbExprGrid');
+      FACE_EXPRESSIONS.forEach((e) => {
         const b = document.createElement('button');
         b.type = 'button';
-        b.className = 'umadle-chip ' + ((state.slotFaces[state.activeSlot] || 'auto') === fid ? 'active' : '');
-        b.textContent = lbl;
-        b.onclick = () => {
-          state.slotFaces[state.activeSlot] = fid;
-          if (stageUmas[state.activeSlot]) stageUmas[state.activeSlot].faceMode = fid;
-          renderDrawerBody();
-        };
-        fRow.appendChild(b);
+        b.className = 'umadle-chip ' + (e.id === curFace ? 'pink active' : '');
+        b.style.cssText = 'padding:5px 7px;min-height:28px;line-height:1.25;font-size:11px;justify-content:flex-start;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;';
+        b.textContent = `${e.emoji} ${e.name}`;
+        b.onclick = () => applyFaceSetting('face', e.id);
+        exprGrid.appendChild(b);
       });
+
+      const eyeSel = box.querySelector('#jbEyeSel');
+      FACE_EYES.forEach((e) => {
+        const o = document.createElement('option');
+        o.value = e.id;
+        o.textContent = e.name;
+        if (e.id === curEye) o.selected = true;
+        eyeSel.appendChild(o);
+      });
+      eyeSel.onchange = (ev) => applyFaceSetting('eye', ev.target.value);
+      box.querySelector('#jbEyeReset').onclick = () => applyFaceSetting('eye', 'auto');
+
+      const mthSel = box.querySelector('#jbMouthSel');
+      FACE_MOUTHS.forEach((e) => {
+        const o = document.createElement('option');
+        o.value = e.id;
+        o.textContent = e.name;
+        if (e.id === curMth) o.selected = true;
+        mthSel.appendChild(o);
+      });
+      mthSel.onchange = (ev) => applyFaceSetting('mouth', ev.target.value);
+      box.querySelector('#jbMouthReset').onclick = () => applyFaceSetting('mouth', 'auto');
+
+      box.querySelector('#jbGazeToggle').onclick = () => {
+        state.gazeCamera = !state.gazeCamera;
+        toast(state.gazeCamera ? '👁️ Camera Gaze ON (Uma menatap kamera!)' : '👁️ Camera Gaze OFF');
+        renderDrawerBody();
+      };
+      box.querySelector('#jbPatBtn').onclick = () => {
+        if (state.lookAllUmas) stageUmas.forEach((u) => patUmaOnStage(u));
+        else if (stageUmas[state.activeSlot]) patUmaOnStage(stageUmas[state.activeSlot]);
+      };
 
       box.querySelector('#jbLkYaw').oninput = (e) => {
         const deg = parseFloat(e.target.value);
@@ -4934,7 +5756,14 @@ function renderDrawerBody() {
         state.slotYaws[state.activeSlot] = 0;
         state.slotScales[state.activeSlot] = 1.0;
         state.slotFaces[state.activeSlot] = 'auto';
-        if (stageUmas[state.activeSlot]) stageUmas[state.activeSlot].faceMode = 'auto';
+        state.slotEyes[state.activeSlot] = 'auto';
+        state.slotMouths[state.activeSlot] = 'auto';
+        if (stageUmas[state.activeSlot]) {
+          stageUmas[state.activeSlot].faceMode = 'auto';
+          stageUmas[state.activeSlot].eyeMode = 'auto';
+          stageUmas[state.activeSlot].mouthMode = 'auto';
+          stageUmas[state.activeSlot].reactUntil = 0;
+        }
         applyFormationPositions();
         renderDrawerBody();
       };
@@ -4987,9 +5816,9 @@ function renderDrawerBody() {
       body.appendChild(box);
       const grid = box.querySelector('#jbToyGrid');
       const toys = [
-        ['🎉', 'Confetti', false, () => { burstConfetti(75); toast('🎉 Confetti Cannon!'); }],
-        ['🚀', 'Launch Hop', false, () => { stageUmas.forEach((u) => { u.launchVel = 4.6; }); toast('🚀 Launch Hop!'); }],
-        ['🌋', 'Stage Quake', false, () => { state.fun.quakeUntil = performance.now() + 1800; toast('🌋 Stage Quake!'); }],
+        ['🎉', 'Confetti', false, () => { burstConfetti(75); stageUmas.forEach((u) => triggerUmaReaction(u, 'starry', 2200)); toast('🎉 Confetti Cannon!'); }],
+        ['🚀', 'Launch Hop', false, () => { stageUmas.forEach((u) => { u.launchVel = 4.6; triggerUmaReaction(u, 'surprised', 1500); }); toast('🚀 Launch Hop!'); }],
+        ['🌋', 'Stage Quake', false, () => { state.fun.quakeUntil = performance.now() + 1800; stageUmas.forEach((u) => triggerUmaReaction(u, 'shocked', 2000)); toast('🌋 Stage Quake!'); }],
         ['💨', 'Wind Fan', state.fun.windFan, () => { state.fun.windFan = !state.fun.windFan; toast(state.fun.windFan ? '💨 Wind Fan ON (Jubah & Rambut berkibar!)' : '💨 Wind Fan OFF'); renderDrawerBody(); }],
         ['🥁', 'Beat Bounce', state.fun.beatBounce, () => { state.fun.beatBounce = !state.fun.beatBounce; renderDrawerBody(); }],
         ['🔄', 'Stand All', false, () => { setGlobalDance('standby'); }]
