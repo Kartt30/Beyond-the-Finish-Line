@@ -102,17 +102,47 @@ body.on-jukebox-page .music-widget {
 .umadle-viewport.bg-blue {
   background: #0047bb !important;
 }
-.umadle-viewport.bg-plaza {
-  background: linear-gradient(180deg, #7dd3fc 0%, #dbeafe 34%, #fef3c7 52%, #b07d56 58%, #85583c 100%);
+.umadle-viewport.bg-folding {
+  background:
+    radial-gradient(ellipse 34% 20% at 22% 78%, rgba(30, 58, 138, 0.24), transparent 70%),
+    radial-gradient(ellipse 38% 22% at 78% 26%, rgba(30, 58, 138, 0.22), transparent 70%),
+    repeating-linear-gradient(90deg, #ebd07f 0%, #f7e19c 24.4%, #c69a3d 25%, #f3d780 49.4%, #c69a3d 50%);
 }
-.umadle-viewport.bg-sakura {
-  background: linear-gradient(180deg, #bae6fd 0%, #fce7f3 46%, #fbcfe8 64%, #f5d0e6 100%);
+.umadle-viewport.bg-silks {
+  background:
+    repeating-linear-gradient(45deg, rgba(250, 204, 21, 0.14) 0 18px, transparent 18px 36px),
+    repeating-linear-gradient(-45deg, #172554 0 24px, #1e3a8a 24px 48px);
 }
-.umadle-viewport.bg-shibuya {
-  background: linear-gradient(180deg, #0b1026 0%, #1e1b4b 44%, #4c1d95 72%, #180c2e 100%);
+.umadle-viewport.bg-camera {
+  background: #0f172a;
 }
-.umadle-viewport.bg-sunset {
-  background: linear-gradient(180deg, #3b1c7a 0%, #be185d 34%, #fb923c 62%, #fde68a 78%, #1e1b4b 100%);
+.umadle-viewport.bg-campo_blue_hour,
+.umadle-viewport.bg-amberfall_stage,
+.umadle-viewport.bg-lantern_shrine,
+.umadle-viewport.bg-rain_market {
+  background: #141226;
+}
+.umadle-viewport.bg-honeystone_ford,
+.umadle-viewport.bg-uma_winning_live,
+.umadle-viewport.bg-tracen_academy {
+  background: #cfe8f7;
+}
+.umadle-viewport.bg-mirror_salt_flat {
+  background: linear-gradient(180deg, #c084b8 0%, #fbcfe8 55%, #e8b4d8 100%);
+}
+
+#jbWebcamVideo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scaleX(-1);
+  display: none;
+  z-index: 1;
+}
+#jbWebcamVideo.active {
+  display: block;
 }
 .umadle-viewport.bg-custom {
   background-size: cover !important;
@@ -629,14 +659,19 @@ body.on-jukebox-page .music-widget {
   gap: 6px;
 }
 
-/* ── UMADLE FLOATING POP-UP DRAWER SHEET (EXACT COLOR-HEADER STYLE!) ── */
+.umadle-viewport.drawer-open .umadle-quick-bar {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ── UMADLE FLOATING POP-UP DRAWER SHEET (DESKTOP RIGHT-ANCHORED LIKE REAL UMADLE!) ── */
 .umadle-drawer-sheet {
   display: none;
   position: absolute;
   left: 10px;
   right: 10px;
   bottom: 84px;
-  max-height: min(410px, 58%);
+  max-height: min(460px, 68%);
   z-index: 28;
   background: repeating-linear-gradient(
     -35deg,
@@ -651,6 +686,14 @@ body.on-jukebox-page .music-widget {
   box-shadow: 0 18px 46px rgba(20, 14, 34, 0.26);
   flex-direction: column;
   animation: umadleSheetPop 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (min-width: 960px) {
+  .umadle-drawer-sheet {
+    left: auto;
+    right: 12px;
+    width: 410px;
+    max-height: calc(100% - 148px);
+  }
 }
 .umadle-drawer-sheet.open {
   display: flex;
@@ -938,24 +981,35 @@ body.on-jukebox-page .music-widget {
   font-weight: 700;
 }
 
-/* Backdrop Swatch Cards */
+/* Backdrop Swatch Cards (Umadle 5-column Washes + 2-column 3D Stage Photo Cards) */
 .umadle-wash-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(98px, 1fr));
-  gap: 8px;
+  grid-template-columns: repeat(auto-fill, minmax(66px, 1fr));
+  gap: 6px;
 }
 .umadle-wash-card {
-  border: 2px solid rgba(30, 26, 40, 0.14);
+  border: 1.5px solid rgba(30, 26, 40, 0.15);
   background: #fff;
-  border-radius: 10px;
-  padding: 5px;
+  border-radius: 9px;
+  padding: 4px;
   cursor: pointer;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 5px;
-  font-size: 10.5px;
+  gap: 4px;
+  font-size: 9.5px;
   font-weight: 800;
+  color: #241d30;
+  transition: transform 0.13s, border-color 0.13s;
+}
+.umadle-viewport.dark-ui .umadle-wash-card {
+  background: #28223a;
+  color: #f3e8ff;
+  border-color: rgba(255, 255, 255, 0.15);
+}
+.umadle-wash-card:hover {
+  border-color: #2563eb;
+  transform: translateY(-1px);
 }
 .umadle-wash-card.active {
   border-color: #1c1826;
@@ -964,9 +1018,69 @@ body.on-jukebox-page .music-widget {
 }
 .umadle-wash-swatch {
   width: 100%;
-  height: 36px;
-  border-radius: 6px;
-  border: 1px solid rgba(0, 0, 0, 0.1);
+  height: 30px;
+  border-radius: 5px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+.umadle-stage-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.umadle-stage-card {
+  border: 2px solid rgba(30, 26, 40, 0.15);
+  background: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+  padding: 0;
+  cursor: pointer;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.umadle-viewport.dark-ui .umadle-stage-card {
+  background: #262038;
+  border-color: rgba(255, 255, 255, 0.16);
+  color: #fff;
+}
+.umadle-stage-card:hover {
+  border-color: #2563eb;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.18);
+}
+.umadle-stage-card.active {
+  border-color: #e11d48;
+  box-shadow: 0 0 0 2px rgba(225, 29, 72, 0.28);
+}
+.umadle-stage-card img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+}
+.umadle-stage-meta {
+  padding: 5px 7px 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.umadle-stage-meta strong {
+  font-size: 10.5px;
+  font-weight: 900;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.umadle-stage-meta small {
+  font-size: 9px;
+  font-weight: 800;
+  color: #ec4899;
+}
+.umadle-stage-ctrls {
+  border-color: rgba(37, 99, 235, 0.35);
 }
 
 /* Fun Toy Circular Buttons */

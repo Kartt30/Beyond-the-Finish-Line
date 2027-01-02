@@ -12,6 +12,8 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { BVHLoader } from 'three/addons/loaders/BVHLoader.js';
+import { GroundedSkybox } from 'three/addons/objects/GroundedSkybox.js';
+import { Reflector } from 'three/addons/objects/Reflector.js';
 
 const STD_VERSION_RE = /[?&]v=v(7\d)[a-z0-9]*/i;
 const YT_STORE_KEY = 'umaJukeboxYtTracks_v1';
@@ -67,30 +69,81 @@ const DANCE_CATALOG = [
   { id: 'HolidayClub',    name: 'Last Christmas Club', category: 'Misc',        emoji: '🎄', bpm: 112, mocap: false, url: 'assets/dances/reel2_club_universal.json?v=2' }
 ];
 
-const BACKDROPS = [
-  { id: 'adaptive', name: 'Pastel Dream',  css: 'radial-gradient(circle,#fff,#ffdce9)' },
-  { id: 'plaza',    name: 'Street Plaza',  css: 'linear-gradient(180deg,#7dd3fc 42%,#9a6b4c 52%)' },
-  { id: 'sakura',   name: 'Sakura Garden', css: 'linear-gradient(180deg,#bae6fd,#fbcfe8)' },
-  { id: 'raceday',  name: 'Race Day Turf', css: 'linear-gradient(180deg,#7dd3fc 50%,#22c55e 50%)' },
-  { id: 'sunset',   name: 'Sunset Live',   css: 'linear-gradient(180deg,#3b1c7a,#fb923c)' },
-  { id: 'shibuya',  name: 'Shibuya Night', css: 'linear-gradient(180deg,#0b1026,#4c1d95)' },
-  { id: 'live',     name: 'Winning Live',  css: 'linear-gradient(180deg,#1d1145,#ec4899)' },
-  { id: 'disco',    name: 'Dark Disco',    css: 'radial-gradient(circle,#2b124c,#090414)' },
-  { id: 'winter',   name: 'Winter Square', css: 'linear-gradient(180deg,#0f2544,#93c5fd)' },
-  { id: 'karaoke',  name: 'Karaoke Neon',  css: 'radial-gradient(circle,#3b0764,#0f172a)' },
-  { id: 'default',  name: 'Soft Pink',     css: 'linear-gradient(180deg,#fff8fb,#ffeaf2)' },
-  { id: 'studio',   name: 'Studio Paper',  css: 'radial-gradient(circle,#fffef8,#e6dcc8)' },
-  { id: 'green',    name: 'Green Screen',  css: '#00b140' },
-  { id: 'blue',     name: 'Blue Screen',   css: '#0047bb' }
+// EXACT UMADLE BACKDROPS: 9 Washes + 8 High-Detail 360° GroundedSkybox & Reflector Stages!
+const UMADLE_WASHES = [
+  { id: 'raceday',  name: 'Race day',       css: 'linear-gradient(180deg,#bae6fd 0%,#e0f2fe 54%,#ffffff 54%,#ffffff 58%,#74b96a 58%,#5ea356 100%)' },
+  { id: 'studio',   name: 'Studio paper',   css: 'radial-gradient(circle at 50% 42%,#fffef9 0%,#f5ebd6 64%,#dfd0b5 100%)' },
+  { id: 'folding',  name: 'Folding screen', css: 'linear-gradient(90deg,#e9c46a 0%,#f6dc8d 24%,#cfa349 25%,#f5d782 49%,#cfa349 50%,#f6dc8d 74%,#cfa349 75%,#e9c46a 100%)' },
+  { id: 'silks',    name: 'Racing silks',   css: 'repeating-linear-gradient(45deg,#1e3a8a 0 8px,#3b82f6 8px 16px)' },
+  { id: 'adaptive', name: 'Adaptive',       css: 'radial-gradient(circle,#ffffff 0%,#fff0f6 48%,#ffd8e8 100%)' },
+  { id: 'default',  name: 'Default',        css: 'linear-gradient(180deg,#fff7fb 0%,#ffe8f2 100%)' },
+  { id: 'green',    name: 'Green screen',   css: '#00b140' },
+  { id: 'blue',     name: 'Blue screen',    css: '#0047bb' },
+  { id: 'camera',   name: 'Camera',         css: 'linear-gradient(135deg,#1e293b,#334155)' }
 ];
 
+const UMADLE_STAGES = [
+  // Original Stages (matching Umadle's iconic 3D environments!)
+  {
+    id: 'campo_blue_hour', name: 'Campo of the Blue Hour', group: 'Original stages', sub: 'Historic & Travel', dark: true,
+    sky: 'assets/stages/sky_campo_blue_hour.webp', thumb: 'assets/stages/thumb_campo_blue_hour.webp',
+    height: 1.24, refl: 0.44, reflColor: 0x9aa4c2, fogColor: '#5c527a', fogDensity: 0.009,
+    light: { hemiSky: 0xdbeafe, hemiGnd: 0x785662, hemiInt: 0.96, keyCol: 0xffd5a6, keyInt: 0.84, fillCol: 0x93c5fd, rimCol: 0xf4a261 }
+  },
+  {
+    id: 'amberfall_stage', name: 'Amberfall Main Stage', group: 'Original stages', sub: 'Concerts & Venues', dark: true,
+    sky: 'assets/stages/sky_amberfall_stage.webp', thumb: 'assets/stages/thumb_amberfall_stage.webp',
+    height: 1.22, refl: 0.48, reflColor: 0xc084a8, fogColor: '#54264f', fogDensity: 0.008,
+    light: { hemiSky: 0xffd6e8, hemiGnd: 0x4c1d45, hemiInt: 0.96, keyCol: 0xffba73, keyInt: 0.88, fillCol: 0xf472b6, rimCol: 0xfacc15 }
+  },
+  {
+    id: 'honeystone_ford', name: 'Honeystone Ford', group: 'Original stages', sub: 'Countryside', dark: false,
+    sky: 'assets/stages/sky_honeystone_ford.webp', thumb: 'assets/stages/thumb_honeystone_ford.webp',
+    height: 1.24, refl: 0.00, reflColor: 0xd4c6a8, fogColor: '#cfe8f7', fogDensity: 0.005,
+    light: { hemiSky: 0xf0f9ff, hemiGnd: 0x8ea874, hemiInt: 1.06, keyCol: 0xfff8e6, keyInt: 0.90, fillCol: 0xbae6fd, rimCol: 0xd9f99d }
+  },
+  {
+    id: 'mirror_salt_flat', name: 'Infinite Mirror Salt Flat', group: 'Original stages', sub: 'Dreamcore & Surreal', dark: false,
+    sky: 'assets/stages/sky_mirror_salt_flat.webp', thumb: 'assets/stages/thumb_mirror_salt_flat.webp',
+    height: 1.24, refl: 0.72, reflColor: 0xf0c2dc, fogColor: '#e6a5c6', fogDensity: 0.006,
+    light: { hemiSky: 0xffe8f3, hemiGnd: 0xc088b8, hemiInt: 1.04, keyCol: 0xffd2a6, keyInt: 0.86, fillCol: 0xf9a8d4, rimCol: 0xfde047 }
+  },
+  {
+    id: 'lantern_shrine', name: 'Lantern Hare Shrine', group: 'Original stages', sub: 'Seasonal Japan', dark: true,
+    sky: 'assets/stages/sky_lantern_shrine.webp', thumb: 'assets/stages/thumb_lantern_shrine.webp',
+    height: 1.24, refl: 0.16, reflColor: 0x9c88a8, fogColor: '#3a2d59', fogDensity: 0.009,
+    light: { hemiSky: 0xd8d0f8, hemiGnd: 0x73525e, hemiInt: 0.95, keyCol: 0xffd59c, keyInt: 0.84, fillCol: 0xc4b5fd, rimCol: 0xf9a8d4 }
+  },
+  {
+    id: 'rain_market', name: 'Rain Market', group: 'Original stages', sub: 'Cyberpunk', dark: true,
+    sky: 'assets/stages/sky_rain_market.webp', thumb: 'assets/stages/thumb_rain_market.webp',
+    height: 1.22, refl: 0.56, reflColor: 0x7c8db8, fogColor: '#161634', fogDensity: 0.011,
+    light: { hemiSky: 0x93c5fd, hemiGnd: 0x42205c, hemiInt: 0.92, keyCol: 0xf9a8d4, keyInt: 0.84, fillCol: 0x38bdf8, rimCol: 0xf472b6 }
+  },
+  // Umamusume: Pretty Derby Stages!
+  {
+    id: 'uma_winning_live', name: 'Racecourse (Winning Live)', group: 'Umamusume: Pretty Derby', sub: 'Winning Live', dark: false,
+    sky: 'assets/stages/sky_uma_winning_live.webp', thumb: 'assets/stages/thumb_uma_winning_live.webp',
+    height: 1.24, refl: 0.18, reflColor: 0xe6e0dc, fogColor: '#e0f2fe', fogDensity: 0.002,
+    light: { hemiSky: 0xffffff, hemiGnd: 0xe5dedc, hemiInt: 1.06, keyCol: 0xfffaf2, keyInt: 0.88, fillCol: 0xe0f2fe, rimCol: 0xfca5a5 }
+  },
+  {
+    id: 'tracen_academy', name: 'Tracen Academy Front', group: 'Umamusume: Pretty Derby', sub: 'Tracen Campus', dark: false,
+    sky: 'assets/stages/sky_tracen_academy.webp', thumb: 'assets/stages/thumb_tracen_academy.webp',
+    height: 1.24, refl: 0.08, reflColor: 0xdfd4bc, fogColor: '#dbeafe', fogDensity: 0.003,
+    light: { hemiSky: 0xf8fcff, hemiGnd: 0xd8caa8, hemiInt: 1.06, keyCol: 0xfffbeb, keyInt: 0.88, fillCol: 0xe0f2fe, rimCol: 0xfbcfe8 }
+  }
+];
+
+const BACKDROPS = [...UMADLE_WASHES, ...UMADLE_STAGES];
+
 const STAGE_PRESETS = [
-  { id: 'aptClassic',    label: '🔥 APT. Pastel Stage (Tachyon × Cheval)',   umas: ['tachyonRace', 'chevalRace'], dance: 'APT',          bg: 'adaptive', dark: false, disco: false, lasers: false, led: false },
-  { id: 'sakuraSalsa',   label: '🌸 Sakura Garden Salsa',                    umas: ['chevalRace', 'satonoRace'],  dance: 'SalsaDance',   bg: 'sakura',   dark: false, disco: false, lasers: false, led: false },
-  { id: 'gangnamStreet', label: '🏘️ Gangnam Street Plaza',                   umas: ['tachyonRace', 'chevalRace'], dance: 'GangnamStyle', bg: 'plaza',    dark: false, disco: false, lasers: false, led: false },
-  { id: 'shibuyaSmoke',  label: '🌃 Shibuya Neon Hip-Hop',                   umas: ['tachyonRace', 'cafeRace'],   dance: 'Smoke',        bg: 'shibuya',  dark: true,  disco: false, lasers: true,  led: true  },
-  { id: 'racedayJoy',    label: '🏟️ Tracen Racecourse Winning Live',         umas: ['chevalRace', 'teioRace'],    dance: 'ByeByeBye',    bg: 'raceday',  dark: false, disco: false, lasers: false, led: false },
-  { id: 'sunsetTrio',    label: '🌅 Sunset Live Trio',                       umas: ['tachyonRace', 'chevalRace', 'teioRace'], dance: 'Attention', bg: 'sunset', dark: true, disco: true, lasers: true, led: false }
+  { id: 'campoApt',      label: '🌉 Campo of the Blue Hour (Tachyon × Cheval)', umas: ['tachyonRace', 'chevalRace'], dance: 'APT',          bg: 'campo_blue_hour',  dark: true,  disco: false, lasers: false, led: false },
+  { id: 'amberfallLive', label: '🎸 Amberfall Main Stage Festival',             umas: ['chevalRace', 'teioRace'],    dance: 'ByeByeBye',    bg: 'amberfall_stage',  dark: true,  disco: false, lasers: true,  led: false },
+  { id: 'mirrorSalsa',   label: '🪞 Infinite Mirror Salt Flat Salsa',           umas: ['chevalRace', 'satonoRace'],  dance: 'SalsaDance',   bg: 'mirror_salt_flat', dark: false, disco: false, lasers: false, led: false },
+  { id: 'winningLive',   label: '🏟️ Racecourse Winning Live',                   umas: ['tachyonRace', 'chevalRace'], dance: 'Attention',    bg: 'uma_winning_live', dark: false, disco: false, lasers: false, led: false },
+  { id: 'rainSmoke',     label: '🌃 Rain Market Cyberpunk Hip-Hop',             umas: ['tachyonRace', 'cafeRace'],   dance: 'Smoke',        bg: 'rain_market',      dark: true,  disco: false, lasers: false, led: false },
+  { id: 'honeyGangnam',  label: '🏡 Honeystone Ford Countryside',               umas: ['tachyonRace', 'chevalRace'], dance: 'GangnamStyle', bg: 'honeystone_ford',  dark: false, disco: false, lasers: false, led: false }
 ];
 
 const DEFAULT_TRACKS = [
@@ -160,13 +213,24 @@ let raycaster = new THREE.Raycaster();
 let pointerNdc = new THREE.Vector2();
 let resizeObserver = null;
 
-// Stage 3D Props & Visual Groups
+// Stage 3D Props, Lighting, GroundedSkybox & Planar Reflector
 let stageGroup = null;
+let hemiLight = null;
+let keyLight = null;
+let fillLight = null;
+let rimLight = null;
 let jukeboxRoot = null;
 let jukeboxGlowSprite = null;
 let shadowFloorMesh = null;
 let themedFloorMesh = null;
 let themedFloorTexCache = {};
+let groundedSkyMesh = null;
+let reflectorMesh = null;
+let importedStageGroup = null;
+let skyTexCache = {};
+let skyTexLoader = new THREE.TextureLoader();
+let skyLoadToken = 0;
+let webcamStream = null;
 let scenery3DGroup = null;
 let sceneryAnimItems = [];
 let animeOutlineMeshes = [];
@@ -244,6 +308,11 @@ const state = {
   animPaused: false,
   formation: 'duo',
   backdrop: 'adaptive',
+  stageSearch: '',
+  lightUmasToMatch: true,
+  fogColor: '#5c527a',
+  fogDensity: 0.0,
+  floorReflectivity: 0.0,
   customBgUrl: '',
   darkUi: false,
   ratio: 'wide',
@@ -430,12 +499,12 @@ function initThreeStage() {
     e.stopImmediatePropagation();
   }, { passive: true, capture: true });
 
-  // Balanced Anime Studio Lighting + Real-Time Shadow-Casting Key Light!
-  const hemi = new THREE.HemisphereLight(0xfffdfc, 0xf5d8e8, 1.02);
-  hemi.position.set(0, 8, 0);
-  scene.add(hemi);
+  // Balanced Anime Studio Lighting (dynamically tinted when "Light umas to match" is enabled!)
+  hemiLight = new THREE.HemisphereLight(0xfffdfc, 0xf5d8e8, 1.02);
+  hemiLight.position.set(0, 8, 0);
+  scene.add(hemiLight);
 
-  const keyLight = new THREE.DirectionalLight(0xfffaf2, 0.85);
+  keyLight = new THREE.DirectionalLight(0xfffaf2, 0.85);
   keyLight.position.set(2.2, 5.4, 3.6);
   keyLight.castShadow = true;
   keyLight.shadow.mapSize.width = 2048;
@@ -452,11 +521,11 @@ function initThreeStage() {
   keyLight.shadow.radius = 2.8;
   scene.add(keyLight);
 
-  const fillLight = new THREE.DirectionalLight(0xe0f2fe, 0.36);
+  fillLight = new THREE.DirectionalLight(0xe0f2fe, 0.36);
   fillLight.position.set(-3.2, 2.8, 2.0);
   scene.add(fillLight);
 
-  const rimLight = new THREE.DirectionalLight(0xffd6eb, 0.28);
+  rimLight = new THREE.DirectionalLight(0xffd6eb, 0.28);
   rimLight.position.set(0.0, 3.0, -4.0);
   scene.add(rimLight);
 
@@ -498,452 +567,361 @@ function handleStageResize() {
   }
 }
 
+// =========================================================================
+// UMADLE WASH & 360° GROUNDED SKYBOX + LIVE PLANAR REFLECTOR ENGINE (V20)
+// =========================================================================
+function buildUmadleRaceDayEquirect() {
+  if (skyTexCache.__raceday) return skyTexCache.__raceday;
+  const c = document.createElement('canvas');
+  c.width = 2048; c.height = 1024;
+  const ctx = c.getContext('2d');
+
+  // 1. Crisp Umadle Sky Gradient (upper hemisphere y = 0..512)
+  const skyG = ctx.createLinearGradient(0, 0, 0, 512);
+  skyG.addColorStop(0.0, '#c2e4f8');
+  skyG.addColorStop(0.55, '#d8effb');
+  skyG.addColorStop(0.84, '#ecf7fd');
+  skyG.addColorStop(1.0, '#f4fbff');
+  ctx.fillStyle = skyG;
+  ctx.fillRect(0, 0, 2048, 512);
+
+  // Cute fluffy cartoon clouds (matching Umadle Race day wash!)
+  const drawCloud = (cx, cy, sc) => {
+    ctx.fillStyle = 'rgba(255,255,255,0.95)';
+    ctx.beginPath();
+    ctx.arc(cx, cy, 34 * sc, 0, Math.PI * 2);
+    ctx.arc(cx - 32 * sc, cy + 8 * sc, 24 * sc, 0, Math.PI * 2);
+    ctx.arc(cx + 34 * sc, cy + 9 * sc, 26 * sc, 0, Math.PI * 2);
+    ctx.fillRect(cx - 46 * sc, cy + 12 * sc, 94 * sc, 22 * sc);
+    ctx.fill();
+  };
+  [[220, 320, 1.1], [590, 290, 0.9], [960, 280, 1.15], [1260, 330, 0.95], [1640, 295, 1.2], [1910, 340, 0.85]].forEach(([x, y, s]) => drawCloud(x, y, s));
+
+  // Distant pastel stadium grandstand silhouette + rolling bush line right above horizon
+  ctx.fillStyle = '#c9d7e3';
+  ctx.beginPath();
+  ctx.moveTo(1060, 496); ctx.lineTo(1320, 446); ctx.lineTo(1355, 496); ctx.closePath();
+  ctx.fill();
+  ctx.fillRect(1070, 464, 260, 32);
+  ctx.fillStyle = '#e2ebf2';
+  for (let gx = 1085; gx < 1320; gx += 22) ctx.fillRect(gx, 474, 12, 8);
+
+  // Soft distant emerald hedge/tree silhouette spanning 360 deg
+  ctx.fillStyle = '#a3c9a8';
+  for (let tx = 0; tx < 2048; tx += 36) {
+    const r = 16 + ((tx * 7) % 10);
+    ctx.beginPath(); ctx.arc(tx, 502, r, Math.PI, 0); ctx.fill();
+  }
+  ctx.fillRect(0, 498, 2048, 16);
+
+  // 2. Smooth soft emerald turf base on lower skybox (parallel crisp lawn stripes render on 3D floor plane!)
+  const turfG = ctx.createLinearGradient(0, 512, 0, 1024);
+  turfG.addColorStop(0.0, '#85c479');
+  turfG.addColorStop(0.35, '#78b96d');
+  turfG.addColorStop(1.0, '#6caf61');
+  ctx.fillStyle = turfG;
+  ctx.fillRect(0, 512, 2048, 512);
+  // Subtle distance haze near horizon
+  const haze = ctx.createLinearGradient(0, 512, 0, 595);
+  haze.addColorStop(0, 'rgba(235,248,242,0.48)');
+  haze.addColorStop(1, 'rgba(235,248,242,0)');
+  ctx.fillStyle = haze;
+  ctx.fillRect(0, 512, 2048, 83);
+
+  // Crisp White Racecourse Track Rail & Vertical Posts (360° wrap right at horizon!)
+  ctx.fillStyle = '#f8fafc';
+  ctx.fillRect(0, 509, 2048, 5);
+  ctx.fillStyle = '#e2e8f0';
+  ctx.fillRect(0, 514, 2048, 2);
+  for (let px = 0; px < 2048; px += 44) {
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(px, 509, 4, 18);
+    ctx.fillStyle = 'rgba(40,85,40,0.20)';
+    ctx.fillRect(px + 4, 514, 3, 13);
+  }
+
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.mapping = THREE.EquirectangularReflectionMapping;
+  skyTexCache.__raceday = tex;
+  return tex;
+}
+
+function getUmadleStageMeta(id) {
+  return UMADLE_STAGES.find((s) => s.id === id) || null;
+}
+
+function applyStageLightingAndFog() {
+  const st = getUmadleStageMeta(state.backdrop);
+  if (hemiLight && keyLight && fillLight && rimLight) {
+    if (st && state.lightUmasToMatch && st.light) {
+      hemiLight.color.setHex(st.light.hemiSky);
+      hemiLight.groundColor.setHex(st.light.hemiGnd);
+      hemiLight.intensity = st.light.hemiInt;
+      keyLight.color.setHex(st.light.keyCol);
+      keyLight.intensity = st.light.keyInt;
+      fillLight.color.setHex(st.light.fillCol);
+      rimLight.color.setHex(st.light.rimCol);
+    } else {
+      hemiLight.color.setHex(0xfffdfc);
+      hemiLight.groundColor.setHex(0xf5d8e8);
+      hemiLight.intensity = 1.02;
+      keyLight.color.setHex(0xfffaf2);
+      keyLight.intensity = 0.85;
+      fillLight.color.setHex(0xe0f2fe);
+      rimLight.color.setHex(0xffd6eb);
+    }
+  }
+  if (scene) {
+    if (state.fogDensity > 0.0005 && (st || state.backdrop === 'imported_glb')) {
+      scene.fog = new THREE.FogExp2(new THREE.Color(state.fogColor), state.fogDensity);
+    } else {
+      scene.fog = null;
+    }
+  }
+  if (reflectorMesh && reflectorMesh.material && reflectorMesh.material.uniforms) {
+    const showRefl = state.floorReflectivity > 0.01 && (!!st || state.backdrop === 'imported_glb');
+    reflectorMesh.visible = showRefl;
+    if (showRefl) {
+      reflectorMesh.material.uniforms.uOpacity.value = state.floorReflectivity * 0.72;
+      if (st && st.reflColor && reflectorMesh.material.uniforms.color) {
+        reflectorMesh.material.uniforms.color.value.setHex(st.reflColor);
+      }
+    }
+  }
+}
+
+function clearGroundedSky() {
+  if (groundedSkyMesh) {
+    stageGroup.remove(groundedSkyMesh);
+    if (groundedSkyMesh.geometry) groundedSkyMesh.geometry.dispose();
+    if (groundedSkyMesh.material) groundedSkyMesh.material.dispose();
+    groundedSkyMesh = null;
+  }
+}
+
+function mountGroundedSkyTexture(tex, height = 1.24, radius = 26) {
+  clearGroundedSky();
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.mapping = THREE.EquirectangularReflectionMapping;
+  groundedSkyMesh = new GroundedSkybox(tex, height, radius, 64);
+  groundedSkyMesh.position.y = height; // Places flattened ground plane EXACTLY at y = 0.000!
+  groundedSkyMesh.rotation.y = Math.PI * 0.5; // Hero vista (u=0.5) dead-center behind Umas at -Z!
+  groundedSkyMesh.renderOrder = -4;
+  stageGroup.add(groundedSkyMesh);
+}
+
+function stopWebcamBg() {
+  const vid = qs('jbWebcamVideo');
+  if (vid) { vid.srcObject = null; vid.classList.remove('active'); }
+  if (webcamStream) {
+    webcamStream.getTracks().forEach((t) => t.stop());
+    webcamStream = null;
+  }
+}
+
+function startWebcamBg() {
+  const vid = qs('jbWebcamVideo');
+  if (!vid || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    toast('⚠️ Kamera tidak tersedia di browser ini');
+    return;
+  }
+  navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' }, audio: false })
+    .then((stream) => {
+      webcamStream = stream;
+      vid.srcObject = stream;
+      vid.classList.add('active');
+    })
+    .catch(() => toast('⚠️ Izin kamera ditolak / tidak ditemukan'));
+}
+
 function buildProceduralStageFloorTexture(mode) {
   if (themedFloorTexCache[mode]) return themedFloorTexCache[mode];
   const c = document.createElement('canvas');
   c.width = 512; c.height = 512;
   const ctx = c.getContext('2d');
   ctx.clearRect(0, 0, 512, 512);
-
-  if (mode === 'plaza') {
-    // Rich warm European cobblestone brick street pavement with soft circular alpha fade!
-    ctx.fillStyle = '#6f4c36';
+  if (mode === 'raceday') {
+    // Crisp parallel Umadle mowed grass stripes fading cleanly into the skybox horizon!
+    for (let i = 0; i < 24; i++) {
+      ctx.fillStyle = i % 2 === 0 ? 'rgba(116,185,106,0.92)' : 'rgba(138,204,126,0.92)';
+      ctx.fillRect((i * 512) / 24, 0, 512 / 24 + 1, 512);
+    }
+    ctx.globalCompositeOperation = 'destination-in';
+    const mask = ctx.createRadialGradient(256, 256, 80, 256, 256, 252);
+    mask.addColorStop(0, 'rgba(0,0,0,1)');
+    mask.addColorStop(0.70, 'rgba(0,0,0,0.88)');
+    mask.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = mask;
     ctx.fillRect(0, 0, 512, 512);
-    const tones = ['#96684c', '#85593f', '#a67658', '#784e36', '#8f6246'];
-    const bw = 32, bh = 16;
-    for (let row = 0; row < 32; row++) {
-      const off = (row % 2) * (bw * 0.5);
-      for (let col = -1; col < 17; col++) {
-        ctx.fillStyle = tones[(row * 7 + col * 13 + 99) % tones.length];
-        ctx.fillRect(col * bw + off + 1.5, row * bh + 1.5, bw - 3, bh - 3);
-      }
-    }
-  } else if (mode === 'raceday') {
-    // Lush striped Tracen racecourse turf!
-    for (let i = 0; i < 16; i++) {
-      ctx.fillStyle = i % 2 === 0 ? '#2f9e44' : '#37b24d';
-      ctx.fillRect(i * 32, 0, 32, 512);
-    }
-    ctx.strokeStyle = 'rgba(255,255,255,0.65)';
-    ctx.lineWidth = 4;
-    ctx.beginPath(); ctx.arc(256, 256, 170, 0, Math.PI * 2); ctx.stroke();
-  } else if (mode === 'sunset') {
-    const g = ctx.createRadialGradient(256, 256, 20, 256, 256, 256);
-    g.addColorStop(0, '#4c2a59');
-    g.addColorStop(0.6, '#2b193d');
-    g.addColorStop(1, '#140c24');
-    ctx.fillStyle = g; ctx.fillRect(0, 0, 512, 512);
-    ctx.strokeStyle = 'rgba(251, 146, 60, 0.25)';
-    ctx.lineWidth = 2;
-    for (let r = 48; r < 240; r += 48) {
-      ctx.beginPath(); ctx.arc(256, 256, r, 0, Math.PI * 2); ctx.stroke();
-    }
-  } else if (mode === 'sakura') {
-    // Pale spring shrine stone-tile garden floor with soft sakura petals!
-    ctx.fillStyle = '#f3e7ea';
-    ctx.fillRect(0, 0, 512, 512);
-    const stones = ['#f8edf0', '#efe0e5', '#f5e4ea', '#ead6dc'];
-    for (let r = 0; r < 16; r++) {
-      for (let c = 0; c < 16; c++) {
-        ctx.fillStyle = stones[(r * 5 + c * 7) % stones.length];
-        ctx.fillRect(c * 32 + 2, r * 32 + 2, 28, 28);
-      }
-    }
-    ctx.fillStyle = 'rgba(244, 114, 182, 0.45)';
-    for (let k = 0; k < 44; k++) {
-      const px = ((k * 97) % 440) + 36, py = ((k * 131) % 440) + 36;
-      ctx.beginPath(); ctx.ellipse(px, py, 6, 3.2, (k * 0.7), 0, Math.PI * 2); ctx.fill();
-    }
-  } else if (mode === 'shibuya') {
-    // Sleek rain-kissed Tokyo night plaza asphalt with subtle cyan/pink neon sheen!
-    const g = ctx.createRadialGradient(256, 256, 18, 256, 256, 252);
-    g.addColorStop(0, '#2a1848');
-    g.addColorStop(0.55, '#15122e');
-    g.addColorStop(1, '#09091a');
-    ctx.fillStyle = g; ctx.fillRect(0, 0, 512, 512);
-    ctx.strokeStyle = 'rgba(56, 189, 248, 0.24)';
-    ctx.lineWidth = 2;
-    for (let i = 0; i < 512; i += 48) {
-      ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i, 512); ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(0, i); ctx.lineTo(512, i); ctx.stroke();
-    }
-    ctx.strokeStyle = 'rgba(236, 72, 153, 0.35)';
-    ctx.lineWidth = 4;
-    ctx.beginPath(); ctx.arc(256, 256, 155, 0, Math.PI * 2); ctx.stroke();
-  } else if (mode === 'disco' || mode === 'live' || mode === 'karaoke' || mode === 'winter') {
-    const g = ctx.createRadialGradient(256, 256, 16, 256, 256, 250);
-    g.addColorStop(0, mode === 'winter' ? 'rgba(191,219,254,0.42)' : 'rgba(139,92,246,0.34)');
-    g.addColorStop(0.6, mode === 'winter' ? 'rgba(30,64,116,0.35)' : 'rgba(24,12,48,0.45)');
-    g.addColorStop(1, 'rgba(0,0,0,0)');
-    ctx.fillStyle = g; ctx.fillRect(0, 0, 512, 512);
+    ctx.globalCompositeOperation = 'source-over';
+    const tex = new THREE.CanvasTexture(c);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.anisotropy = 4;
+    themedFloorTexCache[mode] = tex;
+    return tex;
+  }
+  const g = ctx.createRadialGradient(256, 256, 16, 256, 256, 240);
+  if (mode === 'studio') {
+    g.addColorStop(0, 'rgba(255,253,245,0.68)');
+    g.addColorStop(0.65, 'rgba(235,224,200,0.28)');
+    g.addColorStop(1, 'rgba(235,224,200,0)');
+  } else if (mode === 'folding') {
+    g.addColorStop(0, 'rgba(246,220,141,0.45)');
+    g.addColorStop(0.65, 'rgba(180,130,50,0.22)');
+    g.addColorStop(1, 'rgba(180,130,50,0)');
+  } else if (mode === 'silks') {
+    g.addColorStop(0, 'rgba(59,130,246,0.34)');
+    g.addColorStop(0.65, 'rgba(30,58,138,0.24)');
+    g.addColorStop(1, 'rgba(30,58,138,0)');
   } else {
-    // Soft pastel studio stage vignette disc
-    const g = ctx.createRadialGradient(256, 256, 16, 256, 256, 240);
     g.addColorStop(0, 'rgba(255,255,255,0.52)');
     g.addColorStop(0.65, 'rgba(255,220,235,0.22)');
     g.addColorStop(1, 'rgba(255,220,235,0)');
-    ctx.fillStyle = g; ctx.fillRect(0, 0, 512, 512);
   }
-
-  // Smooth circular radial alpha mask so floor blends seamlessly into horizon!
-  ctx.globalCompositeOperation = 'destination-in';
-  const mask = ctx.createRadialGradient(256, 256, 95, 256, 256, 254);
-  mask.addColorStop(0, 'rgba(0,0,0,1)');
-  mask.addColorStop(0.72, 'rgba(0,0,0,0.88)');
-  mask.addColorStop(1, 'rgba(0,0,0,0)');
-  ctx.fillStyle = mask;
+  ctx.fillStyle = g;
   ctx.fillRect(0, 0, 512, 512);
-  ctx.globalCompositeOperation = 'source-over';
-
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
-  tex.anisotropy = 4;
   themedFloorTexCache[mode] = tex;
   return tex;
 }
 
 function updateThemed3DFloor() {
-  if (!themedFloorMesh) return;
-  if (state.backdrop === 'green' || state.backdrop === 'blue' || state.backdrop === 'custom') {
-    themedFloorMesh.visible = false;
+  if (!stageGroup) return;
+  const bg = state.backdrop;
+  const st = getUmadleStageMeta(bg);
+  const tok = ++skyLoadToken;
+
+  if (bg !== 'camera') stopWebcamBg();
+  if (importedStageGroup) importedStageGroup.visible = (bg === 'imported_glb');
+
+  if (bg === 'camera') {
+    clearGroundedSky();
+    if (themedFloorMesh) themedFloorMesh.visible = false;
+    startWebcamBg();
+  } else if (bg === 'raceday') {
+    // Exact Umadle Race Day illustrated 360° GroundedSkybox + Parallel Mowed Turf Stripes!
+    mountGroundedSkyTexture(buildUmadleRaceDayEquirect(), 1.20, 26);
+    if (themedFloorMesh) {
+      themedFloorMesh.visible = true;
+      themedFloorMesh.material.map = buildProceduralStageFloorTexture('raceday');
+      themedFloorMesh.material.needsUpdate = true;
+    }
+  } else if (st) {
+    // Authentic Umadle 3D Stage (GroundedSkybox + Planar Mirror Reflector + Fog + Uma Relighting!)
+    if (themedFloorMesh) themedFloorMesh.visible = false;
+    if (skyTexCache[st.id]) {
+      mountGroundedSkyTexture(skyTexCache[st.id], st.height, 26);
+    } else {
+      showLoadingBadge(true, `⏳ Memuat stage ${st.name}...`);
+      skyTexLoader.load(st.sky, (tex) => {
+        skyTexCache[st.id] = tex;
+        if (tok === skyLoadToken && state.backdrop === st.id) {
+          mountGroundedSkyTexture(tex, st.height, 26);
+          showLoadingBadge(false);
+        }
+      }, undefined, () => showLoadingBadge(false));
+    }
+  } else if (bg === 'imported_glb') {
+    clearGroundedSky();
+    if (themedFloorMesh) themedFloorMesh.visible = false;
+  } else if (bg === 'green' || bg === 'blue' || bg === 'custom') {
+    clearGroundedSky();
+    if (themedFloorMesh) themedFloorMesh.visible = false;
   } else {
-    themedFloorMesh.visible = true;
-    themedFloorMesh.material.map = buildProceduralStageFloorTexture(state.backdrop);
-    themedFloorMesh.material.needsUpdate = true;
+    // Clean Umadle Wash (Adaptive, Default, Studio paper, Folding screen, Racing silks)
+    clearGroundedSky();
+    if (themedFloorMesh) {
+      themedFloorMesh.visible = true;
+      themedFloorMesh.material.map = buildProceduralStageFloorTexture(bg);
+      themedFloorMesh.material.needsUpdate = true;
+    }
   }
-  rebuild3DScenery(state.backdrop);
+  applyStageLightingAndFog();
 }
 
-// =========================================================================
-// 8 RICH 3D SCENIC STAGE BACKDROPS (Positioned at r=5.0..9.5m — 100% outside
-// the r=3.75m 360° orbit camera so orbiting NEVER clips walls or trees!)
-// =========================================================================
-function rebuild3DScenery(bgId) {
-  if (!scenery3DGroup) return;
-  while (scenery3DGroup.children.length) {
-    const ch = scenery3DGroup.children[0];
-    scenery3DGroup.remove(ch);
+function selectUmadleBackdrop(bgId) {
+  state.backdrop = bgId;
+  state.customBgUrl = '';
+  const st = getUmadleStageMeta(bgId);
+  if (st) {
+    state.darkUi = !!st.dark;
+    state.fogColor = st.fogColor || '#5c527a';
+    state.fogDensity = st.fogDensity || 0.0;
+    state.floorReflectivity = st.refl || 0.0;
+  } else {
+    state.darkUi = (bgId === 'silks');
+    state.fogDensity = 0.0;
+    state.floorReflectivity = 0.0;
   }
-  sceneryAnimItems = [];
-
-  if (bgId === 'green' || bgId === 'blue' || bgId === 'custom' || bgId === 'studio') return;
-
-  const mkStd = (col, rough = 0.65, metal = 0.05, emit = null, eInt = 0) => {
-    const m = new THREE.MeshStandardMaterial({ color: col, roughness: rough, metalness: metal });
-    if (emit !== null) { m.emissive = new THREE.Color(emit); m.emissiveIntensity = eInt; }
-    return m;
-  };
-  const mkBasic = (col, op = 1.0, additive = false) => new THREE.MeshBasicMaterial({
-    color: col, transparent: op < 1 || additive, opacity: op,
-    blending: additive ? THREE.AdditiveBlending : THREE.NormalBlending,
-    depthWrite: !additive && op >= 1, side: THREE.DoubleSide
-  });
-
-  if (bgId === 'adaptive' || bgId === 'default') {
-    // 🌸 Pastel Dream Studio: Luminous floating pastel ring + gentle 3D star ornaments around the horizon!
-    const archMat = mkBasic(0xf9a8d4, 0.36);
-    const haloRing = new THREE.Mesh(new THREE.TorusGeometry(5.6, 0.035, 10, 80).rotateX(Math.PI / 2), archMat);
-    haloRing.position.y = 0.04;
-    scenery3DGroup.add(haloRing);
-
-    const starCols = [0xff85c0, 0xfde047, 0x7dd3fc, 0xc4b5fd, 0x86efac];
-    const starGeo = new THREE.OctahedronGeometry(0.16, 0);
-    for (let i = 0; i < 18; i++) {
-      const a = (i / 18) * Math.PI * 2;
-      const rad = 5.4 + (i % 3) * 0.9;
-      const m = new THREE.Mesh(starGeo, mkBasic(starCols[i % starCols.length], 0.72));
-      const baseY = 0.8 + (i % 4) * 0.65;
-      m.position.set(Math.cos(a) * rad, baseY, Math.sin(a) * rad);
-      scenery3DGroup.add(m);
-      sceneryAnimItems.push({ kind: 'floatSpin', mesh: m, baseY, ph: i * 0.7 });
-    }
-    // Delicate translucent stage pastel backdrop arch framing the rear
-    const backArch = new THREE.Mesh(new THREE.TorusGeometry(4.2, 0.06, 12, 64, Math.PI), mkBasic(0xffb8da, 0.38));
-    backArch.position.set(0, 0, -5.6);
-    scenery3DGroup.add(backArch);
-
-  } else if (bgId === 'plaza') {
-    // 🏘️ Umadle Anime Street Plaza: Luminous pastel cafe townhouses, striped awnings, doors, framed windows & warm streetlamps!
-    const houseCols = [0xfff3d6, 0xffe4f0, 0xe0f2fe, 0xe2f9eb, 0xffedd5, 0xf3e8ff];
-    const roofCols  = [0xe67e45, 0xf43f5e, 0x3b82f6, 0x10b981, 0xf59e0b, 0x8b5cf6];
-    const winMat    = mkBasic(0xfffbeb, 0.96);
-    const frameMat  = mkBasic(0xffffff, 0.95);
-    const doorMat   = mkStd(0x9a5b3c, 0.55, 0.05, 0x7c4529, 0.25);
-    const poleMat   = mkStd(0x27272a, 0.35, 0.65);
-    const lampGlow  = mkBasic(0xfef08a, 0.98);
-    const countH = 12;
-    for (let i = 0; i < countH; i++) {
-      const a = (i / countH) * Math.PI * 2 + 0.14;
-      const rad = 8.2 + (i % 2) * 0.55;
-      const g = new THREE.Group();
-      g.position.set(Math.cos(a) * rad, 0, Math.sin(a) * rad);
-      g.lookAt(0, 0, 0);
-      const bh = 2.75 + (i % 3) * 0.72;
-      const bw = 2.25 + (i % 2) * 0.30;
-      const hc = houseCols[i % houseCols.length];
-      const rc = roofCols[i % roofCols.length];
-      // Warm anime pastel facade (soft self-illumination prevents muddy grey shadow faces!)
-      const wall = new THREE.Mesh(new THREE.BoxGeometry(bw, bh, 1.3), mkStd(hc, 0.75, 0.0, hc, 0.34));
-      wall.position.y = bh * 0.5;
-      g.add(wall);
-      const trim = new THREE.Mesh(new THREE.BoxGeometry(bw + 0.12, 0.14, 1.42), frameMat);
-      trim.position.y = bh;
-      g.add(trim);
-      const roof = new THREE.Mesh(new THREE.ConeGeometry(bw * 0.76, 1.05, 4).rotateY(Math.PI * 0.25), mkStd(rc, 0.62, 0.0, rc, 0.22));
-      roof.position.y = bh + 0.54;
-      g.add(roof);
-      // Cute cafe door & striped awning
-      const door = new THREE.Mesh(new THREE.BoxGeometry(0.56, 1.08, 0.08), doorMat);
-      door.position.set(0, 0.54, 0.66);
-      g.add(door);
-      const awning = new THREE.Mesh(new THREE.BoxGeometry(bw * 0.76, 0.13, 0.48), mkStd(rc, 0.5, 0.0, rc, 0.30));
-      awning.position.set(0, 1.24, 0.78);
-      awning.rotation.x = 0.28;
-      g.add(awning);
-      // Crisp white-framed glowing windows
-      [-0.54, 0.54].forEach((wx) => {
-        const fr = new THREE.Mesh(new THREE.BoxGeometry(0.50, 0.60, 0.07), frameMat);
-        fr.position.set(wx, bh - 0.72, 0.66);
-        g.add(fr);
-        const w = new THREE.Mesh(new THREE.BoxGeometry(0.40, 0.50, 0.09), winMat);
-        w.position.set(wx, bh - 0.72, 0.67);
-        g.add(w);
-      });
-      scenery3DGroup.add(g);
-    }
-    // 6 Vintage Streetlamps + Lush Flower Planters around r=5.4m!
-    for (let i = 0; i < 6; i++) {
-      const a = (i / 6) * Math.PI * 2 + 0.42;
-      const lg = new THREE.Group();
-      lg.position.set(Math.cos(a) * 5.4, 0, Math.sin(a) * 5.4);
-      const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.052, 2.55, 10), poleMat);
-      pole.position.y = 1.275;
-      lg.add(pole);
-      const lantern = new THREE.Mesh(new THREE.SphereGeometry(0.15, 12, 10), lampGlow);
-      lantern.position.y = 2.64;
-      lg.add(lantern);
-      const planter = new THREE.Mesh(new THREE.BoxGeometry(0.52, 0.28, 0.52), mkStd(0xb45309, 0.7, 0.0, 0x92400e, 0.18));
-      planter.position.set(0.36, 0.14, 0);
-      lg.add(planter);
-      const bush = new THREE.Mesh(new THREE.DodecahedronGeometry(0.28, 1), mkStd(0x4ade80, 0.7, 0.0, 0x22c55e, 0.25));
-      bush.position.set(0.36, 0.40, 0);
-      lg.add(bush);
-      scenery3DGroup.add(lg);
-    }
-
-  } else if (bgId === 'sakura') {
-    // 🌸 Makoto Shinkai Pastel Sakura Shrine Garden: Luminous Cherry Blossoms, Vermilion Torii, Glowing Stone Lanterns & 3D Petals!
-    const vermilion = mkStd(0xf43f5e, 0.42, 0.06, 0xe11d48, 0.26);
-    const darkCap   = mkStd(0x1f2937, 0.52);
-    const torii = new THREE.Group();
-    torii.position.set(0, 0, -6.6);
-    [-1.55, 1.55].forEach((tx) => {
-      const p = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.16, 3.6, 12), vermilion);
-      p.position.set(tx, 1.8, 0);
-      torii.add(p);
-    });
-    const topBeam = new THREE.Mesh(new THREE.BoxGeometry(4.3, 0.24, 0.34), vermilion);
-    topBeam.position.y = 3.55;
-    torii.add(topBeam);
-    const capBeam = new THREE.Mesh(new THREE.BoxGeometry(4.5, 0.12, 0.40), darkCap);
-    capBeam.position.y = 3.72;
-    torii.add(capBeam);
-    const subBeam = new THREE.Mesh(new THREE.BoxGeometry(3.6, 0.18, 0.22), vermilion);
-    subBeam.position.y = 2.95;
-    torii.add(subBeam);
-    scenery3DGroup.add(torii);
-
-    // Pair of glowing Japanese Stone Lanterns (Tōrō) flanking the Torii path
-    const stoneM = mkStd(0xe2e8f0, 0.78, 0.0, 0xcbd5e1, 0.22);
-    const lanM   = mkBasic(0xfef08a, 0.96);
-    [-2.6, 2.6].forEach((lx) => {
-      const lg = new THREE.Group();
-      lg.position.set(lx, 0, -5.6);
-      const base = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.22, 0.95, 8), stoneM);
-      base.position.y = 0.475;
-      lg.add(base);
-      const glow = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.26, 0.24), lanM);
-      glow.position.y = 1.08;
-      lg.add(glow);
-      const roof = new THREE.Mesh(new THREE.ConeGeometry(0.36, 0.26, 6), stoneM);
-      roof.position.y = 1.32;
-      lg.add(roof);
-      scenery3DGroup.add(lg);
-    });
-
-    const trunkMat = mkStd(0x6b4437, 0.82, 0.0, 0x4a2c22, 0.16);
-    // Luminous pastel cherry-blossom materials (bright dreamy pink from EVERY angle, zero muddy dark underside!)
-    const bloomMats = [
-      mkStd(0xffc2e2, 0.65, 0.0, 0xffb3d9, 0.48),
-      mkStd(0xffd9ec, 0.62, 0.0, 0xffcce6, 0.52),
-      mkStd(0xf9a8d4, 0.68, 0.0, 0xf472b6, 0.40)
-    ];
-    for (let i = 0; i < 8; i++) {
-      const a = (i / 8) * Math.PI * 2 + 0.36;
-      const rad = 6.2 + (i % 2) * 1.1;
-      const tg = new THREE.Group();
-      tg.position.set(Math.cos(a) * rad, 0, Math.sin(a) * rad);
-      const tr = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.19, 2.3, 8), trunkMat);
-      tr.position.y = 1.15;
-      tg.add(tr);
-      [[0, 2.68, 0, 1.02], [-0.72, 2.40, 0.28, 0.76], [0.74, 2.46, -0.22, 0.80], [0.05, 3.25, -0.1, 0.68]].forEach(([bx, by, bz, br], bi) => {
-        const bl = new THREE.Mesh(new THREE.IcosahedronGeometry(br, 1), bloomMats[(i + bi) % 3]);
-        bl.position.set(bx, by, bz);
-        tg.add(bl);
-      });
-      scenery3DGroup.add(tg);
-    }
-    // 42 gently falling 3D pastel sakura petals!
-    const petalGeo = new THREE.PlaneGeometry(0.085, 0.055);
-    const petalMat = mkBasic(0xffa8d5, 0.90);
-    for (let i = 0; i < 42; i++) {
-      const pm = new THREE.Mesh(petalGeo, petalMat);
-      const ang = Math.random() * Math.PI * 2;
-      const r = 1.6 + Math.random() * 4.8;
-      pm.position.set(Math.cos(ang) * r, 0.3 + Math.random() * 3.5, Math.sin(ang) * r);
-      scenery3DGroup.add(pm);
-      sceneryAnimItems.push({ kind: 'petal', mesh: pm, ang, r, spd: 0.24 + Math.random() * 0.24, ph: Math.random() * 6.28 });
-    }
-
-  } else if (bgId === 'raceday') {
-    // 🏟️ Tracen Racecourse: Curved White Inner Turf Rail Fence, Finish Post, Distant Stands & Clouds!
-    const whiteRail = mkStd(0xf8fafc, 0.42);
-    const railRing1 = new THREE.Mesh(new THREE.TorusGeometry(5.1, 0.045, 8, 72).rotateX(Math.PI / 2), whiteRail);
-    railRing1.position.y = 0.82;
-    scenery3DGroup.add(railRing1);
-    const railRing2 = new THREE.Mesh(new THREE.TorusGeometry(5.1, 0.032, 8, 72).rotateX(Math.PI / 2), whiteRail);
-    railRing2.position.y = 0.44;
-    scenery3DGroup.add(railRing2);
-    for (let i = 0; i < 24; i++) {
-      const a = (i / 24) * Math.PI * 2;
-      const post = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.92, 8), whiteRail);
-      post.position.set(Math.cos(a) * 5.1, 0.46, Math.sin(a) * 5.1);
-      scenery3DGroup.add(post);
-    }
-    // Iconic Tracen Finish Line Goal Post on rear-right!
-    const goal = new THREE.Group();
-    goal.position.set(2.4, 0, -4.6);
-    const gPole = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.07, 2.8, 10), whiteRail);
-    gPole.position.y = 1.4;
-    goal.add(gPole);
-    const gDisc = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.36, 0.08, 24).rotateX(Math.PI / 2), mkStd(0x16a34a, 0.4));
-    gDisc.position.y = 2.6;
-    goal.add(gDisc);
-    const gRim = new THREE.Mesh(new THREE.TorusGeometry(0.36, 0.04, 8, 24), mkStd(0xfacc15, 0.3, 0.6));
-    gRim.position.y = 2.6;
-    goal.add(gRim);
-    scenery3DGroup.add(goal);
-    // Fluffy white anime sky clouds drifting slowly!
-    const cloudMat = mkBasic(0xffffff, 0.86);
-    for (let i = 0; i < 7; i++) {
-      const a = (i / 7) * Math.PI * 2;
-      const cg = new THREE.Group();
-      cg.position.set(Math.cos(a) * 9.0, 4.2 + (i % 3) * 0.7, Math.sin(a) * 9.0);
-      [[0, 0, 0, 0.8], [-0.7, -0.1, 0, 0.55], [0.75, -0.08, 0, 0.6]].forEach(([x, y, z, r]) => {
-        const puff = new THREE.Mesh(new THREE.SphereGeometry(r, 12, 10), cloudMat);
-        puff.position.set(x, y, z);
-        cg.add(puff);
-      });
-      scenery3DGroup.add(cg);
-      sceneryAnimItems.push({ kind: 'orbitSlow', mesh: cg, ang: a, rad: 9.0, spd: 0.025 });
-    }
-
-  } else if (bgId === 'shibuya') {
-    // 🌃 Tokyo Shibuya Neon Night: 14 Glowing Cyberpunk/Tokyo Skyline Towers around the perimeter!
-    const bldgMat = mkStd(0x111328, 0.45, 0.35);
-    const neonCols = [0xec4899, 0x38bdf8, 0xfacc15, 0xa855f7, 0x4ade80];
-    for (let i = 0; i < 14; i++) {
-      const a = (i / 14) * Math.PI * 2;
-      const rad = 7.2 + (i % 3) * 0.85;
-      const bh = 3.2 + (i % 4) * 1.45;
-      const bw = 1.5 + (i % 2) * 0.55;
-      const g = new THREE.Group();
-      g.position.set(Math.cos(a) * rad, 0, Math.sin(a) * rad);
-      g.lookAt(0, 0, 0);
-      const tower = new THREE.Mesh(new THREE.BoxGeometry(bw, bh, 1.4), bldgMat);
-      tower.position.y = bh * 0.5;
-      g.add(tower);
-      const nMat = mkBasic(neonCols[i % neonCols.length], 0.92);
-      // Glowing horizontal neon signage bands
-      const sign = new THREE.Mesh(new THREE.BoxGeometry(bw * 0.86, 0.32, 0.08), nMat);
-      sign.position.set(0, bh - 0.55, 0.72);
-      g.add(sign);
-      for (let row = 0; row < 4; row++) {
-        const wy = 0.75 + row * 0.62;
-        if (wy > bh - 0.95) break;
-        const win = new THREE.Mesh(new THREE.BoxGeometry(bw * 0.72, 0.08, 0.06), mkBasic(neonCols[(i + row + 1) % neonCols.length], 0.55));
-        win.position.set(0, wy, 0.71);
-        g.add(win);
-      }
-      scenery3DGroup.add(g);
-    }
-
-  } else if (bgId === 'sunset') {
-    // 🌅 Sunset Winning Live: Giant Glowing Golden Setting Sun + Concert Truss Towers!
-    const sun = new THREE.Mesh(new THREE.CircleGeometry(2.6, 48), mkBasic(0xfde047, 0.92));
-    sun.position.set(0, 2.35, -9.8);
-    scenery3DGroup.add(sun);
-    const sunHalo = new THREE.Mesh(new THREE.CircleGeometry(3.5, 48), mkBasic(0xfb923c, 0.32, true));
-    sunHalo.position.set(0, 2.35, -9.9);
-    scenery3DGroup.add(sunHalo);
-    const trussMat = mkStd(0x2e2340, 0.4, 0.75);
-    const amberLamp = mkBasic(0xfbbf24, 0.95);
-    [-3.8, 3.8].forEach((tx) => {
-      const p = new THREE.Mesh(new THREE.BoxGeometry(0.24, 4.4, 0.24), trussMat);
-      p.position.set(tx, 2.2, -4.8);
-      scenery3DGroup.add(p);
-      const l = new THREE.Mesh(new THREE.SphereGeometry(0.18, 12, 10), amberLamp);
-      l.position.set(tx, 4.4, -4.6);
-      scenery3DGroup.add(l);
-    });
-
-  } else if (bgId === 'live' || bgId === 'disco' || bgId === 'karaoke') {
-    // 🎤 Winning Live / Disco Concert: Truss Arch + 8 Beat-Reactive Glowing Equalizer Pillars!
-    const trussMat = mkStd(0x1e1b2e, 0.38, 0.8);
-    const arch = new THREE.Mesh(new THREE.TorusGeometry(4.6, 0.11, 10, 48, Math.PI), trussMat);
-    arch.position.set(0, 0, -5.0);
-    scenery3DGroup.add(arch);
-    const eqCols = [0xec4899, 0x38bdf8, 0xa855f7, 0xfacc15, 0x4ade80, 0xf43f5e, 0x22d3ee, 0xc084fc];
-    for (let i = 0; i < 8; i++) {
-      const a = Math.PI + ((i + 0.5) / 8) * Math.PI; // Rear semicircle
-      const col = new THREE.Mesh(new THREE.BoxGeometry(0.30, 1.0, 0.30), mkBasic(eqCols[i], 0.82));
-      col.position.set(Math.cos(a) * 5.2, 0.5, Math.sin(a) * 5.2);
-      scenery3DGroup.add(col);
-      sceneryAnimItems.push({ kind: 'eqBar', mesh: col, idx: i });
-    }
-
-  } else if (bgId === 'winter') {
-    // ❄️ Winter Snow Square: Frosted Pine Trees + Warm Fairy Streetlamps!
-    const snowPine = mkStd(0x166534, 0.78);
-    const snowCap = mkStd(0xf0f9ff, 0.65);
-    const trunkM = mkStd(0x5c3a2e, 0.85);
-    const warmLight = mkBasic(0xfef08a, 0.95);
-    for (let i = 0; i < 8; i++) {
-      const a = (i / 8) * Math.PI * 2 + 0.25;
-      const rad = 5.6 + (i % 2) * 1.0;
-      const g = new THREE.Group();
-      g.position.set(Math.cos(a) * rad, 0, Math.sin(a) * rad);
-      const tr = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.16, 0.9, 8), trunkM);
-      tr.position.y = 0.45;
-      g.add(tr);
-      const c1 = new THREE.Mesh(new THREE.ConeGeometry(0.95, 1.8, 10), snowPine);
-      c1.position.y = 1.5;
-      g.add(c1);
-      const c2 = new THREE.Mesh(new THREE.ConeGeometry(0.72, 1.4, 10), snowCap);
-      c2.position.y = 2.35;
-      g.add(c2);
-      const star = new THREE.Mesh(new THREE.OctahedronGeometry(0.13, 0), warmLight);
-      star.position.y = 3.15;
-      g.add(star);
-      scenery3DGroup.add(g);
-    }
-  }
+  applyBackdropTheme();
 }
 
 function buildStageFloorAndFx() {
-  // 0a. Real 3D Procedural Perspective Stage Floor (Cobblestone Plaza / Sakura / Race Turf / Shibuya / Studio!)
+  // 0a. Real Three.js Planar Mirror Reflector Floor (for Umadle wet stone, concert deck, salt flat & neon street!)
   scenery3DGroup = new THREE.Group();
   stageGroup.add(scenery3DGroup);
+
+  importedStageGroup = new THREE.Group();
+  importedStageGroup.visible = false;
+  stageGroup.add(importedStageGroup);
+
+  const reflShader = {
+    name: 'UmadleReflectorShader',
+    uniforms: {
+      color: { value: null },
+      tDiffuse: { value: null },
+      textureMatrix: { value: null },
+      uOpacity: { value: 0.0 },
+      uRadius: { value: 6.4 }
+    },
+    vertexShader: `
+      uniform mat4 textureMatrix;
+      varying vec4 vUv;
+      varying vec2 vDisk;
+      #include <common>
+      #include <logdepthbuf_pars_vertex>
+      void main() {
+        vUv = textureMatrix * vec4( position, 1.0 );
+        vDisk = position.xy;
+        gl_Position = projectionMatrix * modelViewMatrix * vec4( position, 1.0 );
+        #include <logdepthbuf_vertex>
+      }
+    `,
+    fragmentShader: `
+      uniform vec3 color;
+      uniform sampler2D tDiffuse;
+      uniform float uOpacity;
+      uniform float uRadius;
+      varying vec4 vUv;
+      varying vec2 vDisk;
+      #include <logdepthbuf_pars_fragment>
+      void main() {
+        #include <logdepthbuf_fragment>
+        vec4 base = texture2DProj( tDiffuse, vUv );
+        float radial = smoothstep(1.0, 0.20, length(vDisk) / uRadius);
+        float alpha = clamp(uOpacity * radial, 0.0, 0.80);
+        gl_FragColor = vec4( mix(base.rgb, base.rgb * color, 0.24), alpha );
+        #include <tonemapping_fragment>
+        #include <colorspace_fragment>
+      }
+    `
+  };
+  reflectorMesh = new Reflector(new THREE.CircleGeometry(6.4, 64), {
+    clipBias: 0.004,
+    textureWidth: 512,
+    textureHeight: 512,
+    color: 0xb8c0d8,
+    shader: reflShader
+  });
+  reflectorMesh.rotation.x = -Math.PI / 2;
+  reflectorMesh.position.y = 0.0012;
+  reflectorMesh.material.transparent = true;
+  reflectorMesh.material.depthWrite = false;
+  reflectorMesh.renderOrder = -1;
+  reflectorMesh.visible = false;
+  stageGroup.add(reflectorMesh);
 
   themedFloorMesh = new THREE.Mesh(
     new THREE.CircleGeometry(6.2, 64).rotateX(-Math.PI / 2),
@@ -3176,14 +3154,17 @@ function enterStageFromSetup() {
 
 function openDrawerTab(tabId) {
   const sheet = qs('jbDrawerSheet');
+  const vp = qs('jbViewport');
   if (state.activeTab === tabId) {
     state.activeTab = null;
     sheet?.classList.remove('open');
+    vp?.classList.remove('drawer-open');
     document.querySelectorAll('#jbBottomDock .umadle-dock-tab').forEach((b) => b.classList.remove('active'));
     return;
   }
   state.activeTab = tabId;
   sheet?.classList.add('open');
+  vp?.classList.add('drawer-open');
   document.querySelectorAll('#jbBottomDock .umadle-dock-tab').forEach((b) => {
     b.classList.toggle('active', b.dataset.jbtab === tabId);
   });
@@ -3194,6 +3175,7 @@ function openDrawerTab(tabId) {
 function closeDrawer() {
   state.activeTab = null;
   qs('jbDrawerSheet')?.classList.remove('open');
+  qs('jbViewport')?.classList.remove('drawer-open');
   document.querySelectorAll('#jbBottomDock .umadle-dock-tab').forEach((b) => b.classList.remove('active'));
 }
 
@@ -3621,42 +3603,174 @@ function renderDrawerBody() {
       });
     }
 
-  /* ── TAB 4: STAGE ── */
+  /* ── TAB 4: STAGE (EXACT UMADLE STAGE -> BACKDROP LAYOUT!) ── */
   } else if (tab === 'stage') {
     if (sub === 'backdrop') {
-      const box = document.createElement('div');
-      box.className = 'umadle-card-box';
-      box.innerHTML = `
-        <span class="umadle-section-lbl">Washes &amp; Concert Stages</span>
-        <div class="umadle-wash-grid" id="jbWashGrid"></div>
-        <label class="umadle-chip" style="justify-content:center;cursor:pointer;">
-          🖼️ Choose Background Image File
-          <input type="file" id="jbBgUploadInput" accept="image/*" style="display:none;" />
-        </label>
-      `;
-      body.appendChild(box);
-      const wg = box.querySelector('#jbWashGrid');
-      BACKDROPS.forEach((bg) => {
-        const c = document.createElement('button');
-        c.type = 'button';
-        c.className = 'umadle-wash-card ' + (state.backdrop === bg.id ? 'active' : '');
-        c.innerHTML = `<div class="umadle-wash-swatch" style="background:${bg.css};"></div><span>${bg.name}</span>`;
-        c.onclick = () => {
-          state.backdrop = bg.id;
-          state.customBgUrl = '';
-          applyBackdropTheme();
-          renderDrawerBody();
-        };
-        wg.appendChild(c);
-      });
-      box.querySelector('#jbBgUploadInput').onchange = (e) => {
-        const f = e.target.files && e.target.files[0];
-        if (!f) return;
-        state.customBgUrl = URL.createObjectURL(f);
-        state.backdrop = 'custom';
-        applyBackdropTheme();
-        renderDrawerBody();
-      };
+      const searchIn = document.createElement('input');
+      searchIn.className = 'umadle-search-input';
+      searchIn.placeholder = '🔍 Search stages (Campo, Amberfall, Honeystone, Salt Flat, Winning Live...)';
+      searchIn.value = state.stageSearch || '';
+      body.appendChild(searchIn);
+
+      const contentWrap = document.createElement('div');
+      contentWrap.style.display = 'flex';
+      contentWrap.style.flexDirection = 'column';
+      contentWrap.style.gap = '10px';
+      body.appendChild(contentWrap);
+
+      function renderBackdropSections() {
+        contentWrap.innerHTML = '';
+        const q = (state.stageSearch || '').trim().toLowerCase();
+
+        // 1. Washes (9 Exact Umadle Washes + Choose background file)
+        const fWashes = UMADLE_WASHES.filter((w) => !q || w.name.toLowerCase().includes(q));
+        if (fWashes.length || !q) {
+          const wBox = document.createElement('div');
+          wBox.className = 'umadle-card-box';
+          wBox.innerHTML = `
+            <span class="umadle-section-lbl">Washes</span>
+            <div class="umadle-wash-grid" id="jbWashGrid"></div>
+            <label class="umadle-chip" style="justify-content:center;cursor:pointer;">
+              🖼️ Choose background file
+              <input type="file" id="jbBgUploadInput" accept="image/*" style="display:none;" />
+            </label>
+          `;
+          contentWrap.appendChild(wBox);
+          const wg = wBox.querySelector('#jbWashGrid');
+          fWashes.forEach((bg) => {
+            const c = document.createElement('button');
+            c.type = 'button';
+            c.className = 'umadle-wash-card ' + (state.backdrop === bg.id ? 'active' : '');
+            const ico = bg.id === 'camera' ? '<span style="color:#fff;font-size:16px;">📷</span>' : '';
+            c.innerHTML = `<div class="umadle-wash-swatch" style="background:${bg.css};display:flex;align-items:center;justify-content:center;">${ico}</div><span>${bg.name}</span>`;
+            c.onclick = () => { selectUmadleBackdrop(bg.id); renderDrawerBody(); };
+            wg.appendChild(c);
+          });
+          wBox.querySelector('#jbBgUploadInput').onchange = (e) => {
+            const f = e.target.files && e.target.files[0];
+            if (!f) return;
+            state.customBgUrl = URL.createObjectURL(f);
+            state.backdrop = 'custom';
+            state.fogDensity = 0;
+            state.floorReflectivity = 0;
+            applyBackdropTheme();
+            renderDrawerBody();
+          };
+        }
+
+        // 2. Original & Umamusume 3D Stages (with photo thumbnails + Import stage + Random!)
+        const fStages = UMADLE_STAGES.filter((s) => !q || s.name.toLowerCase().includes(q) || s.group.toLowerCase().includes(q) || s.sub.toLowerCase().includes(q));
+        if (fStages.length || !q) {
+          const sBox = document.createElement('div');
+          sBox.className = 'umadle-card-box';
+          sBox.innerHTML = `
+            <div class="umadle-row" style="justify-content:space-between;">
+              <span class="umadle-section-lbl">Umadle 3D Stages</span>
+              <div class="umadle-row">
+                <label class="umadle-chip" style="padding:4px 9px;font-size:11px;cursor:pointer;">📤 Import stage<input type="file" id="jbImportStageGlb" accept=".glb,.gltf" style="display:none;" /></label>
+                <button type="button" class="umadle-chip" id="jbRandomStageBtn" style="padding:4px 9px;font-size:11px;">🔀 Random</button>
+              </div>
+            </div>
+            <div class="umadle-stage-grid" id="jbStagePhotoGrid"></div>
+          `;
+          contentWrap.appendChild(sBox);
+
+          const sg = sBox.querySelector('#jbStagePhotoGrid');
+          fStages.forEach((st) => {
+            const c = document.createElement('button');
+            c.type = 'button';
+            c.className = 'umadle-stage-card ' + (state.backdrop === st.id ? 'active' : '');
+            c.innerHTML = `<img src="${st.thumb}" alt="${st.name}" loading="lazy" /><div class="umadle-stage-meta"><strong>${st.name}</strong><small>${st.sub}</small></div>`;
+            c.onclick = () => {
+              selectUmadleBackdrop(st.id);
+              toast(`🖼️ Stage: ${st.name}`);
+              renderDrawerBody();
+            };
+            sg.appendChild(c);
+          });
+
+          sBox.querySelector('#jbRandomStageBtn').onclick = () => {
+            const pick = UMADLE_STAGES[Math.floor(Math.random() * UMADLE_STAGES.length)];
+            selectUmadleBackdrop(pick.id);
+            toast(`🔀 Stage acak: ${pick.name}`);
+            renderDrawerBody();
+          };
+          sBox.querySelector('#jbImportStageGlb').onchange = (e) => {
+            const f = e.target.files && e.target.files[0];
+            if (!f || !gltfLoader) return;
+            const url = URL.createObjectURL(f);
+            showLoadingBadge(true, `⏳ Memuat 3D Stage ${f.name}...`);
+            gltfLoader.load(url, (gltf) => {
+              while (importedStageGroup.children.length) importedStageGroup.remove(importedStageGroup.children[0]);
+              importedStageGroup.add(gltf.scene);
+              state.backdrop = 'imported_glb';
+              state.fogDensity = 0.0;
+              state.floorReflectivity = 0.15;
+              applyBackdropTheme();
+              showLoadingBadge(false);
+              toast(`📤 Stage 3D "${f.name}" dimuat!`);
+              renderDrawerBody();
+            }, undefined, () => {
+              showLoadingBadge(false);
+              toast('⚠️ Gagal memuat file .GLB stage');
+            });
+          };
+        }
+
+        // 3. Per-Stage Controls Footer (EXACT Umadle controls: Light umas to match, Fog, Floor reflectivity!)
+        const activeSt = getUmadleStageMeta(state.backdrop);
+        if (activeSt || state.backdrop === 'imported_glb') {
+          const cBox = document.createElement('div');
+          cBox.className = 'umadle-card-box umadle-stage-ctrls';
+          cBox.innerHTML = `
+            <div class="umadle-row" style="justify-content:space-between;">
+              <strong style="font-size:12px;">${activeSt ? activeSt.name : 'Imported 3D Stage'}</strong>
+              <label style="font-size:11.5px;font-weight:800;display:inline-flex;align-items:center;gap:5px;cursor:pointer;">
+                <input type="checkbox" id="jbLightMatchChk" ${state.lightUmasToMatch ? 'checked' : ''} style="accent-color:#1c1826;" />
+                Light umas to match
+              </label>
+            </div>
+            <div class="umadle-row" style="justify-content:space-between;flex-wrap:nowrap;">
+              <span style="font-size:11.5px;font-weight:800;min-width:34px;">Fog</span>
+              <input type="color" id="jbFogColIn" value="${state.fogColor}" style="width:28px;height:24px;border:none;border-radius:6px;cursor:pointer;" />
+              <input type="range" id="jbFogDenIn" min="0" max="0.035" step="0.001" value="${state.fogDensity}" style="flex:1;accent-color:#e11d48;" />
+              <button type="button" class="umadle-chip" id="jbFogResetBtn" style="padding:4px 8px;font-size:10.5px;">Reset fog</button>
+            </div>
+            <div class="umadle-row" style="justify-content:space-between;flex-wrap:nowrap;">
+              <span style="font-size:11.5px;font-weight:800;">Floor reflectivity</span>
+              <input type="range" id="jbReflIn" min="0" max="1" step="0.02" value="${state.floorReflectivity}" style="flex:1;accent-color:#e11d48;" />
+              <span id="jbReflVal" style="font-size:11px;font-weight:900;min-width:34px;text-align:right;">${Math.round(state.floorReflectivity * 100)}%</span>
+            </div>
+          `;
+          contentWrap.appendChild(cBox);
+
+          cBox.querySelector('#jbLightMatchChk').onchange = (e) => {
+            state.lightUmasToMatch = e.target.checked;
+            applyStageLightingAndFog();
+          };
+          cBox.querySelector('#jbFogColIn').oninput = (e) => {
+            state.fogColor = e.target.value;
+            applyStageLightingAndFog();
+          };
+          cBox.querySelector('#jbFogDenIn').oninput = (e) => {
+            state.fogDensity = parseFloat(e.target.value);
+            applyStageLightingAndFog();
+          };
+          cBox.querySelector('#jbFogResetBtn').onclick = () => {
+            state.fogColor = activeSt ? activeSt.fogColor : '#5c527a';
+            state.fogDensity = activeSt ? activeSt.fogDensity : 0.0;
+            applyStageLightingAndFog();
+            renderBackdropSections();
+          };
+          cBox.querySelector('#jbReflIn').oninput = (e) => {
+            state.floorReflectivity = parseFloat(e.target.value);
+            cBox.querySelector('#jbReflVal').textContent = Math.round(state.floorReflectivity * 100) + '%';
+            applyStageLightingAndFog();
+          };
+        }
+      }
+      renderBackdropSections();
+      searchIn.oninput = (e) => { state.stageSearch = e.target.value; renderBackdropSections(); };
     } else if (sub === 'effects') {
       const box = document.createElement('div');
       box.className = 'umadle-card-box';
@@ -3916,7 +4030,7 @@ function applyBackdropTheme() {
 function applyStagePreset(p) {
   state.umaCount = p.umas.length;
   p.umas.forEach((k, i) => { if (stdModels[k]) state.slotKeys[i] = k; });
-  state.backdrop = p.bg;
+  selectUmadleBackdrop(p.bg);
   state.darkUi = !!p.dark;
   state.props.disco = !!p.disco;
   state.props.lasers = !!p.lasers;
@@ -4189,13 +4303,10 @@ function bindGlobalEvents() {
 
   // Quick Backdrop + Quick Dance dropdown + Quick Pause toggle
   qs('jbQuickBgSelect')?.addEventListener('change', (e) => {
-    state.backdrop = e.target.value;
-    state.customBgUrl = '';
-    const isNight = ['shibuya', 'disco', 'live', 'karaoke', 'winter', 'sunset'].includes(state.backdrop);
-    state.darkUi = isNight;
-    applyBackdropTheme();
+    selectUmadleBackdrop(e.target.value);
     const bMeta = BACKDROPS.find((b) => b.id === state.backdrop);
-    if (bMeta) toast(`🖼️ Latar 3D: ${bMeta.name}`);
+    if (bMeta) toast(`🖼️ Latar Umadle: ${bMeta.name}`);
+    if (state.activeTab === 'stage') renderDrawerBody();
   });
   qs('jbQuickDanceSelect')?.addEventListener('change', (e) => setGlobalDance(e.target.value));
   qs('jbQuickPauseBtn')?.addEventListener('click', (e) => {

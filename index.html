@@ -25,7 +25,7 @@
       }
     }
   </script>
-  <link rel="stylesheet" href="jukebox-stage.css?v=19" />
+  <link rel="stylesheet" href="jukebox-stage.css?v=20" />
   <style>
     :root {
       --uma-blue: #2a5dfa;
@@ -14293,7 +14293,8 @@ data-color="#e8b4d8"
         <!-- PANE A: FREE MODE UNIFIED THREE.JS STAGE -->
         <div id="jbFreePane" class="umadle-stage-shell">
           <div class="umadle-viewport bg-adaptive" id="jbViewport">
-            <!-- SINGLE UNIFIED THREE.JS WEBGL CANVAS (UMAS + 3D JUKEBOX + PROPS + SPOTLIGHTS + FLOOR RING) -->
+            <!-- SINGLE UNIFIED THREE.JS WEBGL CANVAS (UMAS + 3D JUKEBOX + UMADLE 360° STAGES + REFLECTOR FLOOR) -->
+            <video id="jbWebcamVideo" autoplay playsinline muted></video>
             <canvas id="jbStageCanvas"></canvas>
             <canvas id="jbOverlayFxCanvas" aria-hidden="true"></canvas>
 
@@ -14340,20 +14341,31 @@ data-color="#e8b4d8"
 
             <!-- BOTTOM-RIGHT QUICK BACKDROP + QUICK DANCE BAR -->
             <div class="umadle-quick-bar" id="jbQuickDanceBox">
-              <div class="umadle-quick-pill" title="Ganti Latar 3D Cepat">
+              <div class="umadle-quick-pill" title="Ganti Latar Umadle Cepat">
                 <span>🖼️</span>
-                <select id="jbQuickBgSelect" title="Pilih Latar 3D Cepat">
-                  <option value="adaptive">🌸 Pastel Dream</option>
-                  <option value="plaza">🏘️ Street Plaza</option>
-                  <option value="sakura">🌸 Sakura Garden</option>
-                  <option value="raceday">🏟️ Racecourse Turf</option>
-                  <option value="sunset">🌅 Sunset Live</option>
-                  <option value="shibuya">🌃 Shibuya Night</option>
-                  <option value="live">🎤 Winning Live</option>
-                  <option value="disco">🪩 Dark Disco</option>
-                  <option value="winter">❄️ Winter Square</option>
-                  <option value="studio">📄 Studio Paper</option>
-                  <option value="green">🟩 Green Screen</option>
+                <select id="jbQuickBgSelect" title="Pilih Latar Umadle Cepat">
+                  <optgroup label="🎀 Umadle Washes">
+                    <option value="adaptive">🌸 Adaptive</option>
+                    <option value="raceday">🏟️ Race day</option>
+                    <option value="studio">📄 Studio paper</option>
+                    <option value="folding">🏯 Folding screen</option>
+                    <option value="silks">💎 Racing silks</option>
+                    <option value="default">🎀 Default Pink</option>
+                    <option value="green">🟩 Green screen</option>
+                    <option value="blue">🟦 Blue screen</option>
+                  </optgroup>
+                  <optgroup label="🌍 Umadle 3D Stages">
+                    <option value="campo_blue_hour">🌉 Campo of the Blue Hour</option>
+                    <option value="amberfall_stage">🎸 Amberfall Main Stage</option>
+                    <option value="honeystone_ford">🏡 Honeystone Ford</option>
+                    <option value="mirror_salt_flat">🪞 Infinite Mirror Salt Flat</option>
+                    <option value="lantern_shrine">⛩️ Lantern Hare Shrine</option>
+                    <option value="rain_market">🌃 Rain Market</option>
+                  </optgroup>
+                  <optgroup label="🐴 Umamusume Stages">
+                    <option value="uma_winning_live">🎤 Racecourse (Winning Live)</option>
+                    <option value="tracen_academy">🏫 Tracen Academy Front</option>
+                  </optgroup>
                 </select>
               </div>
               <div class="umadle-quick-pill">
@@ -22609,6 +22621,6 @@ data-color="#e8b4d8"
     };
   })();
   </script>
-  <script type="module" src="jukebox-stage.js?v=19"></script>
+  <script type="module" src="jukebox-stage.js?v=21"></script>
 </body>
 </html>
