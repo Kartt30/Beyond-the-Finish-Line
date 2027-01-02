@@ -37,11 +37,11 @@ const CANON_ORDER = [
 
 const DANCE_CATALOG = [
   { id: 'standby',        name: 'Standing Idle',      category: 'Emote',    emoji: '🧍', bpm: 0,   url: null },
-  { id: 'StageShow',      name: 'Stage Show',         category: 'Original', emoji: '🎤', bpm: 124, url: 'assets/dances/stage_show_universal.json?v=1' },
-  { id: 'ElectroShuffle', name: 'Electro Shuffle',    category: 'Fortnite', emoji: '⚡', bpm: 128, url: 'assets/dances/electro_shuffle_universal.json?v=1' },
-  { id: 'OrangeJustice',  name: 'Orange Justice',     category: 'Fortnite', emoji: '🔥', bpm: 130, url: 'assets/dances/orange_justice_universal.json?v=1' },
-  { id: 'Manderville',    name: 'Manderville Dance',  category: 'FFXIV',    emoji: '👑', bpm: 120, url: 'assets/dances/manderville_universal.json?v=1' },
-  { id: 'Caramelldansen', name: 'Caramelldansen',     category: 'Misc',     emoji: '🐰', bpm: 148, url: 'assets/dances/caramelldansen_universal.json?v=1' },
+  { id: 'StageShow',      name: 'Stage Show',         category: 'Original', emoji: '🎤', bpm: 124, url: 'assets/dances/stage_show_universal.json?v=2' },
+  { id: 'ElectroShuffle', name: 'Electro Shuffle',    category: 'Fortnite', emoji: '⚡', bpm: 128, url: 'assets/dances/electro_shuffle_universal.json?v=2' },
+  { id: 'OrangeJustice',  name: 'Orange Justice',     category: 'Fortnite', emoji: '🔥', bpm: 130, url: 'assets/dances/orange_justice_universal.json?v=2' },
+  { id: 'Manderville',    name: 'Manderville Dance',  category: 'FFXIV',    emoji: '👑', bpm: 120, url: 'assets/dances/manderville_universal.json?v=2' },
+  { id: 'Caramelldansen', name: 'Caramelldansen',     category: 'Misc',     emoji: '🐰', bpm: 148, url: 'assets/dances/caramelldansen_universal.json?v=2' },
   { id: 'PeakJoy',        name: 'Peak Joy',           category: 'Original', emoji: '💃', bpm: 120, url: 'assets/dances/peakjoy_universal.json?v=1' },
   { id: 'HolidayClub',    name: 'Last Christmas Club',category: 'Misc',     emoji: '🎄', bpm: 112, url: 'assets/dances/reel2_club_universal.json?v=2' }
 ];
@@ -127,6 +127,9 @@ let resizeObserver = null;
 // Stage 3D Props & Visual Groups
 let stageGroup = null;
 let jukeboxRoot = null;
+let jukeboxGlowSprite = null;
+let shadowFloorMesh = null;
+let animeOutlineMeshes = [];
 let jukeboxScreenCanvas = null;
 let jukeboxScreenCtx = null;
 let jukeboxScreenTex = null;
@@ -214,7 +217,9 @@ const state = {
     spotlights: true,
     floorPulse: true,
     notes: true,
-    snow: false
+    snow: false,
+    outline: true,
+    realShadow: true
   },
   fun: {
     beatBounce: false,
@@ -347,6 +352,9 @@ function initThreeStage() {
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.NeutralToneMapping;
   renderer.toneMappingExposure = 0.96;
+  // Enable Real-Time Soft Directional Shadows (grounding boots & capes onto stage floor!)
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
   scene = new THREE.Scene();
 
@@ -376,13 +384,26 @@ function initThreeStage() {
     e.stopImmediatePropagation();
   }, { passive: true, capture: true });
 
-  // Balanced Anime Studio Lighting (crisp cel highlights, ZERO white washout!)
+  // Balanced Anime Studio Lighting + Real-Time Shadow-Casting Key Light!
   const hemi = new THREE.HemisphereLight(0xfffdfc, 0xf5d8e8, 1.02);
   hemi.position.set(0, 8, 0);
   scene.add(hemi);
 
-  const keyLight = new THREE.DirectionalLight(0xfffaf2, 0.82);
-  keyLight.position.set(2.4, 5.2, 4.2);
+  const keyLight = new THREE.DirectionalLight(0xfffaf2, 0.85);
+  keyLight.position.set(2.2, 5.4, 3.6);
+  keyLight.castShadow = true;
+  keyLight.shadow.mapSize.width = 2048;
+  keyLight.shadow.mapSize.height = 2048;
+  keyLight.shadow.camera.near = 0.5;
+  keyLight.shadow.camera.far = 16;
+  const sBound = 3.4;
+  keyLight.shadow.camera.left = -sBound;
+  keyLight.shadow.camera.right = sBound;
+  keyLight.shadow.camera.top = sBound;
+  keyLight.shadow.camera.bottom = -sBound;
+  keyLight.shadow.bias = -0.0004;
+  keyLight.shadow.normalBias = 0.018;
+  keyLight.shadow.radius = 2.8;
   scene.add(keyLight);
 
   const fillLight = new THREE.DirectionalLight(0xe0f2fe, 0.36);
@@ -432,6 +453,15 @@ function handleStageResize() {
 }
 
 function buildStageFloorAndFx() {
+  // 0. Real-Time Silhouette Shadow Catcher Plane at exact y = 0.000!
+  shadowFloorMesh = new THREE.Mesh(
+    new THREE.PlaneGeometry(14, 14).rotateX(-Math.PI / 2),
+    new THREE.ShadowMaterial({ color: 0x26122c, opacity: 0.20 })
+  );
+  shadowFloorMesh.position.y = 0.0005;
+  shadowFloorMesh.receiveShadow = true;
+  stageGroup.add(shadowFloorMesh);
+
   // 1. Beat-Reactive Floor Pulse Ring (Umadle signature pastel ring!)
   const ringGeo = new THREE.RingGeometry(0.66, 0.72, 64);
   ringGeo.rotateX(-Math.PI / 2);
@@ -619,6 +649,79 @@ function rebuildNotes3DPool() {
   }
 }
 
+function makeAnimeOutlineMaterial(thickness = 0.0022, colorHex = 0x2c192b) {
+  const mat = new THREE.MeshBasicMaterial({
+    color: colorHex,
+    side: THREE.BackSide
+  });
+  mat.onBeforeCompile = (shader) => {
+    shader.uniforms.uOutlineWidth = { value: thickness };
+    shader.vertexShader = 'uniform float uOutlineWidth;\n' + shader.vertexShader;
+    shader.vertexShader = shader.vertexShader.replace(
+      '#include <begin_vertex>',
+      '#include <begin_vertex>\ntransformed += normalize(objectNormal) * uOutlineWidth;'
+    );
+  };
+  mat.customProgramCacheKey = () => `uma_outline_${thickness}`;
+  return mat;
+}
+
+function attachAnimeOutlines(rootObj, thickness = 0.0022) {
+  const created = [];
+  const outlineMat = makeAnimeOutlineMaterial(thickness, 0x2c192b);
+  const toProcess = [];
+  rootObj.traverse((o) => {
+    if (!o.isMesh || !o.visible || o.userData.isAnimeOutline) return;
+    if (PROP_MESH_RE.test(o.name || '')) return;
+    // Skip transparent/alpha-cutout materials (glasses, eye highlights, eyelashes, lace)
+    const mats = Array.isArray(o.material) ? o.material : [o.material];
+    const hasAlpha = mats.some((m) => m && (m.transparent || m.opacity < 0.96 || /glass|lens|eye|lash|brow|cheek|blush|screen/i.test(m.name || '')));
+    o.castShadow = !hasAlpha;
+    if (hasAlpha) return;
+    toProcess.push(o);
+  });
+
+  toProcess.forEach((srcMesh) => {
+    let ol = null;
+    if (srcMesh.isSkinnedMesh) {
+      ol = new THREE.SkinnedMesh(srcMesh.geometry, outlineMat);
+      ol.bind(srcMesh.skeleton, srcMesh.bindMatrix);
+      ol.frustumCulled = false;
+    } else {
+      ol = new THREE.Mesh(srcMesh.geometry, outlineMat);
+    }
+    ol.name = (srcMesh.name || 'mesh') + '_AnimeOutline';
+    ol.userData.isAnimeOutline = true;
+    ol.castShadow = false;
+    ol.receiveShadow = false;
+    ol.visible = state.fx.outline;
+    // Match exact local transform inside same parent so it tracks 1:1
+    ol.position.copy(srcMesh.position);
+    ol.quaternion.copy(srcMesh.quaternion);
+    ol.scale.copy(srcMesh.scale);
+    if (srcMesh.parent) srcMesh.parent.add(ol);
+    created.push(ol);
+    animeOutlineMeshes.push(ol);
+  });
+  return created;
+}
+
+function makeConcertGlowTexture(colorHex) {
+  const c = document.createElement('canvas');
+  c.width = 256; c.height = 256;
+  const ctx = c.getContext('2d');
+  const g = ctx.createRadialGradient(128, 128, 8, 128, 128, 124);
+  g.addColorStop(0.0, 'rgba(255, 255, 255, 0.85)');
+  g.addColorStop(0.32, colorHex || 'rgba(255, 77, 166, 0.55)');
+  g.addColorStop(0.68, 'rgba(236, 72, 153, 0.16)');
+  g.addColorStop(1.0, 'rgba(0, 0, 0, 0.0)');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, 256, 256);
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
 function loadBlender3DJukebox() {
   jukeboxScreenCanvas = document.createElement('canvas');
   jukeboxScreenCanvas.width = 256;
@@ -642,20 +745,35 @@ function loadBlender3DJukebox() {
     // Contact shadow right beneath Jukebox
     const jShadow = new THREE.Mesh(
       new THREE.PlaneGeometry(0.95, 0.78).rotateX(-Math.PI / 2),
-      new THREE.MeshBasicMaterial({ map: shadowDiscTex, transparent: true, depthWrite: false, opacity: 0.85 })
+      new THREE.MeshBasicMaterial({ map: shadowDiscTex, transparent: true, depthWrite: false, opacity: 0.55 })
     );
     jShadow.position.set(0, 0.003, 0);
     jukeboxRoot.add(jShadow);
 
+    // Soft Concert Glow Halo Sprite behind Jukebox (shines cleanly in Dark Disco / Live modes!)
+    jukeboxGlowSprite = new THREE.Sprite(new THREE.SpriteMaterial({
+      map: makeConcertGlowTexture('rgba(255, 77, 166, 0.65)'),
+      color: new THREE.Color(state.jukeboxColor),
+      transparent: true,
+      opacity: 0.25,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false
+    }));
+    jukeboxGlowSprite.position.set(0, 0.54, -0.14);
+    jukeboxGlowSprite.scale.set(1.55, 1.75, 1);
+    jukeboxRoot.add(jukeboxGlowSprite);
+
     jukeboxNeonMats = [];
     jukeboxRoot.traverse((o) => {
       if (!o.isMesh) return;
+      o.castShadow = true;
       if (o.name === 'JukeboxScreen') {
         o.material = new THREE.MeshBasicMaterial({ map: jukeboxScreenTex });
       } else if (o.material && /JB_PinkNeon/i.test(o.material.name || '')) {
         jukeboxNeonMats.push(o.material);
       }
     });
+    attachAnimeOutlines(jukeboxRoot, 0.0032);
     applyJukeboxNeonColor(state.jukeboxColor);
     jukeboxRoot.visible = state.props.jukebox;
     stageGroup.add(jukeboxRoot);
@@ -824,14 +942,48 @@ function buildUmaDanceRig(modelRoot) {
 
   const hipBone = canonMap.get('Hip');
   if (!hipBone) return null;
-  const toeBone = canonMap.get('Toe_L') || canonMap.get('Ankle_L');
+  const toeL = canonMap.get('Toe_L') || null;
+  const toeR = canonMap.get('Toe_R') || null;
+  const ankL = canonMap.get('Ankle_L') || null;
+  const ankR = canonMap.get('Ankle_R') || null;
+  const toeBone = toeL || ankL;
   const hipBindPos = bindPosMap.get(hipBone);
   const toeBindPos = toeBone ? bindPosMap.get(toeBone) : new THREE.Vector3(0, 0.04, 0);
   const tgtHipH = Math.max(0.45, hipBindPos.y - toeBindPos.y);
 
-  // Align feet cleanly to exact stage floor y = 0.000!
-  const box = new THREE.Box3().setFromObject(modelRoot);
-  const baseFloorOffsetY = isFinite(box.min.y) ? -box.min.y : 0;
+  // TRUE VISIBLE-BODY SOLE HEIGHT MEASUREMENT (STRICTLY IGNORES HIDDEN PROPS & FX MESHES!)
+  let visibleMinY = Infinity;
+  const tmpBox = new THREE.Box3();
+  modelRoot.traverse((o) => {
+    if (!o.isMesh || !o.visible || o.userData.isAnimeOutline) return;
+    if (PROP_MESH_RE.test(o.name || '')) return;
+    if (o.geometry) {
+      if (!o.geometry.boundingBox) o.geometry.computeBoundingBox();
+      if (o.geometry.boundingBox) {
+        tmpBox.copy(o.geometry.boundingBox).applyMatrix4(o.matrixWorld);
+        if (Number.isFinite(tmpBox.min.y) && tmpBox.min.y < visibleMinY) {
+          visibleMinY = tmpBox.min.y;
+        }
+      }
+    }
+  });
+  const baseFloorOffsetY = Number.isFinite(visibleMinY) ? -visibleMinY : 0;
+
+  // Measure EXACT vertical sole thickness below Toe & Ankle bones in bind pose (for live 0.000mm floor lock!)
+  const toeBindY = Math.min(
+    toeL && bindPosMap.has(toeL) ? bindPosMap.get(toeL).y : Infinity,
+    toeR && bindPosMap.has(toeR) ? bindPosMap.get(toeR).y : Infinity
+  );
+  const ankBindY = Math.min(
+    ankL && bindPosMap.has(ankL) ? bindPosMap.get(ankL).y : Infinity,
+    ankR && bindPosMap.has(ankR) ? bindPosMap.get(ankR).y : Infinity
+  );
+  const soleRefY = Number.isFinite(visibleMinY) ? visibleMinY : 0;
+  const toeSoleDist = Number.isFinite(toeBindY) ? Math.max(0.014, Math.min(0.075, toeBindY - soleRefY)) : 0.028;
+  const ankSoleDist = Number.isFinite(ankBindY) ? Math.max(0.048, Math.min(0.135, ankBindY - soleRefY)) : 0.088;
+
+  // Attach Crisp Anime Toon Outlines + Cast Shadow on every visible Uma body mesh!
+  const outlines = attachAnimeOutlines(modelRoot, 0.0020);
 
   // Hip parent inverse for exact scale-independent hip displacement
   const hipParentMatInModel = (hipBone.parent && bindMatMap.has(hipBone.parent))
@@ -920,6 +1072,13 @@ function buildUmaDanceRig(modelRoot) {
     hipParentInv,
     tgtHipH,
     baseFloorOffsetY,
+    toeL,
+    toeR,
+    ankL,
+    ankR,
+    toeSoleDist,
+    ankSoleDist,
+    outlines,
     secondaryBones,
     colliders,
     prevHipPos: new THREE.Vector3(),
@@ -1115,8 +1274,39 @@ function evalUmaFrame(uma, dt) {
   rig.smoothVz += (rawVz - rig.smoothVz) * lp;
   rig.smoothVyaw += (rawVyaw - rig.smoothVyaw) * lp;
 
-  // Update world matrices once so live bone & thigh positions are 100% exact!
+  // Update world matrices once so live bone, sole & thigh positions are 100% exact!
   rig.modelRoot.updateMatrixWorld(true);
+
+  // =========================================================================
+  // LIVE PER-FRAME 0.000mm SOLE-TO-FLOOR GROUND LOCK (ZERO HANGING/FLOATING FEET!)
+  // =========================================================================
+  let lowestSoleWorldY = Infinity;
+  const _soleP = _tmpV4;
+  if (rig.toeL) {
+    rig.toeL.getWorldPosition(_soleP);
+    lowestSoleWorldY = Math.min(lowestSoleWorldY, _soleP.y - rig.toeSoleDist);
+  }
+  if (rig.toeR) {
+    rig.toeR.getWorldPosition(_soleP);
+    lowestSoleWorldY = Math.min(lowestSoleWorldY, _soleP.y - rig.toeSoleDist);
+  }
+  if (rig.ankL) {
+    rig.ankL.getWorldPosition(_soleP);
+    lowestSoleWorldY = Math.min(lowestSoleWorldY, _soleP.y - rig.ankSoleDist);
+  }
+  if (rig.ankR) {
+    rig.ankR.getWorldPosition(_soleP);
+    lowestSoleWorldY = Math.min(lowestSoleWorldY, _soleP.y - rig.ankSoleDist);
+  }
+  if (Number.isFinite(lowestSoleWorldY)) {
+    const targetGroundY = uma.launchY || 0.0;
+    const errY = targetGroundY - lowestSoleWorldY;
+    if (Math.abs(errY) > 0.0004) {
+      const scY = uma.wrapper.scale.y || 1.0;
+      rig.modelRoot.position.y += errY / scY;
+      rig.modelRoot.updateMatrixWorld(true);
+    }
+  }
 
   // Live Thigh/Knee midpoints in World Space for real Cloth/Lab-Coat collision push-out!
   const col = rig.colliders;
@@ -1491,9 +1681,17 @@ function startStageLoop() {
     }
 
     // 4. Animate 3D Jukebox, Floor Pulse Ring, Spotlights, Disco Ball, Lasers & 3D Notes!
+    if (shadowFloorMesh) shadowFloorMesh.visible = state.fx.realShadow;
     if (jukeboxRoot && jukeboxRoot.visible) {
       const jbS = 0.88 * (1 + (state.isPlaying ? currentBeatEnergy * 0.035 : 0));
       jukeboxRoot.scale.set(jbS, 0.88 * (1 + (state.isPlaying ? currentBeatEnergy * 0.045 : 0)), jbS);
+      if (jukeboxGlowSprite) {
+        const isDarkBg = state.darkUi || ['disco', 'live', 'winter', 'karaoke'].includes(state.backdrop);
+        jukeboxGlowSprite.material.color.set(state.jukeboxColor);
+        jukeboxGlowSprite.material.opacity = (isDarkBg ? 0.58 : 0.16) + currentBeatEnergy * (isDarkBg ? 0.32 : 0.12);
+        const gs = 1.45 + currentBeatEnergy * 0.25;
+        jukeboxGlowSprite.scale.set(gs, gs * 1.15, 1);
+      }
       if (Math.floor(stageTime * 20) !== Math.floor((stageTime - dt) * 20)) {
         redrawJukeboxScreen(currentBeatEnergy);
       }
@@ -2323,12 +2521,18 @@ function renderDrawerBody() {
       `;
       body.appendChild(box);
       const r = box.querySelector('#jbFxToggleRow');
-      [['spotlights', '🔦 Spotlights'], ['floorPulse', '⭕ Floor Pulse Ring'], ['notes', '🎵 Floating Notes'], ['snow', '❄️ Snowflakes']].forEach(([fid, lbl]) => {
+      [['spotlights', '🔦 Spotlights'], ['floorPulse', '⭕ Floor Pulse Ring'], ['notes', '🎵 Floating Notes'], ['snow', '❄️ Snowflakes'], ['outline', '✏️ Anime Outline'], ['realShadow', '🌑 Real Floor Shadow']].forEach(([fid, lbl]) => {
         const b = document.createElement('button');
         b.type = 'button';
         b.className = 'umadle-chip pink ' + (state.fx[fid] ? 'active' : '');
         b.textContent = lbl;
-        b.onclick = () => { state.fx[fid] = !state.fx[fid]; renderDrawerBody(); };
+        b.onclick = () => {
+          state.fx[fid] = !state.fx[fid];
+          if (fid === 'outline') {
+            animeOutlineMeshes.forEach((m) => { if (m) m.visible = state.fx.outline; });
+          }
+          renderDrawerBody();
+        };
         r.appendChild(b);
       });
       box.querySelector('#jbColJb').oninput = (e) => {

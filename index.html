@@ -13551,6 +13551,7 @@ data-color="#e8b4d8"
                   src="assets/models/cheval_grand_race.glb?v=v72cheval"
                   alt="Cheval Grand 3D Model"
                   camera-controls
+                  disable-zoom
                   autoplay
                   animation-name="Idle"
                   animation-crossfade-duration="580"
@@ -13576,6 +13577,7 @@ data-color="#e8b4d8"
                   id="umaModelViewer2"
                   alt="Duo Partner 3D Model"
                   camera-controls
+                  disable-zoom
                   autoplay
                   animation-name="Idle"
                   animation-crossfade-duration="580"
@@ -13601,6 +13603,7 @@ data-color="#e8b4d8"
                   id="umaModelViewer3"
                   alt="Trio Partner 3D Model"
                   camera-controls
+                  disable-zoom
                   autoplay
                   animation-name="Idle"
                   animation-crossfade-duration="580"
@@ -20886,6 +20889,47 @@ data-color="#e8b4d8"
       });
       if (!Vec3 || !Quat || !rawBones.length) {
         init3dStageFloorMesh(el, scene, sampleMesh, hipB, ankleL, ankleR, toeL, toeR, needsRender);
+      // Inject crisp Three.js Anime Toon Outline (BackSide GPU contour) onto #stage3d / #modal3d models too!
+      try {
+        const toOutline = [];
+        let outlineMat = null;
+        scene.traverse((obj) => {
+          if (!obj || !obj.isSkinnedMesh || !obj.geometry || !obj.material || obj.userData?.isStage3dOutline) return;
+          const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+          const hasAlpha = mats.some((m) => m && (m.transparent || m.opacity < 0.96 || /glass|lens|eye|lash|brow|cheek|blush|fx|star|spark|splash/i.test(m.name || '')));
+          if (hasAlpha) return;
+          if (!outlineMat) {
+            const baseMat = mats[0];
+            outlineMat = baseMat.clone();
+            outlineMat.side = 1; // THREE.BackSide
+            if (outlineMat.color && outlineMat.color.setHex) outlineMat.color.setHex(0x2a1829);
+            if ('map' in outlineMat) outlineMat.map = null;
+            if ('emissive' in outlineMat && outlineMat.emissive && outlineMat.emissive.setHex) outlineMat.emissive.setHex(0x2a1829);
+            if ('emissiveIntensity' in outlineMat) outlineMat.emissiveIntensity = 0.35;
+            if ('roughness' in outlineMat) outlineMat.roughness = 1.0;
+            if ('metalness' in outlineMat) outlineMat.metalness = 0.0;
+            outlineMat.onBeforeCompile = (shader) => {
+              shader.vertexShader = shader.vertexShader.replace(
+                '#include <begin_vertex>',
+                '#include <begin_vertex>\ntransformed += normalize(objectNormal) * 0.0020;'
+              );
+            };
+            outlineMat.customProgramCacheKey = () => 'stage3d_anime_outline_v1';
+          }
+          toOutline.push(obj);
+        });
+        toOutline.forEach((src) => {
+          if (src.parent && src.parent.children.some((c) => c.userData?.outlineFor === src.uuid)) return;
+          const ol = new src.constructor(src.geometry, outlineMat);
+          ol.bind(src.skeleton, src.bindMatrix);
+          ol.frustumCulled = false;
+          ol.userData = { isStage3dOutline: true, outlineFor: src.uuid };
+          ol.position.copy(src.position);
+          ol.quaternion.copy(src.quaternion);
+          ol.scale.copy(src.scale);
+          if (src.parent) src.parent.add(ol);
+        });
+      } catch (_) {}
         return;
       }
       const q1 = new Quat(), q2 = new Quat(), v1 = new Vec3();
@@ -20894,6 +20938,47 @@ data-color="#e8b4d8"
         springHipBone = hipB; springHeadBone = headB; springChestBone = chestB;
       }
       init3dStageFloorMesh(el, scene, sampleMesh, hipB, ankleL, ankleR, toeL, toeR, needsRender);
+      // Inject crisp Three.js Anime Toon Outline (BackSide GPU contour) onto #stage3d / #modal3d models too!
+      try {
+        const toOutline = [];
+        let outlineMat = null;
+        scene.traverse((obj) => {
+          if (!obj || !obj.isSkinnedMesh || !obj.geometry || !obj.material || obj.userData?.isStage3dOutline) return;
+          const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+          const hasAlpha = mats.some((m) => m && (m.transparent || m.opacity < 0.96 || /glass|lens|eye|lash|brow|cheek|blush|fx|star|spark|splash/i.test(m.name || '')));
+          if (hasAlpha) return;
+          if (!outlineMat) {
+            const baseMat = mats[0];
+            outlineMat = baseMat.clone();
+            outlineMat.side = 1; // THREE.BackSide
+            if (outlineMat.color && outlineMat.color.setHex) outlineMat.color.setHex(0x2a1829);
+            if ('map' in outlineMat) outlineMat.map = null;
+            if ('emissive' in outlineMat && outlineMat.emissive && outlineMat.emissive.setHex) outlineMat.emissive.setHex(0x2a1829);
+            if ('emissiveIntensity' in outlineMat) outlineMat.emissiveIntensity = 0.35;
+            if ('roughness' in outlineMat) outlineMat.roughness = 1.0;
+            if ('metalness' in outlineMat) outlineMat.metalness = 0.0;
+            outlineMat.onBeforeCompile = (shader) => {
+              shader.vertexShader = shader.vertexShader.replace(
+                '#include <begin_vertex>',
+                '#include <begin_vertex>\ntransformed += normalize(objectNormal) * 0.0020;'
+              );
+            };
+            outlineMat.customProgramCacheKey = () => 'stage3d_anime_outline_v1';
+          }
+          toOutline.push(obj);
+        });
+        toOutline.forEach((src) => {
+          if (src.parent && src.parent.children.some((c) => c.userData?.outlineFor === src.uuid)) return;
+          const ol = new src.constructor(src.geometry, outlineMat);
+          ol.bind(src.skeleton, src.bindMatrix);
+          ol.frustumCulled = false;
+          ol.userData = { isStage3dOutline: true, outlineFor: src.uuid };
+          ol.position.copy(src.position);
+          ol.quaternion.copy(src.quaternion);
+          ol.scale.copy(src.scale);
+          if (src.parent) src.parent.add(ol);
+        });
+      } catch (_) {}
 
       const centerW = new Vec3(0, 0.85, 0);
       if (hipB) centerW.setFromMatrixPosition(hipB.matrixWorld);
@@ -22460,6 +22545,6 @@ data-color="#e8b4d8"
     };
   })();
   </script>
-  <script type="module" src="jukebox-stage.js?v=12"></script>
+  <script type="module" src="jukebox-stage.js?v=13"></script>
 </body>
 </html>
