@@ -20947,12 +20947,15 @@ data-color="#e8b4d8"
         scene.traverse((obj) => {
           if (!obj || !obj.isSkinnedMesh || !obj.geometry || !obj.material || obj.userData?.isStage3dOutline) return;
           const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
-          const hasAlpha = mats.some((m) => m && (m.transparent || m.opacity < 0.96 || /glass|lens|eye|lash|brow|cheek|blush|fx|star|spark|splash/i.test(m.name || '')));
+          const hasAlpha = mats.some((m) => m && (m.transparent || m.opacity < 0.96 || (m.alphaTest && m.alphaTest > 0.01) || /glass|lens|eye|lash|brow|cheek|blush|fx|star|spark|splash|alpha/i.test(m.name || '')));
           if (hasAlpha) return;
           if (!outlineMat) {
             const baseMat = mats[0];
             outlineMat = baseMat.clone();
             outlineMat.side = 1; // THREE.BackSide
+            outlineMat.polygonOffset = true;
+            outlineMat.polygonOffsetFactor = 2.0;
+            outlineMat.polygonOffsetUnits = 2.0;
             if (outlineMat.color && outlineMat.color.setHex) outlineMat.color.setHex(0x2a1829);
             if ('map' in outlineMat) outlineMat.map = null;
             if ('emissive' in outlineMat && outlineMat.emissive && outlineMat.emissive.setHex) outlineMat.emissive.setHex(0x2a1829);
@@ -20961,11 +20964,21 @@ data-color="#e8b4d8"
             if ('metalness' in outlineMat) outlineMat.metalness = 0.0;
             outlineMat.onBeforeCompile = (shader) => {
               shader.vertexShader = shader.vertexShader.replace(
-                '#include <begin_vertex>',
-                '#include <begin_vertex>\ntransformed += normalize(objectNormal) * 0.0020;'
+                '#include <project_vertex>',
+                `#include <project_vertex>
+                #if defined( USE_SKINNING )
+                  vec3 _olViewN = normalMatrix * objectNormal;
+                #else
+                  vec3 _olViewN = normalMatrix * normal;
+                #endif
+                float _olNLen = length( _olViewN );
+                if ( _olNLen > 1e-5 ) _olViewN /= _olNLen;
+                mvPosition.xy += _olViewN.xy * 0.0018;
+                mvPosition.z  -= 0.0085;
+                gl_Position = projectionMatrix * mvPosition;`
               );
             };
-            outlineMat.customProgramCacheKey = () => 'stage3d_anime_outline_v1';
+            outlineMat.customProgramCacheKey = () => 'stage3d_anime_outline_v37';
           }
           toOutline.push(obj);
         });
@@ -20996,12 +21009,15 @@ data-color="#e8b4d8"
         scene.traverse((obj) => {
           if (!obj || !obj.isSkinnedMesh || !obj.geometry || !obj.material || obj.userData?.isStage3dOutline) return;
           const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
-          const hasAlpha = mats.some((m) => m && (m.transparent || m.opacity < 0.96 || /glass|lens|eye|lash|brow|cheek|blush|fx|star|spark|splash/i.test(m.name || '')));
+          const hasAlpha = mats.some((m) => m && (m.transparent || m.opacity < 0.96 || (m.alphaTest && m.alphaTest > 0.01) || /glass|lens|eye|lash|brow|cheek|blush|fx|star|spark|splash|alpha/i.test(m.name || '')));
           if (hasAlpha) return;
           if (!outlineMat) {
             const baseMat = mats[0];
             outlineMat = baseMat.clone();
             outlineMat.side = 1; // THREE.BackSide
+            outlineMat.polygonOffset = true;
+            outlineMat.polygonOffsetFactor = 2.0;
+            outlineMat.polygonOffsetUnits = 2.0;
             if (outlineMat.color && outlineMat.color.setHex) outlineMat.color.setHex(0x2a1829);
             if ('map' in outlineMat) outlineMat.map = null;
             if ('emissive' in outlineMat && outlineMat.emissive && outlineMat.emissive.setHex) outlineMat.emissive.setHex(0x2a1829);
@@ -21010,11 +21026,21 @@ data-color="#e8b4d8"
             if ('metalness' in outlineMat) outlineMat.metalness = 0.0;
             outlineMat.onBeforeCompile = (shader) => {
               shader.vertexShader = shader.vertexShader.replace(
-                '#include <begin_vertex>',
-                '#include <begin_vertex>\ntransformed += normalize(objectNormal) * 0.0020;'
+                '#include <project_vertex>',
+                `#include <project_vertex>
+                #if defined( USE_SKINNING )
+                  vec3 _olViewN = normalMatrix * objectNormal;
+                #else
+                  vec3 _olViewN = normalMatrix * normal;
+                #endif
+                float _olNLen = length( _olViewN );
+                if ( _olNLen > 1e-5 ) _olViewN /= _olNLen;
+                mvPosition.xy += _olViewN.xy * 0.0018;
+                mvPosition.z  -= 0.0085;
+                gl_Position = projectionMatrix * mvPosition;`
               );
             };
-            outlineMat.customProgramCacheKey = () => 'stage3d_anime_outline_v1';
+            outlineMat.customProgramCacheKey = () => 'stage3d_anime_outline_v37';
           }
           toOutline.push(obj);
         });
@@ -22621,6 +22647,6 @@ data-color="#e8b4d8"
     };
   })();
   </script>
-  <script type="module" src="jukebox-stage.js?v=36"></script>
+  <script type="module" src="jukebox-stage.js?v=37"></script>
 </body>
 </html>

@@ -1319,33 +1319,53 @@ function rebuildNotes3DPool() {
   }
 }
 
-function makeAnimeOutlineMaterial(thickness = 0.0022, colorHex = 0x2c192b) {
+function makeAnimeOutlineMaterial(thickness = 0.0022, colorHex = 0x2c192b, zBias = 0.0085) {
+  // V37 Production Single-Skinned View-Space + Z-Bias Anime Outline (Genshin / Umamusume Standard):
+  // - Runs AFTER #include <project_vertex> so SkinnedMesh normals are skinned EXACTLY ONCE (fixes R^2=180deg
+  //   inverted-normal bug that turned Satono's dress/cuffs, Cheval's cape & Tachyon's lab coat dark #2c192b!)
+  // - Extrudes in true meter View-Space XY (100% immune to 0.01/100 Unity/FBX parent scale chains!)
+  // - Pushes mvPosition.z slightly away from camera (-zBias) + polygonOffset so thin 0.5mm double-layer skirts,
+  //   ruffled lace cuffs, capes & flipped-normal faces NEVER poke through front fabric!
   const mat = new THREE.MeshBasicMaterial({
     color: colorHex,
-    side: THREE.BackSide
+    side: THREE.BackSide,
+    polygonOffset: true,
+    polygonOffsetFactor: 2.0,
+    polygonOffsetUnits: 2.0
   });
   mat.onBeforeCompile = (shader) => {
     shader.uniforms.uOutlineWidth = { value: thickness };
-    shader.vertexShader = 'uniform float uOutlineWidth;\n' + shader.vertexShader;
+    shader.uniforms.uOutlineZBias = { value: zBias };
+    shader.vertexShader = 'uniform float uOutlineWidth;\nuniform float uOutlineZBias;\n' + shader.vertexShader;
     shader.vertexShader = shader.vertexShader.replace(
-      '#include <begin_vertex>',
-      '#include <begin_vertex>\ntransformed += normalize(objectNormal) * uOutlineWidth;'
+      '#include <project_vertex>',
+      `#include <project_vertex>
+      #if defined( USE_SKINNING )
+        vec3 _olViewN = normalMatrix * objectNormal;
+      #else
+        vec3 _olViewN = normalMatrix * normal;
+      #endif
+      float _olNLen = length( _olViewN );
+      if ( _olNLen > 1e-5 ) _olViewN /= _olNLen;
+      mvPosition.xy += _olViewN.xy * uOutlineWidth;
+      mvPosition.z  -= uOutlineZBias;
+      gl_Position = projectionMatrix * mvPosition;`
     );
   };
-  mat.customProgramCacheKey = () => `uma_outline_${thickness}`;
+  mat.customProgramCacheKey = () => `uma_outline_v37_${thickness}_${zBias}`;
   return mat;
 }
 
 function attachAnimeOutlines(rootObj, thickness = 0.0022) {
   const created = [];
-  const outlineMat = makeAnimeOutlineMaterial(thickness, 0x2c192b);
+  const outlineMat = makeAnimeOutlineMaterial(thickness, 0x2c192b, 0.0085);
   const toProcess = [];
   rootObj.traverse((o) => {
     if (!o.isMesh || !o.visible || o.userData.isAnimeOutline) return;
     if (PROP_MESH_RE.test(o.name || '')) return;
-    // Skip transparent/alpha-cutout materials (glasses, eye highlights, eyelashes, lace)
+    // Skip transparent/alpha-cutout materials (glasses, eye highlights, eyelashes, lace masks)
     const mats = Array.isArray(o.material) ? o.material : [o.material];
-    const hasAlpha = mats.some((m) => m && (m.transparent || m.opacity < 0.96 || /glass|lens|eye|lash|brow|cheek|blush|screen/i.test(m.name || '')));
+    const hasAlpha = mats.some((m) => m && (m.transparent || m.opacity < 0.96 || (m.alphaTest && m.alphaTest > 0.01) || /glass|lens|eye|lash|brow|cheek|blush|screen|alpha/i.test(m.name || '')));
     o.castShadow = !hasAlpha;
     if (hasAlpha) return;
     toProcess.push(o);
