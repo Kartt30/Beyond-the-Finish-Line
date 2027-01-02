@@ -1,6 +1,6 @@
 /* ==========================================================================
-   UMADLE FREE STAGE & JUKEBOX ENGINE V10 (jukebox-stage.css)
-   100% Authentic Umadle Free Mode Aesthetic + Single Unified Three.js Canvas
+   UMADLE FREE STAGE & JUKEBOX ENGINE V18 (jukebox-stage.css)
+   Authentic Umadle Sticker Aesthetic • 120 FPS 3D Stage • Scenic Backdrops
    ========================================================================== */
 
 body.on-jukebox-page #musicWidget,
@@ -9,9 +9,9 @@ body.on-jukebox-page .music-widget {
 }
 
 .jb-shell-wrap {
-  max-width: 1260px;
+  max-width: 1280px;
   margin: 0 auto;
-  padding: 12px 14px 36px;
+  padding: 10px 14px 30px;
 }
 
 .jb-header-row {
@@ -20,7 +20,7 @@ body.on-jukebox-page .music-widget {
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
 }
 
 .jb-std-badge {
@@ -103,10 +103,16 @@ body.on-jukebox-page .music-widget {
   background: #0047bb !important;
 }
 .umadle-viewport.bg-plaza {
-  background: linear-gradient(180deg, #93c5fd 0%, #fde68a 42%, #d97706 47%, #9a6b4c 52%, #7c5238 100%);
+  background: linear-gradient(180deg, #7dd3fc 0%, #dbeafe 34%, #fef3c7 52%, #b07d56 58%, #85583c 100%);
+}
+.umadle-viewport.bg-sakura {
+  background: linear-gradient(180deg, #bae6fd 0%, #fce7f3 46%, #fbcfe8 64%, #f5d0e6 100%);
+}
+.umadle-viewport.bg-shibuya {
+  background: linear-gradient(180deg, #0b1026 0%, #1e1b4b 44%, #4c1d95 72%, #180c2e 100%);
 }
 .umadle-viewport.bg-sunset {
-  background: linear-gradient(180deg, #4c1d95 0%, #be185d 34%, #fb923c 62%, #fcd34d 78%, #1e1b4b 100%);
+  background: linear-gradient(180deg, #3b1c7a 0%, #be185d 34%, #fb923c 62%, #fde68a 78%, #1e1b4b 100%);
 }
 .umadle-viewport.bg-custom {
   background-size: cover !important;
@@ -250,15 +256,52 @@ body.on-jukebox-page .music-widget {
 }
 
 .umadle-orbit-hint {
-  background: rgba(28, 24, 38, 0.72);
-  backdrop-filter: blur(6px);
-  color: #fff;
+  background: rgba(255, 253, 248, 0.88);
+  border: 1.5px solid rgba(30, 26, 40, 0.14);
+  backdrop-filter: blur(8px);
+  color: #2b2338;
   font-size: 10.5px;
   font-weight: 800;
-  padding: 4px 10px;
+  padding: 4px 11px;
   border-radius: 999px;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.02em;
+  box-shadow: 0 3px 10px rgba(24, 16, 38, 0.09);
   pointer-events: none;
+}
+.umadle-viewport.dark-ui .umadle-orbit-hint {
+  background: rgba(24, 20, 38, 0.82);
+  border-color: rgba(255, 255, 255, 0.16);
+  color: #f5f3ff;
+}
+
+/* Dedicated Top-Center Stage Toast (NEVER overlaps Bottom 7-Tab Dock!) */
+.umadle-stage-toast {
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-10px);
+  z-index: 38;
+  background: rgba(28, 22, 40, 0.90);
+  backdrop-filter: blur(8px);
+  color: #fff;
+  font-family: var(--font-display, 'Raleway', sans-serif);
+  font-weight: 800;
+  font-size: 12px;
+  padding: 7px 15px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 8px 22px rgba(15, 8, 28, 0.28);
+  opacity: 0;
+  pointer-events: none;
+  white-space: nowrap;
+  max-width: calc(100% - 260px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: opacity 0.2s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.umadle-stage-toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
 }
 
 .umadle-rec-pill {
@@ -390,44 +433,79 @@ body.on-jukebox-page .music-widget {
   transform: scale(1.08);
 }
 
-/* Quick Dance Floating Pill (Bottom-Right above dock) */
-.umadle-quick-dance {
+/* Quick Backdrop + Quick Dance Pill Cluster (Bottom-Right above dock) */
+.umadle-quick-bar {
   position: absolute;
-  right: 16px;
-  bottom: 92px;
+  right: 14px;
+  bottom: 90px;
   z-index: 22;
   display: flex;
   align-items: center;
-  gap: 6px;
-  background: rgba(255, 253, 248, 0.94);
-  border: 1.5px solid rgba(30, 26, 40, 0.14);
-  border-radius: 999px;
-  padding: 5px 8px 5px 12px;
-  box-shadow: 0 6px 18px rgba(24, 16, 38, 0.14);
+  gap: 7px;
   transition: bottom 0.25s ease;
 }
-.umadle-viewport.dark-ui .umadle-quick-dance {
-  background: rgba(24, 21, 38, 0.92);
-  border-color: rgba(255, 255, 255, 0.18);
-  color: #fff;
-}
-.umadle-viewport.dock-hidden .umadle-quick-dance {
+.umadle-viewport.dock-hidden .umadle-quick-bar {
   bottom: 18px;
 }
-.umadle-quick-dance select {
+.umadle-quick-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(250, 248, 242, 0.94);
+  border: 1.5px solid rgba(30, 26, 40, 0.15);
+  border-radius: 999px;
+  padding: 5px 10px;
+  box-shadow: 0 5px 16px rgba(24, 16, 38, 0.12);
+  backdrop-filter: blur(6px);
+  color: #241d30;
+}
+.umadle-viewport.dark-ui .umadle-quick-pill {
+  background: rgba(26, 22, 42, 0.90);
+  border-color: rgba(255, 255, 255, 0.18);
+  color: #f5f3ff;
+}
+.umadle-quick-pill select {
   border: none;
   background: transparent;
   font-family: var(--font-display, 'Raleway', sans-serif);
   font-weight: 800;
-  font-size: 12px;
+  font-size: 11.5px;
   color: inherit;
   outline: none;
   cursor: pointer;
-  max-width: 170px;
+  max-width: 148px;
+  height: 22px;
+  line-height: 22px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
-.umadle-viewport.dark-ui .umadle-quick-dance select option {
+.umadle-viewport.dark-ui .umadle-quick-pill select option {
   background: #1c1826;
   color: #fff;
+}
+.umadle-quick-icon-btn {
+  border: none;
+  background: rgba(236, 72, 153, 0.14);
+  color: #be185d;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  font-size: 11px;
+  font-weight: 900;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.14s, background 0.14s;
+}
+.umadle-quick-icon-btn:hover {
+  background: #ec4899;
+  color: #fff;
+  transform: scale(1.08);
+}
+.umadle-viewport.dark-ui .umadle-quick-icon-btn {
+  background: rgba(236, 72, 153, 0.28);
+  color: #fbcfe8;
 }
 
 /* ── BOTTOM 7-TAB UMADLE STICKER BAR ── */
@@ -439,11 +517,11 @@ body.on-jukebox-page .music-widget {
   z-index: 30;
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
-  background: #f6f4ec;
+  background: #faf8f2;
   border: 1.5px solid rgba(30, 26, 40, 0.16);
   border-radius: 14px;
   overflow: hidden;
-  box-shadow: 0 10px 28px rgba(24, 16, 38, 0.18);
+  box-shadow: 0 10px 26px rgba(24, 16, 38, 0.15);
   transition: transform 0.25s ease, opacity 0.25s ease;
 }
 .umadle-viewport.dark-ui .umadle-bottom-dock {
@@ -495,15 +573,20 @@ body.on-jukebox-page .music-widget {
 }
 
 .umadle-dock-icon {
-  width: 30px;
-  height: 30px;
+  width: 31px;
+  height: 31px;
   border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.92);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   font-size: 15px;
   color: #fff;
-  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.18);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.16);
+  transition: transform 0.15s ease;
+}
+.umadle-dock-tab:hover .umadle-dock-icon {
+  transform: translateY(-2px) scale(1.06);
 }
 .umadle-dock-icon.c-umas   { background: #e11d48; }
 .umadle-dock-icon.c-props  { background: #16a34a; }
@@ -535,7 +618,7 @@ body.on-jukebox-page .music-widget {
 .umadle-viewport.clean-ui .umadle-top-left,
 .umadle-viewport.clean-ui .umadle-top-right,
 .umadle-viewport.clean-ui .umadle-washi-player,
-.umadle-viewport.clean-ui .umadle-quick-dance,
+.umadle-viewport.clean-ui .umadle-quick-bar,
 .umadle-viewport.clean-ui .umadle-bottom-dock,
 .umadle-viewport.clean-ui .umadle-drawer-sheet {
   display: none !important;
@@ -1208,7 +1291,7 @@ body.on-jukebox-page .music-widget {
   .umadle-orbit-hint {
     display: none;
   }
-  .umadle-quick-dance {
+  .umadle-quick-bar {
     display: none;
   }
   .umadle-dock-tab {

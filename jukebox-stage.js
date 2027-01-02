@@ -1,12 +1,11 @@
 /* ==========================================================================
-   UMADLE FREE STAGE & 3D JUKEBOX ENGINE V16 (jukebox-stage.js)
-   - Single Unified Three.js WebGL Stage (All Umas + 3D Blender Pink Jukebox
-     + Volumetric Spotlights + Floor Pulse Ring + Real Shadows + Anime Outlines)
-   - STRICT 360° ORBIT-ONLY CAMERA (ZERO ZOOM: wheel/pinch/zoom locked OFF!)
-   - Strictly V7.2–V7.5 Standard 3D Uma Models (14 Umas / 49 Outfits, POLOS)
-   - 19 Real Human Optical/Mixamo Mocap Dances (30 FPS Anti-Clip Retargeted in Blender 5.3)
-   - Natural Non-Exaggerated Head-Driven Hair, 5-Segment Travelling-Wave Tail,
-     Gravity-Drape Sleeves & TRUE 6-Capsule Anti-Clipping Body Colliders
+   UMADLE FREE STAGE & 3D JUKEBOX ENGINE V18 (jukebox-stage.js)
+   - True 120 FPS C2 Cubic Catmull-Rom Hip + Shoemaker SQUAD S^3 Quaternion Engine
+   - Fixed 240 Hz Sub-Stepped Hair, 5-Seg Horse Tail & 6-Capsule Anti-Clip Colliders
+   - 8+ Real 3D Scenic Stage Worlds (Street Plaza, Sakura Garden, Racecourse,
+     Sunset Live, Shibuya Neon, Winning Live, Winter Snow, Pastel Dream)
+   - Authentic Umadle Mint-Eared Pink 3D Jukebox (Blender 5.3) & Sticker UI
+   - STRICT 360° ORBIT-ONLY CAMERA (ZERO ZOOM) with Smooth 120 FPS Glides
    ========================================================================== */
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
@@ -38,26 +37,26 @@ const CANON_ORDER = [
 
 const DANCE_CATALOG = [
   { id: 'standby',        name: 'Standing Idle',       category: 'Emote',       emoji: '🧍', bpm: 0,   mocap: false, url: null },
-  // 19 REAL HUMAN OPTICAL & MIXAMO MOCAP DANCES (30 FPS Anti-Clip Geodesic Silk Retargeted in Blender 5.3!)
-  { id: 'APT',            name: 'APT.',                category: 'Pop / Viral', emoji: '🔥', bpm: 149, mocap: true,  url: 'assets/dances/mocap_apt.json?v=3' },
-  { id: 'GangnamStyle',   name: 'Gangnam Style',       category: 'Fortnite',    emoji: '🐴', bpm: 132, mocap: true,  url: 'assets/dances/mocap_gangnam.json?v=3' },
-  { id: 'ByeByeBye',      name: 'Bye Bye Bye',         category: 'Fortnite',    emoji: '💥', bpm: 172, mocap: true,  url: 'assets/dances/mocap_byebyebye.json?v=3' },
-  { id: 'SmoothGroove',   name: 'Smooth R&B Groove',   category: 'Street',      emoji: '😎', bpm: 102, mocap: true,  url: 'assets/dances/mocap_smooth_groove.json?v=3' },
-  { id: 'SalsaDance',     name: 'Salsa Dancing',       category: 'Mixamo',      emoji: '💃', bpm: 126, mocap: true,  url: 'assets/dances/mocap_salsa.json?v=3' },
-  { id: 'Attention',      name: 'Attention',           category: 'K-Pop',       emoji: '✨', bpm: 105, mocap: true,  url: 'assets/dances/mocap_attention.json?v=3' },
-  { id: 'Smoke',          name: 'Smoke (Hip-Hop)',     category: 'Street',      emoji: '🔥', bpm: 112, mocap: true,  url: 'assets/dances/mocap_smoke.json?v=3' },
-  { id: 'LoveShot',       name: 'Love Shot',           category: 'K-Pop',       emoji: '💘', bpm: 114, mocap: true,  url: 'assets/dances/mocap_loveshot.json?v=3' },
-  { id: 'Maniac',         name: 'MANIAC',              category: 'K-Pop',       emoji: '⚡', bpm: 120, mocap: true,  url: 'assets/dances/mocap_maniac.json?v=3' },
-  { id: 'Hot',            name: 'HOT',                 category: 'K-Pop',       emoji: '☀️', bpm: 112, mocap: true,  url: 'assets/dances/mocap_hot.json?v=3' },
-  { id: 'Gento',          name: 'GENTO',               category: 'Pop / Viral', emoji: '💎', bpm: 115, mocap: true,  url: 'assets/dances/mocap_gento.json?v=3' },
-  { id: 'Daddy',          name: 'DADDY',               category: 'Pop / Viral', emoji: '🕺', bpm: 132, mocap: true,  url: 'assets/dances/mocap_daddy.json?v=3' },
-  { id: 'FantasticBaby',  name: 'Fantastic Baby',      category: 'K-Pop',       emoji: '🌟', bpm: 130, mocap: true,  url: 'assets/dances/mocap_fantastic.json?v=3' },
-  { id: 'BangBangBang',   name: 'Bang Bang Bang',      category: 'K-Pop',       emoji: '🚀', bpm: 136, mocap: true,  url: 'assets/dances/mocap_bangbangbang.json?v=3' },
-  { id: 'Nobody',         name: 'Nobody',              category: 'K-Pop',       emoji: '🎤', bpm: 130, mocap: true,  url: 'assets/dances/mocap_nobody.json?v=3' },
-  { id: 'TheEve',         name: 'The Eve',             category: 'K-Pop',       emoji: '🌙', bpm: 108, mocap: true,  url: 'assets/dances/mocap_theeve.json?v=3' },
-  { id: 'WiggleDance',    name: 'Wiggle Groove',       category: 'Misc',        emoji: '🎵', bpm: 122, mocap: true,  url: 'assets/dances/mocap_wiggle.json?v=3' },
-  { id: 'ModernDance',    name: 'Modern Stage',        category: 'Original',    emoji: '🎭', bpm: 118, mocap: true,  url: 'assets/dances/mocap_modern.json?v=3' },
-  { id: 'DwgGroove',      name: 'Street Freestyle',    category: 'Street',      emoji: '🎧', bpm: 124, mocap: true,  url: 'assets/dances/mocap_dwg.json?v=3' },
+  // 19 REAL HUMAN OPTICAL & MIXAMO MOCAP DANCES (45 FPS Gaussian Silk + C2 SQUAD 120 FPS!)
+  { id: 'APT',            name: 'APT.',                category: 'Pop / Viral', emoji: '🔥', bpm: 149, mocap: true,  url: 'assets/dances/mocap_apt.json?v=4' },
+  { id: 'GangnamStyle',   name: 'Gangnam Style',       category: 'Fortnite',    emoji: '🐴', bpm: 132, mocap: true,  url: 'assets/dances/mocap_gangnam.json?v=4' },
+  { id: 'ByeByeBye',      name: 'Bye Bye Bye',         category: 'Fortnite',    emoji: '💥', bpm: 172, mocap: true,  url: 'assets/dances/mocap_byebyebye.json?v=4' },
+  { id: 'SmoothGroove',   name: 'Smooth R&B Groove',   category: 'Street',      emoji: '😎', bpm: 102, mocap: true,  url: 'assets/dances/mocap_smooth_groove.json?v=4' },
+  { id: 'SalsaDance',     name: 'Salsa Dancing',       category: 'Mixamo',      emoji: '💃', bpm: 126, mocap: true,  url: 'assets/dances/mocap_salsa.json?v=4' },
+  { id: 'Attention',      name: 'Attention',           category: 'K-Pop',       emoji: '✨', bpm: 105, mocap: true,  url: 'assets/dances/mocap_attention.json?v=4' },
+  { id: 'Smoke',          name: 'Smoke (Hip-Hop)',     category: 'Street',      emoji: '🔥', bpm: 112, mocap: true,  url: 'assets/dances/mocap_smoke.json?v=4' },
+  { id: 'LoveShot',       name: 'Love Shot',           category: 'K-Pop',       emoji: '💘', bpm: 114, mocap: true,  url: 'assets/dances/mocap_loveshot.json?v=4' },
+  { id: 'Maniac',         name: 'MANIAC',              category: 'K-Pop',       emoji: '⚡', bpm: 120, mocap: true,  url: 'assets/dances/mocap_maniac.json?v=4' },
+  { id: 'Hot',            name: 'HOT',                 category: 'K-Pop',       emoji: '☀️', bpm: 112, mocap: true,  url: 'assets/dances/mocap_hot.json?v=4' },
+  { id: 'Gento',          name: 'GENTO',               category: 'Pop / Viral', emoji: '💎', bpm: 115, mocap: true,  url: 'assets/dances/mocap_gento.json?v=4' },
+  { id: 'Daddy',          name: 'DADDY',               category: 'Pop / Viral', emoji: '🕺', bpm: 132, mocap: true,  url: 'assets/dances/mocap_daddy.json?v=4' },
+  { id: 'FantasticBaby',  name: 'Fantastic Baby',      category: 'K-Pop',       emoji: '🌟', bpm: 130, mocap: true,  url: 'assets/dances/mocap_fantastic.json?v=4' },
+  { id: 'BangBangBang',   name: 'Bang Bang Bang',      category: 'K-Pop',       emoji: '🚀', bpm: 136, mocap: true,  url: 'assets/dances/mocap_bangbangbang.json?v=4' },
+  { id: 'Nobody',         name: 'Nobody',              category: 'K-Pop',       emoji: '🎤', bpm: 130, mocap: true,  url: 'assets/dances/mocap_nobody.json?v=4' },
+  { id: 'TheEve',         name: 'The Eve',             category: 'K-Pop',       emoji: '🌙', bpm: 108, mocap: true,  url: 'assets/dances/mocap_theeve.json?v=4' },
+  { id: 'WiggleDance',    name: 'Wiggle Groove',       category: 'Misc',        emoji: '🎵', bpm: 122, mocap: true,  url: 'assets/dances/mocap_wiggle.json?v=4' },
+  { id: 'ModernDance',    name: 'Modern Stage',        category: 'Original',    emoji: '🎭', bpm: 118, mocap: true,  url: 'assets/dances/mocap_modern.json?v=4' },
+  { id: 'DwgGroove',      name: 'Street Freestyle',    category: 'Street',      emoji: '🎧', bpm: 124, mocap: true,  url: 'assets/dances/mocap_dwg.json?v=4' },
   // Classic Stylized Umadle Favorites
   { id: 'Caramelldansen', name: 'Caramelldansen',      category: 'Misc',        emoji: '🐰', bpm: 148, mocap: false, url: 'assets/dances/caramelldansen_universal.json?v=2' },
   { id: 'Manderville',    name: 'Manderville Dance',   category: 'FFXIV',       emoji: '👑', bpm: 120, mocap: false, url: 'assets/dances/manderville_universal.json?v=2' },
@@ -69,27 +68,29 @@ const DANCE_CATALOG = [
 ];
 
 const BACKDROPS = [
-  { id: 'adaptive', name: 'Adaptive',      css: 'radial-gradient(circle,#fff,#ffdce9)' },
-  { id: 'default',  name: 'Soft Pink',     css: 'linear-gradient(180deg,#fff8fb,#ffeaf2)' },
-  { id: 'plaza',    name: 'Street Plaza',  css: 'linear-gradient(180deg,#93c5fd 42%,#9a6b4c 52%)' },
-  { id: 'sunset',   name: 'Sunset Live',   css: 'linear-gradient(180deg,#4c1d95,#fb923c)' },
-  { id: 'studio',   name: 'Studio Paper',  css: 'radial-gradient(circle,#fffef8,#e6dcc8)' },
-  { id: 'raceday',  name: 'Race Day',      css: 'linear-gradient(180deg,#7dd3fc 50%,#22c55e 50%)' },
+  { id: 'adaptive', name: 'Pastel Dream',  css: 'radial-gradient(circle,#fff,#ffdce9)' },
+  { id: 'plaza',    name: 'Street Plaza',  css: 'linear-gradient(180deg,#7dd3fc 42%,#9a6b4c 52%)' },
+  { id: 'sakura',   name: 'Sakura Garden', css: 'linear-gradient(180deg,#bae6fd,#fbcfe8)' },
+  { id: 'raceday',  name: 'Race Day Turf', css: 'linear-gradient(180deg,#7dd3fc 50%,#22c55e 50%)' },
+  { id: 'sunset',   name: 'Sunset Live',   css: 'linear-gradient(180deg,#3b1c7a,#fb923c)' },
+  { id: 'shibuya',  name: 'Shibuya Night', css: 'linear-gradient(180deg,#0b1026,#4c1d95)' },
+  { id: 'live',     name: 'Winning Live',  css: 'linear-gradient(180deg,#1d1145,#ec4899)' },
   { id: 'disco',    name: 'Dark Disco',    css: 'radial-gradient(circle,#2b124c,#090414)' },
-  { id: 'live',     name: 'Live Concert',  css: 'linear-gradient(180deg,#1d1145,#ec4899)' },
-  { id: 'winter',   name: 'Winter Night',  css: 'linear-gradient(180deg,#0f2544,#93c5fd)' },
+  { id: 'winter',   name: 'Winter Square', css: 'linear-gradient(180deg,#0f2544,#93c5fd)' },
   { id: 'karaoke',  name: 'Karaoke Neon',  css: 'radial-gradient(circle,#3b0764,#0f172a)' },
+  { id: 'default',  name: 'Soft Pink',     css: 'linear-gradient(180deg,#fff8fb,#ffeaf2)' },
+  { id: 'studio',   name: 'Studio Paper',  css: 'radial-gradient(circle,#fffef8,#e6dcc8)' },
   { id: 'green',    name: 'Green Screen',  css: '#00b140' },
   { id: 'blue',     name: 'Blue Screen',   css: '#0047bb' }
 ];
 
 const STAGE_PRESETS = [
-  { id: 'aptClassic',    label: '🔥 APT. Real Mocap (Tachyon × Cheval)',   umas: ['tachyonRace', 'chevalRace'], dance: 'APT',          bg: 'adaptive', dark: false, disco: false, lasers: false, led: false },
-  { id: 'gangnamParty',  label: '🐴 Gangnam Style Mocap',                  umas: ['tachyonRace', 'chevalRace'], dance: 'GangnamStyle', bg: 'plaza',    dark: false, disco: false, lasers: false, led: false },
-  { id: 'smoothStreet',  label: '😎 Smooth R&B Street Chill',              umas: ['chevalCasual', 'tachyonRace'],dance: 'SmoothGroove',bg: 'plaza',    dark: false, disco: false, lasers: false, led: false },
-  { id: 'smokeClub',     label: '⚡ Smoke Hip-Hop Club',                   umas: ['tachyonRace', 'chevalRace'], dance: 'Smoke',        bg: 'disco',    dark: true,  disco: true,  lasers: true,  led: true  },
-  { id: 'byeByeLive',    label: '💥 Bye Bye Bye Concert',                  umas: ['chevalRace', 'satonoRace'],  dance: 'ByeByeBye',    bg: 'live',     dark: true,  disco: true,  lasers: true,  led: true  },
-  { id: 'trioSalsa',     label: '🌟 Trio Salsa Winning Live',              umas: ['tachyonRace', 'chevalRace', 'teioRace'], dance: 'SalsaDance', bg: 'sunset', dark: true, disco: true, lasers: true, led: false }
+  { id: 'aptClassic',    label: '🔥 APT. Pastel Stage (Tachyon × Cheval)',   umas: ['tachyonRace', 'chevalRace'], dance: 'APT',          bg: 'adaptive', dark: false, disco: false, lasers: false, led: false },
+  { id: 'sakuraSalsa',   label: '🌸 Sakura Garden Salsa',                    umas: ['chevalRace', 'satonoRace'],  dance: 'SalsaDance',   bg: 'sakura',   dark: false, disco: false, lasers: false, led: false },
+  { id: 'gangnamStreet', label: '🏘️ Gangnam Street Plaza',                   umas: ['tachyonRace', 'chevalRace'], dance: 'GangnamStyle', bg: 'plaza',    dark: false, disco: false, lasers: false, led: false },
+  { id: 'shibuyaSmoke',  label: '🌃 Shibuya Neon Hip-Hop',                   umas: ['tachyonRace', 'cafeRace'],   dance: 'Smoke',        bg: 'shibuya',  dark: true,  disco: false, lasers: true,  led: true  },
+  { id: 'racedayJoy',    label: '🏟️ Tracen Racecourse Winning Live',         umas: ['chevalRace', 'teioRace'],    dance: 'ByeByeBye',    bg: 'raceday',  dark: false, disco: false, lasers: false, led: false },
+  { id: 'sunsetTrio',    label: '🌅 Sunset Live Trio',                       umas: ['tachyonRace', 'chevalRace', 'teioRace'], dance: 'Attention', bg: 'sunset', dark: true, disco: true, lasers: true, led: false }
 ];
 
 const DEFAULT_TRACKS = [
@@ -118,7 +119,18 @@ const CAM_DIST_DEFAULT = 3.75;
 const CAM_TARGET_Y = 0.82;
 
 const qs = (id) => document.getElementById(id);
-const toast = (msg) => { if (typeof window.showToast === 'function') window.showToast(msg); };
+let stageToastTimer = null;
+const toast = (msg) => {
+  const el = qs('jbStageToast');
+  if (el) {
+    el.textContent = msg;
+    el.classList.add('show');
+    if (stageToastTimer) clearTimeout(stageToastTimer);
+    stageToastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+    return;
+  }
+  if (typeof window.showToast === 'function') window.showToast(msg);
+};
 const parseStdVersion = (url) => {
   const m = String(url || '').match(STD_VERSION_RE);
   return m ? ('V' + m[1][0] + '.' + m[1].slice(1)) : null;
@@ -155,6 +167,8 @@ let jukeboxGlowSprite = null;
 let shadowFloorMesh = null;
 let themedFloorMesh = null;
 let themedFloorTexCache = {};
+let scenery3DGroup = null;
+let sceneryAnimItems = [];
 let animeOutlineMeshes = [];
 let jukeboxScreenCanvas = null;
 let jukeboxScreenCtx = null;
@@ -194,8 +208,10 @@ let ytPendingVideoId = null;
 // Loop & Recorder
 let rafId = null;
 let lastTs = 0;
+let emaDt = 1 / 60;
 let stageTime = 0;
 let currentBeatEnergy = 0;
+const camGlide = { active: false, targetAz: 0, targetY: 1.15 };
 let mediaRecorder = null;
 let recordedChunks = [];
 let isRecording = false;
@@ -389,10 +405,10 @@ function initThreeStage() {
 
   const w = Math.max(320, vp.clientWidth);
   const h = Math.max(320, vp.clientHeight);
-  camera = new THREE.PerspectiveCamera(34, w / h, 0.1, 60);
+  camera = new THREE.PerspectiveCamera(34, w / h, 0.1, 85);
   camera.position.set(0, 1.15, CAM_DIST_DEFAULT);
 
-  // STRICT 360° ORBIT-ONLY CONTROLS — ZERO ZOOM ALLOWED!
+  // STRICT 360° ORBIT-ONLY CONTROLS — ZERO ZOOM ALLOWED + SILKY 120 FPS DAMPING!
   controls = new OrbitControls(camera, canvas);
   controls.target.set(0, CAM_TARGET_Y, 0);
   controls.enableRotate = true;
@@ -403,8 +419,9 @@ function initThreeStage() {
   controls.minPolarAngle = 0.28;
   controls.maxPolarAngle = Math.PI * 0.485;
   controls.enableDamping = true;
-  controls.dampingFactor = 0.08;
-  controls.rotateSpeed = 0.78;
+  controls.dampingFactor = 0.055;
+  controls.rotateSpeed = 0.72;
+  controls.addEventListener('start', () => { camGlide.active = false; });
   controls.update();
 
   // Explicit guard so mouse wheel & pinch NEVER zoom the camera!
@@ -521,6 +538,38 @@ function buildProceduralStageFloorTexture(mode) {
     for (let r = 48; r < 240; r += 48) {
       ctx.beginPath(); ctx.arc(256, 256, r, 0, Math.PI * 2); ctx.stroke();
     }
+  } else if (mode === 'sakura') {
+    // Pale spring shrine stone-tile garden floor with soft sakura petals!
+    ctx.fillStyle = '#f3e7ea';
+    ctx.fillRect(0, 0, 512, 512);
+    const stones = ['#f8edf0', '#efe0e5', '#f5e4ea', '#ead6dc'];
+    for (let r = 0; r < 16; r++) {
+      for (let c = 0; c < 16; c++) {
+        ctx.fillStyle = stones[(r * 5 + c * 7) % stones.length];
+        ctx.fillRect(c * 32 + 2, r * 32 + 2, 28, 28);
+      }
+    }
+    ctx.fillStyle = 'rgba(244, 114, 182, 0.45)';
+    for (let k = 0; k < 44; k++) {
+      const px = ((k * 97) % 440) + 36, py = ((k * 131) % 440) + 36;
+      ctx.beginPath(); ctx.ellipse(px, py, 6, 3.2, (k * 0.7), 0, Math.PI * 2); ctx.fill();
+    }
+  } else if (mode === 'shibuya') {
+    // Sleek rain-kissed Tokyo night plaza asphalt with subtle cyan/pink neon sheen!
+    const g = ctx.createRadialGradient(256, 256, 18, 256, 256, 252);
+    g.addColorStop(0, '#2a1848');
+    g.addColorStop(0.55, '#15122e');
+    g.addColorStop(1, '#09091a');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, 512, 512);
+    ctx.strokeStyle = 'rgba(56, 189, 248, 0.24)';
+    ctx.lineWidth = 2;
+    for (let i = 0; i < 512; i += 48) {
+      ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i, 512); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(0, i); ctx.lineTo(512, i); ctx.stroke();
+    }
+    ctx.strokeStyle = 'rgba(236, 72, 153, 0.35)';
+    ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.arc(256, 256, 155, 0, Math.PI * 2); ctx.stroke();
   } else if (mode === 'disco' || mode === 'live' || mode === 'karaoke' || mode === 'winter') {
     const g = ctx.createRadialGradient(256, 256, 16, 256, 256, 250);
     g.addColorStop(0, mode === 'winter' ? 'rgba(191,219,254,0.42)' : 'rgba(139,92,246,0.34)');
@@ -557,15 +606,345 @@ function updateThemed3DFloor() {
   if (!themedFloorMesh) return;
   if (state.backdrop === 'green' || state.backdrop === 'blue' || state.backdrop === 'custom') {
     themedFloorMesh.visible = false;
-    return;
+  } else {
+    themedFloorMesh.visible = true;
+    themedFloorMesh.material.map = buildProceduralStageFloorTexture(state.backdrop);
+    themedFloorMesh.material.needsUpdate = true;
   }
-  themedFloorMesh.visible = true;
-  themedFloorMesh.material.map = buildProceduralStageFloorTexture(state.backdrop);
-  themedFloorMesh.material.needsUpdate = true;
+  rebuild3DScenery(state.backdrop);
+}
+
+// =========================================================================
+// 8 RICH 3D SCENIC STAGE BACKDROPS (Positioned at r=5.0..9.5m — 100% outside
+// the r=3.75m 360° orbit camera so orbiting NEVER clips walls or trees!)
+// =========================================================================
+function rebuild3DScenery(bgId) {
+  if (!scenery3DGroup) return;
+  while (scenery3DGroup.children.length) {
+    const ch = scenery3DGroup.children[0];
+    scenery3DGroup.remove(ch);
+  }
+  sceneryAnimItems = [];
+
+  if (bgId === 'green' || bgId === 'blue' || bgId === 'custom' || bgId === 'studio') return;
+
+  const mkStd = (col, rough = 0.65, metal = 0.05, emit = null, eInt = 0) => {
+    const m = new THREE.MeshStandardMaterial({ color: col, roughness: rough, metalness: metal });
+    if (emit !== null) { m.emissive = new THREE.Color(emit); m.emissiveIntensity = eInt; }
+    return m;
+  };
+  const mkBasic = (col, op = 1.0, additive = false) => new THREE.MeshBasicMaterial({
+    color: col, transparent: op < 1 || additive, opacity: op,
+    blending: additive ? THREE.AdditiveBlending : THREE.NormalBlending,
+    depthWrite: !additive && op >= 1, side: THREE.DoubleSide
+  });
+
+  if (bgId === 'adaptive' || bgId === 'default') {
+    // 🌸 Pastel Dream Studio: Luminous floating pastel ring + gentle 3D star ornaments around the horizon!
+    const archMat = mkBasic(0xf9a8d4, 0.36);
+    const haloRing = new THREE.Mesh(new THREE.TorusGeometry(5.6, 0.035, 10, 80).rotateX(Math.PI / 2), archMat);
+    haloRing.position.y = 0.04;
+    scenery3DGroup.add(haloRing);
+
+    const starCols = [0xff85c0, 0xfde047, 0x7dd3fc, 0xc4b5fd, 0x86efac];
+    const starGeo = new THREE.OctahedronGeometry(0.16, 0);
+    for (let i = 0; i < 18; i++) {
+      const a = (i / 18) * Math.PI * 2;
+      const rad = 5.4 + (i % 3) * 0.9;
+      const m = new THREE.Mesh(starGeo, mkBasic(starCols[i % starCols.length], 0.72));
+      const baseY = 0.8 + (i % 4) * 0.65;
+      m.position.set(Math.cos(a) * rad, baseY, Math.sin(a) * rad);
+      scenery3DGroup.add(m);
+      sceneryAnimItems.push({ kind: 'floatSpin', mesh: m, baseY, ph: i * 0.7 });
+    }
+    // Delicate translucent stage pastel backdrop arch framing the rear
+    const backArch = new THREE.Mesh(new THREE.TorusGeometry(4.2, 0.06, 12, 64, Math.PI), mkBasic(0xffb8da, 0.38));
+    backArch.position.set(0, 0, -5.6);
+    scenery3DGroup.add(backArch);
+
+  } else if (bgId === 'plaza') {
+    // 🏘️ Umadle Anime Street Plaza: Luminous pastel cafe townhouses, striped awnings, doors, framed windows & warm streetlamps!
+    const houseCols = [0xfff3d6, 0xffe4f0, 0xe0f2fe, 0xe2f9eb, 0xffedd5, 0xf3e8ff];
+    const roofCols  = [0xe67e45, 0xf43f5e, 0x3b82f6, 0x10b981, 0xf59e0b, 0x8b5cf6];
+    const winMat    = mkBasic(0xfffbeb, 0.96);
+    const frameMat  = mkBasic(0xffffff, 0.95);
+    const doorMat   = mkStd(0x9a5b3c, 0.55, 0.05, 0x7c4529, 0.25);
+    const poleMat   = mkStd(0x27272a, 0.35, 0.65);
+    const lampGlow  = mkBasic(0xfef08a, 0.98);
+    const countH = 12;
+    for (let i = 0; i < countH; i++) {
+      const a = (i / countH) * Math.PI * 2 + 0.14;
+      const rad = 8.2 + (i % 2) * 0.55;
+      const g = new THREE.Group();
+      g.position.set(Math.cos(a) * rad, 0, Math.sin(a) * rad);
+      g.lookAt(0, 0, 0);
+      const bh = 2.75 + (i % 3) * 0.72;
+      const bw = 2.25 + (i % 2) * 0.30;
+      const hc = houseCols[i % houseCols.length];
+      const rc = roofCols[i % roofCols.length];
+      // Warm anime pastel facade (soft self-illumination prevents muddy grey shadow faces!)
+      const wall = new THREE.Mesh(new THREE.BoxGeometry(bw, bh, 1.3), mkStd(hc, 0.75, 0.0, hc, 0.34));
+      wall.position.y = bh * 0.5;
+      g.add(wall);
+      const trim = new THREE.Mesh(new THREE.BoxGeometry(bw + 0.12, 0.14, 1.42), frameMat);
+      trim.position.y = bh;
+      g.add(trim);
+      const roof = new THREE.Mesh(new THREE.ConeGeometry(bw * 0.76, 1.05, 4).rotateY(Math.PI * 0.25), mkStd(rc, 0.62, 0.0, rc, 0.22));
+      roof.position.y = bh + 0.54;
+      g.add(roof);
+      // Cute cafe door & striped awning
+      const door = new THREE.Mesh(new THREE.BoxGeometry(0.56, 1.08, 0.08), doorMat);
+      door.position.set(0, 0.54, 0.66);
+      g.add(door);
+      const awning = new THREE.Mesh(new THREE.BoxGeometry(bw * 0.76, 0.13, 0.48), mkStd(rc, 0.5, 0.0, rc, 0.30));
+      awning.position.set(0, 1.24, 0.78);
+      awning.rotation.x = 0.28;
+      g.add(awning);
+      // Crisp white-framed glowing windows
+      [-0.54, 0.54].forEach((wx) => {
+        const fr = new THREE.Mesh(new THREE.BoxGeometry(0.50, 0.60, 0.07), frameMat);
+        fr.position.set(wx, bh - 0.72, 0.66);
+        g.add(fr);
+        const w = new THREE.Mesh(new THREE.BoxGeometry(0.40, 0.50, 0.09), winMat);
+        w.position.set(wx, bh - 0.72, 0.67);
+        g.add(w);
+      });
+      scenery3DGroup.add(g);
+    }
+    // 6 Vintage Streetlamps + Lush Flower Planters around r=5.4m!
+    for (let i = 0; i < 6; i++) {
+      const a = (i / 6) * Math.PI * 2 + 0.42;
+      const lg = new THREE.Group();
+      lg.position.set(Math.cos(a) * 5.4, 0, Math.sin(a) * 5.4);
+      const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.052, 2.55, 10), poleMat);
+      pole.position.y = 1.275;
+      lg.add(pole);
+      const lantern = new THREE.Mesh(new THREE.SphereGeometry(0.15, 12, 10), lampGlow);
+      lantern.position.y = 2.64;
+      lg.add(lantern);
+      const planter = new THREE.Mesh(new THREE.BoxGeometry(0.52, 0.28, 0.52), mkStd(0xb45309, 0.7, 0.0, 0x92400e, 0.18));
+      planter.position.set(0.36, 0.14, 0);
+      lg.add(planter);
+      const bush = new THREE.Mesh(new THREE.DodecahedronGeometry(0.28, 1), mkStd(0x4ade80, 0.7, 0.0, 0x22c55e, 0.25));
+      bush.position.set(0.36, 0.40, 0);
+      lg.add(bush);
+      scenery3DGroup.add(lg);
+    }
+
+  } else if (bgId === 'sakura') {
+    // 🌸 Makoto Shinkai Pastel Sakura Shrine Garden: Luminous Cherry Blossoms, Vermilion Torii, Glowing Stone Lanterns & 3D Petals!
+    const vermilion = mkStd(0xf43f5e, 0.42, 0.06, 0xe11d48, 0.26);
+    const darkCap   = mkStd(0x1f2937, 0.52);
+    const torii = new THREE.Group();
+    torii.position.set(0, 0, -6.6);
+    [-1.55, 1.55].forEach((tx) => {
+      const p = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.16, 3.6, 12), vermilion);
+      p.position.set(tx, 1.8, 0);
+      torii.add(p);
+    });
+    const topBeam = new THREE.Mesh(new THREE.BoxGeometry(4.3, 0.24, 0.34), vermilion);
+    topBeam.position.y = 3.55;
+    torii.add(topBeam);
+    const capBeam = new THREE.Mesh(new THREE.BoxGeometry(4.5, 0.12, 0.40), darkCap);
+    capBeam.position.y = 3.72;
+    torii.add(capBeam);
+    const subBeam = new THREE.Mesh(new THREE.BoxGeometry(3.6, 0.18, 0.22), vermilion);
+    subBeam.position.y = 2.95;
+    torii.add(subBeam);
+    scenery3DGroup.add(torii);
+
+    // Pair of glowing Japanese Stone Lanterns (Tōrō) flanking the Torii path
+    const stoneM = mkStd(0xe2e8f0, 0.78, 0.0, 0xcbd5e1, 0.22);
+    const lanM   = mkBasic(0xfef08a, 0.96);
+    [-2.6, 2.6].forEach((lx) => {
+      const lg = new THREE.Group();
+      lg.position.set(lx, 0, -5.6);
+      const base = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.22, 0.95, 8), stoneM);
+      base.position.y = 0.475;
+      lg.add(base);
+      const glow = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.26, 0.24), lanM);
+      glow.position.y = 1.08;
+      lg.add(glow);
+      const roof = new THREE.Mesh(new THREE.ConeGeometry(0.36, 0.26, 6), stoneM);
+      roof.position.y = 1.32;
+      lg.add(roof);
+      scenery3DGroup.add(lg);
+    });
+
+    const trunkMat = mkStd(0x6b4437, 0.82, 0.0, 0x4a2c22, 0.16);
+    // Luminous pastel cherry-blossom materials (bright dreamy pink from EVERY angle, zero muddy dark underside!)
+    const bloomMats = [
+      mkStd(0xffc2e2, 0.65, 0.0, 0xffb3d9, 0.48),
+      mkStd(0xffd9ec, 0.62, 0.0, 0xffcce6, 0.52),
+      mkStd(0xf9a8d4, 0.68, 0.0, 0xf472b6, 0.40)
+    ];
+    for (let i = 0; i < 8; i++) {
+      const a = (i / 8) * Math.PI * 2 + 0.36;
+      const rad = 6.2 + (i % 2) * 1.1;
+      const tg = new THREE.Group();
+      tg.position.set(Math.cos(a) * rad, 0, Math.sin(a) * rad);
+      const tr = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.19, 2.3, 8), trunkMat);
+      tr.position.y = 1.15;
+      tg.add(tr);
+      [[0, 2.68, 0, 1.02], [-0.72, 2.40, 0.28, 0.76], [0.74, 2.46, -0.22, 0.80], [0.05, 3.25, -0.1, 0.68]].forEach(([bx, by, bz, br], bi) => {
+        const bl = new THREE.Mesh(new THREE.IcosahedronGeometry(br, 1), bloomMats[(i + bi) % 3]);
+        bl.position.set(bx, by, bz);
+        tg.add(bl);
+      });
+      scenery3DGroup.add(tg);
+    }
+    // 42 gently falling 3D pastel sakura petals!
+    const petalGeo = new THREE.PlaneGeometry(0.085, 0.055);
+    const petalMat = mkBasic(0xffa8d5, 0.90);
+    for (let i = 0; i < 42; i++) {
+      const pm = new THREE.Mesh(petalGeo, petalMat);
+      const ang = Math.random() * Math.PI * 2;
+      const r = 1.6 + Math.random() * 4.8;
+      pm.position.set(Math.cos(ang) * r, 0.3 + Math.random() * 3.5, Math.sin(ang) * r);
+      scenery3DGroup.add(pm);
+      sceneryAnimItems.push({ kind: 'petal', mesh: pm, ang, r, spd: 0.24 + Math.random() * 0.24, ph: Math.random() * 6.28 });
+    }
+
+  } else if (bgId === 'raceday') {
+    // 🏟️ Tracen Racecourse: Curved White Inner Turf Rail Fence, Finish Post, Distant Stands & Clouds!
+    const whiteRail = mkStd(0xf8fafc, 0.42);
+    const railRing1 = new THREE.Mesh(new THREE.TorusGeometry(5.1, 0.045, 8, 72).rotateX(Math.PI / 2), whiteRail);
+    railRing1.position.y = 0.82;
+    scenery3DGroup.add(railRing1);
+    const railRing2 = new THREE.Mesh(new THREE.TorusGeometry(5.1, 0.032, 8, 72).rotateX(Math.PI / 2), whiteRail);
+    railRing2.position.y = 0.44;
+    scenery3DGroup.add(railRing2);
+    for (let i = 0; i < 24; i++) {
+      const a = (i / 24) * Math.PI * 2;
+      const post = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.92, 8), whiteRail);
+      post.position.set(Math.cos(a) * 5.1, 0.46, Math.sin(a) * 5.1);
+      scenery3DGroup.add(post);
+    }
+    // Iconic Tracen Finish Line Goal Post on rear-right!
+    const goal = new THREE.Group();
+    goal.position.set(2.4, 0, -4.6);
+    const gPole = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.07, 2.8, 10), whiteRail);
+    gPole.position.y = 1.4;
+    goal.add(gPole);
+    const gDisc = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.36, 0.08, 24).rotateX(Math.PI / 2), mkStd(0x16a34a, 0.4));
+    gDisc.position.y = 2.6;
+    goal.add(gDisc);
+    const gRim = new THREE.Mesh(new THREE.TorusGeometry(0.36, 0.04, 8, 24), mkStd(0xfacc15, 0.3, 0.6));
+    gRim.position.y = 2.6;
+    goal.add(gRim);
+    scenery3DGroup.add(goal);
+    // Fluffy white anime sky clouds drifting slowly!
+    const cloudMat = mkBasic(0xffffff, 0.86);
+    for (let i = 0; i < 7; i++) {
+      const a = (i / 7) * Math.PI * 2;
+      const cg = new THREE.Group();
+      cg.position.set(Math.cos(a) * 9.0, 4.2 + (i % 3) * 0.7, Math.sin(a) * 9.0);
+      [[0, 0, 0, 0.8], [-0.7, -0.1, 0, 0.55], [0.75, -0.08, 0, 0.6]].forEach(([x, y, z, r]) => {
+        const puff = new THREE.Mesh(new THREE.SphereGeometry(r, 12, 10), cloudMat);
+        puff.position.set(x, y, z);
+        cg.add(puff);
+      });
+      scenery3DGroup.add(cg);
+      sceneryAnimItems.push({ kind: 'orbitSlow', mesh: cg, ang: a, rad: 9.0, spd: 0.025 });
+    }
+
+  } else if (bgId === 'shibuya') {
+    // 🌃 Tokyo Shibuya Neon Night: 14 Glowing Cyberpunk/Tokyo Skyline Towers around the perimeter!
+    const bldgMat = mkStd(0x111328, 0.45, 0.35);
+    const neonCols = [0xec4899, 0x38bdf8, 0xfacc15, 0xa855f7, 0x4ade80];
+    for (let i = 0; i < 14; i++) {
+      const a = (i / 14) * Math.PI * 2;
+      const rad = 7.2 + (i % 3) * 0.85;
+      const bh = 3.2 + (i % 4) * 1.45;
+      const bw = 1.5 + (i % 2) * 0.55;
+      const g = new THREE.Group();
+      g.position.set(Math.cos(a) * rad, 0, Math.sin(a) * rad);
+      g.lookAt(0, 0, 0);
+      const tower = new THREE.Mesh(new THREE.BoxGeometry(bw, bh, 1.4), bldgMat);
+      tower.position.y = bh * 0.5;
+      g.add(tower);
+      const nMat = mkBasic(neonCols[i % neonCols.length], 0.92);
+      // Glowing horizontal neon signage bands
+      const sign = new THREE.Mesh(new THREE.BoxGeometry(bw * 0.86, 0.32, 0.08), nMat);
+      sign.position.set(0, bh - 0.55, 0.72);
+      g.add(sign);
+      for (let row = 0; row < 4; row++) {
+        const wy = 0.75 + row * 0.62;
+        if (wy > bh - 0.95) break;
+        const win = new THREE.Mesh(new THREE.BoxGeometry(bw * 0.72, 0.08, 0.06), mkBasic(neonCols[(i + row + 1) % neonCols.length], 0.55));
+        win.position.set(0, wy, 0.71);
+        g.add(win);
+      }
+      scenery3DGroup.add(g);
+    }
+
+  } else if (bgId === 'sunset') {
+    // 🌅 Sunset Winning Live: Giant Glowing Golden Setting Sun + Concert Truss Towers!
+    const sun = new THREE.Mesh(new THREE.CircleGeometry(2.6, 48), mkBasic(0xfde047, 0.92));
+    sun.position.set(0, 2.35, -9.8);
+    scenery3DGroup.add(sun);
+    const sunHalo = new THREE.Mesh(new THREE.CircleGeometry(3.5, 48), mkBasic(0xfb923c, 0.32, true));
+    sunHalo.position.set(0, 2.35, -9.9);
+    scenery3DGroup.add(sunHalo);
+    const trussMat = mkStd(0x2e2340, 0.4, 0.75);
+    const amberLamp = mkBasic(0xfbbf24, 0.95);
+    [-3.8, 3.8].forEach((tx) => {
+      const p = new THREE.Mesh(new THREE.BoxGeometry(0.24, 4.4, 0.24), trussMat);
+      p.position.set(tx, 2.2, -4.8);
+      scenery3DGroup.add(p);
+      const l = new THREE.Mesh(new THREE.SphereGeometry(0.18, 12, 10), amberLamp);
+      l.position.set(tx, 4.4, -4.6);
+      scenery3DGroup.add(l);
+    });
+
+  } else if (bgId === 'live' || bgId === 'disco' || bgId === 'karaoke') {
+    // 🎤 Winning Live / Disco Concert: Truss Arch + 8 Beat-Reactive Glowing Equalizer Pillars!
+    const trussMat = mkStd(0x1e1b2e, 0.38, 0.8);
+    const arch = new THREE.Mesh(new THREE.TorusGeometry(4.6, 0.11, 10, 48, Math.PI), trussMat);
+    arch.position.set(0, 0, -5.0);
+    scenery3DGroup.add(arch);
+    const eqCols = [0xec4899, 0x38bdf8, 0xa855f7, 0xfacc15, 0x4ade80, 0xf43f5e, 0x22d3ee, 0xc084fc];
+    for (let i = 0; i < 8; i++) {
+      const a = Math.PI + ((i + 0.5) / 8) * Math.PI; // Rear semicircle
+      const col = new THREE.Mesh(new THREE.BoxGeometry(0.30, 1.0, 0.30), mkBasic(eqCols[i], 0.82));
+      col.position.set(Math.cos(a) * 5.2, 0.5, Math.sin(a) * 5.2);
+      scenery3DGroup.add(col);
+      sceneryAnimItems.push({ kind: 'eqBar', mesh: col, idx: i });
+    }
+
+  } else if (bgId === 'winter') {
+    // ❄️ Winter Snow Square: Frosted Pine Trees + Warm Fairy Streetlamps!
+    const snowPine = mkStd(0x166534, 0.78);
+    const snowCap = mkStd(0xf0f9ff, 0.65);
+    const trunkM = mkStd(0x5c3a2e, 0.85);
+    const warmLight = mkBasic(0xfef08a, 0.95);
+    for (let i = 0; i < 8; i++) {
+      const a = (i / 8) * Math.PI * 2 + 0.25;
+      const rad = 5.6 + (i % 2) * 1.0;
+      const g = new THREE.Group();
+      g.position.set(Math.cos(a) * rad, 0, Math.sin(a) * rad);
+      const tr = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.16, 0.9, 8), trunkM);
+      tr.position.y = 0.45;
+      g.add(tr);
+      const c1 = new THREE.Mesh(new THREE.ConeGeometry(0.95, 1.8, 10), snowPine);
+      c1.position.y = 1.5;
+      g.add(c1);
+      const c2 = new THREE.Mesh(new THREE.ConeGeometry(0.72, 1.4, 10), snowCap);
+      c2.position.y = 2.35;
+      g.add(c2);
+      const star = new THREE.Mesh(new THREE.OctahedronGeometry(0.13, 0), warmLight);
+      star.position.y = 3.15;
+      g.add(star);
+      scenery3DGroup.add(g);
+    }
+  }
 }
 
 function buildStageFloorAndFx() {
-  // 0a. Real 3D Procedural Perspective Stage Floor (Cobblestone Plaza / Race Turf / Studio Sheen!)
+  // 0a. Real 3D Procedural Perspective Stage Floor (Cobblestone Plaza / Sakura / Race Turf / Shibuya / Studio!)
+  scenery3DGroup = new THREE.Group();
+  stageGroup.add(scenery3DGroup);
+
   themedFloorMesh = new THREE.Mesh(
     new THREE.CircleGeometry(6.2, 64).rotateX(-Math.PI / 2),
     new THREE.MeshBasicMaterial({
@@ -863,9 +1242,9 @@ function loadBlender3DJukebox() {
 
   updateJukeboxCoverImage('1.png');
 
-  gltfLoader.load('assets/props/uma_jukebox_3d.glb?v=2', (gltf) => {
+  gltfLoader.load('assets/props/uma_jukebox_3d.glb?v=3', (gltf) => {
     jukeboxRoot = gltf.scene;
-    jukeboxRoot.scale.setScalar(0.88);
+    jukeboxRoot.scale.setScalar(0.84);
     jukeboxRoot.position.set(0, 0, -0.18);
 
     // Contact shadow right beneath Jukebox
@@ -1505,7 +1884,81 @@ function solveBoneMultiCapsule(bone, localDir, segLen, colQState, capList, fallb
   }
 }
 
-const XFADE_DUR = 0.40; // Buttery 400ms SLERP crossfade between ANY two dances!
+const XFADE_DUR = 0.42; // Buttery 420ms Quintic C2 SLERP crossfade between ANY two dances!
+
+// =========================================================================
+// TRUE 120 FPS C2 CUBIC CATMULL-ROM + SHOEMAKER SQUAD S^3 INTERPOLATION
+// (Eliminates C0 angular velocity corners during left/right sways & 360° spins!)
+// =========================================================================
+const _sqM1 = new THREE.Quaternion();
+const _sq0  = new THREE.Quaternion();
+const _sq1  = new THREE.Quaternion();
+const _sq2  = new THREE.Quaternion();
+const _sqS0 = new THREE.Quaternion();
+const _sqS1 = new THREE.Quaternion();
+const _sqA  = new THREE.Quaternion();
+const _sqB  = new THREE.Quaternion();
+const _sqInv = new THREE.Quaternion();
+const _sqRel = new THREE.Quaternion();
+const _sqExp = new THREE.Quaternion();
+const _sqL1 = new THREE.Vector3();
+const _sqL2 = new THREE.Vector3();
+
+function catmullRom(p0, p1, p2, p3, t) {
+  const t2 = t * t, t3 = t2 * t;
+  return 0.5 * ((2 * p1) + (-p0 + p2) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t2 + (-p0 + 3 * p1 - 3 * p2 + p3) * t3);
+}
+
+function quatLogUnit(q, outV) {
+  let x = q.x, y = q.y, z = q.z, w = q.w;
+  if (w < 0) { x = -x; y = -y; z = -z; w = -w; }
+  const sinA = Math.sqrt(x * x + y * y + z * z);
+  if (sinA > 1e-6) {
+    const k = Math.atan2(sinA, w) / sinA;
+    outV.set(x * k, y * k, z * k);
+  } else {
+    outV.set(x, y, z);
+  }
+}
+
+function quatExpVec(v, outQ) {
+  const ang = v.length();
+  if (ang > 1e-6) {
+    const k = Math.sin(ang) / ang;
+    outQ.set(v.x * k, v.y * k, v.z * k, Math.cos(ang));
+  } else {
+    outQ.set(v.x, v.y, v.z, 1).normalize();
+  }
+}
+
+function computeSquadTangent(qPrev, qCur, qNext, outS) {
+  _sqInv.copy(qCur).conjugate();
+  _sqRel.multiplyQuaternions(_sqInv, qNext);
+  quatLogUnit(_sqRel, _sqL1);
+  _sqRel.multiplyQuaternions(_sqInv, qPrev);
+  quatLogUnit(_sqRel, _sqL2);
+  _sqL1.add(_sqL2).multiplyScalar(-0.25);
+  quatExpVec(_sqL1, _sqExp);
+  outS.multiplyQuaternions(qCur, _sqExp).normalize();
+}
+
+function squadSampleTrack(track, im1, i0, i1, i2, alpha, outQ) {
+  const am1 = track[im1], a0 = track[i0], a1 = track[i1], a2 = track[i2];
+  _sqM1.set(am1[0], am1[1], am1[2], am1[3]);
+  _sq0.set(a0[0], a0[1], a0[2], a0[3]);
+  _sq1.set(a1[0], a1[1], a1[2], a1[3]);
+  _sq2.set(a2[0], a2[1], a2[2], a2[3]);
+  // Consistent hemisphere unwrapping prevents 360-deg spin glitches!
+  if (_sqM1.dot(_sq0) < 0) _sqM1.set(-_sqM1.x, -_sqM1.y, -_sqM1.z, -_sqM1.w);
+  if (_sq0.dot(_sq1)  < 0) _sq1.set(-_sq1.x, -_sq1.y, -_sq1.z, -_sq1.w);
+  if (_sq1.dot(_sq2)  < 0) _sq2.set(-_sq2.x, -_sq2.y, -_sq2.z, -_sq2.w);
+  computeSquadTangent(_sqM1, _sq0, _sq1, _sqS0);
+  computeSquadTangent(_sq0, _sq1, _sq2, _sqS1);
+  _sqA.slerpQuaternions(_sq0, _sq1, alpha);
+  _sqB.slerpQuaternions(_sqS0, _sqS1, alpha);
+  if (_sqA.dot(_sqB) < 0) _sqB.set(-_sqB.x, -_sqB.y, -_sqB.z, -_sqB.w);
+  outQ.slerpQuaternions(_sqA, _sqB, 2 * alpha * (1 - alpha)).normalize();
+}
 
 function beginUmaCrossfade(uma) {
   if (!uma || !uma.rig) return;
@@ -1525,8 +1978,8 @@ function evalUmaFrame(uma, dt) {
   const danceId = uma.danceId || 'standby';
   const isDancing = (danceId !== 'standby');
   const targetBlend = isDancing ? 1.0 : 0.0;
-  uma.blend += (targetBlend - uma.blend) * Math.min(1, dt * 6.5);
-  if (Math.abs(uma.blend - targetBlend) < 0.002) uma.blend = targetBlend;
+  uma.blend += (targetBlend - uma.blend) * (1 - Math.exp(-dt * 7.2));
+  if (Math.abs(uma.blend - targetBlend) < 0.0015) uma.blend = targetBlend;
 
   const danceData = isDancing ? (danceCache[danceId] || danceCache.PeakJoy) : (danceCache.PeakJoy || danceCache.StageShow);
   const standby = standbyBaseData || (danceCache.PeakJoy && danceCache.PeakJoy.standby) || null;
@@ -1537,34 +1990,35 @@ function evalUmaFrame(uma, dt) {
     uma.clock = (uma.clock + dt * state.danceSpeed) % dur;
   }
 
-  // Advance smooth dance-to-dance crossfade!
+  // Quintic C2 smooth dance-to-dance crossfade (zero acceleration pop!)
   let xfW = 1.0;
   if (uma.xfadeT !== undefined && uma.xfadeT < XFADE_DUR) {
     uma.xfadeT = Math.min(XFADE_DUR, uma.xfadeT + dt);
     const u = uma.xfadeT / XFADE_DUR;
-    xfW = u * u * (3.0 - 2.0 * u); // cubic smoothstep 0 -> 1
+    xfW = u * u * u * (10 + u * (-15 + 6 * u));
   }
 
   const N = danceData.samples || 120;
   const dur = danceData.duration || 6.0;
-  // Subtle optional humanize micro-timing offset (0.035s) between Umas so Duo/Trio feels organically human!
   const humanLag = (state.humanizeSync && isDancing && state.sameDance) ? (uma.slotIdx * 0.035) : 0.0;
   const effClock = ((uma.clock - humanLag) % dur + dur) % dur;
   const fIdx = (effClock / dur) * N;
   const i0 = Math.floor(fIdx) % N;
+  const im1 = (i0 - 1 + N) % N;
   const i1 = (i0 + 1) % N;
+  const i2 = (i0 + 2) % N;
   const alpha = fIdx - Math.floor(fIdx);
   const bBlend = uma.blend;
 
-  // 1. Hip displacement (Standby calm breathing + Dance full-body root motion)
+  // 1. C2 Cubic Catmull-Rom Hip Displacement (120fps-grade silky left/right glides & weight shifts!)
   const breath = Math.sin(stageTime * 2.1 + uma.slotIdx * 0.9);
   const hArr = danceData.hip;
   let hx = 0, hy = 0.005 * breath, hz = 0;
   if (hArr && hArr.length >= N) {
-    const h0 = hArr[i0], h1 = hArr[i1];
-    const dx = (h0[0] + (h1[0] - h0[0]) * alpha) * rig.tgtHipH;
-    const dy = (h0[1] + (h1[1] - h0[1]) * alpha) * rig.tgtHipH;
-    const dz = (h0[2] + (h1[2] - h0[2]) * alpha) * rig.tgtHipH;
+    const hm1 = hArr[im1], h0 = hArr[i0], h1 = hArr[i1], h2 = hArr[i2];
+    const dx = catmullRom(hm1[0], h0[0], h1[0], h2[0], alpha) * rig.tgtHipH;
+    const dy = catmullRom(hm1[1], h0[1], h1[1], h2[1], alpha) * rig.tgtHipH;
+    const dz = catmullRom(hm1[2], h0[2], h1[2], h2[2], alpha) * rig.tgtHipH;
     hx = dx * bBlend;
     hy = hy * (1 - bBlend) + dy * bBlend;
     hz = dz * bBlend;
@@ -1636,13 +2090,10 @@ function evalUmaFrame(uma, dt) {
       }
     }
 
-    // Dance quaternion (interpolated 60fps SLERP)
+    // Dance quaternion (120 FPS C1/C2 Shoemaker SQUAD on S^3 — liquid-silk left/right & 360° spins!)
     const track = qData[cname];
     if (track && track.length >= N) {
-      const a0 = track[i0], a1 = track[i1];
-      _tmpQ0.set(a0[0], a0[1], a0[2], a0[3]);
-      _tmpQ1.set(a1[0], a1[1], a1[2], a1[3]);
-      _tmpQd.slerpQuaternions(_tmpQ0, _tmpQ1, alpha);
+      squadSampleTrack(track, im1, i0, i1, i2, alpha, _tmpQd);
     } else {
       _tmpQd.identity();
     }
@@ -1693,7 +2144,9 @@ function evalUmaFrame(uma, dt) {
     _tmpEul.setFromQuaternion(hipQ, 'YXZ');
     hipYaw = _tmpEul.y;
   }
-  const safeDt = Math.max(0.008, Math.min(0.04, dt));
+  const safeDt = Math.max(0.002, Math.min(0.034, dt));
+  const physSubSteps = Math.max(1, Math.min(6, Math.ceil(safeDt / 0.00416)));
+  const physSubDt = safeDt / physSubSteps;
   let rawVx = 0, rawVy = 0, rawVz = 0, rawVyaw = 0;
   if (rig.hasPrev) {
     rawVx = Math.max(-2.4, Math.min(2.4, (hx - rig.prevHipPos.x) / safeDt));
@@ -1843,10 +2296,12 @@ function evalUmaFrame(uma, dt) {
 
       const tStiff = Math.max(24.0, 46.0 - ti * 4.5);
       const tDamp = Math.max(5.8, 9.2 - ti * 0.65);
-      tb.vx += ((goalX - tb.rx) * tStiff - tb.vx * tDamp) * safeDt;
-      tb.vz += ((goalZ - tb.rz) * tStiff - tb.vz * tDamp) * safeDt;
-      tb.rx = Math.max(-0.05, Math.min(0.20 * tBudget, tb.rx + tb.vx * safeDt));
-      tb.rz = Math.max(-0.24 * tBudget, Math.min(0.24 * tBudget, tb.rz + tb.vz * safeDt));
+      for (let st = 0; st < physSubSteps; st++) {
+        tb.vx += ((goalX - tb.rx) * tStiff - tb.vx * tDamp) * physSubDt;
+        tb.vz += ((goalZ - tb.rz) * tStiff - tb.vz * tDamp) * physSubDt;
+        tb.rx = Math.max(-0.05, Math.min(0.20 * tBudget, tb.rx + tb.vx * physSubDt));
+        tb.rz = Math.max(-0.24 * tBudget, Math.min(0.24 * tBudget, tb.rz + tb.vz * physSubDt));
+      }
 
       _tmpQ1.setFromAxisAngle(tb.axisPitchL, tb.rx);
       _tmpQ2.setFromAxisAngle(tb.axisSwayL, tb.rz);
@@ -1949,10 +2404,12 @@ function evalUmaFrame(uma, dt) {
       stiffness = 52.0; damping = 11.4; maxRad = Math.min(0.13, 0.11 * chainBudget);
     }
 
-    sb.vx += ((tgtX - sb.rx) * stiffness - sb.vx * damping) * safeDt;
-    sb.vz += ((tgtZ - sb.rz) * stiffness - sb.vz * damping) * safeDt;
-    sb.rx = Math.max(-maxRad, Math.min(maxRad, sb.rx + sb.vx * safeDt));
-    sb.rz = Math.max(-maxRad, Math.min(maxRad, sb.rz + sb.vz * safeDt));
+    for (let st = 0; st < physSubSteps; st++) {
+      sb.vx += ((tgtX - sb.rx) * stiffness - sb.vx * damping) * physSubDt;
+      sb.vz += ((tgtZ - sb.rz) * stiffness - sb.vz * damping) * physSubDt;
+      sb.rx = Math.max(-maxRad, Math.min(maxRad, sb.rx + sb.vx * physSubDt));
+      sb.rz = Math.max(-maxRad, Math.min(maxRad, sb.rz + sb.vz * physSubDt));
+    }
 
     _tmpQ1.setFromAxisAngle(sb.axisPitchL, sb.rx);
     _tmpQ2.setFromAxisAngle(sb.axisSwayL, sb.rz);
@@ -2092,15 +2549,23 @@ function computeFormationTransforms(count, formation) {
   return out;
 }
 
-function applyFormationPositions() {
+function applyFormationPositions(instant = false) {
   const xforms = computeFormationTransforms(state.umaCount, state.formation);
   stageUmas.forEach((u, idx) => {
     if (!u || !u.wrapper) return;
     const xf = xforms[idx] || { x: 0, z: 0, yaw: 0 };
-    u.wrapper.position.set(xf.x, 0, xf.z);
-    u.wrapper.rotation.y = xf.yaw + (state.slotYaws[idx] || 0);
-    const sc = state.slotScales[idx] || 1.0;
-    u.wrapper.scale.setScalar(sc);
+    const tYaw = xf.yaw + (state.slotYaws[idx] || 0);
+    const tSc = state.slotScales[idx] || 1.0;
+    u.targetX = xf.x;
+    u.targetZ = xf.z;
+    u.targetYaw = tYaw;
+    u.targetScale = tSc;
+    if (instant || !u.hasPlaced) {
+      u.wrapper.position.set(xf.x, 0, xf.z);
+      u.wrapper.rotation.y = tYaw;
+      u.wrapper.scale.setScalar(tSc);
+      u.hasPlaced = true;
+    }
   });
 }
 
@@ -2204,10 +2669,14 @@ function syncStageUmas() {
 function startStageLoop() {
   if (rafId) return;
   lastTs = performance.now();
+  emaDt = 1 / 60;
   const tick = (now) => {
     rafId = requestAnimationFrame(tick);
-    const dt = Math.min(0.05, Math.max(0.001, (now - lastTs) / 1000));
+    const rawDt = Math.min(0.036, Math.max(0.001, (now - lastTs) / 1000));
     lastTs = now;
+    // Ultra-smooth frame-time filter prevents occasional browser GC spikes from jolting 120fps motion!
+    emaDt = emaDt * 0.55 + rawDt * 0.45;
+    const dt = Math.min(0.034, Math.max(0.001, emaDt));
     stageTime += dt;
 
     // 1. Beat energy from live Web Audio Analyser or BPM synth fallback
@@ -2223,17 +2692,32 @@ function startStageLoop() {
         currentBeatEnergy = Math.pow(Math.max(0, 1 - ph * 2.4), 1.8);
       }
     } else {
-      currentBeatEnergy *= 0.9;
+      currentBeatEnergy *= Math.pow(0.04, dt);
     }
 
-    // 2. Camera Motion Modes (Orbit-Only — NEVER changes distance!)
+    // 2. Silky 120 FPS Camera Motion & Animated Angle Glides (Orbit-Only — ZERO ZOOM!)
     if (controls) {
-      if (state.camMotion === 'orbit' || state.camMotion === 'turntable') {
+      if (camGlide.active) {
+        controls.autoRotate = false;
+        const curAz = Math.atan2(camera.position.x, camera.position.z);
+        let dAz = camGlide.targetAz - curAz;
+        while (dAz > Math.PI) dAz -= Math.PI * 2;
+        while (dAz < -Math.PI) dAz += Math.PI * 2;
+        const k = 1 - Math.exp(-dt * 8.5);
+        const nextAz = curAz + dAz * k;
+        const nextY = camera.position.y + (camGlide.targetY - camera.position.y) * k;
+        const dy = nextY - CAM_TARGET_Y;
+        const rXZ = Math.sqrt(Math.max(0.4, CAM_DIST_DEFAULT * CAM_DIST_DEFAULT - dy * dy));
+        camera.position.set(Math.sin(nextAz) * rXZ, nextY, Math.cos(nextAz) * rXZ);
+        if (Math.abs(dAz) < 0.002 && Math.abs(camGlide.targetY - nextY) < 0.002) {
+          camGlide.active = false;
+        }
+      } else if (state.camMotion === 'orbit' || state.camMotion === 'turntable') {
         controls.autoRotate = true;
-        controls.autoRotateSpeed = state.camMotion === 'turntable' ? 2.6 : 0.95;
+        controls.autoRotateSpeed = state.camMotion === 'turntable' ? 2.4 : 0.85;
       } else if (state.camMotion === 'sway') {
         controls.autoRotate = false;
-        const ang = Math.sin(stageTime * 0.65) * 0.42;
+        const ang = Math.sin(stageTime * 0.62) * 0.42;
         const yOff = camera.position.y - CAM_TARGET_Y;
         const rXZ = Math.sqrt(Math.max(0.5, CAM_DIST_DEFAULT * CAM_DIST_DEFAULT - yOff * yOff));
         camera.position.x = Math.sin(ang) * rXZ;
@@ -2243,16 +2727,52 @@ function startStageLoop() {
       }
       controls.update();
       // Hard clamp distance every frame to guarantee ZERO zoom!
-      const dir = camera.position.clone().sub(controls.target);
-      if (Math.abs(dir.length() - CAM_DIST_DEFAULT) > 0.002) {
+      const dir = _tmpV0.copy(camera.position).sub(controls.target);
+      if (Math.abs(dir.length() - CAM_DIST_DEFAULT) > 0.0015) {
         dir.normalize().multiplyScalar(CAM_DIST_DEFAULT);
         camera.position.copy(controls.target).add(dir);
       }
     }
 
-    // 3. Evaluate all Umas on Stage (Retargeting + Sleeve Gravity + Thigh-Collider Cloth Physics!)
+    // 3. Smoothly glide Uma Formation Slots + Evaluate 120 FPS C2 Motion & 240Hz Physics!
+    const formK = 1 - Math.exp(-dt * 8.0);
     for (let i = 0; i < stageUmas.length; i++) {
-      evalUmaFrame(stageUmas[i], dt);
+      const u = stageUmas[i];
+      if (u && u.wrapper && u.targetX !== undefined) {
+        u.wrapper.position.x += (u.targetX - u.wrapper.position.x) * formK;
+        u.wrapper.position.z += (u.targetZ - u.wrapper.position.z) * formK;
+        let dYaw = (u.targetYaw || 0) - u.wrapper.rotation.y;
+        while (dYaw > Math.PI) dYaw -= Math.PI * 2;
+        while (dYaw < -Math.PI) dYaw += Math.PI * 2;
+        u.wrapper.rotation.y += dYaw * formK;
+        const nextSc = u.wrapper.scale.x + ((u.targetScale || 1) - u.wrapper.scale.x) * formK;
+        u.wrapper.scale.setScalar(nextSc);
+      }
+      evalUmaFrame(u, dt);
+    }
+
+    // 3b. Animate 3D Scenic Backdrop Props (Sakura Petals, Clouds, Bokeh Stars, Concert EQ Pillars!)
+    for (let si = 0; si < sceneryAnimItems.length; si++) {
+      const it = sceneryAnimItems[si];
+      if (it.kind === 'floatSpin') {
+        it.mesh.position.y = it.baseY + Math.sin(stageTime * 1.4 + it.ph) * 0.16;
+        it.mesh.rotation.y += dt * 0.7;
+        it.mesh.rotation.x += dt * 0.4;
+      } else if (it.kind === 'petal') {
+        it.mesh.position.y -= dt * it.spd;
+        it.mesh.position.x += Math.sin(stageTime * 1.6 + it.ph) * dt * 0.35;
+        it.mesh.rotation.x += dt * 1.4;
+        it.mesh.rotation.z += dt * 1.1;
+        if (it.mesh.position.y < 0.05) it.mesh.position.y = 3.5;
+      } else if (it.kind === 'orbitSlow') {
+        it.ang += dt * it.spd;
+        it.mesh.position.x = Math.cos(it.ang) * it.rad;
+        it.mesh.position.z = Math.sin(it.ang) * it.rad;
+      } else if (it.kind === 'eqBar') {
+        const pulse = 0.65 + (state.isPlaying ? (0.45 + 1.85 * currentBeatEnergy) : 0.45) * (0.5 + 0.5 * Math.sin(stageTime * 4.5 + it.idx * 0.9));
+        it.mesh.scale.y = pulse;
+        it.mesh.position.y = pulse * 0.5;
+      }
     }
 
     // 4. Animate 3D Jukebox, Floor Pulse Ring, Spotlights, Disco Ball, Lasers & 3D Notes!
@@ -2260,10 +2780,10 @@ function startStageLoop() {
     if (jukeboxRoot && jukeboxRoot.visible) {
       const targetJbX = state.jukeboxSide === 'left' ? -1.42 : 0.0;
       const targetJbZ = state.jukeboxSide === 'left' ? -0.10 : -0.18;
-      jukeboxRoot.position.x += (targetJbX - jukeboxRoot.position.x) * Math.min(1, dt * 8);
-      jukeboxRoot.position.z += (targetJbZ - jukeboxRoot.position.z) * Math.min(1, dt * 8);
-      const jbS = 0.88 * (1 + (state.isPlaying ? currentBeatEnergy * 0.035 : 0));
-      jukeboxRoot.scale.set(jbS, 0.88 * (1 + (state.isPlaying ? currentBeatEnergy * 0.045 : 0)), jbS);
+      jukeboxRoot.position.x += (targetJbX - jukeboxRoot.position.x) * (1 - Math.exp(-dt * 8));
+      jukeboxRoot.position.z += (targetJbZ - jukeboxRoot.position.z) * (1 - Math.exp(-dt * 8));
+      const jbS = 0.84 * (1 + (state.isPlaying ? currentBeatEnergy * 0.032 : 0));
+      jukeboxRoot.scale.set(jbS, 0.84 * (1 + (state.isPlaying ? currentBeatEnergy * 0.042 : 0)), jbS);
       if (jukeboxGlowSprite) {
         const isDarkBg = state.darkUi || ['disco', 'live', 'winter', 'karaoke'].includes(state.backdrop);
         jukeboxGlowSprite.material.color.set(state.jukeboxColor);
@@ -3349,10 +3869,9 @@ function renderDrawerBody() {
 function setCameraOrbitAngle(azimuthRad, yPos = 1.15) {
   if (!camera || !controls) return;
   state.camMotion = 'off';
-  const dy = yPos - CAM_TARGET_Y;
-  const rXZ = Math.sqrt(Math.max(0.4, CAM_DIST_DEFAULT * CAM_DIST_DEFAULT - dy * dy));
-  camera.position.set(Math.sin(azimuthRad) * rXZ, yPos, Math.cos(azimuthRad) * rXZ);
-  controls.update();
+  camGlide.active = true;
+  camGlide.targetAz = azimuthRad;
+  camGlide.targetY = yPos;
 }
 
 function setStageRatio(ratio) {
@@ -3386,6 +3905,11 @@ function applyBackdropTheme() {
   vp.classList.toggle('dark-ui', state.darkUi);
   const tBtn = qs('jbThemeToggleBtn');
   if (tBtn) tBtn.textContent = state.darkUi ? '🌙' : '☀️';
+  const bgSel = qs('jbQuickBgSelect');
+  if (bgSel && Array.from(bgSel.options).some((o) => o.value === state.backdrop)) {
+    bgSel.value = state.backdrop;
+  }
+  if (state.backdrop === 'winter') state.fx.snow = true;
   updateThemed3DFloor();
 }
 
@@ -3663,8 +4187,22 @@ function bindGlobalEvents() {
     syncWashiPlayerUI();
   });
 
-  // Quick Dance dropdown
+  // Quick Backdrop + Quick Dance dropdown + Quick Pause toggle
+  qs('jbQuickBgSelect')?.addEventListener('change', (e) => {
+    state.backdrop = e.target.value;
+    state.customBgUrl = '';
+    const isNight = ['shibuya', 'disco', 'live', 'karaoke', 'winter', 'sunset'].includes(state.backdrop);
+    state.darkUi = isNight;
+    applyBackdropTheme();
+    const bMeta = BACKDROPS.find((b) => b.id === state.backdrop);
+    if (bMeta) toast(`🖼️ Latar 3D: ${bMeta.name}`);
+  });
   qs('jbQuickDanceSelect')?.addEventListener('change', (e) => setGlobalDance(e.target.value));
+  qs('jbQuickPauseBtn')?.addEventListener('click', (e) => {
+    state.animPaused = !state.animPaused;
+    e.currentTarget.textContent = state.animPaused ? '▶' : '⏸';
+    toast(state.animPaused ? '⏸ Dance dijeda' : '▶ Dance dilanjutkan');
+  });
 
   // Bottom 7-Tab Umadle Sticker Bar
   document.querySelectorAll('#jbBottomDock .umadle-dock-tab').forEach((b) => {

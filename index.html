@@ -25,7 +25,7 @@
       }
     }
   </script>
-  <link rel="stylesheet" href="jukebox-stage.css?v=14" />
+  <link rel="stylesheet" href="jukebox-stage.css?v=19" />
   <style>
     :root {
       --uma-blue: #2a5dfa;
@@ -14297,8 +14297,9 @@ data-color="#e8b4d8"
             <canvas id="jbStageCanvas"></canvas>
             <canvas id="jbOverlayFxCanvas" aria-hidden="true"></canvas>
 
-            <!-- LOADING INDICATOR -->
+            <!-- LOADING INDICATOR & TOP-CENTER STAGE TOAST (NEVER COVERS DOCK!) -->
             <div class="umadle-loading-badge" id="jbLoadingBadge">⏳ Memuat 3D Stage &amp; Uma...</div>
+            <div class="umadle-stage-toast" id="jbStageToast" role="status" aria-live="polite"></div>
 
             <!-- TOP-LEFT UMADLE MODE PILLS -->
             <div class="umadle-top-left">
@@ -14319,7 +14320,7 @@ data-color="#e8b4d8"
                 <button type="button" class="umadle-ico-btn" id="jbHideUiBtn" title="Hide All UI">👁️</button>
               </div>
               <span class="umadle-rec-pill" id="jbRecBadge"><span class="umadle-rec-dot"></span><span id="jbRecTime">REC 00:00</span></span>
-              <span class="umadle-orbit-hint">🔄 Putar 360° (No Zoom) • 🎵 Tap Jukebox</span>
+              <span class="umadle-orbit-hint">🔄 Putar 360° • 120 FPS • 🎵 Tap Jukebox</span>
             </div>
 
             <!-- BOTTOM-LEFT ICONIC PINK WASHI-TAPE MUSIC STRIP (WITH TIMELINE PROGRESS BAR) -->
@@ -14337,42 +14338,61 @@ data-color="#e8b4d8"
               </div>
             </div>
 
-            <!-- BOTTOM-RIGHT QUICK DANCE SWITCHER (19 REAL HUMAN MOCAP + CLASSICS!) -->
-            <div class="umadle-quick-dance" id="jbQuickDanceBox">
-              <span>💃</span>
-              <select id="jbQuickDanceSelect" title="Pilih Dance Cepat">
-                <option value="standby">🧍 Standing Idle (Polos)</option>
-                <optgroup label="⚡ Real Human Mocap (Ultra-Fluid)">
-                  <option value="APT">🔥 APT. (Real Mocap)</option>
-                  <option value="GangnamStyle">🐴 Gangnam Style (Real Mocap)</option>
-                  <option value="ByeByeBye">💥 Bye Bye Bye (Real Mocap)</option>
-                  <option value="SmoothGroove">😎 Smooth R&amp;B Groove (Real Mocap)</option>
-                  <option value="SalsaDance">💃 Salsa Dancing (Real Mocap)</option>
-                  <option value="Attention">✨ Attention (Real Mocap)</option>
-                  <option value="Smoke">🔥 Smoke Hip-Hop (Real Mocap)</option>
-                  <option value="LoveShot">💘 Love Shot (Real Mocap)</option>
-                  <option value="Maniac">⚡ MANIAC (Real Mocap)</option>
-                  <option value="Hot">☀️ HOT (Real Mocap)</option>
-                  <option value="Gento">💎 GENTO (Real Mocap)</option>
-                  <option value="Daddy">🕺 DADDY (Real Mocap)</option>
-                  <option value="FantasticBaby">🌟 Fantastic Baby (Real Mocap)</option>
-                  <option value="BangBangBang">🚀 Bang Bang Bang (Real Mocap)</option>
-                  <option value="Nobody">🎤 Nobody (Real Mocap)</option>
-                  <option value="TheEve">🌙 The Eve (Real Mocap)</option>
-                  <option value="WiggleDance">🎵 Wiggle Groove (Real Mocap)</option>
-                  <option value="ModernDance">🎭 Modern Stage (Real Mocap)</option>
-                  <option value="DwgGroove">🎧 Street Freestyle (Real Mocap)</option>
-                </optgroup>
-                <optgroup label="🎀 Classic Umadle Emotes">
-                  <option value="Caramelldansen">🐰 Caramelldansen</option>
-                  <option value="Manderville">👑 Manderville Dance</option>
-                  <option value="OrangeJustice">🔥 Orange Justice</option>
-                  <option value="ElectroShuffle">⚡ Electro Shuffle</option>
-                  <option value="StageShow">🎤 Stage Show</option>
-                  <option value="PeakJoy">💃 Peak Joy</option>
-                  <option value="HolidayClub">🎄 Last Christmas Club</option>
-                </optgroup>
-              </select>
+            <!-- BOTTOM-RIGHT QUICK BACKDROP + QUICK DANCE BAR -->
+            <div class="umadle-quick-bar" id="jbQuickDanceBox">
+              <div class="umadle-quick-pill" title="Ganti Latar 3D Cepat">
+                <span>🖼️</span>
+                <select id="jbQuickBgSelect" title="Pilih Latar 3D Cepat">
+                  <option value="adaptive">🌸 Pastel Dream</option>
+                  <option value="plaza">🏘️ Street Plaza</option>
+                  <option value="sakura">🌸 Sakura Garden</option>
+                  <option value="raceday">🏟️ Racecourse Turf</option>
+                  <option value="sunset">🌅 Sunset Live</option>
+                  <option value="shibuya">🌃 Shibuya Night</option>
+                  <option value="live">🎤 Winning Live</option>
+                  <option value="disco">🪩 Dark Disco</option>
+                  <option value="winter">❄️ Winter Square</option>
+                  <option value="studio">📄 Studio Paper</option>
+                  <option value="green">🟩 Green Screen</option>
+                </select>
+              </div>
+              <div class="umadle-quick-pill">
+                <span>💃</span>
+                <select id="jbQuickDanceSelect" title="Pilih Dance Cepat">
+                  <option value="standby">🧍 Standing Idle (Polos)</option>
+                  <optgroup label="⚡ Real Human Mocap (120 FPS Smooth)">
+                    <option value="APT">🔥 APT.</option>
+                    <option value="GangnamStyle">🐴 Gangnam Style</option>
+                    <option value="ByeByeBye">💥 Bye Bye Bye</option>
+                    <option value="SmoothGroove">😎 Smooth R&amp;B Groove</option>
+                    <option value="SalsaDance">💃 Salsa Dancing</option>
+                    <option value="Attention">✨ Attention</option>
+                    <option value="Smoke">🔥 Smoke Hip-Hop</option>
+                    <option value="LoveShot">💘 Love Shot</option>
+                    <option value="Maniac">⚡ MANIAC</option>
+                    <option value="Hot">☀️ HOT</option>
+                    <option value="Gento">💎 GENTO</option>
+                    <option value="Daddy">🕺 DADDY</option>
+                    <option value="FantasticBaby">🌟 Fantastic Baby</option>
+                    <option value="BangBangBang">🚀 Bang Bang Bang</option>
+                    <option value="Nobody">🎤 Nobody</option>
+                    <option value="TheEve">🌙 The Eve</option>
+                    <option value="WiggleDance">🎵 Wiggle Groove</option>
+                    <option value="ModernDance">🎭 Modern Stage</option>
+                    <option value="DwgGroove">🎧 Street Freestyle</option>
+                  </optgroup>
+                  <optgroup label="🎀 Classic Umadle Emotes">
+                    <option value="Caramelldansen">🐰 Caramelldansen</option>
+                    <option value="Manderville">👑 Manderville Dance</option>
+                    <option value="OrangeJustice">🔥 Orange Justice</option>
+                    <option value="ElectroShuffle">⚡ Electro Shuffle</option>
+                    <option value="StageShow">🎤 Stage Show</option>
+                    <option value="PeakJoy">💃 Peak Joy</option>
+                    <option value="HolidayClub">🎄 Last Christmas Club</option>
+                  </optgroup>
+                </select>
+                <button type="button" class="umadle-quick-icon-btn" id="jbQuickPauseBtn" title="Pause / Resume Dance">⏸</button>
+              </div>
             </div>
 
             <!-- UMADLE FLOATING POP-UP DRAWER SHEET (7 TABS RENDER DYNAMICALLY INSIDE!) -->
@@ -22589,6 +22609,6 @@ data-color="#e8b4d8"
     };
   })();
   </script>
-  <script type="module" src="jukebox-stage.js?v=17"></script>
+  <script type="module" src="jukebox-stage.js?v=19"></script>
 </body>
 </html>
