@@ -38,26 +38,26 @@ const CANON_ORDER = [
 
 const DANCE_CATALOG = [
   { id: 'standby',        name: 'Standing Idle',       category: 'Emote',       emoji: '🧍', bpm: 0,   mocap: false, url: null },
-  // 19 REAL HUMAN OPTICAL & MIXAMO MOCAP DANCES (Retargeted in Blender 5.3 — Zero Stiffness!)
-  { id: 'APT',            name: 'APT.',                category: 'Pop / Viral', emoji: '🔥', bpm: 149, mocap: true,  url: 'assets/dances/mocap_apt.json?v=1' },
-  { id: 'GangnamStyle',   name: 'Gangnam Style',       category: 'Fortnite',    emoji: '🐴', bpm: 132, mocap: true,  url: 'assets/dances/mocap_gangnam.json?v=1' },
-  { id: 'ByeByeBye',      name: 'Bye Bye Bye',         category: 'Fortnite',    emoji: '💥', bpm: 172, mocap: true,  url: 'assets/dances/mocap_byebyebye.json?v=1' },
-  { id: 'SmoothGroove',   name: 'Smooth R&B Groove',   category: 'Street',      emoji: '😎', bpm: 102, mocap: true,  url: 'assets/dances/mocap_smooth_groove.json?v=1' },
-  { id: 'SalsaDance',     name: 'Salsa Dancing',       category: 'Mixamo',      emoji: '💃', bpm: 126, mocap: true,  url: 'assets/dances/mocap_salsa.json?v=1' },
-  { id: 'Attention',      name: 'Attention',           category: 'K-Pop',       emoji: '✨', bpm: 105, mocap: true,  url: 'assets/dances/mocap_attention.json?v=1' },
-  { id: 'Smoke',          name: 'Smoke (Hip-Hop)',     category: 'Street',      emoji: '🔥', bpm: 112, mocap: true,  url: 'assets/dances/mocap_smoke.json?v=1' },
-  { id: 'LoveShot',       name: 'Love Shot',           category: 'K-Pop',       emoji: '💘', bpm: 114, mocap: true,  url: 'assets/dances/mocap_loveshot.json?v=1' },
-  { id: 'Maniac',         name: 'MANIAC',              category: 'K-Pop',       emoji: '⚡', bpm: 120, mocap: true,  url: 'assets/dances/mocap_maniac.json?v=1' },
-  { id: 'Hot',            name: 'HOT',                 category: 'K-Pop',       emoji: '☀️', bpm: 112, mocap: true,  url: 'assets/dances/mocap_hot.json?v=1' },
-  { id: 'Gento',          name: 'GENTO',               category: 'Pop / Viral', emoji: '💎', bpm: 115, mocap: true,  url: 'assets/dances/mocap_gento.json?v=1' },
-  { id: 'Daddy',          name: 'DADDY',               category: 'Pop / Viral', emoji: '🕺', bpm: 132, mocap: true,  url: 'assets/dances/mocap_daddy.json?v=1' },
-  { id: 'FantasticBaby',  name: 'Fantastic Baby',      category: 'K-Pop',       emoji: '🌟', bpm: 130, mocap: true,  url: 'assets/dances/mocap_fantastic.json?v=1' },
-  { id: 'BangBangBang',   name: 'Bang Bang Bang',      category: 'K-Pop',       emoji: '🚀', bpm: 136, mocap: true,  url: 'assets/dances/mocap_bangbangbang.json?v=1' },
-  { id: 'Nobody',         name: 'Nobody',              category: 'K-Pop',       emoji: '🎤', bpm: 130, mocap: true,  url: 'assets/dances/mocap_nobody.json?v=1' },
-  { id: 'TheEve',         name: 'The Eve',             category: 'K-Pop',       emoji: '🌙', bpm: 108, mocap: true,  url: 'assets/dances/mocap_theeve.json?v=1' },
-  { id: 'WiggleDance',    name: 'Wiggle Groove',       category: 'Misc',        emoji: '🎵', bpm: 122, mocap: true,  url: 'assets/dances/mocap_wiggle.json?v=1' },
-  { id: 'ModernDance',    name: 'Modern Stage',        category: 'Original',    emoji: '🎭', bpm: 118, mocap: true,  url: 'assets/dances/mocap_modern.json?v=1' },
-  { id: 'DwgGroove',      name: 'Street Freestyle',    category: 'Street',      emoji: '🎧', bpm: 124, mocap: true,  url: 'assets/dances/mocap_dwg.json?v=1' },
+  // 19 REAL HUMAN OPTICAL & MIXAMO MOCAP DANCES (30 FPS Geodesic Silk Retargeted in Blender 5.3!)
+  { id: 'APT',            name: 'APT.',                category: 'Pop / Viral', emoji: '🔥', bpm: 149, mocap: true,  url: 'assets/dances/mocap_apt.json?v=2' },
+  { id: 'GangnamStyle',   name: 'Gangnam Style',       category: 'Fortnite',    emoji: '🐴', bpm: 132, mocap: true,  url: 'assets/dances/mocap_gangnam.json?v=2' },
+  { id: 'ByeByeBye',      name: 'Bye Bye Bye',         category: 'Fortnite',    emoji: '💥', bpm: 172, mocap: true,  url: 'assets/dances/mocap_byebyebye.json?v=2' },
+  { id: 'SmoothGroove',   name: 'Smooth R&B Groove',   category: 'Street',      emoji: '😎', bpm: 102, mocap: true,  url: 'assets/dances/mocap_smooth_groove.json?v=2' },
+  { id: 'SalsaDance',     name: 'Salsa Dancing',       category: 'Mixamo',      emoji: '💃', bpm: 126, mocap: true,  url: 'assets/dances/mocap_salsa.json?v=2' },
+  { id: 'Attention',      name: 'Attention',           category: 'K-Pop',       emoji: '✨', bpm: 105, mocap: true,  url: 'assets/dances/mocap_attention.json?v=2' },
+  { id: 'Smoke',          name: 'Smoke (Hip-Hop)',     category: 'Street',      emoji: '🔥', bpm: 112, mocap: true,  url: 'assets/dances/mocap_smoke.json?v=2' },
+  { id: 'LoveShot',       name: 'Love Shot',           category: 'K-Pop',       emoji: '💘', bpm: 114, mocap: true,  url: 'assets/dances/mocap_loveshot.json?v=2' },
+  { id: 'Maniac',         name: 'MANIAC',              category: 'K-Pop',       emoji: '⚡', bpm: 120, mocap: true,  url: 'assets/dances/mocap_maniac.json?v=2' },
+  { id: 'Hot',            name: 'HOT',                 category: 'K-Pop',       emoji: '☀️', bpm: 112, mocap: true,  url: 'assets/dances/mocap_hot.json?v=2' },
+  { id: 'Gento',          name: 'GENTO',               category: 'Pop / Viral', emoji: '💎', bpm: 115, mocap: true,  url: 'assets/dances/mocap_gento.json?v=2' },
+  { id: 'Daddy',          name: 'DADDY',               category: 'Pop / Viral', emoji: '🕺', bpm: 132, mocap: true,  url: 'assets/dances/mocap_daddy.json?v=2' },
+  { id: 'FantasticBaby',  name: 'Fantastic Baby',      category: 'K-Pop',       emoji: '🌟', bpm: 130, mocap: true,  url: 'assets/dances/mocap_fantastic.json?v=2' },
+  { id: 'BangBangBang',   name: 'Bang Bang Bang',      category: 'K-Pop',       emoji: '🚀', bpm: 136, mocap: true,  url: 'assets/dances/mocap_bangbangbang.json?v=2' },
+  { id: 'Nobody',         name: 'Nobody',              category: 'K-Pop',       emoji: '🎤', bpm: 130, mocap: true,  url: 'assets/dances/mocap_nobody.json?v=2' },
+  { id: 'TheEve',         name: 'The Eve',             category: 'K-Pop',       emoji: '🌙', bpm: 108, mocap: true,  url: 'assets/dances/mocap_theeve.json?v=2' },
+  { id: 'WiggleDance',    name: 'Wiggle Groove',       category: 'Misc',        emoji: '🎵', bpm: 122, mocap: true,  url: 'assets/dances/mocap_wiggle.json?v=2' },
+  { id: 'ModernDance',    name: 'Modern Stage',        category: 'Original',    emoji: '🎭', bpm: 118, mocap: true,  url: 'assets/dances/mocap_modern.json?v=2' },
+  { id: 'DwgGroove',      name: 'Street Freestyle',    category: 'Street',      emoji: '🎧', bpm: 124, mocap: true,  url: 'assets/dances/mocap_dwg.json?v=2' },
   // Classic Stylized Umadle Favorites
   { id: 'Caramelldansen', name: 'Caramelldansen',      category: 'Misc',        emoji: '🐰', bpm: 148, mocap: false, url: 'assets/dances/caramelldansen_universal.json?v=2' },
   { id: 'Manderville',    name: 'Manderville Dance',   category: 'FFXIV',       emoji: '👑', bpm: 120, mocap: false, url: 'assets/dances/manderville_universal.json?v=2' },
@@ -153,6 +153,8 @@ let stageGroup = null;
 let jukeboxRoot = null;
 let jukeboxGlowSprite = null;
 let shadowFloorMesh = null;
+let themedFloorMesh = null;
+let themedFloorTexCache = {};
 let animeOutlineMeshes = [];
 let jukeboxScreenCanvas = null;
 let jukeboxScreenCtx = null;
@@ -220,6 +222,7 @@ const state = {
   slotYaws: [0, 0, 0, 0, 0, 0],
   slotScales: [1, 1, 1, 1, 1, 1],
   sameDance: true,
+  humanizeSync: true,
   globalDance: 'standby',
   danceSpeed: 1.0,
   animPaused: false,
@@ -478,11 +481,108 @@ function handleStageResize() {
   }
 }
 
+function buildProceduralStageFloorTexture(mode) {
+  if (themedFloorTexCache[mode]) return themedFloorTexCache[mode];
+  const c = document.createElement('canvas');
+  c.width = 512; c.height = 512;
+  const ctx = c.getContext('2d');
+  ctx.clearRect(0, 0, 512, 512);
+
+  if (mode === 'plaza') {
+    // Rich warm European cobblestone brick street pavement with soft circular alpha fade!
+    ctx.fillStyle = '#6f4c36';
+    ctx.fillRect(0, 0, 512, 512);
+    const tones = ['#96684c', '#85593f', '#a67658', '#784e36', '#8f6246'];
+    const bw = 32, bh = 16;
+    for (let row = 0; row < 32; row++) {
+      const off = (row % 2) * (bw * 0.5);
+      for (let col = -1; col < 17; col++) {
+        ctx.fillStyle = tones[(row * 7 + col * 13 + 99) % tones.length];
+        ctx.fillRect(col * bw + off + 1.5, row * bh + 1.5, bw - 3, bh - 3);
+      }
+    }
+  } else if (mode === 'raceday') {
+    // Lush striped Tracen racecourse turf!
+    for (let i = 0; i < 16; i++) {
+      ctx.fillStyle = i % 2 === 0 ? '#2f9e44' : '#37b24d';
+      ctx.fillRect(i * 32, 0, 32, 512);
+    }
+    ctx.strokeStyle = 'rgba(255,255,255,0.65)';
+    ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.arc(256, 256, 170, 0, Math.PI * 2); ctx.stroke();
+  } else if (mode === 'sunset') {
+    const g = ctx.createRadialGradient(256, 256, 20, 256, 256, 256);
+    g.addColorStop(0, '#4c2a59');
+    g.addColorStop(0.6, '#2b193d');
+    g.addColorStop(1, '#140c24');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, 512, 512);
+    ctx.strokeStyle = 'rgba(251, 146, 60, 0.25)';
+    ctx.lineWidth = 2;
+    for (let r = 48; r < 240; r += 48) {
+      ctx.beginPath(); ctx.arc(256, 256, r, 0, Math.PI * 2); ctx.stroke();
+    }
+  } else if (mode === 'disco' || mode === 'live' || mode === 'karaoke' || mode === 'winter') {
+    const g = ctx.createRadialGradient(256, 256, 16, 256, 256, 250);
+    g.addColorStop(0, mode === 'winter' ? 'rgba(191,219,254,0.42)' : 'rgba(139,92,246,0.34)');
+    g.addColorStop(0.6, mode === 'winter' ? 'rgba(30,64,116,0.35)' : 'rgba(24,12,48,0.45)');
+    g.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, 512, 512);
+  } else {
+    // Soft pastel studio stage vignette disc
+    const g = ctx.createRadialGradient(256, 256, 16, 256, 256, 240);
+    g.addColorStop(0, 'rgba(255,255,255,0.52)');
+    g.addColorStop(0.65, 'rgba(255,220,235,0.22)');
+    g.addColorStop(1, 'rgba(255,220,235,0)');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, 512, 512);
+  }
+
+  // Smooth circular radial alpha mask so floor blends seamlessly into horizon!
+  ctx.globalCompositeOperation = 'destination-in';
+  const mask = ctx.createRadialGradient(256, 256, 95, 256, 256, 254);
+  mask.addColorStop(0, 'rgba(0,0,0,1)');
+  mask.addColorStop(0.72, 'rgba(0,0,0,0.88)');
+  mask.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = mask;
+  ctx.fillRect(0, 0, 512, 512);
+  ctx.globalCompositeOperation = 'source-over';
+
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 4;
+  themedFloorTexCache[mode] = tex;
+  return tex;
+}
+
+function updateThemed3DFloor() {
+  if (!themedFloorMesh) return;
+  if (state.backdrop === 'green' || state.backdrop === 'blue' || state.backdrop === 'custom') {
+    themedFloorMesh.visible = false;
+    return;
+  }
+  themedFloorMesh.visible = true;
+  themedFloorMesh.material.map = buildProceduralStageFloorTexture(state.backdrop);
+  themedFloorMesh.material.needsUpdate = true;
+}
+
 function buildStageFloorAndFx() {
-  // 0. Real-Time Silhouette Shadow Catcher Plane at exact y = 0.000!
+  // 0a. Real 3D Procedural Perspective Stage Floor (Cobblestone Plaza / Race Turf / Studio Sheen!)
+  themedFloorMesh = new THREE.Mesh(
+    new THREE.CircleGeometry(6.2, 64).rotateX(-Math.PI / 2),
+    new THREE.MeshBasicMaterial({
+      map: buildProceduralStageFloorTexture(state.backdrop),
+      transparent: true,
+      opacity: 0.94,
+      depthWrite: false
+    })
+  );
+  themedFloorMesh.position.y = -0.0015;
+  themedFloorMesh.renderOrder = -3;
+  stageGroup.add(themedFloorMesh);
+
+  // 0b. Real-Time Silhouette Shadow Catcher Plane at exact y = 0.000!
   shadowFloorMesh = new THREE.Mesh(
     new THREE.PlaneGeometry(14, 14).rotateX(-Math.PI / 2),
-    new THREE.ShadowMaterial({ color: 0x26122c, opacity: 0.20 })
+    new THREE.ShadowMaterial({ color: 0x26122c, opacity: 0.22 })
   );
   shadowFloorMesh.position.y = 0.0005;
   shadowFloorMesh.receiveShadow = true;
@@ -799,7 +899,7 @@ function loadBlender3DJukebox() {
         jukeboxNeonMats.push(o.material);
       }
     });
-    attachAnimeOutlines(jukeboxRoot, 0.0032);
+    attachAnimeOutlines(jukeboxRoot, 0.0028);
     applyJukeboxNeonColor(state.jukeboxColor);
     jukeboxRoot.visible = state.props.jukebox;
     stageGroup.add(jukeboxRoot);
@@ -1008,8 +1108,8 @@ function buildUmaDanceRig(modelRoot) {
   const toeSoleDist = Number.isFinite(toeBindY) ? Math.max(0.014, Math.min(0.075, toeBindY - soleRefY)) : 0.028;
   const ankSoleDist = Number.isFinite(ankBindY) ? Math.max(0.048, Math.min(0.135, ankBindY - soleRefY)) : 0.088;
 
-  // Attach Crisp Anime Toon Outlines + Cast Shadow on every visible Uma body mesh!
-  const outlines = attachAnimeOutlines(modelRoot, 0.0020);
+  // Attach Delicate Studio Anime Toon Outlines + Cast Shadow on every visible Uma body mesh!
+  const outlines = attachAnimeOutlines(modelRoot, 0.0017);
 
   // Hip parent inverse for exact scale-independent hip displacement
   const hipParentMatInModel = (hipBone.parent && bindMatMap.has(hipBone.parent))
@@ -1134,6 +1234,19 @@ const _tmpV3 = new THREE.Vector3();
 const _tmpV4 = new THREE.Vector3();
 const _tmpWorldDown = new THREE.Vector3(0, -1, 0);
 
+const XFADE_DUR = 0.40; // Buttery 400ms SLERP crossfade between ANY two dances!
+
+function beginUmaCrossfade(uma) {
+  if (!uma || !uma.rig) return;
+  if (!uma.snapQ) uma.snapQ = new Map();
+  if (uma.lastDqMap) {
+    uma.snapQ.clear();
+    uma.lastDqMap.forEach((q, cname) => uma.snapQ.set(cname, q.clone()));
+  }
+  uma.snapHip = uma.lastHip ? uma.lastHip.clone() : new THREE.Vector3(0, 0, 0);
+  uma.xfadeT = 0.0;
+}
+
 function evalUmaFrame(uma, dt) {
   const rig = uma.rig;
   if (!rig) return;
@@ -1141,7 +1254,7 @@ function evalUmaFrame(uma, dt) {
   const danceId = uma.danceId || 'standby';
   const isDancing = (danceId !== 'standby');
   const targetBlend = isDancing ? 1.0 : 0.0;
-  uma.blend += (targetBlend - uma.blend) * Math.min(1, dt * 7.5);
+  uma.blend += (targetBlend - uma.blend) * Math.min(1, dt * 6.5);
   if (Math.abs(uma.blend - targetBlend) < 0.002) uma.blend = targetBlend;
 
   const danceData = isDancing ? (danceCache[danceId] || danceCache.PeakJoy) : (danceCache.PeakJoy || danceCache.StageShow);
@@ -1153,9 +1266,20 @@ function evalUmaFrame(uma, dt) {
     uma.clock = (uma.clock + dt * state.danceSpeed) % dur;
   }
 
+  // Advance smooth dance-to-dance crossfade!
+  let xfW = 1.0;
+  if (uma.xfadeT !== undefined && uma.xfadeT < XFADE_DUR) {
+    uma.xfadeT = Math.min(XFADE_DUR, uma.xfadeT + dt);
+    const u = uma.xfadeT / XFADE_DUR;
+    xfW = u * u * (3.0 - 2.0 * u); // cubic smoothstep 0 -> 1
+  }
+
   const N = danceData.samples || 120;
   const dur = danceData.duration || 6.0;
-  const fIdx = ((uma.clock % dur) / dur) * N;
+  // Subtle optional humanize micro-timing offset (0.035s) between Umas so Duo/Trio feels organically human!
+  const humanLag = (state.humanizeSync && isDancing && state.sameDance) ? (uma.slotIdx * 0.035) : 0.0;
+  const effClock = ((uma.clock - humanLag) % dur + dur) % dur;
+  const fIdx = (effClock / dur) * N;
   const i0 = Math.floor(fIdx) % N;
   const i1 = (i0 + 1) % N;
   const alpha = fIdx - Math.floor(fIdx);
@@ -1174,6 +1298,14 @@ function evalUmaFrame(uma, dt) {
     hy = hy * (1 - bBlend) + dy * bBlend;
     hz = dz * bBlend;
   }
+  if (xfW < 0.999 && uma.snapHip) {
+    hx = uma.snapHip.x * (1 - xfW) + hx * xfW;
+    hy = uma.snapHip.y * (1 - xfW) + hy * xfW;
+    hz = uma.snapHip.z * (1 - xfW) + hz * xfW;
+  }
+  if (!uma.lastHip) uma.lastHip = new THREE.Vector3();
+  uma.lastHip.set(hx, hy, hz);
+
   // Optional Fun Toy: Beat Bounce + Launch Hop + Stage Quake!
   if (state.fun.beatBounce && state.isPlaying) {
     hy += 0.045 * currentBeatEnergy;
@@ -1202,6 +1334,7 @@ function evalUmaFrame(uma, dt) {
 
   // 2. Hierarchical World-Space Delta Retargeting across ALL 60+ canonical bones!
   const worldQMap = new Map();
+  if (!uma.lastDqMap) uma.lastDqMap = new Map();
   const qData = danceData.q || {};
   const sData = (standby && standby.q) ? standby.q : null;
 
@@ -1245,6 +1378,16 @@ function evalUmaFrame(uma, dt) {
 
     if (bBlend <= 0.001) _tmpQd.copy(_tmpQs);
     else if (bBlend < 0.999) _tmpQd.slerpQuaternions(_tmpQs, _tmpQd, bBlend);
+
+    // Smooth Dance-to-Dance SLERP Crossfade!
+    if (xfW < 0.999 && uma.snapQ && uma.snapQ.has(cname)) {
+      _tmpQd.slerpQuaternions(uma.snapQ.get(cname), _tmpQd, xfW);
+    }
+
+    // Record live delta for future crossfades (zero alloc after warmup)
+    let recQ = uma.lastDqMap.get(cname);
+    if (!recQ) { recQ = new THREE.Quaternion(); uma.lastDqMap.set(cname, recQ); }
+    recQ.copy(_tmpQd);
 
     // Optional Floppy Dance wobble!
     if (floppyAmt > 0 && /Spine|Chest|Head|Arm_|Elbow_|Wrist_/.test(cname)) {
@@ -1329,7 +1472,9 @@ function evalUmaFrame(uma, dt) {
     const errY = targetGroundY - lowestSoleWorldY;
     if (Math.abs(errY) > 0.0004) {
       const scY = uma.wrapper.scale.y || 1.0;
-      rig.modelRoot.position.y += errY / scY;
+      // Asymmetric Cushion Ground Lock: instant anti-sink upward push, silky cushioned settle downward!
+      const stepFactor = errY > 0 ? 1.0 : Math.min(1.0, safeDt * 24.0);
+      rig.modelRoot.position.y += (errY * stepFactor) / scY;
       rig.modelRoot.updateMatrixWorld(true);
     }
   }
@@ -1379,7 +1524,7 @@ function evalUmaFrame(uma, dt) {
         const sRat = Math.sin(maxAng * 0.5) / Math.sin(halfAngle);
         _tmpQ1.set(_tmpQ1.x * sRat, _tmpQ1.y * sRat, _tmpQ1.z * sRat, Math.cos(maxAng * 0.5)).normalize();
       }
-      sb.drapeQ.slerp(_tmpQ1, Math.min(1, safeDt * 12.0));
+      sb.drapeQ.slerp(_tmpQ1, Math.min(1, safeDt * 10.5));
       sb.bone.parent.getWorldQuaternion(_tmpQPar);
       _tmpQParInv.copy(_tmpQPar).invert();
       _tmpQNewW.multiplyQuaternions(sb.drapeQ, _tmpQ0).normalize();
@@ -1878,6 +2023,7 @@ function setGlobalDance(danceId) {
   for (let i = 0; i < 6; i++) state.slotDances[i] = danceId;
   loadDanceData(danceId).then(() => {
     stageUmas.forEach((u) => {
+      beginUmaCrossfade(u);
       u.danceId = danceId;
       u.clock = 0;
     });
@@ -1894,6 +2040,7 @@ function setSlotDance(slotIdx, danceId) {
   state.slotDances[slotIdx] = danceId;
   loadDanceData(danceId).then(() => {
     if (stageUmas[slotIdx]) {
+      beginUmaCrossfade(stageUmas[slotIdx]);
       stageUmas[slotIdx].danceId = danceId;
       stageUmas[slotIdx].clock = 0;
     }
@@ -2251,6 +2398,7 @@ function renderDrawerBody() {
         <div class="umadle-row" style="justify-content:space-between;">
           <div class="umadle-row">
             <button type="button" class="umadle-chip pink ${state.sameDance ? 'active' : ''}" id="jbSyncDanceBtn">👥 Sync Everyone</button>
+            <button type="button" class="umadle-chip ${state.humanizeSync ? 'active' : ''}" id="jbHumanSyncBtn" title="Micro-offset timing organik antar Uma">✨ Humanize</button>
             <button type="button" class="umadle-chip" id="jbShuffleDanceBtn">🔀 Shuffle Mocap</button>
             <label class="umadle-chip" style="cursor:pointer;">📂 Import .BVH / .JSON<input type="file" id="jbImportDanceInput" accept=".json,.bvh" style="display:none;" /></label>
           </div>
@@ -2266,6 +2414,11 @@ function renderDrawerBody() {
 
       topBox.querySelector('#jbSyncDanceBtn').onclick = () => {
         setGlobalDance(state.globalDance === 'standby' ? 'APT' : state.globalDance);
+      };
+      topBox.querySelector('#jbHumanSyncBtn').onclick = () => {
+        state.humanizeSync = !state.humanizeSync;
+        toast(state.humanizeSync ? '✨ Humanize Timing ON (lebih organik!)' : '⏱️ Exact Sync ON');
+        renderDrawerBody();
       };
       topBox.querySelector('#jbShuffleDanceBtn').onclick = () => {
         const dancesOnly = DANCE_CATALOG.filter((d) => d.mocap);
@@ -2835,6 +2988,7 @@ function applyBackdropTheme() {
   vp.classList.toggle('dark-ui', state.darkUi);
   const tBtn = qs('jbThemeToggleBtn');
   if (tBtn) tBtn.textContent = state.darkUi ? '🌙' : '☀️';
+  updateThemed3DFloor();
 }
 
 function applyStagePreset(p) {
