@@ -1,9 +1,10 @@
 /* ==========================================================================
-   UMADLE FREE STAGE & 3D JUKEBOX ENGINE V18 (jukebox-stage.js)
+   UMADLE FREE STAGE & 3D JUKEBOX ENGINE V22 (jukebox-stage.js)
    - True 120 FPS C2 Cubic Catmull-Rom Hip + Shoemaker SQUAD S^3 Quaternion Engine
+   - Real-Time 120 FPS Analytical 2-Bone Leg IK Foot-Lock + Pelvis Reach Grounding
+     + Soft-IK Knee Cushion + Natural Heel-to-Toe Sole Leveling (ZERO Foot Slide!)
    - Fixed 240 Hz Sub-Stepped Hair, 5-Seg Horse Tail & 6-Capsule Anti-Clip Colliders
-   - 8+ Real 3D Scenic Stage Worlds (Street Plaza, Sakura Garden, Racecourse,
-     Sunset Live, Shibuya Neon, Winning Live, Winter Snow, Pastel Dream)
+   - Exact Umadle Backdrops: 9 Washes + 8 Seamless 360° GroundedSkybox & Reflector
    - Authentic Umadle Mint-Eared Pink 3D Jukebox (Blender 5.3) & Sticker UI
    - STRICT 360° ORBIT-ONLY CAMERA (ZERO ZOOM) with Smooth 120 FPS Glides
    ========================================================================== */
@@ -39,26 +40,26 @@ const CANON_ORDER = [
 
 const DANCE_CATALOG = [
   { id: 'standby',        name: 'Standing Idle',       category: 'Emote',       emoji: '🧍', bpm: 0,   mocap: false, url: null },
-  // 19 REAL HUMAN OPTICAL & MIXAMO MOCAP DANCES (45 FPS Gaussian Silk + C2 SQUAD 120 FPS!)
-  { id: 'APT',            name: 'APT.',                category: 'Pop / Viral', emoji: '🔥', bpm: 149, mocap: true,  url: 'assets/dances/mocap_apt.json?v=4' },
-  { id: 'GangnamStyle',   name: 'Gangnam Style',       category: 'Fortnite',    emoji: '🐴', bpm: 132, mocap: true,  url: 'assets/dances/mocap_gangnam.json?v=4' },
-  { id: 'ByeByeBye',      name: 'Bye Bye Bye',         category: 'Fortnite',    emoji: '💥', bpm: 172, mocap: true,  url: 'assets/dances/mocap_byebyebye.json?v=4' },
-  { id: 'SmoothGroove',   name: 'Smooth R&B Groove',   category: 'Street',      emoji: '😎', bpm: 102, mocap: true,  url: 'assets/dances/mocap_smooth_groove.json?v=4' },
-  { id: 'SalsaDance',     name: 'Salsa Dancing',       category: 'Mixamo',      emoji: '💃', bpm: 126, mocap: true,  url: 'assets/dances/mocap_salsa.json?v=4' },
-  { id: 'Attention',      name: 'Attention',           category: 'K-Pop',       emoji: '✨', bpm: 105, mocap: true,  url: 'assets/dances/mocap_attention.json?v=4' },
-  { id: 'Smoke',          name: 'Smoke (Hip-Hop)',     category: 'Street',      emoji: '🔥', bpm: 112, mocap: true,  url: 'assets/dances/mocap_smoke.json?v=4' },
-  { id: 'LoveShot',       name: 'Love Shot',           category: 'K-Pop',       emoji: '💘', bpm: 114, mocap: true,  url: 'assets/dances/mocap_loveshot.json?v=4' },
-  { id: 'Maniac',         name: 'MANIAC',              category: 'K-Pop',       emoji: '⚡', bpm: 120, mocap: true,  url: 'assets/dances/mocap_maniac.json?v=4' },
-  { id: 'Hot',            name: 'HOT',                 category: 'K-Pop',       emoji: '☀️', bpm: 112, mocap: true,  url: 'assets/dances/mocap_hot.json?v=4' },
-  { id: 'Gento',          name: 'GENTO',               category: 'Pop / Viral', emoji: '💎', bpm: 115, mocap: true,  url: 'assets/dances/mocap_gento.json?v=4' },
-  { id: 'Daddy',          name: 'DADDY',               category: 'Pop / Viral', emoji: '🕺', bpm: 132, mocap: true,  url: 'assets/dances/mocap_daddy.json?v=4' },
-  { id: 'FantasticBaby',  name: 'Fantastic Baby',      category: 'K-Pop',       emoji: '🌟', bpm: 130, mocap: true,  url: 'assets/dances/mocap_fantastic.json?v=4' },
-  { id: 'BangBangBang',   name: 'Bang Bang Bang',      category: 'K-Pop',       emoji: '🚀', bpm: 136, mocap: true,  url: 'assets/dances/mocap_bangbangbang.json?v=4' },
-  { id: 'Nobody',         name: 'Nobody',              category: 'K-Pop',       emoji: '🎤', bpm: 130, mocap: true,  url: 'assets/dances/mocap_nobody.json?v=4' },
-  { id: 'TheEve',         name: 'The Eve',             category: 'K-Pop',       emoji: '🌙', bpm: 108, mocap: true,  url: 'assets/dances/mocap_theeve.json?v=4' },
-  { id: 'WiggleDance',    name: 'Wiggle Groove',       category: 'Misc',        emoji: '🎵', bpm: 122, mocap: true,  url: 'assets/dances/mocap_wiggle.json?v=4' },
-  { id: 'ModernDance',    name: 'Modern Stage',        category: 'Original',    emoji: '🎭', bpm: 118, mocap: true,  url: 'assets/dances/mocap_modern.json?v=4' },
-  { id: 'DwgGroove',      name: 'Street Freestyle',    category: 'Street',      emoji: '🎧', bpm: 124, mocap: true,  url: 'assets/dances/mocap_dwg.json?v=4' },
+  // 19 REAL HUMAN OPTICAL & MIXAMO MOCAP DANCES (45 FPS Blender 5.3 2-Bone Leg IK + C2 SQUAD 120 FPS!)
+  { id: 'APT',            name: 'APT.',                category: 'Pop / Viral', emoji: '🔥', bpm: 149, mocap: true,  url: 'assets/dances/mocap_apt.json?v=5' },
+  { id: 'GangnamStyle',   name: 'Gangnam Style',       category: 'Fortnite',    emoji: '🐴', bpm: 132, mocap: true,  url: 'assets/dances/mocap_gangnam.json?v=5' },
+  { id: 'ByeByeBye',      name: 'Bye Bye Bye',         category: 'Fortnite',    emoji: '💥', bpm: 172, mocap: true,  url: 'assets/dances/mocap_byebyebye.json?v=5' },
+  { id: 'SmoothGroove',   name: 'Smooth R&B Groove',   category: 'Street',      emoji: '😎', bpm: 102, mocap: true,  url: 'assets/dances/mocap_smooth_groove.json?v=5' },
+  { id: 'SalsaDance',     name: 'Salsa Dancing',       category: 'Mixamo',      emoji: '💃', bpm: 126, mocap: true,  url: 'assets/dances/mocap_salsa.json?v=5' },
+  { id: 'Attention',      name: 'Attention',           category: 'K-Pop',       emoji: '✨', bpm: 105, mocap: true,  url: 'assets/dances/mocap_attention.json?v=5' },
+  { id: 'Smoke',          name: 'Smoke (Hip-Hop)',     category: 'Street',      emoji: '🔥', bpm: 112, mocap: true,  url: 'assets/dances/mocap_smoke.json?v=5' },
+  { id: 'LoveShot',       name: 'Love Shot',           category: 'K-Pop',       emoji: '💘', bpm: 114, mocap: true,  url: 'assets/dances/mocap_loveshot.json?v=5' },
+  { id: 'Maniac',         name: 'MANIAC',              category: 'K-Pop',       emoji: '⚡', bpm: 120, mocap: true,  url: 'assets/dances/mocap_maniac.json?v=5' },
+  { id: 'Hot',            name: 'HOT',                 category: 'K-Pop',       emoji: '☀️', bpm: 112, mocap: true,  url: 'assets/dances/mocap_hot.json?v=5' },
+  { id: 'Gento',          name: 'GENTO',               category: 'Pop / Viral', emoji: '💎', bpm: 115, mocap: true,  url: 'assets/dances/mocap_gento.json?v=5' },
+  { id: 'Daddy',          name: 'DADDY',               category: 'Pop / Viral', emoji: '🕺', bpm: 132, mocap: true,  url: 'assets/dances/mocap_daddy.json?v=5' },
+  { id: 'FantasticBaby',  name: 'Fantastic Baby',      category: 'K-Pop',       emoji: '🌟', bpm: 130, mocap: true,  url: 'assets/dances/mocap_fantastic.json?v=5' },
+  { id: 'BangBangBang',   name: 'Bang Bang Bang',      category: 'K-Pop',       emoji: '🚀', bpm: 136, mocap: true,  url: 'assets/dances/mocap_bangbangbang.json?v=5' },
+  { id: 'Nobody',         name: 'Nobody',              category: 'K-Pop',       emoji: '🎤', bpm: 130, mocap: true,  url: 'assets/dances/mocap_nobody.json?v=5' },
+  { id: 'TheEve',         name: 'The Eve',             category: 'K-Pop',       emoji: '🌙', bpm: 108, mocap: true,  url: 'assets/dances/mocap_theeve.json?v=5' },
+  { id: 'WiggleDance',    name: 'Wiggle Groove',       category: 'Misc',        emoji: '🎵', bpm: 122, mocap: true,  url: 'assets/dances/mocap_wiggle.json?v=5' },
+  { id: 'ModernDance',    name: 'Modern Stage',        category: 'Original',    emoji: '🎭', bpm: 118, mocap: true,  url: 'assets/dances/mocap_modern.json?v=5' },
+  { id: 'DwgGroove',      name: 'Street Freestyle',    category: 'Street',      emoji: '🎧', bpm: 124, mocap: true,  url: 'assets/dances/mocap_dwg.json?v=5' },
   // Classic Stylized Umadle Favorites
   { id: 'Caramelldansen', name: 'Caramelldansen',      category: 'Misc',        emoji: '🐰', bpm: 148, mocap: false, url: 'assets/dances/caramelldansen_universal.json?v=2' },
   { id: 'Manderville',    name: 'Manderville Dance',   category: 'FFXIV',       emoji: '👑', bpm: 120, mocap: false, url: 'assets/dances/manderville_universal.json?v=2' },
@@ -1434,23 +1435,36 @@ function buildUmaDanceRig(modelRoot) {
   const toeBindPos = toeBone ? bindPosMap.get(toeBone) : new THREE.Vector3(0, 0.04, 0);
   const tgtHipH = Math.max(0.45, hipBindPos.y - toeBindPos.y);
 
-  // TRUE VISIBLE-BODY SOLE HEIGHT MEASUREMENT (STRICTLY IGNORES HIDDEN PROPS & FX MESHES!)
+  // TRUE SKINNED VISIBLE-BODY SOLE HEIGHT MEASUREMENT IN MODEL-LOCAL SPACE
+  // Uses SkinnedMesh.computeBoundingBox() (skinned vertices!) so BOTH PMX & Unity/Sketchfab -90°X rigs
+  // (like Satono Diamond & Kitasan Black) measure exact 0.000mm sole height instead of rotated unskinned bounds!
   let visibleMinY = Infinity;
   const tmpBox = new THREE.Box3();
+  const mToModel = new THREE.Matrix4();
   modelRoot.traverse((o) => {
     if (!o.isMesh || !o.visible || o.userData.isAnimeOutline) return;
     if (PROP_MESH_RE.test(o.name || '')) return;
-    if (o.geometry) {
+    mToModel.multiplyMatrices(modelRootInv, o.matrixWorld);
+    if (o.isSkinnedMesh && typeof o.computeBoundingBox === 'function') {
+      if (o.skeleton) o.skeleton.update();
+      o.computeBoundingBox();
+      if (o.boundingBox && !o.boundingBox.isEmpty()) {
+        tmpBox.copy(o.boundingBox).applyMatrix4(mToModel);
+        if (Number.isFinite(tmpBox.min.y) && tmpBox.min.y < visibleMinY) {
+          visibleMinY = tmpBox.min.y;
+        }
+      }
+    } else if (o.geometry) {
       if (!o.geometry.boundingBox) o.geometry.computeBoundingBox();
       if (o.geometry.boundingBox) {
-        tmpBox.copy(o.geometry.boundingBox).applyMatrix4(o.matrixWorld);
+        tmpBox.copy(o.geometry.boundingBox).applyMatrix4(mToModel);
         if (Number.isFinite(tmpBox.min.y) && tmpBox.min.y < visibleMinY) {
           visibleMinY = tmpBox.min.y;
         }
       }
     }
   });
-  const baseFloorOffsetY = Number.isFinite(visibleMinY) ? -visibleMinY : 0;
+  const baseFloorOffsetY = (Number.isFinite(visibleMinY) && Math.abs(visibleMinY) < 0.35) ? -visibleMinY : 0;
 
   // Measure EXACT vertical sole thickness below Toe & Ankle bones in bind pose (for live 0.000mm floor lock!)
   const toeBindY = Math.min(
@@ -1461,7 +1475,7 @@ function buildUmaDanceRig(modelRoot) {
     ankL && bindPosMap.has(ankL) ? bindPosMap.get(ankL).y : Infinity,
     ankR && bindPosMap.has(ankR) ? bindPosMap.get(ankR).y : Infinity
   );
-  const soleRefY = Number.isFinite(visibleMinY) ? visibleMinY : 0;
+  const soleRefY = -baseFloorOffsetY;
   const toeSoleDist = Number.isFinite(toeBindY) ? Math.max(0.014, Math.min(0.075, toeBindY - soleRefY)) : 0.028;
   const ankSoleDist = Number.isFinite(ankBindY) ? Math.max(0.048, Math.min(0.135, ankBindY - soleRefY)) : 0.088;
 
@@ -1672,6 +1686,69 @@ function buildUmaDanceRig(modelRoot) {
     });
   });
 
+  // Precompute Exact Per-Leg Bind-Pose Geometry & Local Sole Axes for Real-Time 120 FPS 2-Bone Leg IK Foot-Lock!
+  // Works identically across EVERY Uma height (150cm Teio .. 170cm Golshi) AND rig family (PMX & Unity -90°X)!
+  const legIK = {};
+  ['L', 'R'].forEach((side) => {
+    const thi = canonMap.get('Thigh_' + side) || null;
+    const kne = canonMap.get('Knee_' + side) || null;
+    const ank = canonMap.get('Ankle_' + side) || null;
+    const toe = canonMap.get('Toe_' + side) || null;
+    if (!thi || !kne || !ank || !bindPosMap.has(thi) || !bindPosMap.has(kne) || !bindPosMap.has(ank)) {
+      legIK[side] = null;
+      return;
+    }
+    const pThi = bindPosMap.get(thi);
+    const pKne = bindPosMap.get(kne);
+    const pAnk = bindPosMap.get(ank);
+    const L1 = Math.max(0.18, pThi.distanceTo(pKne));
+    const L2 = Math.max(0.18, pKne.distanceTo(pAnk));
+    const ankSoleY = Math.max(0.044, Math.min(0.145, pAnk.y - soleRefY));
+    const toeSoleY = (toe && bindPosMap.has(toe))
+      ? Math.max(0.012, Math.min(0.080, bindPosMap.get(toe).y - soleRefY))
+      : toeSoleDist;
+
+    // Exact rig-independent horizontal forward direction of the shoe (Ankle -> Toe in bind space)
+    const footFwdModel = new THREE.Vector3(0, 0, 1);
+    if (toe && bindPosMap.has(toe)) {
+      footFwdModel.subVectors(bindPosMap.get(toe), pAnk);
+      footFwdModel.y = 0;
+      if (footFwdModel.lengthSq() > 1e-5) footFwdModel.normalize();
+      else footFwdModel.set(0, 0, 1);
+    }
+    const ankBindQInv = bindQuatMap.get(ank).clone().invert();
+    const footLocalFwd = footFwdModel.clone().applyQuaternion(ankBindQInv).normalize();
+    const footLocalUp = new THREE.Vector3(0, 1, 0).applyQuaternion(ankBindQInv).normalize();
+
+    let toeLocalRight = null;
+    if (toe && bindQuatMap.has(toe)) {
+      const rightModel = new THREE.Vector3().crossVectors(new THREE.Vector3(0, 1, 0), footFwdModel).normalize();
+      const toeBindQInv = bindQuatMap.get(toe).clone().invert();
+      toeLocalRight = rightModel.clone().applyQuaternion(toeBindQInv).normalize();
+    }
+
+    legIK[side] = {
+      thi, kne, ank, toe,
+      L1, L2,
+      Rmax: L1 + L2,
+      ankSoleY,
+      toeSoleY,
+      footLocalFwd,
+      footLocalUp,
+      toeLocalRight,
+      // Live runtime foot-lock state (stored in wrapper-local space so formation slides & scale stay rock-solid!)
+      pinned: false,
+      pinLocal: new THREE.Vector3(),
+      blendW: 0,
+      prevLoc: new THREE.Vector3(),
+      hasPrevLoc: false,
+      smoothSpd: 0,
+      prevContact: 0,
+      dContactSmooth: 0,
+      rollPitch: 0
+    };
+  });
+
   return {
     modelRoot,
     primarySkinned,
@@ -1692,6 +1769,7 @@ function buildUmaDanceRig(modelRoot) {
     ankR,
     toeSoleDist,
     ankSoleDist,
+    legIK,
     outlines,
     secondaryBones,
     tailChain,
@@ -1947,6 +2025,402 @@ function beginUmaCrossfade(uma) {
   }
   uma.snapHip = uma.lastHip ? uma.lastHip.clone() : new THREE.Vector3(0, 0, 0);
   uma.xfadeT = 0.0;
+  // Release any previous dance's floor foot pins cleanly so feet never drag during dance transitions!
+  if (uma.rig.legIK) {
+    if (uma.rig.legIK.L) { uma.rig.legIK.L.pinned = false; uma.rig.legIK.L.hasPrevLoc = false; }
+    if (uma.rig.legIK.R) { uma.rig.legIK.R.pinned = false; uma.rig.legIK.R.hasPrevLoc = false; }
+  }
+}
+
+// =========================================================================
+// V22 REAL-TIME 120 FPS ANALYTICAL 2-BONE LEG IK FOOT-LOCK + SOFT-IK KNEE
+// CUSHION + PELVIS REACH GROUNDING + NATURAL HEEL-TO-TOE SOLE ALIGNMENT!
+// Eliminates foot sliding ("ngesot") across ALL Umas (150cm..170cm, PMX & Unity)!
+// =========================================================================
+const _ikWrapInv = new THREE.Matrix4();
+const _ikThiW    = new THREE.Vector3();
+const _ikKneW    = new THREE.Vector3();
+const _ikAnkW    = new THREE.Vector3();
+const _ikToeW    = new THREE.Vector3();
+const _ikThiLoc  = new THREE.Vector3();
+const _ikAnkLoc  = new THREE.Vector3();
+const _ikToeLoc  = new THREE.Vector3();
+const _ikPinW    = new THREE.Vector3();
+const _ikTgtW    = new THREE.Vector3();
+const _ikDVec    = new THREE.Vector3();
+const _ikUDir    = new THREE.Vector3();
+const _ikVFK     = new THREE.Vector3();
+const _ikPole    = new THREE.Vector3();
+const _ikFwdW    = new THREE.Vector3();
+const _ikFwdPerp = new THREE.Vector3();
+const _ikKneNew  = new THREE.Vector3();
+const _ikAnkNew  = new THREE.Vector3();
+const _ikOldD    = new THREE.Vector3();
+const _ikNewD    = new THREE.Vector3();
+const _ikFTgt    = new THREE.Vector3();
+const _ikUpCur   = new THREE.Vector3();
+const _ikUpProj  = new THREE.Vector3();
+const _ikUpGoal  = new THREE.Vector3();
+const _ikSideAx  = new THREE.Vector3();
+const _ikQSw     = new THREE.Quaternion();
+const _ikQW      = new THREE.Quaternion();
+const _ikQPar    = new THREE.Quaternion();
+const _ikQParInv = new THREE.Quaternion();
+const _ikQNewW   = new THREE.Quaternion();
+const _ikQAnk1   = new THREE.Quaternion();
+const _ikQRoll   = new THREE.Quaternion();
+const _ikQLvl    = new THREE.Quaternion();
+const _ikQPitch  = new THREE.Quaternion();
+const _ikQToe    = new THREE.Quaternion();
+const _ikWorldUp = new THREE.Vector3(0, 1, 0);
+
+function smoothstep01(e0, e1, x) {
+  const t = Math.max(0, Math.min(1, (x - e0) / Math.max(1e-5, e1 - e0)));
+  return t * t * (3 - 2 * t);
+}
+
+function solveThreeLegFootLockIK(uma, rig, danceData, i0, i1, alpha, bBlend, xfW, safeDt) {
+  const legIK = rig.legIK;
+  if (!legIK || (!legIK.L && !legIK.R)) return;
+
+  const sc = Math.max(0.25, uma.wrapper.scale.y || 1.0);
+  uma.wrapper.updateMatrixWorld(true);
+  _ikWrapInv.copy(uma.wrapper.matrixWorld).invert();
+
+  const hasContactData = !!(danceData && danceData.contact && danceData.contact.L && danceData.contact.R);
+  const inAirHop = (uma.launchY || 0) > 0.015;
+  const inQuake = performance.now() < state.fun.quakeUntil;
+  const resetPins = inAirHop || bBlend < 0.08 || xfW < 0.14 || inQuake;
+  const sides = ['L', 'R'];
+  const cVals = { L: 0, R: 0 };
+
+  // PASS 1: Compute per-foot smooth ground-contact weight & latch/update wrapper-local floor pins!
+  let lowestSoleLocY = Infinity;
+  for (let si = 0; si < 2; si++) {
+    const side = sides[si];
+    const st = legIK[side];
+    if (!st) continue;
+
+    st.ank.getWorldPosition(_ikAnkW);
+    _ikAnkLoc.copy(_ikAnkW).applyMatrix4(_ikWrapInv);
+    lowestSoleLocY = Math.min(lowestSoleLocY, _ikAnkLoc.y - st.ankSoleY);
+
+    let toeSoleH = _ikAnkLoc.y - st.ankSoleY;
+    if (st.toe) {
+      st.toe.getWorldPosition(_ikToeW);
+      _ikToeLoc.copy(_ikToeW).applyMatrix4(_ikWrapInv);
+      toeSoleH = Math.min(toeSoleH, _ikToeLoc.y - st.toeSoleY);
+      lowestSoleLocY = Math.min(lowestSoleLocY, _ikToeLoc.y - st.toeSoleY);
+    }
+
+    // Measure live horizontal foot speed in wrapper-local space (used for fallback contact on classic/BVH dances)
+    if (st.hasPrevLoc && !state.animPaused) {
+      const hSpd = Math.hypot(_ikAnkLoc.x - st.prevLoc.x, _ikAnkLoc.z - st.prevLoc.z) / safeDt;
+      st.smoothSpd += (Math.min(4.0, hSpd) - st.smoothSpd) * (1 - Math.exp(-safeDt * 18.0));
+    } else if (!st.hasPrevLoc) {
+      st.smoothSpd = 0;
+    }
+    st.prevLoc.copy(_ikAnkLoc);
+    st.hasPrevLoc = true;
+
+    let cRaw = 0;
+    if (!resetPins) {
+      if (hasContactData && danceData.contact[side].length > i0 && danceData.contact[side].length > i1) {
+        const arr = danceData.contact[side];
+        cRaw = (arr[i0] + (arr[i1] - arr[i0]) * alpha) * bBlend;
+      } else {
+        // Automatic height + horizontal speed foot-contact detector for 7 Classic Dances & Custom .BVH files!
+        const hW = 1.0 - smoothstep01(0.015, 0.068, toeSoleH);
+        const sW = 1.0 - smoothstep01(0.18, 0.62, st.smoothSpd);
+        cRaw = hW * (0.42 + 0.58 * sW) * bBlend;
+      }
+      if (xfW < 0.999) cRaw *= smoothstep01(0.14, 0.65, xfW);
+    }
+    cVals[side] = Math.max(0, Math.min(1, cRaw));
+
+    if (!state.animPaused) {
+      const dc = (cVals[side] - st.prevContact) / safeDt;
+      st.dContactSmooth += (Math.max(-8.0, Math.min(8.0, dc)) - st.dContactSmooth) * (1 - Math.exp(-safeDt * 14.0));
+      st.prevContact = cVals[side];
+    }
+
+    if (resetPins) {
+      st.pinned = false;
+      st.blendW += (0 - st.blendW) * (1 - Math.exp(-safeDt * 18.0));
+      continue;
+    }
+
+    // Sanity teleport guard (if user jumped timeline or switched dance suddenly)
+    if (st.pinned) {
+      const driftD = Math.hypot(_ikAnkLoc.x - st.pinLocal.x, _ikAnkLoc.z - st.pinLocal.z);
+      if (driftD > 0.36 * rig.rigScale) {
+        st.pinned = false;
+      }
+    }
+
+    // Hysteresis pin latch: lock exact floor XZ the instant foot plants, release cleanly on swing lift!
+    if (cVals[side] >= 0.48 && !st.pinned) {
+      st.pinLocal.set(_ikAnkLoc.x, st.ankSoleY, _ikAnkLoc.z);
+      st.pinned = true;
+    } else if (cVals[side] < 0.24 && st.pinned) {
+      st.pinned = false;
+    }
+
+    // Reach-safe elastic horizontal guard: if a short Uma's hip lunges beyond 96% leg reach from pin,
+    // allow pin to yield ONLY the tiny excess so knee never snaps or over-stretches!
+    if (st.pinned) {
+      st.pinLocal.y = st.ankSoleY;
+      st.thi.getWorldPosition(_ikThiW);
+      _ikThiLoc.copy(_ikThiW).applyMatrix4(_ikWrapInv);
+      const maxR = st.Rmax * 0.968;
+      const dx = st.pinLocal.x - _ikThiLoc.x;
+      const dy = st.pinLocal.y - _ikThiLoc.y;
+      const dz = st.pinLocal.z - _ikThiLoc.z;
+      const dist = Math.sqrt(dx * dx + dy * dy + dz * dz);
+      if (dist > maxR && dist > 1e-4) {
+        const horizMaxSq = Math.max(0.01, maxR * maxR - dy * dy);
+        const horizMax = Math.sqrt(horizMaxSq);
+        const horizCur = Math.hypot(dx, dz);
+        if (horizCur > horizMax && horizCur > 1e-4) {
+          const kPull = horizMax / horizCur;
+          st.pinLocal.x = _ikThiLoc.x + dx * kPull;
+          st.pinLocal.z = _ikThiLoc.z + dz * kPull;
+        }
+      }
+    }
+
+    const goalW = st.pinned ? smoothstep01(0.18, 0.72, cVals[side]) : 0.0;
+    const rate = goalW > st.blendW ? 28.0 : 18.0;
+    st.blendW += (goalW - st.blendW) * (1 - Math.exp(-safeDt * rate));
+    if (st.blendW < 0.002 && goalW === 0) st.blendW = 0;
+  }
+
+  // PASS 2: Silky Pelvis Reach-Adaptation (keeps planted legs comfortably reachable & lets 2-Bone IK keep hip bounce 100% pure!)
+  const maxC = Math.max(cVals.L, cVals.R);
+  let targetRootY = rig.baseFloorOffsetY;
+
+  if (inAirHop) {
+    // Launch Hop: preserve full jump arc, only guard against sinking below floor
+    if (Number.isFinite(lowestSoleLocY) && lowestSoleLocY < (uma.launchY || 0) - 0.002) {
+      targetRootY = rig.modelRoot.position.y + ((uma.launchY || 0) - lowestSoleLocY);
+    } else {
+      targetRootY = rig.baseFloorOffsetY;
+    }
+  } else if (bBlend < 0.08) {
+    // Standing Idle: exact 0.000mm sole flush on mirror floor!
+    if (Number.isFinite(lowestSoleLocY)) {
+      targetRootY = rig.modelRoot.position.y - lowestSoleLocY;
+    }
+  } else if (maxC > 0.25) {
+    // At least one foot is planted: drop pelvis ONLY if hip is too high for 97.4% leg reach,
+    // or lift ONLY if hip is so low that knees/soles would sink underground!
+    let needDrop = 0.0;
+    for (let si = 0; si < 2; si++) {
+      const side = sides[si];
+      const st = legIK[side];
+      if (!st || !st.pinned || cVals[side] < 0.25) continue;
+      st.thi.getWorldPosition(_ikThiW);
+      _ikThiLoc.copy(_ikThiW).applyMatrix4(_ikWrapInv);
+      const rReach = st.Rmax * 0.974;
+      const hSq = (st.pinLocal.x - _ikThiLoc.x) ** 2 + (st.pinLocal.z - _ikThiLoc.z) ** 2;
+      if (hSq < rReach * rReach * 0.95) {
+        const maxThiY = st.pinLocal.y + Math.sqrt(rReach * rReach - hSq);
+        if (_ikThiLoc.y > maxThiY) {
+          needDrop = Math.max(needDrop, (_ikThiLoc.y - maxThiY) * Math.min(1, cVals[side] * 1.35));
+        }
+      }
+    }
+    if (needDrop > 0.0005) {
+      targetRootY = rig.modelRoot.position.y - Math.min(0.11 * rig.rigScale, needDrop);
+    } else if (Number.isFinite(lowestSoleLocY) && lowestSoleLocY < -0.004) {
+      targetRootY = rig.modelRoot.position.y - lowestSoleLocY;
+    } else {
+      // Gently relax toward bind baseFloorOffsetY so hip bounce stays 100% pure & never drifts!
+      targetRootY = rig.baseFloorOffsetY;
+    }
+  } else {
+    // Genuine Airborne Jump (both feet off the floor!): ONLY prevent sinking below Y=0!
+    if (Number.isFinite(lowestSoleLocY) && lowestSoleLocY < -0.002) {
+      targetRootY = rig.modelRoot.position.y - lowestSoleLocY;
+    } else {
+      targetRootY = rig.baseFloorOffsetY;
+    }
+  }
+
+  const errRootY = targetRootY - rig.modelRoot.position.y;
+  if (Math.abs(errRootY) > 0.0003) {
+    const kY = errRootY > 0 ? (1 - Math.exp(-safeDt * 24.0)) : (1 - Math.exp(-safeDt * 14.0));
+    rig.modelRoot.position.y += errRootY * kY;
+    rig.modelRoot.updateMatrixWorld(true);
+  }
+
+  // PASS 3: Exact Analytical 2-Bone Leg IK + True Hyperbolic Soft-IK Cushion + Natural Sole & Heel-to-Toe Roll!
+  for (let si = 0; si < 2; si++) {
+    const side = sides[si];
+    const st = legIK[side];
+    if (!st) continue;
+
+    st.thi.getWorldPosition(_ikThiW);
+    st.kne.getWorldPosition(_ikKneW);
+    st.ank.getWorldPosition(_ikAnkW);
+
+    const floorAnkYW = st.ankSoleY * sc + (uma.launchY || 0) * sc;
+    const needsFloorClamp = _ikAnkW.y < floorAnkYW - 0.0005;
+    if (st.blendW < 0.003 && !needsFloorClamp) continue;
+
+    // World target ankle = blend(live FK ankle, locked floor pin) with guaranteed above-floor clamp!
+    if (st.blendW >= 0.003) {
+      _ikPinW.copy(st.pinLocal).applyMatrix4(uma.wrapper.matrixWorld);
+      _ikTgtW.lerpVectors(_ikAnkW, _ikPinW, st.blendW);
+    } else {
+      _ikTgtW.copy(_ikAnkW);
+    }
+    if (_ikTgtW.y < floorAnkYW) _ikTgtW.y = floorAnkYW;
+
+    const L1w = st.L1 * sc;
+    const L2w = st.L2 * sc;
+    const RmaxW = L1w + L2w;
+
+    _ikDVec.subVectors(_ikTgtW, _ikThiW);
+    let dRaw = _ikDVec.length();
+    if (dRaw < 1e-4) continue;
+    _ikUDir.copy(_ikDVec).multiplyScalar(1 / dRaw);
+
+    // True Hyperbolic Soft-IK Knee Cushion (engages only at >98.0% extension -> zero snap, zero upright drift!)
+    const dSoft = 0.980 * RmaxW;
+    const dLim  = 0.996 * RmaxW;
+    let dEff = dRaw;
+    if (dRaw > dSoft) {
+      const ex = dRaw - dSoft;
+      const room = Math.max(1e-4, dLim - dSoft);
+      dEff = dSoft + room * Math.tanh(ex / room);
+    }
+    const dMin = Math.abs(L1w - L2w) + 0.025 * sc;
+    dEff = Math.max(dMin, Math.min(dLim, dEff));
+
+    // Anatomical Forward Knee Pole Vector (blends live FK knee bend + shoe-forward vector, NEVER hyperextends backward!)
+    _ikVFK.subVectors(_ikKneW, _ikThiW);
+    _ikPole.copy(_ikVFK).addScaledVector(_ikUDir, -_ikVFK.dot(_ikUDir));
+    const fkBend = _ikPole.length();
+
+    st.ank.getWorldQuaternion(_ikQW);
+    _ikFwdW.copy(st.footLocalFwd).applyQuaternion(_ikQW).normalize();
+    _ikFwdPerp.copy(_ikFwdW).addScaledVector(_ikUDir, -_ikFwdW.dot(_ikUDir));
+    const hasFwd = _ikFwdPerp.lengthSq() > 1e-4;
+    if (hasFwd) _ikFwdPerp.normalize();
+
+    if (fkBend > 0.014 * sc) {
+      _ikPole.multiplyScalar(1 / fkBend);
+      if (hasFwd) {
+        // Prevent any backward knee snap & softly stabilize pole when leg passes near straight
+        const straightBlend = 1.0 - smoothstep01(0.014 * sc, 0.055 * sc, fkBend);
+        const wFwd = Math.max(0.12, straightBlend * 0.65);
+        if (_ikPole.dot(_ikFwdPerp) < 0.08) {
+          _ikPole.lerp(_ikFwdPerp, 0.72);
+        } else {
+          _ikPole.lerp(_ikFwdPerp, wFwd);
+        }
+      }
+    } else if (hasFwd) {
+      _ikPole.copy(_ikFwdPerp);
+    } else {
+      continue;
+    }
+    _ikPole.addScaledVector(_ikUDir, -_ikPole.dot(_ikUDir));
+    if (_ikPole.lengthSq() < 1e-5) continue;
+    _ikPole.normalize();
+
+    // Exact Law-of-Cosines Knee & Ankle Positions
+    const cosA = Math.max(-1, Math.min(1, (L1w * L1w + dEff * dEff - L2w * L2w) / (2 * L1w * dEff)));
+    const sinA = Math.sqrt(Math.max(0, 1 - cosA * cosA));
+    _ikKneNew.copy(_ikThiW).addScaledVector(_ikUDir, L1w * cosA).addScaledVector(_ikPole, L1w * sinA);
+    _ikAnkNew.copy(_ikThiW).addScaledVector(_ikUDir, dEff);
+
+    // Apply minimal world swing to Thigh (preserves exact thigh twist!)
+    _ikOldD.subVectors(_ikKneW, _ikThiW).normalize();
+    _ikNewD.subVectors(_ikKneNew, _ikThiW).normalize();
+    _ikQSw.setFromUnitVectors(_ikOldD, _ikNewD);
+    st.thi.getWorldQuaternion(_ikQW);
+    _ikQNewW.multiplyQuaternions(_ikQSw, _ikQW).normalize();
+    st.thi.parent.getWorldQuaternion(_ikQPar);
+    _ikQParInv.copy(_ikQPar).invert();
+    st.thi.quaternion.multiplyQuaternions(_ikQParInv, _ikQNewW).normalize();
+    st.thi.updateMatrixWorld(true);
+
+    // Apply minimal world swing to Knee so Ankle hits exact world target!
+    st.kne.getWorldPosition(_ikKneW);
+    st.ank.getWorldPosition(_ikAnkW);
+    _ikOldD.subVectors(_ikAnkW, _ikKneW).normalize();
+    _ikNewD.subVectors(_ikAnkNew, _ikKneW).normalize();
+    _ikQSw.setFromUnitVectors(_ikOldD, _ikNewD);
+    st.kne.getWorldQuaternion(_ikQW);
+    _ikQNewW.multiplyQuaternions(_ikQSw, _ikQW).normalize();
+    st.kne.parent.getWorldQuaternion(_ikQPar);
+    _ikQParInv.copy(_ikQPar).invert();
+    st.kne.quaternion.multiplyQuaternions(_ikQParInv, _ikQNewW).normalize();
+    st.kne.updateMatrixWorld(true);
+
+    // PASS 4: Natural Planted Sole Leveling + Subtle Lifelike Heel-to-Toe Push-Off Roll!
+    // Preserves 100% free foot YAW around vertical +Y so 360° pivot spins rotate smoothly on the ball of the foot!
+    if (st.blendW > 0.03) {
+      st.ank.getWorldQuaternion(_ikQW);
+      _ikFwdW.copy(st.footLocalFwd).applyQuaternion(_ikQW).normalize();
+      _ikFTgt.set(_ikFwdW.x, 0, _ikFwdW.z);
+      if (_ikFTgt.lengthSq() > 0.025) {
+        _ikFTgt.normalize();
+
+        // Lifelike heel-to-toe roll: flat (0°) in full stance, gentle +5° heel-strike on touch-down,
+        // gentle -8° toe-off heel peel during liftoff!
+        let goalRoll = 0.0;
+        const cNow = cVals[side];
+        if (cNow > 0.18 && cNow < 0.84) {
+          if (st.dContactSmooth < -0.55) {
+            goalRoll = -0.145 * Math.min(1, (-st.dContactSmooth - 0.55) / 2.6) * Math.sin(Math.PI * cNow);
+          } else if (st.dContactSmooth > 0.70) {
+            goalRoll = 0.085 * Math.min(1, (st.dContactSmooth - 0.70) / 2.8) * Math.sin(Math.PI * cNow);
+          }
+        }
+        st.rollPitch += (goalRoll - st.rollPitch) * (1 - Math.exp(-safeDt * 16.0));
+
+        // Tilt target forward vector subtly by heel-to-toe rollPitch (negative = toe down / heel lift!)
+        if (Math.abs(st.rollPitch) > 0.002) {
+          _ikSideAx.crossVectors(_ikWorldUp, _ikFTgt).normalize();
+          _ikQPitch.setFromAxisAngle(_ikSideAx, -st.rollPitch);
+          _ikFTgt.applyQuaternion(_ikQPitch).normalize();
+        }
+
+        _ikQSw.setFromUnitVectors(_ikFwdW, _ikFTgt);
+        _ikQAnk1.multiplyQuaternions(_ikQSw, _ikQW).normalize();
+
+        // Flatten sideways ankle roll around _ikFTgt so inner/outer shoe edge never tilts awkwardly into floor!
+        _ikUpCur.copy(st.footLocalUp).applyQuaternion(_ikQAnk1).normalize();
+        _ikUpProj.copy(_ikUpCur).addScaledVector(_ikFTgt, -_ikUpCur.dot(_ikFTgt));
+        _ikUpGoal.copy(_ikWorldUp).addScaledVector(_ikFTgt, -_ikWorldUp.dot(_ikFTgt));
+        if (_ikUpProj.lengthSq() > 0.04 && _ikUpGoal.lengthSq() > 0.04) {
+          _ikUpProj.normalize();
+          _ikUpGoal.normalize();
+          _ikQRoll.setFromUnitVectors(_ikUpProj, _ikUpGoal);
+          _ikQLvl.multiplyQuaternions(_ikQRoll, _ikQAnk1).normalize();
+        } else {
+          _ikQLvl.copy(_ikQAnk1);
+        }
+
+        if (_ikQW.dot(_ikQLvl) < 0) _ikQLvl.set(-_ikQLvl.x, -_ikQLvl.y, -_ikQLvl.z, -_ikQLvl.w);
+        _ikQNewW.slerpQuaternions(_ikQW, _ikQLvl, Math.min(1, st.blendW * 0.92)).normalize();
+        st.ank.parent.getWorldQuaternion(_ikQPar);
+        _ikQParInv.copy(_ikQPar).invert();
+        st.ank.quaternion.multiplyQuaternions(_ikQParInv, _ikQNewW).normalize();
+        st.ank.updateMatrixWorld(true);
+
+        // Counter-bend Toe slightly upward during heel-lift push-off so toes stay flush against the floor!
+        if (st.toe && st.toeLocalRight && st.rollPitch < -0.008) {
+          _ikQToe.setFromAxisAngle(st.toeLocalRight, st.rollPitch * 0.72 * st.blendW);
+          st.toe.quaternion.multiply(_ikQToe).normalize();
+          st.toe.updateMatrixWorld(true);
+        }
+      }
+    }
+  }
 }
 
 function evalUmaFrame(uma, dt) {
@@ -2149,34 +2623,24 @@ function evalUmaFrame(uma, dt) {
   rig.modelRoot.updateMatrixWorld(true);
 
   // =========================================================================
-  // LIVE PER-FRAME 0.000mm SOLE-TO-FLOOR GROUND LOCK (ZERO HANGING/FLOATING FEET!)
+  // V22 REAL-TIME 120 FPS ANALYTICAL 2-BONE LEG IK FOOT-LOCK + PELVIS GROUNDING
+  // + SOFT-IK KNEE CUSHION + NATURAL HEEL-TO-TOE SOLE LEVELING (ZERO "NGESOT"!)
+  // Runs BEFORE Step 3 secondary cloth colliders so skirts/coats collide with IK legs!
   // =========================================================================
-  let lowestSoleWorldY = Infinity;
-  const _soleP = _tmpV4;
-  if (rig.toeL) {
-    rig.toeL.getWorldPosition(_soleP);
-    lowestSoleWorldY = Math.min(lowestSoleWorldY, _soleP.y - rig.toeSoleDist);
-  }
-  if (rig.toeR) {
-    rig.toeR.getWorldPosition(_soleP);
-    lowestSoleWorldY = Math.min(lowestSoleWorldY, _soleP.y - rig.toeSoleDist);
-  }
-  if (rig.ankL) {
-    rig.ankL.getWorldPosition(_soleP);
-    lowestSoleWorldY = Math.min(lowestSoleWorldY, _soleP.y - rig.ankSoleDist);
-  }
-  if (rig.ankR) {
-    rig.ankR.getWorldPosition(_soleP);
-    lowestSoleWorldY = Math.min(lowestSoleWorldY, _soleP.y - rig.ankSoleDist);
-  }
-  if (Number.isFinite(lowestSoleWorldY)) {
-    const targetGroundY = uma.launchY || 0.0;
-    const errY = targetGroundY - lowestSoleWorldY;
-    if (Math.abs(errY) > 0.0004) {
-      const scY = uma.wrapper.scale.y || 1.0;
-      // Asymmetric Cushion Ground Lock: instant anti-sink upward push, silky cushioned settle downward!
-      const stepFactor = errY > 0 ? 1.0 : Math.min(1.0, safeDt * 24.0);
-      rig.modelRoot.position.y += (errY * stepFactor) / scY;
+  solveThreeLegFootLockIK(uma, rig, danceData, i0, i1, alpha, bBlend, xfW, safeDt);
+
+  // Final microscopic anti-clip safety floor guard (only catches >2mm floor dips in extreme crouches!)
+  {
+    const scY = Math.max(0.25, uma.wrapper.scale.y || 1.0);
+    let lowestSoleWorldY = Infinity;
+    const _soleP = _tmpV4;
+    if (rig.toeL) { rig.toeL.getWorldPosition(_soleP); lowestSoleWorldY = Math.min(lowestSoleWorldY, _soleP.y - rig.toeSoleDist * scY); }
+    if (rig.toeR) { rig.toeR.getWorldPosition(_soleP); lowestSoleWorldY = Math.min(lowestSoleWorldY, _soleP.y - rig.toeSoleDist * scY); }
+    if (rig.ankL) { rig.ankL.getWorldPosition(_soleP); lowestSoleWorldY = Math.min(lowestSoleWorldY, _soleP.y - rig.ankSoleDist * scY); }
+    if (rig.ankR) { rig.ankR.getWorldPosition(_soleP); lowestSoleWorldY = Math.min(lowestSoleWorldY, _soleP.y - rig.ankSoleDist * scY); }
+    const targetGroundY = (uma.launchY || 0.0) * scY;
+    if (Number.isFinite(lowestSoleWorldY) && lowestSoleWorldY < targetGroundY - 0.002) {
+      rig.modelRoot.position.y += (targetGroundY - lowestSoleWorldY) / scY;
       rig.modelRoot.updateMatrixWorld(true);
     }
   }
