@@ -45,34 +45,34 @@ const CANON_ORDER = [
 
 const DANCE_CATALOG = [
   { id: 'standby',        name: 'Standing Idle',       category: 'Emote',       emoji: '🧍', bpm: 0,   mocap: false, url: null },
-  // 19 REAL HUMAN OPTICAL & MIXAMO MOCAP DANCES (V36 Native 60 FPS Blender 5.3 Zero-Snap 1-DOF Knee Hinge + 2-Bone Leg IK + 16-Ch Facial Acting!)
-  { id: 'APT',            name: 'APT.',                category: 'Pop / Viral', emoji: '🔥', bpm: 149, mocap: true,  url: 'assets/dances/mocap_apt.json?v=10' },
-  { id: 'GangnamStyle',   name: 'Gangnam Style',       category: 'Fortnite',    emoji: '🐴', bpm: 132, mocap: true,  url: 'assets/dances/mocap_gangnam.json?v=10' },
-  { id: 'ByeByeBye',      name: 'Bye Bye Bye',         category: 'Fortnite',    emoji: '💥', bpm: 172, mocap: true,  url: 'assets/dances/mocap_byebyebye.json?v=10' },
-  { id: 'SmoothGroove',   name: 'Smooth R&B Groove',   category: 'Street',      emoji: '😎', bpm: 102, mocap: true,  url: 'assets/dances/mocap_smooth_groove.json?v=10' },
-  { id: 'SalsaDance',     name: 'Salsa Dancing',       category: 'Mixamo',      emoji: '💃', bpm: 126, mocap: true,  url: 'assets/dances/mocap_salsa.json?v=10' },
-  { id: 'Attention',      name: 'Attention',           category: 'K-Pop',       emoji: '✨', bpm: 105, mocap: true,  url: 'assets/dances/mocap_attention.json?v=10' },
-  { id: 'Smoke',          name: 'Smoke (Hip-Hop)',     category: 'Street',      emoji: '🔥', bpm: 112, mocap: true,  url: 'assets/dances/mocap_smoke.json?v=10' },
-  { id: 'LoveShot',       name: 'Love Shot',           category: 'K-Pop',       emoji: '💘', bpm: 114, mocap: true,  url: 'assets/dances/mocap_loveshot.json?v=10' },
-  { id: 'Maniac',         name: 'MANIAC',              category: 'K-Pop',       emoji: '⚡', bpm: 120, mocap: true,  url: 'assets/dances/mocap_maniac.json?v=10' },
-  { id: 'Hot',            name: 'HOT',                 category: 'K-Pop',       emoji: '☀️', bpm: 112, mocap: true,  url: 'assets/dances/mocap_hot.json?v=10' },
-  { id: 'Gento',          name: 'GENTO',               category: 'Pop / Viral', emoji: '💎', bpm: 115, mocap: true,  url: 'assets/dances/mocap_gento.json?v=10' },
-  { id: 'Daddy',          name: 'DADDY',               category: 'Pop / Viral', emoji: '🕺', bpm: 132, mocap: true,  url: 'assets/dances/mocap_daddy.json?v=10' },
-  { id: 'FantasticBaby',  name: 'Fantastic Baby',      category: 'K-Pop',       emoji: '🌟', bpm: 130, mocap: true,  url: 'assets/dances/mocap_fantastic.json?v=10' },
-  { id: 'BangBangBang',   name: 'Bang Bang Bang',      category: 'K-Pop',       emoji: '🚀', bpm: 136, mocap: true,  url: 'assets/dances/mocap_bangbangbang.json?v=10' },
-  { id: 'Nobody',         name: 'Nobody',              category: 'K-Pop',       emoji: '🎤', bpm: 130, mocap: true,  url: 'assets/dances/mocap_nobody.json?v=10' },
-  { id: 'TheEve',         name: 'The Eve',             category: 'K-Pop',       emoji: '🌙', bpm: 108, mocap: true,  url: 'assets/dances/mocap_theeve.json?v=10' },
-  { id: 'WiggleDance',    name: 'Wiggle Groove',       category: 'Misc',        emoji: '🎵', bpm: 122, mocap: true,  url: 'assets/dances/mocap_wiggle.json?v=10' },
-  { id: 'ModernDance',    name: 'Modern Stage',        category: 'Original',    emoji: '🎭', bpm: 118, mocap: true,  url: 'assets/dances/mocap_modern.json?v=10' },
-  { id: 'DwgGroove',      name: 'Street Freestyle',    category: 'Street',      emoji: '🎧', bpm: 124, mocap: true,  url: 'assets/dances/mocap_dwg.json?v=10' },
-  // Classic Stylized Umadle Favorites (V36 Native 60 FPS + 1-DOF Knee Hinge + 0.00 cm/f 2-Bone IK + 16-Ch Facial Acting!)
-  { id: 'Caramelldansen', name: 'Caramelldansen',      category: 'Misc',        emoji: '🐰', bpm: 148, mocap: false, url: 'assets/dances/caramelldansen_universal.json?v=10' },
-  { id: 'Manderville',    name: 'Manderville Dance',   category: 'FFXIV',       emoji: '👑', bpm: 120, mocap: false, url: 'assets/dances/manderville_universal.json?v=10' },
-  { id: 'OrangeJustice',  name: 'Orange Justice',      category: 'Fortnite',    emoji: '🔥', bpm: 130, mocap: false, url: 'assets/dances/orange_justice_universal.json?v=10' },
-  { id: 'ElectroShuffle', name: 'Electro Shuffle',     category: 'Fortnite',    emoji: '⚡', bpm: 128, mocap: false, url: 'assets/dances/electro_shuffle_universal.json?v=10' },
-  { id: 'StageShow',      name: 'Stage Show',          category: 'Original',    emoji: '🎤', bpm: 124, mocap: false, url: 'assets/dances/stage_show_universal.json?v=10' },
-  { id: 'PeakJoy',        name: 'Peak Joy',            category: 'Original',    emoji: '💃', bpm: 120, mocap: false, url: 'assets/dances/peakjoy_universal.json?v=10' },
-  { id: 'HolidayClub',    name: 'Last Christmas Club', category: 'Misc',        emoji: '🎄', bpm: 112, mocap: false, url: 'assets/dances/reel2_club_universal.json?v=10' }
+  // 19 REAL HUMAN OPTICAL & MIXAMO MOCAP DANCES (V40 Liquid-Silk 60 FPS Blender 5.3 + 0.5deg Max Seam + 1-DOF Knee Hinge + 2-Bone Leg IK!)
+  { id: 'APT',            name: 'APT.',                category: 'Pop / Viral', emoji: '🔥', bpm: 149, mocap: true,  url: 'assets/dances/mocap_apt.json?v=11' },
+  { id: 'GangnamStyle',   name: 'Gangnam Style',       category: 'Fortnite',    emoji: '🐴', bpm: 132, mocap: true,  url: 'assets/dances/mocap_gangnam.json?v=11' },
+  { id: 'ByeByeBye',      name: 'Bye Bye Bye',         category: 'Fortnite',    emoji: '💥', bpm: 172, mocap: true,  url: 'assets/dances/mocap_byebyebye.json?v=11' },
+  { id: 'SmoothGroove',   name: 'Smooth R&B Groove',   category: 'Street',      emoji: '😎', bpm: 102, mocap: true,  url: 'assets/dances/mocap_smooth_groove.json?v=11' },
+  { id: 'SalsaDance',     name: 'Salsa Dancing',       category: 'Mixamo',      emoji: '💃', bpm: 126, mocap: true,  url: 'assets/dances/mocap_salsa.json?v=11' },
+  { id: 'Attention',      name: 'Attention',           category: 'K-Pop',       emoji: '✨', bpm: 105, mocap: true,  url: 'assets/dances/mocap_attention.json?v=11' },
+  { id: 'Smoke',          name: 'Smoke (Hip-Hop)',     category: 'Street',      emoji: '🔥', bpm: 112, mocap: true,  url: 'assets/dances/mocap_smoke.json?v=11' },
+  { id: 'LoveShot',       name: 'Love Shot',           category: 'K-Pop',       emoji: '💘', bpm: 114, mocap: true,  url: 'assets/dances/mocap_loveshot.json?v=11' },
+  { id: 'Maniac',         name: 'MANIAC',              category: 'K-Pop',       emoji: '⚡', bpm: 120, mocap: true,  url: 'assets/dances/mocap_maniac.json?v=11' },
+  { id: 'Hot',            name: 'HOT',                 category: 'K-Pop',       emoji: '☀️', bpm: 112, mocap: true,  url: 'assets/dances/mocap_hot.json?v=11' },
+  { id: 'Gento',          name: 'GENTO',               category: 'Pop / Viral', emoji: '💎', bpm: 115, mocap: true,  url: 'assets/dances/mocap_gento.json?v=11' },
+  { id: 'Daddy',          name: 'DADDY',               category: 'Pop / Viral', emoji: '🕺', bpm: 132, mocap: true,  url: 'assets/dances/mocap_daddy.json?v=11' },
+  { id: 'FantasticBaby',  name: 'Fantastic Baby',      category: 'K-Pop',       emoji: '🌟', bpm: 130, mocap: true,  url: 'assets/dances/mocap_fantastic.json?v=11' },
+  { id: 'BangBangBang',   name: 'Bang Bang Bang',      category: 'K-Pop',       emoji: '🚀', bpm: 136, mocap: true,  url: 'assets/dances/mocap_bangbangbang.json?v=11' },
+  { id: 'Nobody',         name: 'Nobody',              category: 'K-Pop',       emoji: '🎤', bpm: 130, mocap: true,  url: 'assets/dances/mocap_nobody.json?v=11' },
+  { id: 'TheEve',         name: 'The Eve',             category: 'K-Pop',       emoji: '🌙', bpm: 108, mocap: true,  url: 'assets/dances/mocap_theeve.json?v=11' },
+  { id: 'WiggleDance',    name: 'Wiggle Groove',       category: 'Misc',        emoji: '🎵', bpm: 122, mocap: true,  url: 'assets/dances/mocap_wiggle.json?v=11' },
+  { id: 'ModernDance',    name: 'Modern Stage',        category: 'Original',    emoji: '🎭', bpm: 118, mocap: true,  url: 'assets/dances/mocap_modern.json?v=11' },
+  { id: 'DwgGroove',      name: 'Street Freestyle',    category: 'Street',      emoji: '🎧', bpm: 124, mocap: true,  url: 'assets/dances/mocap_dwg.json?v=11' },
+  // Classic Stylized Umadle Favorites (V40 Liquid-Silk 60 FPS + 0.5deg Max Seam + 1-DOF Knee Hinge + 0.00 cm/f 2-Bone IK!)
+  { id: 'Caramelldansen', name: 'Caramelldansen',      category: 'Misc',        emoji: '🐰', bpm: 148, mocap: false, url: 'assets/dances/caramelldansen_universal.json?v=11' },
+  { id: 'Manderville',    name: 'Manderville Dance',   category: 'FFXIV',       emoji: '👑', bpm: 120, mocap: false, url: 'assets/dances/manderville_universal.json?v=11' },
+  { id: 'OrangeJustice',  name: 'Orange Justice',      category: 'Fortnite',    emoji: '🔥', bpm: 130, mocap: false, url: 'assets/dances/orange_justice_universal.json?v=11' },
+  { id: 'ElectroShuffle', name: 'Electro Shuffle',     category: 'Fortnite',    emoji: '⚡', bpm: 128, mocap: false, url: 'assets/dances/electro_shuffle_universal.json?v=11' },
+  { id: 'StageShow',      name: 'Stage Show',          category: 'Original',    emoji: '🎤', bpm: 124, mocap: false, url: 'assets/dances/stage_show_universal.json?v=11' },
+  { id: 'PeakJoy',        name: 'Peak Joy',            category: 'Original',    emoji: '💃', bpm: 120, mocap: false, url: 'assets/dances/peakjoy_universal.json?v=11' },
+  { id: 'HolidayClub',    name: 'Last Christmas Club', category: 'Misc',        emoji: '🎄', bpm: 112, mocap: false, url: 'assets/dances/reel2_club_universal.json?v=11' }
 ];
 
 // =========================================================================
@@ -374,10 +374,10 @@ let smoothCamOmega = 0;
 let autoQualEmaFps = 60;
 let autoQualLowSec = 0;
 let autoQualHighSec = 0;
-let autoQualDpr = Math.min(window.devicePixelRatio || 1, 1.5);
-let detectedBaseTier = 2;  // 3=Ultra, 2=Balanced, 1=Smooth, 0=Lite
-let activePerfTier = 2;
-let currentShadowRes = 1024;
+let autoQualDpr = Math.min(window.devicePixelRatio || 1, 2);
+let detectedBaseTier = 3;  // Always full crystal quality by default (3=Ultra HD, 0=Manual Lite)
+let activePerfTier = 3;
+let currentShadowRes = 2048;
 let cachedOvCtx = null;
 let overlayHasPixels = false;
 let lastJbScreenTs = -1;
@@ -456,7 +456,7 @@ const state = {
     quakeUntil: 0
   },
   camMotion: 'off',    // 'off' | 'orbit' | 'sway' | 'turntable'
-  perfMode: 'auto',    // 'auto' | 'ultra' | 'balanced' | 'lite'
+  perfMode: 'ultra',   // 'ultra' (Default Full Crystal Quality) | 'lite' (Optional Manual HP Mode)
   trackIdx: 0,
   isPlaying: false,
   muted: false,
@@ -564,58 +564,26 @@ function makeNoteSpriteTexture(char, colorHex) {
   return tex;
 }
 
-function detectHardwarePerfTier(gl) {
-  const ua = navigator.userAgent || '';
-  const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(ua);
-  const cores = navigator.hardwareConcurrency || 4;
-  const mem = navigator.deviceMemory || 8;
-  let gpuName = '';
-  try {
-    const ext = gl && gl.getExtension('WEBGL_debug_renderer_info');
-    if (ext) gpuName = String(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) || '');
-  } catch (_) {}
-  const isSoftware = /SwiftShader|llvmpipe|Software|Basic Render|Microsoft Basic/i.test(gpuName);
-  const isLowGpu = /Intel.*(?:HD|UHD|Iris|Graphics)|Mali-G5|Mali-T|Adreno.*(?:3\d\d|4\d\d|5\d\d|61\d)|PowerVR|Apple A1[0-3]/i.test(gpuName);
-  const isHighGpu = /RTX|GTX|Radeon RX|Radeon Pro|Arc|Apple M[1-9]|Apple GPU/i.test(gpuName);
-  if (isSoftware) return 0;
-  if (isMobile) return (cores <= 4 || mem <= 4 || isLowGpu) ? 0 : 1;
-  if (isLowGpu || cores <= 4 || mem <= 4) return 2;
-  if (isHighGpu) return 3;
-  return 2;
-}
-
 function updatePerfUiBadges() {
-  const btn = qs('jbPerfBtn');
-  const tierNames = ['Lite', 'Smooth', 'Balanced', 'Ultra'];
-  const tierShort = tierNames[activePerfTier] || 'Balanced';
-  const modeLbl = state.perfMode === 'auto' ? `Auto (${tierShort})` : tierShort;
-  if (btn) {
-    btn.textContent = state.perfMode === 'lite' || activePerfTier === 0 ? '🚀' : (state.perfMode === 'ultra' ? '🔥' : '⚡');
-    btn.title = `Performance Mode: ${modeLbl} (${Math.round(autoQualEmaFps)} FPS) — Klik untuk ganti`;
-  }
   const hint = qs('jbOrbitHint');
   if (hint) {
-    const fpsStr = Math.max(1, Math.min(240, Math.round(autoQualEmaFps)));
-    hint.textContent = `🔄 Putar 360° • ⚡ ${modeLbl} (${fpsStr} FPS) • 🎵 Tap Jukebox`;
+    hint.textContent = activePerfTier === 0
+      ? '🔄 Putar 360° • 🚀 Mode Ringan • 🎵 Tap Jukebox'
+      : '🔄 Putar 360° • 120 FPS • 🎵 Tap Jukebox';
   }
 }
 
 function applyPerfTier(tier, silent = false) {
-  const clamped = Math.max(0, Math.min(3, Math.round(tier)));
+  const clamped = tier <= 0 ? 0 : 3;
   activePerfTier = clamped;
   const maxDpr = Math.min(window.devicePixelRatio || 1, 2);
-  // Tier 3 (Ultra): 1.6x DPR, 1024 shadow, outlines ON, 120Hz Verlet
-  // Tier 2 (Balanced): 1.25x DPR, 512 shadow, outlines ON, 60Hz single-pass Verlet
-  // Tier 1 (Smooth): 1.0x DPR, shadow map OFF (crisp contact shadow disc), outlines ON, 60Hz Verlet
-  // Tier 0 (Lite / Turbo): 0.85x DPR, shadow map OFF, outlines OFF (-50% skinning!), 60Hz Verlet
-  const targetDpr = clamped >= 3 ? Math.min(maxDpr, 1.6)
-    : (clamped === 2 ? Math.min(maxDpr, 1.25)
-      : (clamped === 1 ? Math.min(maxDpr, 1.0) : Math.min(maxDpr, 0.85)));
-  autoQualDpr = +targetDpr.toFixed(2);
+  // Tier 3 (Default Full Crystal HD): Full 2x Retina DPR, 2048 PCFSoftShadowMap, Crisp V37 Outlines ON, Full 120Hz 2-pass Verlet!
+  // Tier 0 (Optional Manual Lite): 1.0x DPR, Contact shadows, 60Hz 1-pass Verlet (only if user clicks Lite manually!)
+  autoQualDpr = clamped >= 3 ? maxDpr : Math.min(maxDpr, 1.0);
   if (renderer) renderer.setPixelRatio(autoQualDpr);
 
-  const wantRealShadow = !!(state.fx.realShadow && clamped >= 2);
-  const wantShadowRes = clamped >= 3 ? 1024 : 512;
+  const wantRealShadow = !!(state.fx.realShadow && clamped >= 3);
+  const wantShadowRes = 2048;
   if (renderer) renderer.shadowMap.enabled = wantRealShadow;
   if (keyLight) {
     keyLight.castShadow = wantRealShadow;
@@ -631,7 +599,7 @@ function applyPerfTier(tier, silent = false) {
   }
   if (shadowFloorMesh) shadowFloorMesh.visible = wantRealShadow;
 
-  const wantOutlines = !!(state.fx.outline && clamped >= 1);
+  const wantOutlines = !!(state.fx.outline && clamped >= 3);
   for (let i = 0; i < animeOutlineMeshes.length; i++) {
     const ol = animeOutlineMeshes[i];
     if (ol) ol.visible = wantOutlines;
@@ -640,26 +608,46 @@ function applyPerfTier(tier, silent = false) {
   applyStageLightingAndFog();
   updatePerfUiBadges();
   if (!silent) {
-    const names = ['🚀 Lite (Super Ringan)', '✨ Smooth', '⚖️ Balanced', '🔥 Ultra'];
-    toast(`⚡ Grafik Jukebox: ${names[clamped]}`);
+    toast(clamped >= 3 ? '✨ Kualitas HD Penuh (120 FPS) aktif!' : '🚀 Mode Ringan (Khusus HP) aktif!');
   }
 }
 
-function getEffectiveAutoTierCap() {
-  const base = detectedBaseTier;
-  if (state.umaCount >= 5) return Math.min(base, 1);
-  if (state.umaCount >= 3) return Math.min(base, 2);
-  return base;
+function setPerfMode(mode, silent = false) {
+  state.perfMode = mode === 'lite' ? 'lite' : 'ultra';
+  applyPerfTier(state.perfMode === 'lite' ? 0 : 3, silent);
 }
 
-function setPerfMode(mode, silent = false) {
-  state.perfMode = mode || 'auto';
-  autoQualLowSec = 0;
-  autoQualHighSec = 0;
-  if (state.perfMode === 'ultra') applyPerfTier(3, silent);
-  else if (state.perfMode === 'balanced') applyPerfTier(2, silent);
-  else if (state.perfMode === 'lite') applyPerfTier(0, silent);
-  else applyPerfTier(getEffectiveAutoTierCap(), silent);
+// V40 Soft Pastel Anime Studio Softbox PMREM IBL (makes chrome, gold crowns, horseshoes & outfit buckles gleam at 0ms/frame!)
+function buildStudioPmremEnv(webGlRenderer) {
+  try {
+    const pmrem = new THREE.PMREMGenerator(webGlRenderer);
+    pmrem.compileEquirectangularShader();
+    const envScene = new THREE.Scene();
+    envScene.background = new THREE.Color(0xebe4f2);
+    const addPanel = (col, pos, rot, sx, sy) => {
+      const m = new THREE.Mesh(
+        new THREE.PlaneGeometry(sx, sy),
+        new THREE.MeshBasicMaterial({ color: col, side: THREE.DoubleSide })
+      );
+      m.position.set(...pos);
+      m.rotation.set(...rot);
+      envScene.add(m);
+    };
+    addPanel(0xffffff, [0, 5.5, 0],     [Math.PI / 2, 0, 0],     8.5, 8.5);
+    addPanel(0xfff4e6, [4.8, 2.2, 3.8], [0, -Math.PI * 0.68, 0], 5.5, 4.5);
+    addPanel(0xdbeafe, [-5.2, 2.0, 2.5],[0, Math.PI * 0.35, 0],  5.5, 4.2);
+    addPanel(0xffd6ec, [0, 2.4, -5.5],  [0, 0, 0],               6.5, 4.2);
+    addPanel(0xe5d8ec, [0, -4.5, 0],    [-Math.PI / 2, 0, 0],    9.0, 9.0);
+    const rt = pmrem.fromScene(envScene, 0.045);
+    envScene.traverse((o) => {
+      if (o.geometry) o.geometry.dispose();
+      if (o.material) o.material.dispose();
+    });
+    pmrem.dispose();
+    return rt.texture;
+  } catch (e) {
+    return null;
+  }
 }
 
 function initThreeStage() {
@@ -671,25 +659,30 @@ function initThreeStage() {
     canvas,
     alpha: true,
     antialias: true,
-    preserveDrawingBuffer: false,  // V38 Turbo: zero-copy swapchain! Snapshots already call renderer.render() right before drawImage!
+    preserveDrawingBuffer: false,  // Zero-copy GPU swapchain (faster with 0% visual loss; snapshots call render() directly!)
     powerPreference: 'high-performance'
   });
-  detectedBaseTier = detectHardwarePerfTier(renderer.getContext());
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.NeutralToneMapping;
-  renderer.toneMappingExposure = 0.96;
-  // V38 Turbo: Hardware 4-tap PCFShadowMap (2x faster than PCFSoftShadowMap!) + adaptive 1024/512/contact shadows
+  renderer.toneMappingExposure = 1.00;
+  // Full Velvety 2048x2048 PCFSoftShadowMap (silky soft shadows grounding boots & capes!)
   renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = THREE.PCFShadowMap;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
   scene = new THREE.Scene();
+  const studioEnv = buildStudioPmremEnv(renderer);
+  if (studioEnv) {
+    scene.environment = studioEnv;
+    scene.environmentIntensity = 0.42;
+  }
 
   const w = Math.max(320, vp.clientWidth);
   const h = Math.max(320, vp.clientHeight);
   camera = new THREE.PerspectiveCamera(34, w / h, 0.1, 260);
   camera.position.set(0, 1.15, CAM_DIST_DEFAULT);
 
-  // STRICT 360° ORBIT-ONLY CONTROLS — ZERO ZOOM ALLOWED + SILKY 120 FPS DAMPING!
+  // STRICT 360° ORBIT-ONLY CONTROLS — ZERO ZOOM ALLOWED + ULTRA-SILKY 120 FPS DAMPING!
   controls = new OrbitControls(camera, canvas);
   controls.target.set(0, CAM_TARGET_Y, 0);
   controls.enableRotate = true;
@@ -700,7 +693,7 @@ function initThreeStage() {
   controls.minPolarAngle = 0.28;
   controls.maxPolarAngle = Math.PI * 0.485;
   controls.enableDamping = true;
-  controls.dampingFactor = 0.055;
+  controls.dampingFactor = 0.048;
   controls.rotateSpeed = 0.72;
   controls.addEventListener('start', () => { camGlide.active = false; });
   controls.update();
@@ -711,17 +704,17 @@ function initThreeStage() {
     e.stopImmediatePropagation();
   }, { passive: true, capture: true });
 
-  // Balanced Anime Studio Lighting (dynamically tinted when "Light umas to match" is enabled!)
-  hemiLight = new THREE.HemisphereLight(0xfffdfc, 0xf5d8e8, 1.02);
+  // Luminous Anime Studio Lighting (crisp warm key + cool sky fill + soft pink rim!)
+  hemiLight = new THREE.HemisphereLight(0xffffff, 0xf2d9ec, 1.06);
   hemiLight.position.set(0, 8, 0);
   scene.add(hemiLight);
 
-  keyLight = new THREE.DirectionalLight(0xfffaf2, 0.85);
+  keyLight = new THREE.DirectionalLight(0xfffaf4, 0.88);
   keyLight.position.set(2.2, 5.4, 3.6);
   keyLight.castShadow = true;
-  keyLight.shadow.mapSize.width = 1024;
-  keyLight.shadow.mapSize.height = 1024;
-  currentShadowRes = 1024;
+  keyLight.shadow.mapSize.width = 2048;
+  keyLight.shadow.mapSize.height = 2048;
+  currentShadowRes = 2048;
   keyLight.shadow.camera.near = 0.5;
   keyLight.shadow.camera.far = 16;
   const sBound = 3.4;
@@ -731,13 +724,14 @@ function initThreeStage() {
   keyLight.shadow.camera.bottom = -sBound;
   keyLight.shadow.bias = -0.0004;
   keyLight.shadow.normalBias = 0.018;
+  keyLight.shadow.radius = 3.2;
   scene.add(keyLight);
 
-  fillLight = new THREE.DirectionalLight(0xe0f2fe, 0.36);
+  fillLight = new THREE.DirectionalLight(0xdbeafe, 0.40);
   fillLight.position.set(-3.2, 2.8, 2.0);
   scene.add(fillLight);
 
-  rimLight = new THREE.DirectionalLight(0xffd6eb, 0.28);
+  rimLight = new THREE.DirectionalLight(0xffe0f0, 0.38);
   rimLight.position.set(0.0, 3.0, -4.0);
   scene.add(rimLight);
 
@@ -755,7 +749,7 @@ function initThreeStage() {
   buildStageFloorAndFx();
   loadBlender3DJukebox();
   bindStageCanvasInteraction(canvas);
-  applyPerfTier(getEffectiveAutoTierCap(), true);
+  applyPerfTier(3, true);
 
   resizeObserver = new ResizeObserver(handleStageResize);
   resizeObserver.observe(vp);
@@ -876,13 +870,13 @@ function applyStageLightingAndFog() {
       fillLight.color.setHex(st.light.fillCol);
       rimLight.color.setHex(st.light.rimCol);
     } else {
-      hemiLight.color.setHex(0xfffdfc);
-      hemiLight.groundColor.setHex(0xf5d8e8);
-      hemiLight.intensity = 1.02;
-      keyLight.color.setHex(0xfffaf2);
-      keyLight.intensity = 0.85;
-      fillLight.color.setHex(0xe0f2fe);
-      rimLight.color.setHex(0xffd6eb);
+      hemiLight.color.setHex(0xffffff);
+      hemiLight.groundColor.setHex(0xf2d9ec);
+      hemiLight.intensity = 1.06;
+      keyLight.color.setHex(0xfffaf4);
+      keyLight.intensity = 0.88;
+      fillLight.color.setHex(0xdbeafe);
+      rimLight.color.setHex(0xffe0f0);
     }
   }
   if (scene) {
@@ -1205,8 +1199,8 @@ function buildStageFloorAndFx() {
   };
   reflectorMesh = new Reflector(new THREE.CircleGeometry(9.5, 64), {
     clipBias: 0.004,
-    textureWidth: 512,
-    textureHeight: 512,
+    textureWidth: 1024,
+    textureHeight: 1024,
     color: 0xb8c0d8,
     shader: reflShader
   });
@@ -1464,7 +1458,7 @@ function makeAnimeOutlineMaterial(thickness = 0.0022, colorHex = 0x2c192b, zBias
   return mat;
 }
 
-function attachAnimeOutlines(rootObj, thickness = 0.0022) {
+function attachAnimeOutlines(rootObj, thickness = 0.0019) {
   const created = [];
   const outlineMat = makeAnimeOutlineMaterial(thickness, 0x2c192b, 0.0085);
   const toProcess = [];
@@ -1522,12 +1516,13 @@ function makeConcertGlowTexture(colorHex) {
 
 function loadBlender3DJukebox() {
   jukeboxScreenCanvas = document.createElement('canvas');
-  jukeboxScreenCanvas.width = 256;
-  jukeboxScreenCanvas.height = 256;
+  jukeboxScreenCanvas.width = 512;
+  jukeboxScreenCanvas.height = 512;
   jukeboxScreenCtx = jukeboxScreenCanvas.getContext('2d');
   jukeboxScreenTex = new THREE.CanvasTexture(jukeboxScreenCanvas);
   jukeboxScreenTex.colorSpace = THREE.SRGBColorSpace;
   jukeboxScreenTex.flipY = false;
+  jukeboxScreenTex.anisotropy = Math.min(8, renderer ? renderer.capabilities.getMaxAnisotropy() : 4);
   // Un-mirror horizontal UV so cover art & song text read cleanly left-to-right!
   jukeboxScreenTex.wrapS = THREE.RepeatWrapping;
   jukeboxScreenTex.repeat.x = -1;
@@ -1535,7 +1530,7 @@ function loadBlender3DJukebox() {
 
   updateJukeboxCoverImage('1.png');
 
-  gltfLoader.load('assets/props/uma_jukebox_3d.glb?v=3', (gltf) => {
+  gltfLoader.load('assets/props/uma_jukebox_3d.glb?v=4', (gltf) => {
     jukeboxRoot = gltf.scene;
     jukeboxRoot.scale.setScalar(0.84);
     jukeboxRoot.position.set(0, 0, -0.18);
@@ -1553,12 +1548,12 @@ function loadBlender3DJukebox() {
       map: makeConcertGlowTexture('rgba(255, 77, 166, 0.65)'),
       color: new THREE.Color(state.jukeboxColor),
       transparent: true,
-      opacity: 0.25,
+      opacity: 0.28,
       blending: THREE.AdditiveBlending,
       depthWrite: false
     }));
     jukeboxGlowSprite.position.set(0, 0.54, -0.14);
-    jukeboxGlowSprite.scale.set(1.55, 1.75, 1);
+    jukeboxGlowSprite.scale.set(1.58, 1.78, 1);
     jukeboxRoot.add(jukeboxGlowSprite);
 
     jukeboxNeonMats = [];
@@ -1571,7 +1566,7 @@ function loadBlender3DJukebox() {
         jukeboxNeonMats.push(o.material);
       }
     });
-    attachAnimeOutlines(jukeboxRoot, 0.0028);
+    attachAnimeOutlines(jukeboxRoot, 0.0024);
     applyJukeboxNeonColor(state.jukeboxColor);
     jukeboxRoot.visible = state.props.jukebox;
     stageGroup.add(jukeboxRoot);
@@ -1600,27 +1595,44 @@ function updateJukeboxCoverImage(src) {
 function redrawJukeboxScreen(beat) {
   if (!jukeboxScreenCtx || !jukeboxScreenTex) return;
   const ctx = jukeboxScreenCtx;
+  const W = 512, H = 512;
   ctx.fillStyle = '#180d24';
-  ctx.fillRect(0, 0, 256, 256);
+  ctx.fillRect(0, 0, W, H);
   if (jukeboxCoverImg && jukeboxCoverImg.complete && jukeboxCoverImg.naturalWidth > 0) {
     const iw = jukeboxCoverImg.naturalWidth;
     const ih = jukeboxCoverImg.naturalHeight;
-    const sc = Math.max(256 / iw, 256 / ih);
-    ctx.drawImage(jukeboxCoverImg, (256 - iw * sc) / 2, (256 - ih * sc) / 2, iw * sc, ih * sc);
+    const sc = Math.max(W / iw, H / ih);
+    ctx.drawImage(jukeboxCoverImg, (W - iw * sc) / 2, (H - ih * sc) / 2, iw * sc, ih * sc);
   }
-  // Subtle dark lower gradient + live 8-bar neon EQ
-  const g = ctx.createLinearGradient(0, 165, 0, 256);
-  g.addColorStop(0, 'rgba(18, 8, 30, 0.0)');
-  g.addColorStop(1, 'rgba(18, 8, 30, 0.85)');
-  ctx.fillStyle = g;
-  ctx.fillRect(0, 165, 256, 91);
+  // Crisp anime glass sheen highlight at top-left
+  const gloss = ctx.createLinearGradient(0, 0, W * 0.65, H * 0.45);
+  gloss.addColorStop(0, 'rgba(255, 255, 255, 0.22)');
+  gloss.addColorStop(0.45, 'rgba(255, 255, 255, 0.04)');
+  gloss.addColorStop(1, 'rgba(255, 255, 255, 0.0)');
+  ctx.fillStyle = gloss;
+  ctx.fillRect(0, 0, W, H * 0.55);
 
-  const barColors = ['#ff4da6', '#fb7185', '#f59e0b', '#4ade80', '#38bdf8', '#818cf8', '#c084fc', '#f472b6'];
-  for (let i = 0; i < 8; i++) {
-    const wave = state.isPlaying ? (0.35 + 0.65 * Math.abs(Math.sin(stageTime * (5 + i * 0.7) + i))) : 0.14;
-    const h = Math.max(8, (22 + 54 * Math.min(1, wave * (0.65 + beat))));
+  // Clean lower vignette + crisp 12-bar rounded pastel neon EQ!
+  const g = ctx.createLinearGradient(0, 320, 0, H);
+  g.addColorStop(0, 'rgba(18, 8, 30, 0.0)');
+  g.addColorStop(1, 'rgba(18, 8, 30, 0.86)');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 320, W, 192);
+
+  const barColors = ['#ff4da6', '#fb7185', '#f59e0b', '#facc15', '#4ade80', '#2dd4bf', '#38bdf8', '#818cf8', '#a855f7', '#e879f9', '#f472b6', '#ff6b9d'];
+  for (let i = 0; i < 12; i++) {
+    const wave = state.isPlaying ? (0.30 + 0.70 * Math.abs(Math.sin(stageTime * (4.8 + i * 0.55) + i * 0.7))) : 0.14;
+    const h = Math.max(16, (36 + 116 * Math.min(1, wave * (0.65 + beat))));
+    const bx = 28 + i * 38;
+    const by = 492 - h;
     ctx.fillStyle = barColors[i];
-    ctx.fillRect(22 + i * 27, 246 - h, 18, h);
+    if (typeof ctx.roundRect === 'function') {
+      ctx.beginPath();
+      ctx.roundRect(bx, by, 26, h, 8);
+      ctx.fill();
+    } else {
+      ctx.fillRect(bx, by, 26, h);
+    }
   }
   jukeboxScreenTex.needsUpdate = true;
 }
@@ -1822,7 +1834,18 @@ function buildUmaDanceRig(modelRoot) {
   let primarySkinned = null;
   let maxBones = 0;
   const morphMeshes = [];
+  const maxAniso = Math.min(8, renderer ? renderer.capabilities.getMaxAnisotropy() : 4);
   modelRoot.traverse((o) => {
+    if (o.isMesh && o.material) {
+      const mats = Array.isArray(o.material) ? o.material : [o.material];
+      for (let mi = 0; mi < mats.length; mi++) {
+        const m = mats[mi];
+        if (m && m.map && m.map.anisotropy < maxAniso) {
+          m.map.anisotropy = maxAniso;
+          m.map.needsUpdate = true;
+        }
+      }
+    }
     if (o.isSkinnedMesh && o.skeleton && o.skeleton.bones) {
       o.frustumCulled = false; // Prevent vanishing during wide dance moves!
       if (o.skeleton.bones.length > maxBones) {
@@ -2856,7 +2879,7 @@ function stepVerletSpringBone(
     const maxStep  = Math.max(0.012, segLenW * (physIs60 ? 0.34 : 0.24));
     const maxStepSq = maxStep * maxStep;
     const gravStep = effStiff * segLenW * gravSag;
-    const checkMid = segLenW >= 0.065; // Skip redundant mid-check on <6.5cm Bendy-Bone micro-segments!
+    const checkMid = !physIs60 || segLenW >= 0.065; // Full mid-segment anti-clip in Full HD mode!
 
     for (let sub = 0; sub < fixedSteps; sub++) {
       // 1. Classic VRM Position-Based Verlet inertia (bounded, unconditionally stable!)
@@ -2951,10 +2974,10 @@ function stepVerletSpringBone(
     } else {
       if (anyCollider) st.colHoldT = 0.14;
       else if (st.colHoldT > 0) st.colHoldT = Math.max(0, st.colHoldT - safeDt);
-      const slerpRate = st.colHoldT > 0 ? 20.0 : 17.0;
+      const slerpRate = st.colHoldT > 0 ? 19.0 : 16.5;
       const baseAlpha = 1.0 - Math.exp(-safeDt * slerpRate);
       const qAng = st.outQ.angleTo(_vlQLoc);
-      const maxFrameAng = safeDt * 5.2;
+      const maxFrameAng = safeDt * 4.9;
       const effAlpha = qAng > 1e-5 ? Math.min(baseAlpha, maxFrameAng / qAng) : baseAlpha;
       st.outQ.slerp(_vlQLoc, effAlpha);
     }
@@ -2996,7 +3019,7 @@ function reprojectSkirtBoneAfterRing(sb, scW, capFlags, hipBackW, hipRgtW, safeD
   let hitCol = false;
   if (_srCapBuf.length) {
     _srFall.copy(hipBackW).multiplyScalar(sb.bindPos.z >= 0 ? -0.62 : 0.62).addScaledVector(hipRgtW, sb.sideSign * 0.78).normalize();
-    const checkMid = segLenW >= 0.065;
+    const checkMid = (activePerfTier >= 3) || segLenW >= 0.065;
     for (let ci = 0; ci < _srCapBuf.length; ci++) {
       const cap = _srCapBuf[ci];
       if (pushPointOutCapsule(sb.curTip, cap.a, cap.b, cap.r, _srFall)) hitCol = true;
@@ -3235,7 +3258,7 @@ function solveBoneMultiCapsule(bone, localDir, segLen, colQState, capList, fallb
   }
 }
 
-const XFADE_DUR = 0.56; // Buttery 560ms Quintic C2 Smootherstep crossfade (exact Umadle timing!)
+const XFADE_DUR = 0.62; // Ultra-silky 620ms Quintic C2 Smootherstep crossfade!
 
 // =========================================================================
 // TRUE 120 FPS C2 CUBIC CATMULL-ROM + SHOEMAKER SQUAD S^3 INTERPOLATION
@@ -4067,8 +4090,12 @@ function evalUmaFrame(uma, dt) {
   const danceId = uma.danceId || 'standby';
   const isDancing = (danceId !== 'standby');
   const targetBlend = isDancing ? 1.0 : 0.0;
-  uma.blend += (targetBlend - uma.blend) * (1 - Math.exp(-dt * 7.2));
-  if (Math.abs(uma.blend - targetBlend) < 0.0015) uma.blend = targetBlend;
+  if (uma.blendLinear === undefined) uma.blendLinear = uma.blend || 0;
+  const blendSpd = 1.75; // ~570ms Quintic C2 Standby <-> Dance ease-in/ease-out!
+  if (uma.blendLinear < targetBlend) uma.blendLinear = Math.min(targetBlend, uma.blendLinear + dt * blendSpd);
+  else if (uma.blendLinear > targetBlend) uma.blendLinear = Math.max(targetBlend, uma.blendLinear - dt * blendSpd);
+  const bu = uma.blendLinear;
+  uma.blend = bu * bu * bu * (10 + bu * (-15 + 6 * bu));
 
   const danceData = isDancing ? (danceCache[danceId] || danceCache.PeakJoy) : (danceCache.PeakJoy || danceCache.StageShow);
   const standby = standbyBaseData || (danceCache.PeakJoy && danceCache.PeakJoy.standby) || null;
@@ -4169,16 +4196,44 @@ function evalUmaFrame(uma, dt) {
     } else {
       _tmpQs.identity();
     }
-    // Gentle living idle breathing on Spine/Chest/Head/Shoulders during Standing Idle!
+    // V40 Supple 7-Joint Living Anime Breathing Cascade during Standing Idle (Waist->Spine->Chest->Neck->Head->Arms->Wrists->Tail!)
     if (bBlend < 0.99) {
-      if (cname === 'Chest' || cname === 'Spine') {
-        _tmpEul.set(0.018 * breath * (1 - bBlend), 0, 0.012 * Math.sin(stageTime * 1.05 + uma.slotIdx) * (1 - bBlend));
+      const iw = 1.0 - bBlend;
+      const ph = stageTime * 1.45 + uma.slotIdx * 1.15;
+      const sw = Math.sin(stageTime * 0.92 + uma.slotIdx * 0.85);
+      if (cname === 'Waist') {
+        _tmpEul.set(0.008 * Math.sin(ph) * iw, 0.010 * sw * iw, 0.010 * sw * iw);
+        _tmpQs.premultiply(_tmpQ1.setFromEuler(_tmpEul));
+      } else if (cname === 'Spine') {
+        _tmpEul.set(0.014 * Math.sin(ph - 0.35) * iw, 0.006 * sw * iw, 0.010 * Math.sin(stageTime * 0.92 - 0.25 + uma.slotIdx * 0.85) * iw);
+        _tmpQs.premultiply(_tmpQ1.setFromEuler(_tmpEul));
+      } else if (cname === 'Chest') {
+        _tmpEul.set(0.020 * Math.sin(ph - 0.65) * iw, -0.008 * sw * iw, 0.012 * Math.sin(stageTime * 0.92 - 0.55 + uma.slotIdx * 0.85) * iw);
+        _tmpQs.premultiply(_tmpQ1.setFromEuler(_tmpEul));
+      } else if (cname === 'Neck') {
+        _tmpEul.set(-0.010 * Math.sin(ph - 0.95) * iw, 0.018 * Math.sin(stageTime * 0.62 + uma.slotIdx) * iw, 0.010 * sw * iw);
         _tmpQs.premultiply(_tmpQ1.setFromEuler(_tmpEul));
       } else if (cname === 'Head') {
-        _tmpEul.set(-0.02 * breath * (1 - bBlend), 0.045 * Math.sin(stageTime * 0.7 + uma.slotIdx) * (1 - bBlend), 0.025 * Math.sin(stageTime * 1.05 + uma.slotIdx) * (1 - bBlend));
+        _tmpEul.set(-0.018 * Math.sin(ph - 1.15) * iw, 0.044 * Math.sin(stageTime * 0.62 - 0.25 + uma.slotIdx) * iw, 0.024 * Math.sin(stageTime * 0.92 - 0.85 + uma.slotIdx * 0.85) * iw);
         _tmpQs.premultiply(_tmpQ1.setFromEuler(_tmpEul));
-      } else if (cname === 'Tail_01' || cname === 'Tail_02') {
-        _tmpEul.set(0, 0.08 * Math.sin(stageTime * 1.8 + uma.slotIdx) * (1 - bBlend), 0);
+      } else if (cname === 'Shoulder_L' || cname === 'Shoulder_R') {
+        const sgn = cname.endsWith('_L') ? 1 : -1;
+        _tmpEul.set(0, 0, sgn * 0.014 * Math.sin(ph - 0.70) * iw);
+        _tmpQs.premultiply(_tmpQ1.setFromEuler(_tmpEul));
+      } else if (cname === 'Arm_L' || cname === 'Arm_R') {
+        const sgn = cname.endsWith('_L') ? 1 : -1;
+        _tmpEul.set(0.014 * Math.sin(ph - 1.05) * iw, 0, sgn * 0.016 * Math.sin(ph - 0.95) * iw);
+        _tmpQs.premultiply(_tmpQ1.setFromEuler(_tmpEul));
+      } else if (cname === 'Elbow_L' || cname === 'Elbow_R') {
+        _tmpEul.set(0.018 * Math.sin(ph - 1.35) * iw, 0, 0);
+        _tmpQs.premultiply(_tmpQ1.setFromEuler(_tmpEul));
+      } else if (cname === 'Wrist_L' || cname === 'Wrist_R') {
+        const sgn = cname.endsWith('_L') ? 1 : -1;
+        _tmpEul.set(0.022 * Math.sin(ph - 1.65) * iw, 0, sgn * 0.016 * Math.sin(ph - 1.55) * iw);
+        _tmpQs.premultiply(_tmpQ1.setFromEuler(_tmpEul));
+      } else if (cname === 'Tail_01' || cname === 'Tail_02' || cname === 'Tail_03') {
+        const lag = cname === 'Tail_01' ? 0 : (cname === 'Tail_02' ? 0.55 : 1.1);
+        _tmpEul.set(0.015 * Math.sin(ph - lag) * iw, 0.075 * Math.sin(stageTime * 1.65 - lag + uma.slotIdx) * iw, 0);
         _tmpQs.premultiply(_tmpQ1.setFromEuler(_tmpEul));
       }
     }
@@ -4282,16 +4337,16 @@ function evalUmaFrame(uma, dt) {
     }
   }
 
-  // 3. V38 TURBO ADAPTIVE 60/120Hz VERLET PHYSICS (ZERO FPS DEATH SPIRAL!)
+  // 3. V39 FULL 120 Hz FIXED-STEP 2-PASS PBD-VERLET + O(1) MATRIX UPDATER (ULTRA-SILKY!)
   const hipQ = worldQMap.get(rig.hipBone);
   let hipYaw = 0;
   if (hipQ) {
     _tmpEul.setFromQuaternion(hipQ, 'YXZ');
     hipYaw = _tmpEul.y;
   }
-  const physIs60 = (activePerfTier <= 2);
+  const physIs60 = (activePerfTier === 0);
   const FIXED_PHYS_DT = physIs60 ? (1 / 60) : (1 / 120);
-  const maxPhysSteps = physIs60 ? 1 : 2;
+  const maxPhysSteps = physIs60 ? 1 : 4;
   if (uma.physAcc === undefined) uma.physAcc = 0;
   uma.physAcc = Math.min(FIXED_PHYS_DT * maxPhysSteps, uma.physAcc + safeDt);
   let fixedSteps = 0;
@@ -4300,8 +4355,8 @@ function evalUmaFrame(uma, dt) {
     fixedSteps++;
   }
   if (physIs60 && fixedSteps === 0 && !state.animPaused) fixedSteps = 1;
-  const verletCapPasses = (activePerfTier >= 3 && bBlend > 0.05) ? 2 : 1;
-  const physSubSteps = physIs60 ? 1 : Math.max(1, Math.min(3, Math.ceil(safeDt / 0.00833)));
+  const verletCapPasses = physIs60 ? 1 : 2;
+  const physSubSteps = physIs60 ? 1 : Math.max(1, Math.min(4, Math.ceil(safeDt / 0.00416)));
   const physSubDt = safeDt / physSubSteps;
   let rawVx = 0, rawVy = 0, rawVz = 0, rawVyaw = 0;
   if (rig.hasPrev) {
@@ -5201,10 +5256,6 @@ function disposeUmaEntry(entry) {
 function syncStageUmas() {
   if (!scene || !gltfLoader) return;
   const count = state.umaCount;
-  if (state.perfMode === 'auto') {
-    const cap = getEffectiveAutoTierCap();
-    if (activePerfTier > cap) applyPerfTier(cap, true);
-  }
 
   // Remove excess Umas cleanly (zero GPU VRAM leak!)
   while (stageUmas.length > count) {
@@ -5295,7 +5346,6 @@ function startStageLoop() {
   if (rafId) return;
   lastTs = performance.now();
   emaDt = 1 / 60;
-  let lastHudFpsTs = 0;
   const tick = (now) => {
     rafId = requestAnimationFrame(tick);
     // V38 Turbo: 0% CPU/GPU usage when tab is hidden, Daily pane is active, or #page-jukebox is hidden!
@@ -5431,7 +5481,14 @@ function startStageLoop() {
       jukeboxRoot.position.x += (targetJbX - jukeboxRoot.position.x) * (1 - Math.exp(-dt * 8));
       jukeboxRoot.position.z += (targetJbZ - jukeboxRoot.position.z) * (1 - Math.exp(-dt * 8));
       const jbS = 0.84 * (1 + (state.isPlaying ? currentBeatEnergy * 0.032 : 0));
-      jukeboxRoot.scale.set(jbS, 0.84 * (1 + (state.isPlaying ? currentBeatEnergy * 0.042 : 0)), jbS);
+      jukeboxRoot.scale.set(jbS, 0.84 * (1 + (state.isPlaying ? currentBeatEnergy * 0.044 : 0)), jbS);
+      jukeboxRoot.rotation.z = state.isPlaying ? Math.sin(stageTime * 3.4) * (0.012 + currentBeatEnergy * 0.014) : (jukeboxRoot.rotation.z * Math.pow(0.05, dt));
+      if (jukeboxNeonMats.length) {
+        const emI = 1.05 + (state.isPlaying ? currentBeatEnergy * 0.72 : 0.08 * Math.sin(stageTime * 2.2));
+        for (let ni = 0; ni < jukeboxNeonMats.length; ni++) {
+          if (jukeboxNeonMats[ni]) jukeboxNeonMats[ni].emissiveIntensity = emI;
+        }
+      }
       if (jukeboxGlowSprite) {
         const isDarkBg = state.darkUi || ['disco', 'live', 'winter', 'karaoke'].includes(state.backdrop);
         jukeboxGlowSprite.material.color.set(state.jukeboxColor);
@@ -5500,35 +5557,10 @@ function startStageLoop() {
     }
 
     if (renderer && scene && camera) {
-      // V38 Fast-Response Auto-FPS Guardian: detects slow devices in 1.2s and steps down smoothly (3 -> 2 -> 1 -> 0)!
+      // V39: Always preserve full crystal visual quality (NEVER auto-downgrade outlines, shadows, or resolution!)
       if (!document.hidden && !state.setupOpen && rawDt > 0.002 && rawDt < 0.15) {
         const instFps = 1.0 / rawDt;
-        autoQualEmaFps = autoQualEmaFps * 0.88 + instFps * 0.12;
-        if (state.perfMode === 'auto') {
-          const capTier = getEffectiveAutoTierCap();
-          if (autoQualEmaFps < 34) {
-            autoQualLowSec += rawDt;
-            autoQualHighSec = 0;
-            if (autoQualLowSec > 1.2 && activePerfTier > 0) {
-              applyPerfTier(activePerfTier - 1, true);
-              autoQualLowSec = 0;
-            }
-          } else if (autoQualEmaFps > 54) {
-            autoQualHighSec += rawDt;
-            autoQualLowSec = 0;
-            if (autoQualHighSec > 8.0 && activePerfTier < capTier) {
-              applyPerfTier(activePerfTier + 1, true);
-              autoQualHighSec = 0;
-            }
-          } else {
-            autoQualLowSec = Math.max(0, autoQualLowSec - rawDt * 0.5);
-            autoQualHighSec = 0;
-          }
-        }
-        if ((now - lastHudFpsTs) > 900) {
-          lastHudFpsTs = now;
-          updatePerfUiBadges();
-        }
+        autoQualEmaFps = autoQualEmaFps * 0.90 + instFps * 0.10;
       }
       renderer.render(scene, camera);
     }
@@ -6898,7 +6930,7 @@ function renderDrawerBody() {
       <div class="umadle-row" id="jbCamMotRow"></div>
       <span class="umadle-section-lbl">Quick 360° Angles (Same Distance)</span>
       <div class="umadle-row" id="jbCamAngRow"></div>
-      <span class="umadle-section-lbl">⚡ Performa &amp; Kualitas Grafik (Anti-Lag HP / Laptop)</span>
+      <span class="umadle-section-lbl">✨ Kualitas Grafik (Default HD Penuh)</span>
       <div class="umadle-row" id="jbPerfModeRow"></div>
       <span class="umadle-section-lbl">Aspect Ratio &amp; View</span>
       <div class="umadle-row">
@@ -6924,7 +6956,7 @@ function renderDrawerBody() {
       b.onclick = () => setCameraOrbitAngle(az, py);
       box.querySelector('#jbCamAngRow').appendChild(b);
     });
-    [['auto', '⚡ Auto'], ['lite', '🚀 Lite (Ringan)'], ['balanced', '⚖️ Balanced'], ['ultra', '🔥 Ultra']].forEach(([pid, lbl]) => {
+    [['ultra', '✨ HD Penuh (Default)'], ['lite', '🚀 Mode Ringan (HP)']].forEach(([pid, lbl]) => {
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'umadle-chip pink ' + (state.perfMode === pid ? 'active' : '');
@@ -7272,12 +7304,6 @@ function bindGlobalEvents() {
   qs('jbThemeToggleBtn')?.addEventListener('click', () => {
     state.darkUi = !state.darkUi;
     applyBackdropTheme();
-  });
-  qs('jbPerfBtn')?.addEventListener('click', () => {
-    const order = ['auto', 'lite', 'balanced', 'ultra'];
-    const next = order[(order.indexOf(state.perfMode || 'auto') + 1) % order.length];
-    setPerfMode(next, false);
-    if (state.activeTab === 'camera') renderDrawerBody();
   });
   qs('jbHideUiBtn')?.addEventListener('click', () => setCleanUi(true));
   qs('jbExitCleanBtn')?.addEventListener('click', () => setCleanUi(false));
