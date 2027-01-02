@@ -45,34 +45,34 @@ const CANON_ORDER = [
 
 const DANCE_CATALOG = [
   { id: 'standby',        name: 'Standing Idle',       category: 'Emote',       emoji: '🧍', bpm: 0,   mocap: false, url: null },
-  // 19 REAL HUMAN OPTICAL & MIXAMO MOCAP DANCES (Native 60 FPS Blender 5.3 2-Bone Leg IK + 16-Ch Facial Acting + Spring Ears!)
-  { id: 'APT',            name: 'APT.',                category: 'Pop / Viral', emoji: '🔥', bpm: 149, mocap: true,  url: 'assets/dances/mocap_apt.json?v=8' },
-  { id: 'GangnamStyle',   name: 'Gangnam Style',       category: 'Fortnite',    emoji: '🐴', bpm: 132, mocap: true,  url: 'assets/dances/mocap_gangnam.json?v=8' },
-  { id: 'ByeByeBye',      name: 'Bye Bye Bye',         category: 'Fortnite',    emoji: '💥', bpm: 172, mocap: true,  url: 'assets/dances/mocap_byebyebye.json?v=8' },
-  { id: 'SmoothGroove',   name: 'Smooth R&B Groove',   category: 'Street',      emoji: '😎', bpm: 102, mocap: true,  url: 'assets/dances/mocap_smooth_groove.json?v=8' },
-  { id: 'SalsaDance',     name: 'Salsa Dancing',       category: 'Mixamo',      emoji: '💃', bpm: 126, mocap: true,  url: 'assets/dances/mocap_salsa.json?v=8' },
-  { id: 'Attention',      name: 'Attention',           category: 'K-Pop',       emoji: '✨', bpm: 105, mocap: true,  url: 'assets/dances/mocap_attention.json?v=8' },
-  { id: 'Smoke',          name: 'Smoke (Hip-Hop)',     category: 'Street',      emoji: '🔥', bpm: 112, mocap: true,  url: 'assets/dances/mocap_smoke.json?v=8' },
-  { id: 'LoveShot',       name: 'Love Shot',           category: 'K-Pop',       emoji: '💘', bpm: 114, mocap: true,  url: 'assets/dances/mocap_loveshot.json?v=8' },
-  { id: 'Maniac',         name: 'MANIAC',              category: 'K-Pop',       emoji: '⚡', bpm: 120, mocap: true,  url: 'assets/dances/mocap_maniac.json?v=8' },
-  { id: 'Hot',            name: 'HOT',                 category: 'K-Pop',       emoji: '☀️', bpm: 112, mocap: true,  url: 'assets/dances/mocap_hot.json?v=8' },
-  { id: 'Gento',          name: 'GENTO',               category: 'Pop / Viral', emoji: '💎', bpm: 115, mocap: true,  url: 'assets/dances/mocap_gento.json?v=8' },
-  { id: 'Daddy',          name: 'DADDY',               category: 'Pop / Viral', emoji: '🕺', bpm: 132, mocap: true,  url: 'assets/dances/mocap_daddy.json?v=8' },
-  { id: 'FantasticBaby',  name: 'Fantastic Baby',      category: 'K-Pop',       emoji: '🌟', bpm: 130, mocap: true,  url: 'assets/dances/mocap_fantastic.json?v=8' },
-  { id: 'BangBangBang',   name: 'Bang Bang Bang',      category: 'K-Pop',       emoji: '🚀', bpm: 136, mocap: true,  url: 'assets/dances/mocap_bangbangbang.json?v=8' },
-  { id: 'Nobody',         name: 'Nobody',              category: 'K-Pop',       emoji: '🎤', bpm: 130, mocap: true,  url: 'assets/dances/mocap_nobody.json?v=8' },
-  { id: 'TheEve',         name: 'The Eve',             category: 'K-Pop',       emoji: '🌙', bpm: 108, mocap: true,  url: 'assets/dances/mocap_theeve.json?v=8' },
-  { id: 'WiggleDance',    name: 'Wiggle Groove',       category: 'Misc',        emoji: '🎵', bpm: 122, mocap: true,  url: 'assets/dances/mocap_wiggle.json?v=8' },
-  { id: 'ModernDance',    name: 'Modern Stage',        category: 'Original',    emoji: '🎭', bpm: 118, mocap: true,  url: 'assets/dances/mocap_modern.json?v=8' },
-  { id: 'DwgGroove',      name: 'Street Freestyle',    category: 'Street',      emoji: '🎧', bpm: 124, mocap: true,  url: 'assets/dances/mocap_dwg.json?v=8' },
-  // Classic Stylized Umadle Favorites
-  { id: 'Caramelldansen', name: 'Caramelldansen',      category: 'Misc',        emoji: '🐰', bpm: 148, mocap: false, url: 'assets/dances/caramelldansen_universal.json?v=2' },
-  { id: 'Manderville',    name: 'Manderville Dance',   category: 'FFXIV',       emoji: '👑', bpm: 120, mocap: false, url: 'assets/dances/manderville_universal.json?v=2' },
-  { id: 'OrangeJustice',  name: 'Orange Justice',      category: 'Fortnite',    emoji: '🔥', bpm: 130, mocap: false, url: 'assets/dances/orange_justice_universal.json?v=2' },
-  { id: 'ElectroShuffle', name: 'Electro Shuffle',     category: 'Fortnite',    emoji: '⚡', bpm: 128, mocap: false, url: 'assets/dances/electro_shuffle_universal.json?v=2' },
-  { id: 'StageShow',      name: 'Stage Show',          category: 'Original',    emoji: '🎤', bpm: 124, mocap: false, url: 'assets/dances/stage_show_universal.json?v=2' },
-  { id: 'PeakJoy',        name: 'Peak Joy',            category: 'Original',    emoji: '💃', bpm: 120, mocap: false, url: 'assets/dances/peakjoy_universal.json?v=1' },
-  { id: 'HolidayClub',    name: 'Last Christmas Club', category: 'Misc',        emoji: '🎄', bpm: 112, mocap: false, url: 'assets/dances/reel2_club_universal.json?v=2' }
+  // 19 REAL HUMAN OPTICAL & MIXAMO MOCAP DANCES (V35 Native 60 FPS Blender 5.3 Zero-Snap 2-Bone Leg IK + 16-Ch Facial Acting + PBD Tail!)
+  { id: 'APT',            name: 'APT.',                category: 'Pop / Viral', emoji: '🔥', bpm: 149, mocap: true,  url: 'assets/dances/mocap_apt.json?v=9' },
+  { id: 'GangnamStyle',   name: 'Gangnam Style',       category: 'Fortnite',    emoji: '🐴', bpm: 132, mocap: true,  url: 'assets/dances/mocap_gangnam.json?v=9' },
+  { id: 'ByeByeBye',      name: 'Bye Bye Bye',         category: 'Fortnite',    emoji: '💥', bpm: 172, mocap: true,  url: 'assets/dances/mocap_byebyebye.json?v=9' },
+  { id: 'SmoothGroove',   name: 'Smooth R&B Groove',   category: 'Street',      emoji: '😎', bpm: 102, mocap: true,  url: 'assets/dances/mocap_smooth_groove.json?v=9' },
+  { id: 'SalsaDance',     name: 'Salsa Dancing',       category: 'Mixamo',      emoji: '💃', bpm: 126, mocap: true,  url: 'assets/dances/mocap_salsa.json?v=9' },
+  { id: 'Attention',      name: 'Attention',           category: 'K-Pop',       emoji: '✨', bpm: 105, mocap: true,  url: 'assets/dances/mocap_attention.json?v=9' },
+  { id: 'Smoke',          name: 'Smoke (Hip-Hop)',     category: 'Street',      emoji: '🔥', bpm: 112, mocap: true,  url: 'assets/dances/mocap_smoke.json?v=9' },
+  { id: 'LoveShot',       name: 'Love Shot',           category: 'K-Pop',       emoji: '💘', bpm: 114, mocap: true,  url: 'assets/dances/mocap_loveshot.json?v=9' },
+  { id: 'Maniac',         name: 'MANIAC',              category: 'K-Pop',       emoji: '⚡', bpm: 120, mocap: true,  url: 'assets/dances/mocap_maniac.json?v=9' },
+  { id: 'Hot',            name: 'HOT',                 category: 'K-Pop',       emoji: '☀️', bpm: 112, mocap: true,  url: 'assets/dances/mocap_hot.json?v=9' },
+  { id: 'Gento',          name: 'GENTO',               category: 'Pop / Viral', emoji: '💎', bpm: 115, mocap: true,  url: 'assets/dances/mocap_gento.json?v=9' },
+  { id: 'Daddy',          name: 'DADDY',               category: 'Pop / Viral', emoji: '🕺', bpm: 132, mocap: true,  url: 'assets/dances/mocap_daddy.json?v=9' },
+  { id: 'FantasticBaby',  name: 'Fantastic Baby',      category: 'K-Pop',       emoji: '🌟', bpm: 130, mocap: true,  url: 'assets/dances/mocap_fantastic.json?v=9' },
+  { id: 'BangBangBang',   name: 'Bang Bang Bang',      category: 'K-Pop',       emoji: '🚀', bpm: 136, mocap: true,  url: 'assets/dances/mocap_bangbangbang.json?v=9' },
+  { id: 'Nobody',         name: 'Nobody',              category: 'K-Pop',       emoji: '🎤', bpm: 130, mocap: true,  url: 'assets/dances/mocap_nobody.json?v=9' },
+  { id: 'TheEve',         name: 'The Eve',             category: 'K-Pop',       emoji: '🌙', bpm: 108, mocap: true,  url: 'assets/dances/mocap_theeve.json?v=9' },
+  { id: 'WiggleDance',    name: 'Wiggle Groove',       category: 'Misc',        emoji: '🎵', bpm: 122, mocap: true,  url: 'assets/dances/mocap_wiggle.json?v=9' },
+  { id: 'ModernDance',    name: 'Modern Stage',        category: 'Original',    emoji: '🎭', bpm: 118, mocap: true,  url: 'assets/dances/mocap_modern.json?v=9' },
+  { id: 'DwgGroove',      name: 'Street Freestyle',    category: 'Street',      emoji: '🎧', bpm: 124, mocap: true,  url: 'assets/dances/mocap_dwg.json?v=9' },
+  // Classic Stylized Umadle Favorites (V35 Upgraded to Native 60 FPS + 0.00 cm/f 2-Bone IK + 16-Ch Facial Acting!)
+  { id: 'Caramelldansen', name: 'Caramelldansen',      category: 'Misc',        emoji: '🐰', bpm: 148, mocap: false, url: 'assets/dances/caramelldansen_universal.json?v=9' },
+  { id: 'Manderville',    name: 'Manderville Dance',   category: 'FFXIV',       emoji: '👑', bpm: 120, mocap: false, url: 'assets/dances/manderville_universal.json?v=9' },
+  { id: 'OrangeJustice',  name: 'Orange Justice',      category: 'Fortnite',    emoji: '🔥', bpm: 130, mocap: false, url: 'assets/dances/orange_justice_universal.json?v=9' },
+  { id: 'ElectroShuffle', name: 'Electro Shuffle',     category: 'Fortnite',    emoji: '⚡', bpm: 128, mocap: false, url: 'assets/dances/electro_shuffle_universal.json?v=9' },
+  { id: 'StageShow',      name: 'Stage Show',          category: 'Original',    emoji: '🎤', bpm: 124, mocap: false, url: 'assets/dances/stage_show_universal.json?v=9' },
+  { id: 'PeakJoy',        name: 'Peak Joy',            category: 'Original',    emoji: '💃', bpm: 120, mocap: false, url: 'assets/dances/peakjoy_universal.json?v=9' },
+  { id: 'HolidayClub',    name: 'Last Christmas Club', category: 'Misc',        emoji: '🎄', bpm: 112, mocap: false, url: 'assets/dances/reel2_club_universal.json?v=9' }
 ];
 
 // =========================================================================
@@ -168,55 +168,55 @@ const UMADLE_WASHES = [
 ];
 
 const UMADLE_STAGES = [
-  // Original Stages (matching Umadle's iconic 3D environments!)
+  // V35 TRUE 3D BLENDER-BUILT .GLB WORLDS + SEAMLESS MAKOTO SHINKAI SKY DOMES (ZERO FLOOR WARP, ZERO BLUR, ZERO MIRROR SEAMS!)
   {
     id: 'campo_blue_hour', name: 'Campo of the Blue Hour', group: 'Original stages', sub: 'Historic & Travel', dark: true,
-    sky: 'assets/stages/sky_campo_blue_hour.webp', thumb: 'assets/stages/thumb_campo_blue_hour.webp',
-    height: 1.24, refl: 0.44, reflColor: 0x9aa4c2, fogColor: '#5c527a', fogDensity: 0.009,
-    light: { hemiSky: 0xdbeafe, hemiGnd: 0x785662, hemiInt: 0.96, keyCol: 0xffd5a6, keyInt: 0.84, fillCol: 0x93c5fd, rimCol: 0xf4a261 }
+    glb: 'assets/stages/stage_campo_blue_hour.glb?v=35', skyDome: 'assets/stages/skydome_bluehour.webp?v=35', thumb: 'assets/stages/thumb_campo_blue_hour.webp?v=35',
+    refl: 0.42, reflColor: 0x9aa4c2, fogColor: '#483e68', fogDensity: 0.008,
+    light: { hemiSky: 0xdbeafe, hemiGnd: 0x785662, hemiInt: 0.98, keyCol: 0xffd5a6, keyInt: 0.86, fillCol: 0x93c5fd, rimCol: 0xf4a261 }
   },
   {
     id: 'amberfall_stage', name: 'Amberfall Main Stage', group: 'Original stages', sub: 'Concerts & Venues', dark: true,
-    sky: 'assets/stages/sky_amberfall_stage.webp', thumb: 'assets/stages/thumb_amberfall_stage.webp',
-    height: 1.22, refl: 0.48, reflColor: 0xc084a8, fogColor: '#54264f', fogDensity: 0.008,
-    light: { hemiSky: 0xffd6e8, hemiGnd: 0x4c1d45, hemiInt: 0.96, keyCol: 0xffba73, keyInt: 0.88, fillCol: 0xf472b6, rimCol: 0xfacc15 }
+    glb: 'assets/stages/stage_amberfall_stage.glb?v=35', skyDome: 'assets/stages/skydome_amberfall.webp?v=35', thumb: 'assets/stages/thumb_amberfall_stage.webp?v=35',
+    refl: 0.44, reflColor: 0xc084a8, fogColor: '#4a2248', fogDensity: 0.007,
+    light: { hemiSky: 0xffd6e8, hemiGnd: 0x4c1d45, hemiInt: 0.98, keyCol: 0xffba73, keyInt: 0.90, fillCol: 0xf472b6, rimCol: 0xfacc15 }
   },
   {
     id: 'honeystone_ford', name: 'Honeystone Ford', group: 'Original stages', sub: 'Countryside', dark: false,
-    sky: 'assets/stages/sky_honeystone_ford.webp', thumb: 'assets/stages/thumb_honeystone_ford.webp',
-    height: 1.24, refl: 0.00, reflColor: 0xd4c6a8, fogColor: '#cfe8f7', fogDensity: 0.005,
-    light: { hemiSky: 0xf0f9ff, hemiGnd: 0x8ea874, hemiInt: 1.06, keyCol: 0xfff8e6, keyInt: 0.90, fillCol: 0xbae6fd, rimCol: 0xd9f99d }
+    glb: 'assets/stages/stage_honeystone_ford.glb?v=35', skyDome: 'assets/stages/skydome_summer.webp?v=35', thumb: 'assets/stages/thumb_honeystone_ford.webp?v=35',
+    refl: 0.00, reflColor: 0xd4c6a8, fogColor: '#cce8f8', fogDensity: 0.004,
+    light: { hemiSky: 0xf0f9ff, hemiGnd: 0x8ea874, hemiInt: 1.08, keyCol: 0xfff8e6, keyInt: 0.92, fillCol: 0xbae6fd, rimCol: 0xd9f99d }
   },
   {
     id: 'mirror_salt_flat', name: 'Infinite Mirror Salt Flat', group: 'Original stages', sub: 'Dreamcore & Surreal', dark: false,
-    sky: 'assets/stages/sky_mirror_salt_flat.webp', thumb: 'assets/stages/thumb_mirror_salt_flat.webp',
-    height: 1.24, refl: 0.72, reflColor: 0xf0c2dc, fogColor: '#e6a5c6', fogDensity: 0.006,
-    light: { hemiSky: 0xffe8f3, hemiGnd: 0xc088b8, hemiInt: 1.04, keyCol: 0xffd2a6, keyInt: 0.86, fillCol: 0xf9a8d4, rimCol: 0xfde047 }
+    glb: 'assets/stages/stage_mirror_salt_flat.glb?v=35', skyDome: 'assets/stages/skydome_dreamcore.webp?v=35', thumb: 'assets/stages/thumb_mirror_salt_flat.webp?v=35',
+    refl: 0.72, reflColor: 0xf5c8de, fogColor: '#e8a8c8', fogDensity: 0.005,
+    light: { hemiSky: 0xffe8f3, hemiGnd: 0xc088b8, hemiInt: 1.06, keyCol: 0xffd2a6, keyInt: 0.88, fillCol: 0xf9a8d4, rimCol: 0xfde047 }
   },
   {
     id: 'lantern_shrine', name: 'Lantern Hare Shrine', group: 'Original stages', sub: 'Seasonal Japan', dark: true,
-    sky: 'assets/stages/sky_lantern_shrine.webp', thumb: 'assets/stages/thumb_lantern_shrine.webp',
-    height: 1.24, refl: 0.16, reflColor: 0x9c88a8, fogColor: '#3a2d59', fogDensity: 0.009,
-    light: { hemiSky: 0xd8d0f8, hemiGnd: 0x73525e, hemiInt: 0.95, keyCol: 0xffd59c, keyInt: 0.84, fillCol: 0xc4b5fd, rimCol: 0xf9a8d4 }
+    glb: 'assets/stages/stage_lantern_shrine.glb?v=35', skyDome: 'assets/stages/skydome_shrine_night.webp?v=35', thumb: 'assets/stages/thumb_lantern_shrine.webp?v=35',
+    refl: 0.16, reflColor: 0x9c88a8, fogColor: '#2c234a', fogDensity: 0.008,
+    light: { hemiSky: 0xd8d0f8, hemiGnd: 0x73525e, hemiInt: 0.96, keyCol: 0xffd59c, keyInt: 0.86, fillCol: 0xc4b5fd, rimCol: 0xf9a8d4 }
   },
   {
     id: 'rain_market', name: 'Rain Market', group: 'Original stages', sub: 'Cyberpunk', dark: true,
-    sky: 'assets/stages/sky_rain_market.webp', thumb: 'assets/stages/thumb_rain_market.webp',
-    height: 1.22, refl: 0.56, reflColor: 0x7c8db8, fogColor: '#161634', fogDensity: 0.011,
-    light: { hemiSky: 0x93c5fd, hemiGnd: 0x42205c, hemiInt: 0.92, keyCol: 0xf9a8d4, keyInt: 0.84, fillCol: 0x38bdf8, rimCol: 0xf472b6 }
+    glb: 'assets/stages/stage_rain_market.glb?v=35', skyDome: 'assets/stages/skydome_cybernight.webp?v=35', thumb: 'assets/stages/thumb_rain_market.webp?v=35',
+    refl: 0.56, reflColor: 0x7c8db8, fogColor: '#161634', fogDensity: 0.010,
+    light: { hemiSky: 0x93c5fd, hemiGnd: 0x42205c, hemiInt: 0.94, keyCol: 0xf9a8d4, keyInt: 0.86, fillCol: 0x38bdf8, rimCol: 0xf472b6 }
   },
   // Umamusume: Pretty Derby Stages!
   {
     id: 'uma_winning_live', name: 'Racecourse (Winning Live)', group: 'Umamusume: Pretty Derby', sub: 'Winning Live', dark: false,
-    sky: 'assets/stages/sky_uma_winning_live.webp', thumb: 'assets/stages/thumb_uma_winning_live.webp',
-    height: 1.24, refl: 0.18, reflColor: 0xe6e0dc, fogColor: '#e0f2fe', fogDensity: 0.002,
-    light: { hemiSky: 0xffffff, hemiGnd: 0xe5dedc, hemiInt: 1.06, keyCol: 0xfffaf2, keyInt: 0.88, fillCol: 0xe0f2fe, rimCol: 0xfca5a5 }
+    glb: 'assets/stages/stage_uma_winning_live.glb?v=35', skyDome: 'assets/stages/skydome_summer.webp?v=35', thumb: 'assets/stages/thumb_uma_winning_live.webp?v=35',
+    refl: 0.18, reflColor: 0xe6e0dc, fogColor: '#d8eefc', fogDensity: 0.0025,
+    light: { hemiSky: 0xffffff, hemiGnd: 0xe5dedc, hemiInt: 1.08, keyCol: 0xfffaf2, keyInt: 0.90, fillCol: 0xe0f2fe, rimCol: 0xfca5a5 }
   },
   {
     id: 'tracen_academy', name: 'Tracen Academy Front', group: 'Umamusume: Pretty Derby', sub: 'Tracen Campus', dark: false,
-    sky: 'assets/stages/sky_tracen_academy.webp', thumb: 'assets/stages/thumb_tracen_academy.webp',
-    height: 1.24, refl: 0.08, reflColor: 0xdfd4bc, fogColor: '#dbeafe', fogDensity: 0.003,
-    light: { hemiSky: 0xf8fcff, hemiGnd: 0xd8caa8, hemiInt: 1.06, keyCol: 0xfffbeb, keyInt: 0.88, fillCol: 0xe0f2fe, rimCol: 0xfbcfe8 }
+    glb: 'assets/stages/stage_tracen_academy.glb?v=35', skyDome: 'assets/stages/skydome_summer.webp?v=35', thumb: 'assets/stages/thumb_tracen_academy.webp?v=35',
+    refl: 0.08, reflColor: 0xdfd4bc, fogColor: '#d8eafc', fogDensity: 0.0025,
+    light: { hemiSky: 0xf8fcff, hemiGnd: 0xd8caa8, hemiInt: 1.08, keyCol: 0xfffbeb, keyInt: 0.90, fillCol: 0xe0f2fe, rimCol: 0xfbcfe8 }
   }
 ];
 
@@ -310,6 +310,11 @@ let shadowFloorMesh = null;
 let themedFloorMesh = null;
 let themedFloorTexCache = {};
 let groundedSkyMesh = null;
+let skyDomeMesh = null;
+let activeStageGlb = null;
+const stageGlbCache = {};
+let globalDanceToken = 0;
+const slotDanceTokens = [0, 0, 0, 0, 0, 0];
 let reflectorMesh = null;
 let importedStageGroup = null;
 let skyTexCache = {};
@@ -574,7 +579,7 @@ function initThreeStage() {
 
   const w = Math.max(320, vp.clientWidth);
   const h = Math.max(320, vp.clientHeight);
-  camera = new THREE.PerspectiveCamera(34, w / h, 0.1, 85);
+  camera = new THREE.PerspectiveCamera(34, w / h, 0.1, 260);
   camera.position.set(0, 1.15, CAM_DIST_DEFAULT);
 
   // STRICT 360° ORBIT-ONLY CONTROLS — ZERO ZOOM ALLOWED + SILKY 120 FPS DAMPING!
@@ -798,6 +803,105 @@ function clearGroundedSky() {
     if (groundedSkyMesh.material) groundedSkyMesh.material.dispose();
     groundedSkyMesh = null;
   }
+  if (skyDomeMesh) {
+    stageGroup.remove(skyDomeMesh);
+    if (skyDomeMesh.geometry) skyDomeMesh.geometry.dispose();
+    if (skyDomeMesh.material) skyDomeMesh.material.dispose();
+    skyDomeMesh = null;
+  }
+  if (activeStageGlb) {
+    stageGroup.remove(activeStageGlb);
+    activeStageGlb = null;
+  }
+}
+
+function mountSkyDomeTexture(tex) {
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.wrapS = THREE.RepeatWrapping;
+  tex.wrapT = THREE.ClampToEdgeWrapping;
+  if (!skyDomeMesh) {
+    const geo = new THREE.SphereGeometry(185, 48, 24);
+    const mat = new THREE.MeshBasicMaterial({
+      map: tex,
+      side: THREE.BackSide,
+      depthWrite: false,
+      fog: false
+    });
+    skyDomeMesh = new THREE.Mesh(geo, mat);
+    skyDomeMesh.rotation.y = Math.PI * 0.5;
+    skyDomeMesh.renderOrder = -6;
+    stageGroup.add(skyDomeMesh);
+  } else {
+    skyDomeMesh.material.map = tex;
+    skyDomeMesh.material.needsUpdate = true;
+    skyDomeMesh.visible = true;
+  }
+}
+
+function loadSkyDomePromise(url) {
+  if (skyTexCache[url]) return Promise.resolve(skyTexCache[url]);
+  return new Promise((resolve) => {
+    skyTexLoader.load(url, (tex) => {
+      skyTexCache[url] = tex;
+      resolve(tex);
+    }, undefined, () => resolve(null));
+  });
+}
+
+function loadStageGlbPromise(stageId, url) {
+  if (stageGlbCache[stageId]) return Promise.resolve(stageGlbCache[stageId]);
+  return new Promise((resolve) => {
+    gltfLoader.load(url, (gltf) => {
+      const root = gltf.scene;
+      root.traverse((o) => {
+        if (!o.isMesh) return;
+        o.castShadow = false;
+        o.receiveShadow = true;
+        o.frustumCulled = false;
+        const mats = Array.isArray(o.material) ? o.material : [o.material];
+        mats.forEach((m) => {
+          if (!m) return;
+          if (m.map) {
+            m.map.anisotropy = Math.min(8, renderer ? renderer.capabilities.getMaxAnisotropy() : 4);
+            m.map.needsUpdate = true;
+          }
+          // Keep stage materials vibrant & responsive to fog
+          if (m.emissiveMap) m.emissiveIntensity = Math.max(m.emissiveIntensity || 1.0, 1.0);
+        });
+      });
+      stageGlbCache[stageId] = root;
+      resolve(root);
+    }, undefined, () => resolve(null));
+  });
+}
+
+function mountTrue3DStage(stageId, glbUrl, skyDomeUrl, label, tok) {
+  const cached = !!(stageGlbCache[stageId] && skyTexCache[skyDomeUrl]);
+  if (!cached) showLoadingBadge(true, `⏳ Memuat stage 3D ${label}...`);
+  Promise.all([
+    loadStageGlbPromise(stageId, glbUrl),
+    loadSkyDomePromise(skyDomeUrl)
+  ]).then(([glbRoot, skyTex]) => {
+    if (tok !== skyLoadToken || state.backdrop !== stageId) return;
+    // Atomic 1-frame swap (ZERO blank sky flash!)
+    if (groundedSkyMesh) {
+      stageGroup.remove(groundedSkyMesh);
+      if (groundedSkyMesh.geometry) groundedSkyMesh.geometry.dispose();
+      if (groundedSkyMesh.material) groundedSkyMesh.material.dispose();
+      groundedSkyMesh = null;
+    }
+    if (activeStageGlb && activeStageGlb !== glbRoot) {
+      stageGroup.remove(activeStageGlb);
+    }
+    if (skyTex) mountSkyDomeTexture(skyTex);
+    if (glbRoot) {
+      activeStageGlb = glbRoot;
+      if (activeStageGlb.parent !== stageGroup) stageGroup.add(activeStageGlb);
+    }
+    if (themedFloorMesh) themedFloorMesh.visible = false;
+    showLoadingBadge(false);
+    applyStageLightingAndFog();
+  });
 }
 
 function mountGroundedSkyTexture(tex, height = 1.24, radius = 26) {
@@ -805,8 +909,8 @@ function mountGroundedSkyTexture(tex, height = 1.24, radius = 26) {
   tex.colorSpace = THREE.SRGBColorSpace;
   tex.mapping = THREE.EquirectangularReflectionMapping;
   groundedSkyMesh = new GroundedSkybox(tex, height, radius, 64);
-  groundedSkyMesh.position.y = height; // Places flattened ground plane EXACTLY at y = 0.000!
-  groundedSkyMesh.rotation.y = Math.PI * 0.5; // Hero vista (u=0.5) dead-center behind Umas at -Z!
+  groundedSkyMesh.position.y = height;
+  groundedSkyMesh.rotation.y = Math.PI * 0.5;
   groundedSkyMesh.renderOrder = -4;
   stageGroup.add(groundedSkyMesh);
 }
@@ -901,28 +1005,11 @@ function updateThemed3DFloor() {
     if (themedFloorMesh) themedFloorMesh.visible = false;
     startWebcamBg();
   } else if (bg === 'raceday') {
-    // Exact Umadle Race Day illustrated 360° GroundedSkybox + Parallel Mowed Turf Stripes!
-    mountGroundedSkyTexture(buildUmadleRaceDayEquirect(), 1.20, 26);
-    if (themedFloorMesh) {
-      themedFloorMesh.visible = true;
-      themedFloorMesh.material.map = buildProceduralStageFloorTexture('raceday');
-      themedFloorMesh.material.needsUpdate = true;
-    }
+    // V35 TRUE 3D BLENDER RACE DAY STAGE + SEAMLESS SHINKAI SKY DOME (ZERO 2D CANVAS, ZERO BLANK FLASH!)
+    mountTrue3DStage('raceday', 'assets/stages/stage_raceday.glb?v=35', 'assets/stages/skydome_raceday.webp?v=35', 'Race Day', tok);
   } else if (st) {
-    // Authentic Umadle 3D Stage (GroundedSkybox + Planar Mirror Reflector + Fog + Uma Relighting!)
-    if (themedFloorMesh) themedFloorMesh.visible = false;
-    if (skyTexCache[st.id]) {
-      mountGroundedSkyTexture(skyTexCache[st.id], st.height, 26);
-    } else {
-      showLoadingBadge(true, `⏳ Memuat stage ${st.name}...`);
-      skyTexLoader.load(st.sky, (tex) => {
-        skyTexCache[st.id] = tex;
-        if (tok === skyLoadToken && state.backdrop === st.id) {
-          mountGroundedSkyTexture(tex, st.height, 26);
-          showLoadingBadge(false);
-        }
-      }, undefined, () => showLoadingBadge(false));
-    }
+    // V35 TRUE 3D BLENDER .GLB WORLD + SEAMLESS MAKOTO SHINKAI SKY DOME + PLANAR REFLECTOR!
+    mountTrue3DStage(st.id, st.glb, st.skyDome, st.name, tok);
   } else if (bg === 'imported_glb') {
     clearGroundedSky();
     if (themedFloorMesh) themedFloorMesh.visible = false;
@@ -974,7 +1061,7 @@ function buildStageFloorAndFx() {
       tDiffuse: { value: null },
       textureMatrix: { value: null },
       uOpacity: { value: 0.0 },
-      uRadius: { value: 6.4 }
+      uRadius: { value: 9.5 }
     },
     vertexShader: `
       uniform mat4 textureMatrix;
@@ -1008,7 +1095,7 @@ function buildStageFloorAndFx() {
       }
     `
   };
-  reflectorMesh = new Reflector(new THREE.CircleGeometry(6.4, 64), {
+  reflectorMesh = new Reflector(new THREE.CircleGeometry(9.5, 64), {
     clipBias: 0.004,
     textureWidth: 512,
     textureHeight: 512,
@@ -1016,7 +1103,7 @@ function buildStageFloorAndFx() {
     shader: reflShader
   });
   reflectorMesh.rotation.x = -Math.PI / 2;
-  reflectorMesh.position.y = 0.0012;
+  reflectorMesh.position.y = 0.008;
   reflectorMesh.material.transparent = true;
   reflectorMesh.material.depthWrite = false;
   reflectorMesh.renderOrder = -1;
@@ -1036,12 +1123,12 @@ function buildStageFloorAndFx() {
   themedFloorMesh.renderOrder = -3;
   stageGroup.add(themedFloorMesh);
 
-  // 0b. Real-Time Silhouette Shadow Catcher Plane at exact y = 0.000!
+  // 0b. Real-Time Silhouette Shadow Catcher Plane cleanly above 3D stage deck (zero z-fighting!)
   shadowFloorMesh = new THREE.Mesh(
     new THREE.PlaneGeometry(14, 14).rotateX(-Math.PI / 2),
-    new THREE.ShadowMaterial({ color: 0x26122c, opacity: 0.22 })
+    new THREE.ShadowMaterial({ color: 0x26122c, opacity: 0.24 })
   );
-  shadowFloorMesh.position.y = 0.0005;
+  shadowFloorMesh.position.y = 0.006;
   shadowFloorMesh.receiveShadow = true;
   stageGroup.add(shadowFloorMesh);
 
@@ -1798,6 +1885,15 @@ function buildUmaDanceRig(modelRoot) {
       setFix('Toe_R',   qAnkRFix);
     }
   }
+
+  // Save canonical parent-relative rest quaternion on Wrist_L/R for V35 anatomical wrist flexion clamping!
+  ['Wrist_L', 'Wrist_R'].forEach((cn) => {
+    const bw = canonMap.get(cn);
+    if (bw && bindQuatMap.has(bw)) {
+      const pq = (bw.parent && bindQuatMap.has(bw.parent)) ? bindQuatMap.get(bw.parent) : new THREE.Quaternion();
+      bw.userData.restLocalQ = pq.clone().invert().multiply(bindQuatMap.get(bw)).normalize();
+    }
+  });
 
   // TRUE SKINNED VISIBLE-BODY SOLE HEIGHT MEASUREMENT IN MODEL-LOCAL SPACE
   // Uses SkinnedMesh.computeBoundingBox() (skinned vertices!) so BOTH PMX & Unity/Sketchfab -90°X rigs
@@ -2564,7 +2660,7 @@ function stepVerletSpringBone(
   bone, st, restLocalQ, localDir, segLenW,
   stiff, drag, gravSag, windVecW, maxConeRad,
   capList, fallbackOutW, guardPlaneNrm, guardMinDot,
-  fixedSteps, safeDt, keepAnimatedBase
+  fixedSteps, safeDt, keepAnimatedBase, maxColExpand = 0.36
 ) {
   if (!keepAnimatedBase) bone.quaternion.copy(restLocalQ);
   bone.parent.updateMatrixWorld(true);
@@ -2608,9 +2704,9 @@ function stepVerletSpringBone(
       if (_vlDv.lengthSq() > 1e-8) _vlDir.copy(_vlDv).normalize();
       else _vlDir.copy(_vlRestDir);
 
-      // 4. Cone limit BEFORE colliders — expands smoothly while sliding over a collider (ZERO cone-vs-collider jackhammering!)
+      // 4. Cone limit BEFORE colliders — expands cleanly while sliding over a collider (bounded by maxColExpand!)
       let hitConstraint = false;
-      const effCone = st.colHoldT > 0 ? Math.min(1.15, maxConeRad + 0.42) : maxConeRad;
+      const effCone = st.colHoldT > 0 ? Math.min(0.92, maxConeRad + maxColExpand) : maxConeRad;
       const dotR = Math.max(-1, Math.min(1, _vlDir.dot(_vlRestDir)));
       const ang = Math.acos(dotR);
       if (ang > effCone && ang > 1e-5) {
@@ -3449,6 +3545,202 @@ function solveThreeLegFootLockIK(uma, rig, danceData, i0, i1, alpha, bBlend, xfW
   }
 }
 
+// =========================================================================
+// V35 UMADLE-GRADE FULL-BODY LIMB SELF-COLLISION & WRIST ANATOMY GUARD
+// Prevents hands/forearms/oversized sleeves from penetrating Head/Sailor Cap,
+// Chest/Collar, or each other, and clamps extreme hyper-flexed wrist angles!
+// =========================================================================
+const _scHdC   = new THREE.Vector3();
+const _scHdUp  = new THREE.Vector3();
+const _scTorA  = new THREE.Vector3();
+const _scTorB  = new THREE.Vector3();
+const _scChUp  = new THREE.Vector3();
+const _scHipBk = new THREE.Vector3();
+const _scHipRg = new THREE.Vector3();
+const _scArmP  = new THREE.Vector3();
+const _scElbP  = new THREE.Vector3();
+const _scWriP  = new THREE.Vector3();
+const _scMidP  = new THREE.Vector3();
+const _scPush  = new THREE.Vector3();
+const _scTgtP  = new THREE.Vector3();
+const _scOldD  = new THREE.Vector3();
+const _scNewD  = new THREE.Vector3();
+const _scFall  = new THREE.Vector3();
+const _scWriL  = new THREE.Vector3();
+const _scWriR  = new THREE.Vector3();
+const _scQ0    = new THREE.Quaternion();
+const _scQ1    = new THREE.Quaternion();
+const _scQPar  = new THREE.Quaternion();
+const _scQParI = new THREE.Quaternion();
+const _scQSw   = new THREE.Quaternion();
+const _scIdQ   = new THREE.Quaternion();
+
+function applyWorldSwingToBone(bone, qSwingW) {
+  bone.getWorldQuaternion(_scQ0);
+  _scQ1.multiplyQuaternions(qSwingW, _scQ0).normalize();
+  bone.parent.getWorldQuaternion(_scQPar);
+  _scQParI.copy(_scQPar).invert();
+  bone.quaternion.multiplyQuaternions(_scQParI, _scQ1).normalize();
+  bone.updateMatrixWorld(true);
+}
+
+function solveUmadleLimbSelfCollision(uma, rig, bBlend, safeDt) {
+  if (!rig || !rig.canonMap || bBlend < 0.05) return;
+  const col = rig.colliders;
+  if (!col || !col.head || !col.hip) return;
+
+  if (!uma.limbAntiClip) {
+    uma.limbAntiClip = {
+      armL: new THREE.Quaternion(), elbL: new THREE.Quaternion(),
+      armR: new THREE.Quaternion(), elbR: new THREE.Quaternion()
+    };
+  }
+  const ac = uma.limbAntiClip;
+  const s = rig.rigScale || 1.0;
+  const scW = Math.max(0.25, uma.wrapper.scale.y || 1.0);
+  const hasSleeve = !!(rig.secondaryBones && rig.secondaryBones.some((b) => b.kind === 'sleeve'));
+
+  rig.modelRoot.updateMatrixWorld(true);
+
+  // Build exact live Head+Cap sphere & Torso/Collar capsule in World Space
+  col.head.getWorldPosition(_scHdC);
+  col.head.getWorldQuaternion(_scQ0);
+  _scHdUp.set(0, 1, 0).applyQuaternion(_scQ0).normalize();
+  _scHdC.addScaledVector(_scHdUp, 0.105 * s * scW);
+  const rHeadCap = (hasSleeve ? 0.195 : 0.165) * s * scW;
+
+  const hasTorso = !!(col.waist && col.chest);
+  if (hasTorso) {
+    col.waist.getWorldPosition(_scTorA);
+    col.chest.getWorldPosition(_scTorB);
+    col.chest.getWorldQuaternion(_scQ0);
+    _scChUp.set(0, 1, 0).applyQuaternion(_scQ0).normalize();
+    _scTorB.addScaledVector(_scChUp, 0.095 * s * scW);
+  }
+  const rTorso = (hasSleeve ? 0.165 : 0.128) * s * scW;
+
+  // Live hip forward & right basis for consistent outward clearance
+  col.hip.getWorldQuaternion(_scQ0);
+  if (rig.hipLocalBack) _scHipBk.copy(rig.hipLocalBack).applyQuaternion(_scQ0).normalize();
+  else _scHipBk.set(0, 0, -1);
+  _scHipRg.crossVectors(_ikWorldUp, _scHipBk);
+  if (_scHipRg.lengthSq() > 1e-4) _scHipRg.normalize();
+  else _scHipRg.set(1, 0, 0);
+
+  const wriL = rig.canonMap.get('Wrist_L');
+  const wriR = rig.canonMap.get('Wrist_R');
+  let sepPushL = 0, sepPushR = 0;
+  if (wriL && wriR) {
+    wriL.getWorldPosition(_scWriL);
+    wriR.getWorldPosition(_scWriR);
+    const minHandSep = (hasSleeve ? 0.145 : 0.088) * s * scW;
+    const hDist = _scWriL.distanceTo(_scWriR);
+    if (hDist < minHandSep && hDist > 1e-4) {
+      const gap = (minHandSep - hDist) * 0.52;
+      sepPushL = gap;
+      sepPushR = gap;
+    }
+  }
+
+  const lp = 1.0 - Math.exp(-safeDt * 22.0);
+  const sides = [['L', 1.0, 'armL', 'elbL', sepPushL], ['R', -1.0, 'armR', 'elbR', sepPushR]];
+  for (let si = 0; si < 2; si++) {
+    const [side, sgn, kArm, kElb, sepGap] = sides[si];
+    const bArm = rig.canonMap.get(`Arm_${side}`);
+    const bElb = rig.canonMap.get(`Elbow_${side}`);
+    const bWri = rig.canonMap.get(`Wrist_${side}`);
+    if (!bArm || !bElb || !bWri) continue;
+
+    bArm.getWorldPosition(_scArmP);
+    bElb.getWorldPosition(_scElbP);
+    bWri.getWorldPosition(_scWriP);
+    _scMidP.copy(_scElbP).lerp(_scWriP, 0.55);
+
+    // Outward-forward clearance bias for this arm side
+    _scFall.copy(_scHipBk).multiplyScalar(-0.72).addScaledVector(_scHipRg, sgn * 0.68).normalize();
+    _scTgtP.copy(_scWriP);
+    let hit = false;
+
+    // 1. Head & Sailor Cap Sphere guard (fixes Caramelldansen, Manderville, APT., Smoke, Salsa!)
+    _scPush.subVectors(_scTgtP, _scHdC);
+    const dHd = _scPush.length();
+    if (dHd < rHeadCap) {
+      if (dHd > 1e-4) _scPush.multiplyScalar(1 / dHd);
+      else _scPush.copy(_scFall);
+      // Bias slightly forward & outward so hands frame the face/cap cleanly instead of burying into it
+      _scPush.addScaledVector(_scFall, 0.35).normalize();
+      _scTgtP.copy(_scHdC).addScaledVector(_scPush, rHeadCap);
+      hit = true;
+    }
+    // Check forearm midpoint against Head+Cap sphere too (prevents Tachyon's thick sleeve cuff covering eyes!)
+    _scPush.subVectors(_scMidP, _scHdC);
+    const dMidHd = _scPush.length();
+    const rMidHd = rHeadCap * 0.92;
+    if (dMidHd < rMidHd) {
+      if (dMidHd > 1e-4) _scPush.multiplyScalar(1 / dMidHd);
+      else _scPush.copy(_scFall);
+      _scPush.addScaledVector(_scFall, 0.35).normalize();
+      _scTgtP.addScaledVector(_scPush, (rMidHd - dMidHd) * 1.15);
+      hit = true;
+    }
+
+    // 2. Chest & Collar Capsule guard (fixes Stage Show, Bye Bye Bye, Last Christmas Club cuff swallowing collar!)
+    if (hasTorso) {
+      if (pushPointOutCapsule(_scTgtP, _scTorA, _scTorB, rTorso, _scFall)) hit = true;
+      _scMidP.copy(_scElbP).lerp(_scTgtP, 0.55);
+      if (pushPointOutCapsule(_scMidP, _scTorA, _scTorB, rTorso * 0.92, _scFall)) {
+        _scOldD.subVectors(_scMidP, _scElbP);
+        if (_scOldD.lengthSq() > 1e-6) {
+          const foreL = Math.max(0.12 * s * scW, _scWriP.distanceTo(_scElbP));
+          _scTgtP.copy(_scElbP).addScaledVector(_scOldD.normalize(), foreL);
+        }
+        hit = true;
+      }
+    }
+
+    // 3. Hand-to-Hand separation during tight crossed sleeves
+    if (sepGap > 0.001) {
+      _scTgtP.addScaledVector(_scHipRg, sgn * sepGap);
+      _scTgtP.addScaledVector(_scHipBk, -sepGap * (side === 'L' ? 0.45 : 0.15));
+      hit = true;
+    }
+
+    if (hit) {
+      // Smoothly swing Arm (38%) and Elbow (62%) so forearm clears cleanly without breaking silhouette!
+      _scOldD.subVectors(_scWriP, _scArmP);
+      _scNewD.subVectors(_scTgtP, _scArmP);
+      if (_scOldD.lengthSq() > 1e-5 && _scNewD.lengthSq() > 1e-5) {
+        _scQSw.setFromUnitVectors(_scOldD.normalize(), _scNewD.normalize());
+        clampQuatAngle(_scQSw, 0.42 * bBlend);
+        _scQ0.slerpQuaternions(_scIdQ, _scQSw, 0.42);
+        _scQ1.slerpQuaternions(_scIdQ, _scQSw, 0.58);
+        ac[kArm].slerp(_scQ0, lp);
+        ac[kElb].slerp(_scQ1, lp);
+      }
+    } else {
+      ac[kArm].slerp(_scIdQ, lp * 0.65);
+      ac[kElb].slerp(_scIdQ, lp * 0.65);
+    }
+
+    if (Math.abs(ac[kArm].w) < 0.99999) applyWorldSwingToBone(bArm, ac[kArm]);
+    if (Math.abs(ac[kElb].w) < 0.99999) applyWorldSwingToBone(bElb, ac[kElb]);
+
+    // 4. Anatomical Wrist Flexion Safety Clamp (<= 66 deg relative to bind-pose local wrist -> ZERO clawed wrists!)
+    const restWriQ = bWri.userData.restLocalQ;
+    if (restWriQ) {
+      _scQ0.copy(restWriQ).invert().multiply(bWri.quaternion).normalize();
+      if (_scQ0.w < 0) _scQ0.set(-_scQ0.x, -_scQ0.y, -_scQ0.z, -_scQ0.w);
+      const wAng = 2.0 * Math.acos(Math.max(-1, Math.min(1, _scQ0.w)));
+      const maxW = 1.15; // 66 deg comfortable human wrist limit
+      if (wAng > maxW) {
+        clampQuatAngle(_scQ0, maxW);
+        bWri.quaternion.copy(restWriQ).multiply(_scQ0).normalize();
+        bWri.updateMatrixWorld(true);
+      }
+    }
+  }
+}
+
 function evalUmaFrame(uma, dt) {
   const rig = uma.rig;
   if (!rig) return;
@@ -3618,6 +3910,11 @@ function evalUmaFrame(uma, dt) {
     _tmpQLoc.multiplyQuaternions(_tmpQParInv, _tmpQNewW).normalize();
     bone.quaternion.copy(_tmpQLoc);
   }
+
+  // 2A-V35. UMADLE-GRADE REAL-TIME FULL-BODY LIMB SELF-COLLISION GUARD!
+  // Prevents hands/forearms/oversized sleeves from clipping through Head/Sailor Cap, Ribcage/Collar,
+  // or each other during Caramelldansen, Manderville, APT., Smoke, Salsa, Stage Show & Street Freestyle!
+  solveUmadleLimbSelfCollision(uma, rig, bBlend, safeDt);
 
   // 2B. V33 UMADLE NON-DESTRUCTIVE CAMERA GAZE (HEADTRACKING) — Runs BEFORE Step 3 hair physics so hair follows glance!
   if (rig.colliders && rig.colliders.head && camera) {
@@ -3963,7 +4260,7 @@ function evalUmaFrame(uma, dt) {
       continue;
     }
 
-    // 1. V29 SILKY PBD-VERLET SLEEVES (Tailored Gravity Hang + Smooth Forearm Momentum — ZERO Cuff Spasm!)
+    // 1. V35 SILKY PBD-VERLET SLEEVES (Head+Neck+Torso+Pelvis 4-Capsule Shield — ZERO Face/Eye/Collar Clipping!)
     if (sb.kind === 'sleeve') {
       if (physMode === 'off') {
         sb.bone.quaternion.copy(sb.restLocalQ);
@@ -3972,32 +4269,33 @@ function evalUmaFrame(uma, dt) {
         continue;
       }
       const slIdx   = Math.min(2, cIdx);
-      const slStiff = [0.026, 0.019, 0.015][slIdx] * globalStiffMul;
-      const slDrag  = [0.240, 0.205, 0.180][slIdx] * globalDragMul;
-      const slGrav  = isZeroG ? -0.14 : ([0.18, 0.22, 0.22][slIdx] * gravMul);
-      const slCone  = [0.30, 0.40, 0.46][slIdx];
+      const slStiff = [0.046, 0.036, 0.028][slIdx] * globalStiffMul;
+      const slDrag  = [0.285, 0.255, 0.225][slIdx] * globalDragMul;
+      const slGrav  = isZeroG ? -0.10 : ([0.10, 0.13, 0.12][slIdx] * gravMul);
+      const slCone  = [0.18, 0.23, 0.27][slIdx];
       const windSc  = slStiff * segW;
       _vlWind.set(
-        (camBreeze * 0.10 + windPush * 0.26) * windSc * physGain,
-        windPush * 0.05 * windSc,
-        (ambientBreeze * 0.08 - windPush * 0.14) * windSc * physGain
+        (camBreeze * 0.08 + windPush * 0.22) * windSc * physGain,
+        windPush * 0.04 * windSc,
+        (ambientBreeze * 0.06 - windPush * 0.12) * windSc * physGain
       );
-      // Live chest-FORWARD outward fallback (-hipBackW) + slimmer inner-ribcage core so sleeves crossing
-      // the chest (APT. / Gangnam Style) glide smoothly forward with 0 sternum centerline flips!
-      _colFall.copy(hipBackW).multiplyScalar(-0.88).addScaledVector(_vlHipRgt, sb.sideSign * 0.46).normalize();
+      // Outward chest-forward + side bias so oversized cuffs NEVER clip into face, eyes, collar, or sternum!
+      _colFall.copy(hipBackW).multiplyScalar(-0.78).addScaledVector(_vlHipRgt, sb.sideSign * 0.62).normalize();
       _capBuf.length = 0;
-      if (hasTorsoCap) { _cTorso.r = sb.rTorso * 0.70 * scW; _capBuf.push(_cTorso); }
-      if (hasPelvCap)  { _cPelv.r  = sb.rPelvis * 0.76 * scW; _capBuf.push(_cPelv); }
+      if (hasHeadCap)  { _cHead.r  = 0.155 * s * scW; _capBuf.push(_cHead); }
+      if (hasNeckCap)  { _cNeck.r  = 0.088 * s * scW; _capBuf.push(_cNeck); }
+      if (hasTorsoCap) { _cTorso.r = sb.rTorso * 0.88 * scW; _capBuf.push(_cTorso); }
+      if (hasPelvCap)  { _cPelv.r  = sb.rPelvis * 0.84 * scW; _capBuf.push(_cPelv); }
       stepVerletSpringBone(
         sb.bone, sb, sb.restLocalQ, sb.localDir, segW,
         slStiff, slDrag, slGrav, _vlWind, slCone,
         _capBuf, _colFall, null, -1.0,
-        fixedSteps, safeDt, false
+        fixedSteps, safeDt, false, 0.18
       );
       continue;
     }
 
-    // 2. V29 SILKY PBD-VERLET CAPES & MANTLES (Cheval Grand / Rudolf — Graceful 45..60deg Sweep, ZERO Chatter!)
+    // 2. V35 SILKY PBD-VERLET CAPES & MANTLES (Cheval Grand / Rudolf — Graceful Sweep, ZERO Horizontal Wing Flip!)
     if (sb.isCape) {
       if (physMode === 'off') {
         sb.bone.quaternion.copy(sb.restLocalQ);
@@ -4006,17 +4304,17 @@ function evalUmaFrame(uma, dt) {
         continue;
       }
       const cIdxNorm = Math.min(4, Math.round(uStrand * 4));
-      const cStiff = Math.min(0.068, [0.022, 0.015, 0.011, 0.0085, 0.007][cIdxNorm] * globalStiffMul * subdivStiff);
-      const cDrag  = Math.min(0.38,  [0.210, 0.175, 0.150, 0.135,  0.122][cIdxNorm] * globalDragMul * subdivDrag);
-      const cGrav  = isZeroG ? -0.16 : ([0.14, 0.18, 0.20, 0.20, 0.18][cIdxNorm] * gravMul);
-      const cCone  = [0.24, 0.30, 0.36, 0.42, 0.46][cIdxNorm] * subdivCone;
+      const cStiff = Math.min(0.068, [0.028, 0.020, 0.015, 0.011, 0.009][cIdxNorm] * globalStiffMul * subdivStiff);
+      const cDrag  = Math.min(0.38,  [0.230, 0.195, 0.170, 0.152, 0.138][cIdxNorm] * globalDragMul * subdivDrag);
+      const cGrav  = isZeroG ? -0.14 : ([0.14, 0.18, 0.20, 0.20, 0.18][cIdxNorm] * gravMul);
+      const cCone  = [0.20, 0.24, 0.28, 0.32, 0.36][cIdxNorm] * subdivCone;
       const windSc = cStiff * segW;
-      const capeRipple = (0.014 * Math.sin(stageTime * 1.9 + sb.strandPhase) + camBreeze * 0.14) * (0.40 + cIdxNorm * 0.15) * windSc * physGain;
-      _vlWind.copy(_vlHipRgt).multiplyScalar(capeRipple + windPush * 0.28 * windSc);
-      _vlWind.addScaledVector(hipBackW, (windPush * (0.34 + cIdxNorm * 0.08) + Math.abs(camBreeze) * 0.06) * windSc);
+      const capeRipple = (0.012 * Math.sin(stageTime * 1.9 + sb.strandPhase) + camBreeze * 0.12) * (0.38 + cIdxNorm * 0.14) * windSc * physGain;
+      _vlWind.copy(_vlHipRgt).multiplyScalar(capeRipple + windPush * 0.24 * windSc);
+      _vlWind.addScaledVector(hipBackW, (windPush * (0.30 + cIdxNorm * 0.07) + Math.abs(camBreeze) * 0.05) * windSc);
 
       // Rotation-invariant hip-space outward normal (stays 100% outward during 360° spins!)
-      _colFall.copy(hipBackW).multiplyScalar(0.80).addScaledVector(_vlHipRgt, sb.sideSign * 0.60).normalize();
+      _colFall.copy(hipBackW).multiplyScalar(0.84).addScaledVector(_vlHipRgt, sb.sideSign * 0.54).normalize();
       _capBuf.length = 0;
       if (hasTorsoCap) { _cTorso.r = sb.rTorso * scW;  _capBuf.push(_cTorso); }
       if (hasPelvCap)  { _cPelv.r  = sb.rPelvis * scW; _capBuf.push(_cPelv); }
@@ -4027,8 +4325,8 @@ function evalUmaFrame(uma, dt) {
       stepVerletSpringBone(
         sb.bone, sb, sb.restLocalQ, sb.localDir, segW,
         cStiff, cDrag, cGrav, _vlWind, cCone,
-        _capBuf, _colFall, hipBackW, -0.35,
-        fixedSteps, safeDt, false
+        _capBuf, _colFall, hipBackW, -0.30,
+        fixedSteps, safeDt, false, 0.20
       );
       continue;
     }
@@ -4794,7 +5092,9 @@ function startStageLoop() {
       }
     }
     if (floorRingMesh) {
-      floorRingMesh.visible = state.fx.floorPulse;
+      // Hide clashing floating neon-pink ring on true 3D Blender stages & Race Day (keep for Studio/Washes only!)
+      const is3DEnv = !!getUmadleStageMeta(state.backdrop) || state.backdrop === 'raceday' || state.backdrop === 'imported_glb';
+      floorRingMesh.visible = state.fx.floorPulse && !is3DEnv;
       if (floorRingMesh.visible) {
         const sRing = 1.0 + currentBeatEnergy * 0.14 + 0.03 * Math.sin(stageTime * 2.5);
         floorRingMesh.scale.set(sRing, sRing, 1);
@@ -5054,27 +5354,46 @@ function drawOverlay2DFx(dt) {
    6. DANCE SELECTION, AUDIO DECK & YOUTUBE IFRAME LOADER
    ========================================================================== */
 function setGlobalDance(danceId) {
+  const tok = ++globalDanceToken;
   state.globalDance = danceId;
   state.sameDance = true;
   for (let i = 0; i < 6; i++) state.slotDances[i] = danceId;
+  // Auto-unpause whenever user selects an active dance so quick-select NEVER looks frozen!
+  if (danceId !== 'standby' && state.animPaused) {
+    state.animPaused = false;
+    const pBtn = qs('jbQuickPauseBtn');
+    if (pBtn) pBtn.textContent = '⏸';
+  }
+  const qSel = qs('jbQuickDanceSelect');
+  if (qSel && qSel.value !== danceId) qSel.value = danceId;
+  const meta = DANCE_CATALOG.find((d) => d.id === danceId);
+  if (danceId !== 'standby' && !danceCache[danceId]) {
+    showLoadingBadge(true, `⏳ Memuat ${meta ? meta.name : danceId}...`);
+  }
   loadDanceData(danceId).then(() => {
+    if (tok !== globalDanceToken) return; // Stale fetch guard — prevents race-condition freeze/revert!
+    showLoadingBadge(false);
     stageUmas.forEach((u) => {
       beginUmaCrossfade(u);
       u.danceId = danceId;
       u.clock = 0;
     });
+    if (meta) toast(`${meta.emoji} ${meta.name} aktif!`);
   });
-  const qSel = qs('jbQuickDanceSelect');
-  if (qSel && qSel.value !== danceId) qSel.value = danceId;
-  const meta = DANCE_CATALOG.find((d) => d.id === danceId);
-  if (meta) toast(`${meta.emoji} ${meta.name} aktif!`);
   if (state.activeTab === 'umas') renderDrawerBody();
 }
 
 function setSlotDance(slotIdx, danceId) {
+  const tok = ++slotDanceTokens[slotIdx];
   state.sameDance = false;
   state.slotDances[slotIdx] = danceId;
+  if (danceId !== 'standby' && state.animPaused) {
+    state.animPaused = false;
+    const pBtn = qs('jbQuickPauseBtn');
+    if (pBtn) pBtn.textContent = '⏸';
+  }
   loadDanceData(danceId).then(() => {
+    if (tok !== slotDanceTokens[slotIdx]) return;
     if (stageUmas[slotIdx]) {
       beginUmaCrossfade(stageUmas[slotIdx]);
       stageUmas[slotIdx].danceId = danceId;
