@@ -86,7 +86,7 @@
   // Multi-Dance Universal Library (all Blender-baked 60fps World-Space Delta JSONs!)
   const DANCE_FILES = {
     PeakJoy:     { url: 'assets/dances/peakjoy_universal.json?v=1',    label: '💃 Peak Joy',            bpm: 120 },
-    HolidayClub: { url: 'assets/dances/reel2_club_universal.json?v=1', label: '🎄 Last Christmas Club', bpm: 112 }
+    HolidayClub: { url: 'assets/dances/reel2_club_universal.json?v=2', label: '🎄 Last Christmas Club', bpm: 112 }
   };
   const danceCache = {};       // danceId -> parsed JSON
   const dancePromises = {};    // danceId -> Promise
@@ -375,20 +375,43 @@
     // Pause model-viewer's built-in AnimationMixer so Standby Polos & Universal Dances have 100% clean bone control!
     try { if (typeof mvEl.pause === 'function') mvEl.pause(); } catch (_) {}
 
-    // Discover ALL secondary spring physics bones (Hair, Bangs, Twin-tails, Coat, Skirt, Ribbons, Sleeves, Bust!)
+    // Discover ALL secondary spring physics bones (Hair, Coat, Skirt, Ribbons, Bust) + TRUE Gravity-Draped Sleeves!
     const springBones = [];
+    const sleeveDrapeBones = [];
     const canonSet = new Set(canonMap.values());
     for (let i = 0; i < bones.length; i++) {
       const b = bones[i];
       if (!b || canonSet.has(b) || /_end_|Handle|Eye|Mouth|Cheek|Eyebrow|Prop_|FX_/i.test(b.name)) continue;
+
+      // Oversized floppy sleeves (e.g. Agnes Tachyon `Sp_El_Sleeve0_L/R_00..01`, Satono New Year furisode)
+      // need true world-space gravity draping (-Y) so cuffs hang downward like real fabric instead of rigid tubes!
+      if (/^Sp_(El|Ar)_Sleeve/i.test(b.name)) {
+        const childBone = (b.children || []).find((c) => c && c.isBone && c.position && c.position.length() > 1e-4);
+        if (childBone) {
+          const mTier = b.name.match(/_0(\d)/);
+          const tier = mTier ? parseInt(mTier[1], 10) : 0;
+          sleeveDrapeBones.push({
+            bone: b,
+            tier,
+            localAxis: childBone.position.clone().normalize(),
+            restQ: b.quaternion.clone(),
+            curDirW: new Vec3Ctor(0, -1, 0),
+            velDirW: new Vec3Ctor(0, 0, 0),
+            hasInitDir: false
+          });
+        }
+        continue;
+      }
+
       let kind = null;
       if (/^Sp_He_/i.test(b.name)) kind = 'hair';
-      else if (/^Sp_Hi_(Coat|Skirt|Belt|Tail|Sash|Back|Front|Side)/i.test(b.name) || /^Sp_Hi_/i.test(b.name)) kind = 'cloth';
+      else if (/^Sp_Hi_(Coat|Skirt|CSkirt|Belt|Tail|Sash|Back|Front|Side)/i.test(b.name) || /^Sp_Hi_/i.test(b.name)) kind = 'cloth';
       else if (/^Sp_(Ch|Ne)_/i.test(b.name)) kind = 'ribbon';
       else if (/^Sp_(El|Ar)_/i.test(b.name)) kind = 'sleeve';
       else if (/^(Bust|Mune|Sp_Ch_Bust)/i.test(b.name)) kind = 'bust';
       if (!kind) continue;
 
+      const isSubSeg = /_seg0[1-9]/i.test(b.name);
       const mTier = b.name.match(/_0(\d)/);
       const tier = mTier ? Math.min(5, parseInt(mTier[1], 10)) : 0;
       const sideSign = /_L(_|$)/i.test(b.name) ? 1 : (/_R(_|$)/i.test(b.name) ? -1 : 0);
@@ -396,12 +419,15 @@
         bone: b,
         kind,
         tier,
+        isSubSeg,
         sideSign,
         restQ: b.quaternion.clone(),
         ax: 0, az: 0, vx: 0, vz: 0,
         phase: i * 0.43 + tier * 0.52
       });
     }
+    // Ensure sleeve chains always update parent segment (_00) before child segment (_01)!
+    sleeveDrapeBones.sort((a, b) => a.tier - b.tier);
 
     const ctx = {
       mvEl, scene, needsRender,
@@ -411,6 +437,7 @@
       hipBone, hipRestLocalPos, hipParOrigin, hipBindPos, hipParentMatInv, hipParentQuat, tgtHipH,
       morphMeshes,
       springBones,
+      sleeveDrapeBones,
       prevHipX: 0, prevHipY: 0, prevHipYaw: 0,
       smVelX: 0, smVelY: 0, smVelYaw: 0,
       tmpQ1: new QuatCtor(),
@@ -419,6 +446,7 @@
       tmpQ4: new QuatCtor(),
       tmpV1: new Vec3Ctor(),
       tmpV2: new Vec3Ctor(),
+      tmpV3: new Vec3Ctor(),
       liveQMap: new Map()
     };
 
@@ -434,7 +462,7 @@
     const {
       scene, needsRender, canonMap, activeOrder, bindQuatMap, parentRestQCache,
       hipBone, hipRestLocalPos, hipParOrigin, hipBindPos, hipParentMatInv, hipParentQuat, tgtHipH,
-      morphMeshes, springBones, tmpQ1, tmpQ2, tmpQ3, tmpQ4, tmpV1, tmpV2, liveQMap
+      morphMeshes, springBones, sleeveDrapeBones, tmpQ1, tmpQ2, tmpQ3, tmpQ4, tmpV1, tmpV2, tmpV3, liveQMap
     } = ctx;
 
     const N = activeData.samples;
@@ -551,8 +579,9 @@
           kStiff = 125; dDamp = 14.5; gLat = 0.014; gVert = 0.038; gYaw = 0.008; lim = 0.042;
         }
 
-        // Gentle root-to-tip taper capped at 1.0 so chained coat/hair segments stay cohesive
-        const tierAmp = Math.min(1.0, 0.58 + sp.tier * 0.14);
+        // Gentle root-to-tip taper; scale down bendy-bone sub-segments (_seg01..03) so multi-segment coats stay natural!
+        const segMul = sp.isSubSeg ? 0.25 : 1.0;
+        const tierAmp = Math.min(1.0, 0.58 + sp.tier * 0.14) * segMul;
         const targetX = (velY * -gVert + windWave * Math.sin(fxTime * 2.2 + sp.phase)) * tierAmp;
         const targetZ = (-velX * gLat - velYaw * gYaw + windWave * Math.cos(fxTime * 1.9 + sp.phase)) * tierAmp;
 
@@ -566,6 +595,62 @@
         tmpQ1.setFromAxisAngle(xAxis, sp.ax);
         tmpQ2.setFromAxisAngle(zAxis, sp.az);
         sp.bone.quaternion.copy(sp.restQ).multiply(tmpQ1).multiply(tmpQ2).normalize();
+      }
+    }
+
+    // 3B. TRUE GRAVITY-DRAPED OVERSIZED SLEEVE PHYSICS (Agnes Tachyon `Sp_El_Sleeve0_*` & kimono sleeves!)
+    // Pulls floppy sleeves smoothly toward WORLD DOWN (-Y) + damped inertial sway so cuffs hang like real cloth!
+    if (sleeveDrapeBones && sleeveDrapeBones.length && dt > 0.0005) {
+      const safeDt = Math.min(0.033, dt);
+      scene.updateMatrixWorld(true);
+      const gravTgt = tmpV3.set(-ctx.smVelX * 0.42, -1.0, -ctx.smVelYaw * 0.12).normalize();
+
+      for (let si = 0; si < sleeveDrapeBones.length; si++) {
+        const sl = sleeveDrapeBones[si];
+        const par = sl.bone.parent;
+        if (!par) continue;
+        par.updateMatrixWorld(false);
+        const parWorldQ = tmpQ1;
+        par.getWorldQuaternion(parWorldQ);
+
+        // Neutral world orientation & axis of sleeve segment following parent forearm
+        const restWorldQ = tmpQ2.copy(parWorldQ).multiply(sl.restQ).normalize();
+        const restDirW = tmpV1.copy(sl.localAxis).applyQuaternion(restWorldQ).normalize();
+
+        // Target world direction = blend forearm continuation toward world gravity DOWN (-Y)!
+        const drapeAmt = sl.tier === 0 ? 0.56 : 0.72;
+        const desDirW = tmpV2.copy(restDirW).lerp(gravTgt, drapeAmt).normalize();
+
+        // Smooth damped spring follow on the world sleeve direction
+        if (!sl.hasInitDir) {
+          sl.curDirW.copy(desDirW);
+          sl.hasInitDir = true;
+        } else {
+          const kS = 54, dS = 9.5;
+          sl.velDirW.x += ((desDirW.x - sl.curDirW.x) * kS - sl.velDirW.x * dS) * safeDt;
+          sl.velDirW.y += ((desDirW.y - sl.curDirW.y) * kS - sl.velDirW.y * dS) * safeDt;
+          sl.velDirW.z += ((desDirW.z - sl.curDirW.z) * kS - sl.velDirW.z * dS) * safeDt;
+          sl.curDirW.x += sl.velDirW.x * safeDt;
+          sl.curDirW.y += sl.velDirW.y * safeDt;
+          sl.curDirW.z += sl.velDirW.z * safeDt;
+          if (sl.curDirW.lengthSq() > 1e-5) sl.curDirW.normalize();
+          else sl.curDirW.copy(desDirW);
+        }
+
+        // Clamp max bend per segment to ~54 deg so fabric curves smoothly without kinking
+        const dot = Math.max(-1, Math.min(1, restDirW.dot(sl.curDirW)));
+        const qDeltaW = tmpQ3.setFromUnitVectors(restDirW, sl.curDirW);
+        const maxRad = 0.94; // ~54 deg per segment -> ~95 deg smooth cloth droop across 2 segments!
+        const ang = Math.acos(dot);
+        if (ang > maxRad) {
+          tmpQ4.identity().slerp(qDeltaW, maxRad / ang);
+          qDeltaW.copy(tmpQ4);
+        }
+
+        // Convert world-space gravity drape back into sleeve local quaternion
+        const finalWorldQ = tmpQ4.copy(qDeltaW).multiply(restWorldQ).normalize();
+        sl.bone.quaternion.copy(parWorldQ).invert().multiply(finalWorldQ).normalize();
+        sl.bone.updateMatrixWorld(false);
       }
     }
 
