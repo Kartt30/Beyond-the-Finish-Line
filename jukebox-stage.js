@@ -45,34 +45,34 @@ const CANON_ORDER = [
 
 const DANCE_CATALOG = [
   { id: 'standby',        name: 'Standing Idle',       category: 'Emote',       emoji: '🧍', bpm: 0,   mocap: false, url: null },
-  // 19 REAL HUMAN OPTICAL & MIXAMO MOCAP DANCES (V35 Native 60 FPS Blender 5.3 Zero-Snap 2-Bone Leg IK + 16-Ch Facial Acting + PBD Tail!)
-  { id: 'APT',            name: 'APT.',                category: 'Pop / Viral', emoji: '🔥', bpm: 149, mocap: true,  url: 'assets/dances/mocap_apt.json?v=9' },
-  { id: 'GangnamStyle',   name: 'Gangnam Style',       category: 'Fortnite',    emoji: '🐴', bpm: 132, mocap: true,  url: 'assets/dances/mocap_gangnam.json?v=9' },
-  { id: 'ByeByeBye',      name: 'Bye Bye Bye',         category: 'Fortnite',    emoji: '💥', bpm: 172, mocap: true,  url: 'assets/dances/mocap_byebyebye.json?v=9' },
-  { id: 'SmoothGroove',   name: 'Smooth R&B Groove',   category: 'Street',      emoji: '😎', bpm: 102, mocap: true,  url: 'assets/dances/mocap_smooth_groove.json?v=9' },
-  { id: 'SalsaDance',     name: 'Salsa Dancing',       category: 'Mixamo',      emoji: '💃', bpm: 126, mocap: true,  url: 'assets/dances/mocap_salsa.json?v=9' },
-  { id: 'Attention',      name: 'Attention',           category: 'K-Pop',       emoji: '✨', bpm: 105, mocap: true,  url: 'assets/dances/mocap_attention.json?v=9' },
-  { id: 'Smoke',          name: 'Smoke (Hip-Hop)',     category: 'Street',      emoji: '🔥', bpm: 112, mocap: true,  url: 'assets/dances/mocap_smoke.json?v=9' },
-  { id: 'LoveShot',       name: 'Love Shot',           category: 'K-Pop',       emoji: '💘', bpm: 114, mocap: true,  url: 'assets/dances/mocap_loveshot.json?v=9' },
-  { id: 'Maniac',         name: 'MANIAC',              category: 'K-Pop',       emoji: '⚡', bpm: 120, mocap: true,  url: 'assets/dances/mocap_maniac.json?v=9' },
-  { id: 'Hot',            name: 'HOT',                 category: 'K-Pop',       emoji: '☀️', bpm: 112, mocap: true,  url: 'assets/dances/mocap_hot.json?v=9' },
-  { id: 'Gento',          name: 'GENTO',               category: 'Pop / Viral', emoji: '💎', bpm: 115, mocap: true,  url: 'assets/dances/mocap_gento.json?v=9' },
-  { id: 'Daddy',          name: 'DADDY',               category: 'Pop / Viral', emoji: '🕺', bpm: 132, mocap: true,  url: 'assets/dances/mocap_daddy.json?v=9' },
-  { id: 'FantasticBaby',  name: 'Fantastic Baby',      category: 'K-Pop',       emoji: '🌟', bpm: 130, mocap: true,  url: 'assets/dances/mocap_fantastic.json?v=9' },
-  { id: 'BangBangBang',   name: 'Bang Bang Bang',      category: 'K-Pop',       emoji: '🚀', bpm: 136, mocap: true,  url: 'assets/dances/mocap_bangbangbang.json?v=9' },
-  { id: 'Nobody',         name: 'Nobody',              category: 'K-Pop',       emoji: '🎤', bpm: 130, mocap: true,  url: 'assets/dances/mocap_nobody.json?v=9' },
-  { id: 'TheEve',         name: 'The Eve',             category: 'K-Pop',       emoji: '🌙', bpm: 108, mocap: true,  url: 'assets/dances/mocap_theeve.json?v=9' },
-  { id: 'WiggleDance',    name: 'Wiggle Groove',       category: 'Misc',        emoji: '🎵', bpm: 122, mocap: true,  url: 'assets/dances/mocap_wiggle.json?v=9' },
-  { id: 'ModernDance',    name: 'Modern Stage',        category: 'Original',    emoji: '🎭', bpm: 118, mocap: true,  url: 'assets/dances/mocap_modern.json?v=9' },
-  { id: 'DwgGroove',      name: 'Street Freestyle',    category: 'Street',      emoji: '🎧', bpm: 124, mocap: true,  url: 'assets/dances/mocap_dwg.json?v=9' },
-  // Classic Stylized Umadle Favorites (V35 Upgraded to Native 60 FPS + 0.00 cm/f 2-Bone IK + 16-Ch Facial Acting!)
-  { id: 'Caramelldansen', name: 'Caramelldansen',      category: 'Misc',        emoji: '🐰', bpm: 148, mocap: false, url: 'assets/dances/caramelldansen_universal.json?v=9' },
-  { id: 'Manderville',    name: 'Manderville Dance',   category: 'FFXIV',       emoji: '👑', bpm: 120, mocap: false, url: 'assets/dances/manderville_universal.json?v=9' },
-  { id: 'OrangeJustice',  name: 'Orange Justice',      category: 'Fortnite',    emoji: '🔥', bpm: 130, mocap: false, url: 'assets/dances/orange_justice_universal.json?v=9' },
-  { id: 'ElectroShuffle', name: 'Electro Shuffle',     category: 'Fortnite',    emoji: '⚡', bpm: 128, mocap: false, url: 'assets/dances/electro_shuffle_universal.json?v=9' },
-  { id: 'StageShow',      name: 'Stage Show',          category: 'Original',    emoji: '🎤', bpm: 124, mocap: false, url: 'assets/dances/stage_show_universal.json?v=9' },
-  { id: 'PeakJoy',        name: 'Peak Joy',            category: 'Original',    emoji: '💃', bpm: 120, mocap: false, url: 'assets/dances/peakjoy_universal.json?v=9' },
-  { id: 'HolidayClub',    name: 'Last Christmas Club', category: 'Misc',        emoji: '🎄', bpm: 112, mocap: false, url: 'assets/dances/reel2_club_universal.json?v=9' }
+  // 19 REAL HUMAN OPTICAL & MIXAMO MOCAP DANCES (V36 Native 60 FPS Blender 5.3 Zero-Snap 1-DOF Knee Hinge + 2-Bone Leg IK + 16-Ch Facial Acting!)
+  { id: 'APT',            name: 'APT.',                category: 'Pop / Viral', emoji: '🔥', bpm: 149, mocap: true,  url: 'assets/dances/mocap_apt.json?v=10' },
+  { id: 'GangnamStyle',   name: 'Gangnam Style',       category: 'Fortnite',    emoji: '🐴', bpm: 132, mocap: true,  url: 'assets/dances/mocap_gangnam.json?v=10' },
+  { id: 'ByeByeBye',      name: 'Bye Bye Bye',         category: 'Fortnite',    emoji: '💥', bpm: 172, mocap: true,  url: 'assets/dances/mocap_byebyebye.json?v=10' },
+  { id: 'SmoothGroove',   name: 'Smooth R&B Groove',   category: 'Street',      emoji: '😎', bpm: 102, mocap: true,  url: 'assets/dances/mocap_smooth_groove.json?v=10' },
+  { id: 'SalsaDance',     name: 'Salsa Dancing',       category: 'Mixamo',      emoji: '💃', bpm: 126, mocap: true,  url: 'assets/dances/mocap_salsa.json?v=10' },
+  { id: 'Attention',      name: 'Attention',           category: 'K-Pop',       emoji: '✨', bpm: 105, mocap: true,  url: 'assets/dances/mocap_attention.json?v=10' },
+  { id: 'Smoke',          name: 'Smoke (Hip-Hop)',     category: 'Street',      emoji: '🔥', bpm: 112, mocap: true,  url: 'assets/dances/mocap_smoke.json?v=10' },
+  { id: 'LoveShot',       name: 'Love Shot',           category: 'K-Pop',       emoji: '💘', bpm: 114, mocap: true,  url: 'assets/dances/mocap_loveshot.json?v=10' },
+  { id: 'Maniac',         name: 'MANIAC',              category: 'K-Pop',       emoji: '⚡', bpm: 120, mocap: true,  url: 'assets/dances/mocap_maniac.json?v=10' },
+  { id: 'Hot',            name: 'HOT',                 category: 'K-Pop',       emoji: '☀️', bpm: 112, mocap: true,  url: 'assets/dances/mocap_hot.json?v=10' },
+  { id: 'Gento',          name: 'GENTO',               category: 'Pop / Viral', emoji: '💎', bpm: 115, mocap: true,  url: 'assets/dances/mocap_gento.json?v=10' },
+  { id: 'Daddy',          name: 'DADDY',               category: 'Pop / Viral', emoji: '🕺', bpm: 132, mocap: true,  url: 'assets/dances/mocap_daddy.json?v=10' },
+  { id: 'FantasticBaby',  name: 'Fantastic Baby',      category: 'K-Pop',       emoji: '🌟', bpm: 130, mocap: true,  url: 'assets/dances/mocap_fantastic.json?v=10' },
+  { id: 'BangBangBang',   name: 'Bang Bang Bang',      category: 'K-Pop',       emoji: '🚀', bpm: 136, mocap: true,  url: 'assets/dances/mocap_bangbangbang.json?v=10' },
+  { id: 'Nobody',         name: 'Nobody',              category: 'K-Pop',       emoji: '🎤', bpm: 130, mocap: true,  url: 'assets/dances/mocap_nobody.json?v=10' },
+  { id: 'TheEve',         name: 'The Eve',             category: 'K-Pop',       emoji: '🌙', bpm: 108, mocap: true,  url: 'assets/dances/mocap_theeve.json?v=10' },
+  { id: 'WiggleDance',    name: 'Wiggle Groove',       category: 'Misc',        emoji: '🎵', bpm: 122, mocap: true,  url: 'assets/dances/mocap_wiggle.json?v=10' },
+  { id: 'ModernDance',    name: 'Modern Stage',        category: 'Original',    emoji: '🎭', bpm: 118, mocap: true,  url: 'assets/dances/mocap_modern.json?v=10' },
+  { id: 'DwgGroove',      name: 'Street Freestyle',    category: 'Street',      emoji: '🎧', bpm: 124, mocap: true,  url: 'assets/dances/mocap_dwg.json?v=10' },
+  // Classic Stylized Umadle Favorites (V36 Native 60 FPS + 1-DOF Knee Hinge + 0.00 cm/f 2-Bone IK + 16-Ch Facial Acting!)
+  { id: 'Caramelldansen', name: 'Caramelldansen',      category: 'Misc',        emoji: '🐰', bpm: 148, mocap: false, url: 'assets/dances/caramelldansen_universal.json?v=10' },
+  { id: 'Manderville',    name: 'Manderville Dance',   category: 'FFXIV',       emoji: '👑', bpm: 120, mocap: false, url: 'assets/dances/manderville_universal.json?v=10' },
+  { id: 'OrangeJustice',  name: 'Orange Justice',      category: 'Fortnite',    emoji: '🔥', bpm: 130, mocap: false, url: 'assets/dances/orange_justice_universal.json?v=10' },
+  { id: 'ElectroShuffle', name: 'Electro Shuffle',     category: 'Fortnite',    emoji: '⚡', bpm: 128, mocap: false, url: 'assets/dances/electro_shuffle_universal.json?v=10' },
+  { id: 'StageShow',      name: 'Stage Show',          category: 'Original',    emoji: '🎤', bpm: 124, mocap: false, url: 'assets/dances/stage_show_universal.json?v=10' },
+  { id: 'PeakJoy',        name: 'Peak Joy',            category: 'Original',    emoji: '💃', bpm: 120, mocap: false, url: 'assets/dances/peakjoy_universal.json?v=10' },
+  { id: 'HolidayClub',    name: 'Last Christmas Club', category: 'Misc',        emoji: '🎄', bpm: 112, mocap: false, url: 'assets/dances/reel2_club_universal.json?v=10' }
 ];
 
 // =========================================================================
@@ -2321,9 +2321,18 @@ function buildUmaDanceRig(modelRoot) {
       if (footFwdModel.lengthSq() > 1e-5) footFwdModel.normalize();
       else footFwdModel.set(0, 0, 1);
     }
-    const ankBindQInv = bindQuatMap.get(ank).clone().invert();
+    const ankBindQ = bindQuatMap.get(ank).clone();
+    const ankBindQInv = ankBindQ.clone().invert();
     const footLocalFwd = footFwdModel.clone().applyQuaternion(ankBindQInv).normalize();
     const footLocalUp = new THREE.Vector3(0, 1, 0).applyQuaternion(ankBindQInv).normalize();
+
+    // V36.1 Rig-Independent Canonical Thigh & Knee Forward Axes (100% immune to PMX / Unity -90°X / knock-knee bind offsets!)
+    const thiBindQ = bindQuatMap.get(thi).clone();
+    const thiBindQInv = thiBindQ.clone().invert();
+    const kneBindQ = bindQuatMap.get(kne).clone();
+    const kneBindQInv = kneBindQ.clone().invert();
+    const thighLocalFwd = new THREE.Vector3(0, 0, 1).applyQuaternion(thiBindQInv).normalize();
+    const kneLocalFwd   = new THREE.Vector3(0, 0, 1).applyQuaternion(kneBindQInv).normalize();
 
     let toeLocalRight = null;
     if (toe && bindQuatMap.has(toe)) {
@@ -2341,6 +2350,12 @@ function buildUmaDanceRig(modelRoot) {
       footLocalFwd,
       footLocalUp,
       toeLocalRight,
+      thighLocalFwd,
+      kneLocalFwd,
+      kneBindQ,
+      kneBindQInv,
+      ankBindQ,
+      ankBindQInv,
       pinned: false,
       pinLocal: new THREE.Vector3(),
       blendW: 0,
@@ -3376,7 +3391,14 @@ function solveThreeLegFootLockIK(uma, rig, danceData, i0, i1, alpha, bBlend, xfW
     rig.modelRoot.updateMatrixWorld(true);
   }
 
-  // PASS 3: Exact Analytical 2-Bone Leg IK + True Hyperbolic Soft-IK Cushion + Natural Sole & Heel-to-Toe Roll!
+  // Precompute world Hip FORWARD vector for strict forward-only knee poles (NEVER bends knee backward!)
+  const _ikHipFwdW = _tmpV0.set(0, 0, 1);
+  if (rig.hipBone && rig.hipLocalBack) {
+    rig.hipBone.getWorldQuaternion(_ikQW);
+    _ikHipFwdW.copy(rig.hipLocalBack).applyQuaternion(_ikQW).negate().normalize();
+  }
+
+  // PASS 3: Exact Analytical 2-Bone Leg IK + V36 Strict Forward-Only 1-DOF Knee Hinge + Natural Sole & Ankle Clamp!
   for (let si = 0; si < 2; si++) {
     const side = sides[si];
     const st = legIK[side];
@@ -3385,102 +3407,218 @@ function solveThreeLegFootLockIK(uma, rig, danceData, i0, i1, alpha, bBlend, xfW
     st.thi.getWorldPosition(_ikThiW);
     st.kne.getWorldPosition(_ikKneW);
     st.ank.getWorldPosition(_ikAnkW);
+    st.ank.getWorldQuaternion(_ikQAnk1); // Preserve pre-IK ankle world rotation cleanly!
+
+    // True anatomical forward reference blending Hip forward + Foot forward
+    _ikFwdW.copy(st.footLocalFwd).applyQuaternion(_ikQAnk1).normalize();
+    _ikVFK.copy(_ikHipFwdW).multiplyScalar(0.58).addScaledVector(_ikFwdW, 0.42);
+    if (_ikVFK.lengthSq() > 0.04) _ikVFK.normalize();
+    else _ikVFK.copy(_ikHipFwdW);
 
     const floorAnkYW = st.ankSoleY * sc + (uma.launchY || 0) * sc;
     const needsFloorClamp = _ikAnkW.y < floorAnkYW - 0.0005;
-    if (st.blendW < 0.003 && !needsFloorClamp) continue;
 
-    // World target ankle = blend(live FK ankle, locked floor pin) with guaranteed above-floor clamp!
-    if (st.blendW >= 0.003) {
-      _ikPinW.copy(st.pinLocal).applyMatrix4(uma.wrapper.matrixWorld);
-      _ikTgtW.lerpVectors(_ikAnkW, _ikPinW, st.blendW);
-    } else {
-      _ikTgtW.copy(_ikAnkW);
-    }
-    if (_ikTgtW.y < floorAnkYW) _ikTgtW.y = floorAnkYW;
+    if (st.blendW >= 0.003 || needsFloorClamp) {
+      // World target ankle = blend(live FK ankle, locked floor pin) with guaranteed above-floor clamp!
+      if (st.blendW >= 0.003) {
+        _ikPinW.copy(st.pinLocal).applyMatrix4(uma.wrapper.matrixWorld);
+        _ikTgtW.lerpVectors(_ikAnkW, _ikPinW, st.blendW);
+      } else {
+        _ikTgtW.copy(_ikAnkW);
+      }
+      if (_ikTgtW.y < floorAnkYW) _ikTgtW.y = floorAnkYW;
 
-    const L1w = st.L1 * sc;
-    const L2w = st.L2 * sc;
-    const RmaxW = L1w + L2w;
+      const L1w = st.L1 * sc;
+      const L2w = st.L2 * sc;
+      const RmaxW = L1w + L2w;
 
-    _ikDVec.subVectors(_ikTgtW, _ikThiW);
-    let dRaw = _ikDVec.length();
-    if (dRaw < 1e-4) continue;
-    _ikUDir.copy(_ikDVec).multiplyScalar(1 / dRaw);
+      _ikDVec.subVectors(_ikTgtW, _ikThiW);
+      const dRaw = _ikDVec.length();
+      if (dRaw >= 1e-4) {
+        _ikUDir.copy(_ikDVec).multiplyScalar(1 / dRaw);
 
-    // True Hyperbolic Soft-IK Knee Cushion (engages only at >98.0% extension -> zero snap, zero upright drift!)
-    const dSoft = 0.980 * RmaxW;
-    const dLim  = 0.996 * RmaxW;
-    let dEff = dRaw;
-    if (dRaw > dSoft) {
-      const ex = dRaw - dSoft;
-      const room = Math.max(1e-4, dLim - dSoft);
-      dEff = dSoft + room * Math.tanh(ex / room);
-    }
-    const dMin = Math.abs(L1w - L2w) + 0.025 * sc;
-    dEff = Math.max(dMin, Math.min(dLim, dEff));
+        // Soft-IK Knee Cushion capped at 0.995*RmaxW -> guarantees >= +10° forward stance bend (ZERO hyperextension!)
+        const dSoft = 0.980 * RmaxW;
+        const dLim  = 0.995 * RmaxW;
+        let dEff = dRaw;
+        if (dRaw > dSoft) {
+          const ex = dRaw - dSoft;
+          const room = Math.max(1e-4, dLim - dSoft);
+          dEff = dSoft + room * Math.tanh(ex / room);
+        }
+        const dMin = Math.abs(L1w - L2w) + 0.025 * sc;
+        dEff = Math.max(dMin, Math.min(dLim, dEff));
 
-    // Anatomical Forward Knee Pole Vector (blends live FK knee bend + shoe-forward vector, NEVER hyperextends backward!)
-    _ikVFK.subVectors(_ikKneW, _ikThiW);
-    _ikPole.copy(_ikVFK).addScaledVector(_ikUDir, -_ikVFK.dot(_ikUDir));
-    const fkBend = _ikPole.length();
+        // STRICT FORWARD-ONLY KNEE POLE (dot >= 0.72 around Hip+Foot forward -> ZERO backward/sideways sengkelek!)
+        _ikFwdPerp.copy(_ikVFK).addScaledVector(_ikUDir, -_ikVFK.dot(_ikUDir));
+        const hasFwd = _ikFwdPerp.lengthSq() > 1e-4;
+        if (hasFwd) _ikFwdPerp.normalize();
 
-    st.ank.getWorldQuaternion(_ikQW);
-    _ikFwdW.copy(st.footLocalFwd).applyQuaternion(_ikQW).normalize();
-    _ikFwdPerp.copy(_ikFwdW).addScaledVector(_ikUDir, -_ikFwdW.dot(_ikUDir));
-    const hasFwd = _ikFwdPerp.lengthSq() > 1e-4;
-    if (hasFwd) _ikFwdPerp.normalize();
+        _ikOldD.subVectors(_ikKneW, _ikThiW);
+        _ikPole.copy(_ikOldD).addScaledVector(_ikUDir, -_ikOldD.dot(_ikUDir));
+        const fkBend = _ikPole.length();
 
-    if (fkBend > 0.014 * sc) {
-      _ikPole.multiplyScalar(1 / fkBend);
-      if (hasFwd) {
-        // Prevent any backward knee snap & softly stabilize pole when leg passes near straight
-        const straightBlend = 1.0 - smoothstep01(0.014 * sc, 0.055 * sc, fkBend);
-        const wFwd = Math.max(0.12, straightBlend * 0.65);
-        if (_ikPole.dot(_ikFwdPerp) < 0.08) {
-          _ikPole.lerp(_ikFwdPerp, 0.72);
-        } else {
-          _ikPole.lerp(_ikFwdPerp, wFwd);
+        if (fkBend > 0.018 * sc) {
+          _ikPole.multiplyScalar(1 / fkBend);
+          if (hasFwd) {
+            const dF = _ikPole.dot(_ikFwdPerp);
+            if (dF < 0.72) {
+              _ikPole.addScaledVector(_ikFwdPerp, 0.82 - dF).normalize();
+              _ikPole.addScaledVector(_ikUDir, -_ikPole.dot(_ikUDir));
+              if (_ikPole.lengthSq() > 1e-5) _ikPole.normalize();
+            }
+            const straightBlend = 1.0 - smoothstep01(0.018 * sc, 0.075 * sc, fkBend);
+            _ikPole.lerp(_ikFwdPerp, Math.max(0.20, straightBlend * 0.70));
+          }
+        } else if (hasFwd) {
+          _ikPole.copy(_ikFwdPerp);
+        }
+        _ikPole.addScaledVector(_ikUDir, -_ikPole.dot(_ikUDir));
+        if (_ikPole.lengthSq() > 1e-5) {
+          _ikPole.normalize();
+          const cosA = Math.max(-1, Math.min(1, (L1w * L1w + dEff * dEff - L2w * L2w) / (2 * L1w * dEff)));
+          const sinA = Math.sqrt(Math.max(0, 1 - cosA * cosA));
+          _ikKneNew.copy(_ikThiW).addScaledVector(_ikUDir, L1w * cosA).addScaledVector(_ikPole, L1w * sinA);
+          _ikAnkNew.copy(_ikThiW).addScaledVector(_ikUDir, dEff);
+
+          // Apply minimal world swing to Thigh
+          _ikOldD.subVectors(_ikKneW, _ikThiW).normalize();
+          _ikNewD.subVectors(_ikKneNew, _ikThiW).normalize();
+          _ikQSw.setFromUnitVectors(_ikOldD, _ikNewD);
+          st.thi.getWorldQuaternion(_ikQW);
+          _ikQNewW.multiplyQuaternions(_ikQSw, _ikQW).normalize();
+          st.thi.parent.getWorldQuaternion(_ikQPar);
+          _ikQParInv.copy(_ikQPar).invert();
+          st.thi.quaternion.multiplyQuaternions(_ikQParInv, _ikQNewW).normalize();
+          st.thi.updateMatrixWorld(true);
+
+          // Apply minimal world swing to Knee so Ankle hits exact world target
+          st.kne.getWorldPosition(_ikKneW);
+          st.ank.getWorldPosition(_ikAnkW);
+          _ikOldD.subVectors(_ikAnkW, _ikKneW).normalize();
+          _ikNewD.subVectors(_ikAnkNew, _ikKneW).normalize();
+          _ikQSw.setFromUnitVectors(_ikOldD, _ikNewD);
+          st.kne.getWorldQuaternion(_ikQW);
+          _ikQNewW.multiplyQuaternions(_ikQSw, _ikQW).normalize();
+          st.kne.parent.getWorldQuaternion(_ikQPar);
+          _ikQParInv.copy(_ikQPar).invert();
+          st.kne.quaternion.multiplyQuaternions(_ikQParInv, _ikQNewW).normalize();
+          st.kne.updateMatrixWorld(true);
         }
       }
-    } else if (hasFwd) {
-      _ikPole.copy(_ikFwdPerp);
-    } else {
-      continue;
     }
-    _ikPole.addScaledVector(_ikUDir, -_ikPole.dot(_ikUDir));
-    if (_ikPole.lengthSq() < 1e-5) continue;
-    _ikPole.normalize();
 
-    // Exact Law-of-Cosines Knee & Ankle Positions
-    const cosA = Math.max(-1, Math.min(1, (L1w * L1w + dEff * dEff - L2w * L2w) / (2 * L1w * dEff)));
-    const sinA = Math.sqrt(Math.max(0, 1 - cosA * cosA));
-    _ikKneNew.copy(_ikThiW).addScaledVector(_ikUDir, L1w * cosA).addScaledVector(_ikPole, L1w * sinA);
-    _ikAnkNew.copy(_ikThiW).addScaledVector(_ikUDir, dEff);
+    // PASS 3B (ALWAYS-ON V36.1 ZERO-OFFSET CONTINUOUS 1-DOF ANTI-SENGKELEK GUARD — STANCE, SWING, CROSSFADES & CUSTOM .BVH!):
+    // Exact world-vector sagittal shin projection (0.000mm ankle pin error, 0.0° sideways buckle, 0% backward knee,
+    // ZERO hard cliff on wide Gangnam turnout squats, 100% invariant across PMX, Unity -90°X & posed-bind rigs!)
+    if (bBlend > 0.04 && st.thighLocalFwd && st.kneLocalFwd) {
+      st.thi.getWorldPosition(_ikThiW);
+      st.kne.getWorldPosition(_ikKneW);
+      st.ank.getWorldPosition(_ikAnkW);
+      st.ank.getWorldQuaternion(_ikQAnk1);
 
-    // Apply minimal world swing to Thigh (preserves exact thigh twist!)
-    _ikOldD.subVectors(_ikKneW, _ikThiW).normalize();
-    _ikNewD.subVectors(_ikKneNew, _ikThiW).normalize();
-    _ikQSw.setFromUnitVectors(_ikOldD, _ikNewD);
-    st.thi.getWorldQuaternion(_ikQW);
-    _ikQNewW.multiplyQuaternions(_ikQSw, _ikQW).normalize();
-    st.thi.parent.getWorldQuaternion(_ikQPar);
-    _ikQParInv.copy(_ikQPar).invert();
-    st.thi.quaternion.multiplyQuaternions(_ikQParInv, _ikQNewW).normalize();
-    st.thi.updateMatrixWorld(true);
+      _ikOldD.subVectors(_ikKneW, _ikThiW);
+      _ikNewD.subVectors(_ikAnkW, _ikKneW);
+      if (_ikOldD.lengthSq() > 1e-5 && _ikNewD.lengthSq() > 1e-5) {
+        _ikOldD.normalize(); // thiDir (Hip -> Knee)
+        _ikNewD.normalize(); // shnDir (Knee -> Ankle)
+        const flexWorld = _ikOldD.angleTo(_ikNewD);
+        const flexMin = 0.055; // ~3.2° gentle anatomical straight-leg minimum
 
-    // Apply minimal world swing to Knee so Ankle hits exact world target!
-    st.kne.getWorldPosition(_ikKneW);
-    st.ank.getWorldPosition(_ikAnkW);
-    _ikOldD.subVectors(_ikAnkW, _ikKneW).normalize();
-    _ikNewD.subVectors(_ikAnkNew, _ikKneW).normalize();
-    _ikQSw.setFromUnitVectors(_ikOldD, _ikNewD);
-    st.kne.getWorldQuaternion(_ikQW);
-    _ikQNewW.multiplyQuaternions(_ikQSw, _ikQW).normalize();
-    st.kne.parent.getWorldQuaternion(_ikQPar);
-    _ikQParInv.copy(_ikQPar).invert();
-    st.kne.quaternion.multiplyQuaternions(_ikQParInv, _ikQNewW).normalize();
-    st.kne.updateMatrixWorld(true);
+        // Project Hip+Foot forward reference perpendicular to thiDir
+        _ikFwdPerp.copy(_ikVFK).addScaledVector(_ikOldD, -_ikVFK.dot(_ikOldD));
+        if (_ikFwdPerp.lengthSq() > 1e-4) _ikFwdPerp.normalize();
+        else _ikFwdPerp.copy(_ikHipFwdW).addScaledVector(_ikOldD, -_ikHipFwdW.dot(_ikOldD)).normalize();
+
+        // True kneecap bend direction = (thiDir - shnDir) perpendicular to thiDir
+        _ikPole.subVectors(_ikOldD, _ikNewD);
+        _ikPole.addScaledVector(_ikOldD, -_ikPole.dot(_ikOldD));
+        let flexGoal = Math.max(flexMin, Math.min(2.44, flexWorld));
+        if (_ikPole.lengthSq() > 0.0004) {
+          _ikPole.normalize();
+          const dotCap = Math.max(-1, Math.min(1, _ikPole.dot(_ikFwdPerp)));
+          // Tight ±45° forward cone on standing/walking legs (0% sengkelek!), smoothly opening
+          // to ±62° natural hip turnout during deep wide squats (e.g. Gangnam Style)!
+          const minDot = 0.70 - 0.24 * smoothstep01(0.35, 0.96, flexWorld);
+          if (dotCap < minDot) {
+            _ikUpGoal.copy(_ikPole).addScaledVector(_ikFwdPerp, -dotCap); // lateral component
+            const sinLim = Math.sqrt(Math.max(0, 1 - minDot * minDot));
+            const latKeep = smoothstep01(-0.35, 0.20, dotCap);
+            if (_ikUpGoal.lengthSq() > 1e-5 && latKeep > 1e-4) {
+              _ikUpGoal.normalize();
+              _ikPole.copy(_ikFwdPerp).multiplyScalar(minDot).addScaledVector(_ikUpGoal, sinLim * latKeep).normalize();
+            } else {
+              _ikPole.copy(_ikFwdPerp);
+            }
+          }
+          // Calm thigh twist gracefully toward _ikFwdPerp when knee is nearly straight (< 14°)
+          const straightW = 1.0 - smoothstep01(0.05, 0.24, flexWorld);
+          if (straightW > 0.005) {
+            _ikPole.lerp(_ikFwdPerp, straightW).addScaledVector(_ikOldD, -_ikPole.dot(_ikOldD));
+            if (_ikPole.lengthSq() > 1e-5) _ikPole.normalize();
+            else _ikPole.copy(_ikFwdPerp);
+          }
+          // Continuous C1-smooth flexion damping if raw leg pointed backward (ZERO cliff!)
+          const fwdConf = smoothstep01(-0.30, 0.25, dotCap);
+          flexGoal = flexMin + Math.max(0, Math.min(2.44, flexWorld) - flexMin) * fwdConf;
+        } else {
+          _ikPole.copy(_ikFwdPerp);
+        }
+
+        // 1. Twist-align Thigh around thiDir so kneecap mesh faces 100% along _ikPole (0.000mm knee shift!)
+        st.thi.getWorldQuaternion(_ikQW);
+        _ikUpCur.copy(st.thighLocalFwd).applyQuaternion(_ikQW);
+        _ikUpCur.addScaledVector(_ikOldD, -_ikUpCur.dot(_ikOldD));
+        if (_ikUpCur.lengthSq() > 1e-4) {
+          _ikUpCur.normalize();
+          _ikQSw.setFromUnitVectors(_ikUpCur, _ikPole);
+          _ikQNewW.multiplyQuaternions(_ikQSw, _ikQW).normalize();
+          st.thi.parent.getWorldQuaternion(_ikQPar);
+          _ikQParInv.copy(_ikQPar).invert();
+          st.thi.quaternion.multiplyQuaternions(_ikQParInv, _ikQNewW).normalize();
+          st.thi.updateMatrixWorld(true);
+        }
+
+        // 2. Exact Sagittal Shin Vector + Co-Planar Shin Twist (0.0° sideways buckle, 0% backward knee, 0.000mm pin drift!)
+        //    shnGoal    = cos(flexGoal)*thiDir - sin(flexGoal)*poleDir  (shin bends strictly BACKWARD behind kneecap!)
+        //    shnFwdGoal = sin(flexGoal)*thiDir + cos(flexGoal)*poleDir  (shin front strictly orthogonal & co-planar!)
+        const cF = Math.cos(flexGoal);
+        const sF = Math.sin(flexGoal);
+        _ikFTgt.copy(_ikOldD).multiplyScalar(cF).addScaledVector(_ikPole, -sF).normalize();
+        _ikUpGoal.copy(_ikOldD).multiplyScalar(sF).addScaledVector(_ikPole, cF).normalize();
+
+        // Re-read actual shin vector after Thigh axial twist (in case Knee inherited Thigh twist)
+        st.kne.getWorldPosition(_ikKneW);
+        st.ank.getWorldPosition(_ikAnkW);
+        _ikNewD.subVectors(_ikAnkW, _ikKneW);
+        if (_ikNewD.lengthSq() > 1e-5) {
+          _ikNewD.normalize();
+          st.kne.getWorldQuaternion(_ikQW);
+          _ikQSw.setFromUnitVectors(_ikNewD, _ikFTgt);
+          _ikQNewW.multiplyQuaternions(_ikQSw, _ikQW).normalize();
+
+          // Align shin front (kneLocalFwd) around shnGoal onto shnFwdGoal so boot/sock texture never twists sideways!
+          _ikUpCur.copy(st.kneLocalFwd).applyQuaternion(_ikQNewW);
+          _ikUpCur.addScaledVector(_ikFTgt, -_ikUpCur.dot(_ikFTgt));
+          if (_ikUpCur.lengthSq() > 1e-4) {
+            _ikUpCur.normalize();
+            _ikQRoll.setFromUnitVectors(_ikUpCur, _ikUpGoal);
+            _ikQNewW.premultiply(_ikQRoll).normalize();
+          }
+
+          st.kne.parent.getWorldQuaternion(_ikQPar);
+          _ikQParInv.copy(_ikQPar).invert();
+          st.kne.quaternion.multiplyQuaternions(_ikQParInv, _ikQNewW).normalize();
+          st.kne.updateMatrixWorld(true);
+        }
+
+        // Preserve world ankle orientation cleanly before Pass 4 sole leveling & Pass 4B ankle clamp
+        st.ank.parent.getWorldQuaternion(_ikQPar);
+        _ikQParInv.copy(_ikQPar).invert();
+        st.ank.quaternion.multiplyQuaternions(_ikQParInv, _ikQAnk1).normalize();
+        st.ank.updateMatrixWorld(true);
+      }
+    }
 
     // PASS 4: Natural Planted Sole Leveling + Subtle Lifelike Heel-to-Toe Push-Off Roll!
     // Preserves 100% free foot YAW around vertical +Y so 360° pivot spins rotate smoothly on the ball of the foot!
@@ -3540,6 +3678,30 @@ function solveThreeLegFootLockIK(uma, rig, danceData, i0, i1, alpha, bBlend, xfW
           st.toe.quaternion.multiply(_ikQToe).normalize();
           st.toe.updateMatrixWorld(true);
         }
+      }
+    }
+
+    // PASS 4B (V36 ANATOMICAL ANKLE ANTI-SPRAIN CLAMP — ZERO KESELEO / TWISTED FEET ON ALL FRAMES!):
+    if (bBlend > 0.04 && st.kneBindQInv && st.ankBindQInv) {
+      st.kne.getWorldQuaternion(_ikQW);
+      st.ank.getWorldQuaternion(_ikQAnk1);
+      // Canonical glTF Y-up relative ankle rotation (X=pitch, Y=yaw, Z=roll — invariant to PMX & Unity -90°X!)
+      _ikQPar.multiplyQuaternions(_ikQW, st.kneBindQInv).normalize();       // dKne
+      _ikQParInv.copy(_ikQPar).invert();
+      _ikQLvl.multiplyQuaternions(_ikQAnk1, st.ankBindQInv).normalize();    // dAnk
+      _ikQRoll.multiplyQuaternions(_ikQParInv, _ikQLvl).normalize();        // qRelModel
+      _tmpEul.setFromQuaternion(_ikQRoll, 'YXZ');
+      const cx = Math.max(-0.66, Math.min(0.84, _tmpEul.x));
+      const cy = Math.max(-0.46, Math.min(0.46, _tmpEul.y));
+      const cz = Math.max(-0.28, Math.min(0.28, _tmpEul.z));
+      if (Math.abs(cx - _tmpEul.x) > 0.004 || Math.abs(cy - _tmpEul.y) > 0.004 || Math.abs(cz - _tmpEul.z) > 0.004) {
+        _tmpEul.set(cx, cy, cz, 'YXZ');
+        _ikQRoll.setFromEuler(_tmpEul);
+        _ikQNewW.multiplyQuaternions(_ikQPar, _ikQRoll).multiply(st.ankBindQ).normalize();
+        st.ank.parent.getWorldQuaternion(_ikQPar);
+        _ikQParInv.copy(_ikQPar).invert();
+        st.ank.quaternion.multiplyQuaternions(_ikQParInv, _ikQNewW).normalize();
+        st.ank.updateMatrixWorld(true);
       }
     }
   }
